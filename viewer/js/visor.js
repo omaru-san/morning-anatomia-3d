@@ -407,14 +407,6 @@ let filtroEstado = new Set();
 try { filtroEstado = new Set(JSON.parse(localStorage.getItem('visor.filtroEstado') || '[]').filter((e) => nucleo.ESTADOS.includes(e))); } catch {}
 const guardarFiltroEstado = () => localStorage.setItem('visor.filtroEstado', JSON.stringify([...filtroEstado]));
 const modoEstado = () => Boolean(state.group && state.group.kind === 'maint' && nucleo.hayCapa() && !state.part && state.step == null);
-const ST_COL = { vencida: 0xff4d5e, pronto: 0xffc53d, al_dia: 0x3ee08f, sin_registro: 0xb99bff };
-const ST_MAT = {}, ST_LINE = {};
-for (const [k, c] of Object.entries(ST_COL)) {
-  ST_MAT[k] = tint(c, 0.95, true);
-  ST_MAT[k].emissiveIntensity = 0.6;
-  ST_LINE[k] = outlineMaterial(c, 3);
-}
-const ghostFuerte = new THREE.MeshBasicMaterial({ color: 0x6f86a6, transparent: true, opacity: 0.025, depthWrite: false });
 const BASE_OP = new Map();
 for (const m of [ghost, soft, ctxMat, ...Object.values(TINT)]) BASE_OP.set(m, { op: m.opacity, em: m.emissiveIntensity });
 let ultimoAll = true;
@@ -430,7 +422,6 @@ function aplicarMateriales() {
   setOp(ghost, fr, 0.6);
   setOp(ctxMat, Math.max(0.35, fr), 0.7);
   setOp(soft, Math.max(0.5, fr), 0.8);
-  ghostFuerte.opacity = Math.min(0.3, 0.025 * fr);
   const fn = vis.intNeed / 70, fb = vis.intBy / 70;
   for (const k of ['need', 'needPart', 'needFaint']) setOp(TINT[k], fn);
   for (const k of ['by', 'byPart', 'byFaint']) setOp(TINT[k], fb);
@@ -1007,11 +998,7 @@ function renderLegend(kind) {
   if (!kind) { lg.hidden = true; return; }
   const sw = (cls, label, off) => { const r = el('span', 'lg' + (off ? ' off' : '')); r.append(el('span', 'sw ' + cls), label); lg.append(r); };
   if (kind === 'stage') { sw('sel', 'Empieza aquí'); sw('carry', 'Ya venía'); }
-  else if (kind === 'estado') {
-    const n = {};
-    for (const id of state.group.ids) { const e = nucleo.estadoDe(id); if (e) n[e] = (n[e] || 0) + 1; }
-    for (const e of nucleo.ESTADOS) if (n[e]) sw(e, `${nucleo.formato.estado(e)} ${n[e]}`, filtroEstado.size && !filtroEstado.has(e));
-  } else {
+  else {
     sw('need', 'Necesita', !show.need);
     sw('by', kind === 'system' ? 'Lo necesitan' : 'La necesitan', !show.by);
   }
@@ -1530,15 +1517,13 @@ function applyVisual() {
   } else if (g && g.kind === 'stage') {
     for (const id of g.ids) role.set(id, g.fresh.has(id) ? 'hi' : 'carry');
     legend = 'stage';
-  } else if (modoEstado()) {
-    for (const id of g.ids) { const e = nucleo.estadoDe(id); if (e && (!filtroEstado.size || filtroEstado.has(e))) role.set(id, 'st:' + e); }
-    legend = 'estado';
+  } else if (modoEstado() && filtroEstado.size) {
+    for (const id of g.ids) if (filtroEstado.has(nucleo.estadoDe(id))) role.set(id, 'lit');
   } else if (g) for (const id of g.ids) role.set(id, 'lit');
   const all = !state.part && !g;
   const pm = panelMode();
   const anyPanels = hasPanels();
   const partView = Boolean(state.part);
-  const estadoOn = legend === 'estado';
   const labels = [];
   clearOverlays();
   for (const p of parts.values()) {
@@ -1558,19 +1543,18 @@ function applyVisual() {
       }
       continue;
     }
-    p.mode = r === 'ghost' ? 2 : r === 'lit' || r === 'hi' || r.startsWith('st:') ? 0 : 1;
+    p.mode = r === 'ghost' ? 2 : r === 'lit' || r === 'hi' ? 0 : 1;
     p.object.visible = all || show.rx || !(r === 'ghost' || r === 'ctx' || r === 'dim');
     for (const m of p.meshes) {
       m.renderOrder = r === 'hi' ? 150 : m.userData.ro;
       m.material = r === 'lit' ? m.userData.base : r === 'hi' ? hiMat(m) : r === 'dim' ? soft : r === 'ctx' ? ctxMat
         : r === 'need' ? (partView ? TINT.needPart : exploded || ENG.on ? TINT.needFaint : TINT.need)
         : r === 'by' ? (partView ? TINT.byPart : exploded || ENG.on ? TINT.byFaint : TINT.by)
-        : r === 'carry' ? TINT.carry : r.startsWith('st:') ? ST_MAT[r.slice(3)] : estadoOn ? ghostFuerte : ghost;
+        : r === 'carry' ? TINT.carry : ghost;
     }
   }
   if (state.part && parts.has(state.part)) addOverlay(state.part, xsel, 'xsel', 200);
   if (partView) for (const it of items) addOverlay(it.id, OUTLINE[it.role], 'line', 120);
-  if (estadoOn) for (const [id, r] of role) if (r.startsWith('st:')) addOverlay(id, ST_LINE[r.slice(3)], 'line', 120);
   if (hoverId && parts.has(hoverId) && !(openPart && openPart.open && openPart.id === hoverId)) { addOverlay(hoverId, OUTLINE.hover, 'hover', 130); addOverlay(hoverId, hoverFill, 'hover', 131); }
   hoverKey = hoverId;
   ultimoAll = all;
