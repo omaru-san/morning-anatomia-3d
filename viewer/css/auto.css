@@ -64,6 +64,17 @@
   max-height: min(46dvh, 400px); display: flex; flex-direction: column; padding-bottom: var(--sa-b); }
 html.con-nav #tarjeta { padding-bottom: 0; }
 #tarjeta[hidden] { display: none; }
+#tarjeta[data-nivel="max"] { max-height: calc(100dvh - var(--nav-abajo) - 200px); }
+#tarjeta[data-nivel="min"] #t-cuerpo, #tarjeta[data-nivel="min"] #t-sub { display: none; }
+#tarjeta[data-nivel="min"] > header { padding-bottom: 10px; }
+#tarjeta.moviendo { max-height: none; overflow: hidden; }
+#tarjeta.moviendo #t-cuerpo { display: block; overflow: hidden; }
+#t-asa { flex: none; position: relative; display: grid; place-items: center; width: 100%; height: 22px; min-block-size: 22px; margin-bottom: -8px; padding: 0;
+  background: transparent; border: 0; border-radius: 18px 18px 0 0; color: var(--muted); touch-action: none; cursor: grab; }
+#t-asa::after { content: ""; position: absolute; inset: -12px 0 -6px; }
+#t-asa svg { width: 44px; height: 12px; fill: none; stroke: currentColor; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#t-asa:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+#tarjeta > header { touch-action: none; }
 #tarjeta > header { display: flex; align-items: flex-start; gap: 6px; padding: 10px 6px 0 16px; flex: none; }
 .t-tt { flex: 1; min-width: 0; }
 #t-titulo { font-size: 17px; font-weight: 700; margin: 6px 0 0; line-height: 1.25; outline: none; }
@@ -100,7 +111,11 @@ html.con-nav #tarjeta { padding-bottom: 0; }
   #herr { order: -1; padding: 0 0 10px; }
   #herr button { box-shadow: none; }
   #hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(16px, var(--sa-b)); }
-  #tarjeta { border: 1px solid var(--line); border-radius: 16px; max-height: 100%; flex: 0 1 auto; padding-bottom: 0; }
+  #tarjeta, #tarjeta[data-nivel] { border: 1px solid var(--line); border-radius: 16px; max-height: 100%; flex: 0 1 auto; padding-bottom: 0; }
+  #tarjeta[data-nivel] #t-cuerpo { display: block; }
+  #tarjeta[data-nivel] #t-sub:not([hidden]) { display: block; }
+  #tarjeta[data-nivel] > header { padding-bottom: 0; touch-action: auto; }
+  #t-asa { display: none; }
   #ctx { right: calc(340px + 32px); }
   #cam { display: flex; }
 }

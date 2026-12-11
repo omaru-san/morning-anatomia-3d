@@ -2565,6 +2565,84 @@ $('btn-vista').prepend(ICO('vista'));
 $('btn-encuadrar').append(ICO('encuadrar'));
 $('cam-in').append(ICO('mas'));
 $('cam-out').innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>';
+const NIVELES = ['min', 'med', 'max'];
+const asa = $('t-asa');
+const ASA_FORMA = { min: 'M4 9L22 3L40 9', med: 'M4 3L22 9L40 3', max: 'M4 3L22 9L40 3' };
+let nivelFin = 0;
+function pintarNivel(n) {
+  tarjeta.dataset.nivel = n;
+  asa.innerHTML = '<svg viewBox="0 0 44 12" aria-hidden="true"><path d="' + ASA_FORMA[n] + '"/></svg>';
+  asa.setAttribute('aria-expanded', String(n !== 'min'));
+  asa.setAttribute('aria-label', n === 'min' ? 'Desplegar la ficha' : 'Plegar la ficha');
+  try { localStorage.setItem('visor.tarjetaNivel', n === 'min' ? 'min' : 'med'); } catch {}
+}
+function soltarNivel() {
+  clearTimeout(nivelFin);
+  tarjeta.classList.remove('moviendo');
+  tarjeta.style.height = '';
+  tarjeta.style.transition = '';
+}
+function altosNivel() {
+  const antes = tarjeta.dataset.nivel, alto = tarjeta.style.height, mov = tarjeta.classList.contains('moviendo');
+  tarjeta.classList.remove('moviendo');
+  tarjeta.style.height = '';
+  const r = {};
+  for (const n of NIVELES) { tarjeta.dataset.nivel = n; r[n] = tarjeta.offsetHeight; }
+  if (r.max - r.med < 24) r.max = r.med;
+  tarjeta.dataset.nivel = antes;
+  tarjeta.style.height = alto;
+  tarjeta.classList.toggle('moviendo', mov);
+  return r;
+}
+function ponerNivel(n, altos) {
+  const desde = tarjeta.offsetHeight;
+  altos = altos || altosNivel();
+  if (n === 'max' && altos.max === altos.med) n = 'med';
+  soltarNivel();
+  pintarNivel(n);
+  if (reduceMotion || wide() || Math.abs(desde - altos[n]) < 2) return;
+  tarjeta.classList.add('moviendo');
+  tarjeta.style.height = desde + 'px';
+  tarjeta.offsetHeight;
+  tarjeta.style.transition = 'height .24s cubic-bezier(.2, .8, .2, 1)';
+  tarjeta.style.height = altos[n] + 'px';
+  nivelFin = setTimeout(soltarNivel, 280);
+}
+pintarNivel(localStorage.getItem('visor.tarjetaNivel') === 'min' ? 'min' : 'med');
+asa.addEventListener('click', (e) => { if (e.detail === 0) ponerNivel(tarjeta.dataset.nivel === 'med' ? 'min' : 'med'); });
+let arrastre = null;
+function asaBaja(e) {
+  if (wide() || e.button > 0 || e.target.closest('#t-cerrar')) return;
+  soltarNivel();
+  const altos = altosNivel();
+  arrastre = { id: e.pointerId, y: e.clientY, alto: tarjeta.offsetHeight, altos, movido: false, enAsa: e.currentTarget === asa };
+  e.currentTarget.setPointerCapture(e.pointerId);
+}
+function asaMueve(e) {
+  if (!arrastre || e.pointerId !== arrastre.id) return;
+  const dy = e.clientY - arrastre.y;
+  if (!arrastre.movido && Math.abs(dy) < 6) return;
+  arrastre.movido = true;
+  tarjeta.classList.add('moviendo');
+  tarjeta.style.height = Math.max(arrastre.altos.min, Math.min(arrastre.altos.max, arrastre.alto - dy)) + 'px';
+}
+function asaSube(e) {
+  if (!arrastre || e.pointerId !== arrastre.id) return;
+  const a = arrastre, dy = e.clientY - a.y, actual = tarjeta.dataset.nivel;
+  arrastre = null;
+  if (e.type === 'pointercancel') return ponerNivel(actual, a.altos);
+  if (!a.movido) { if (a.enAsa) ponerNivel(actual === 'med' ? 'min' : 'med', a.altos); return; }
+  const alto = tarjeta.offsetHeight;
+  let n = NIVELES.reduce((m, x) => (Math.abs(a.altos[x] - alto) < Math.abs(a.altos[m] - alto) ? x : m), actual);
+  if (n === actual && Math.abs(dy) > 40) n = NIVELES[Math.max(0, Math.min(2, NIVELES.indexOf(actual) + (dy < 0 ? 1 : -1)))];
+  ponerNivel(n, a.altos);
+}
+for (const x of [asa, tarjeta.querySelector('header')]) {
+  x.addEventListener('pointerdown', asaBaja);
+  x.addEventListener('pointermove', asaMueve);
+  x.addEventListener('pointerup', asaSube);
+  x.addEventListener('pointercancel', asaSube);
+}
 $('t-cerrar').addEventListener('click', () => {
   const s = snap();
   if (s.step != null) return go({ ...s, step: null });
