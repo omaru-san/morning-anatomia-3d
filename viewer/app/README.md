@@ -12,7 +12,6 @@ viewer/
   mant.js, mant.css   modo Mantención del visor (enganches Mant.*)
   app/nucleo.js       este contrato
   app/modulos.js      lista de módulos que se cargan
-  app/provisional.js  ejemplo: pantallas provisionales, «+» y una acción de pieza
   app/capa-modelo.js  ejemplo: capa de estado desde /vehiculos/1/modelo
   vendor/             three.js 0.160.0 y three-mesh-bvh 0.7.3, con sus licencias
 ```
@@ -21,7 +20,7 @@ viewer/
 
 1. Crea `app/<nombre>.js` (o una carpeta `app/<nombre>/` con su `index.js` y su CSS).
 2. Agrega la ruta relativa a `app/modulos.js`. Se cargan en orden, después del núcleo; un módulo que falla no tumba la app (el error queda en la consola).
-3. Si tu módulo reemplaza algo de `provisional.js` (por ejemplo la pantalla `inicio`), basta con registrarlo después: el último registro gana. Cuando todas las pantallas reales existan, se quita `provisional.js` de la lista.
+3. Si dos módulos registran la misma pantalla o acción, gana el último registro.
 4. Estilos propios: crea un `.css` y cárgalo desde el módulo con `<link>` (ver ejemplo al final). Usa las variables de `css/app.css` (`--panel`, `--accent`, `--tap`, `--st-vencida`…) y las clases comunes: `.btn`, `.btn.primario`, `.btn.peligro`, `.texto`, `.pastilla.<estado>`, `.seg`, `.ctl`, interruptores `input[type=checkbox][role=switch]` y deslizadores `input[type=range]`.
 
 ```js
@@ -269,7 +268,7 @@ const b = nucleo.h('button', { class: 'btn primario', on: { click: guardar } }, 
 
 ## Ejemplo completo
 
-`app/provisional.js` registra las tres pantallas provisionales (Inicio consulta `/vehiculos/1/resumen` para probar el cliente), el «+» y la acción de pieza «Fotos» (solo con servidor). `app/capa-modelo.js` registra la capa de estado con `/vehiculos/1/modelo`.
+`app/inicio.js`, `app/registrar.js` y `app/historial.js` registran las pantallas y el «+»; `app/fotos.js` registra la acción de pieza «Fotos» (solo con servidor). `app/capa-modelo.js` registra la capa de estado con `/vehiculos/1/modelo`.
 
 Para cargar estilos propios desde un módulo:
 
