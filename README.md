@@ -2,7 +2,7 @@
 
 Modelo 3D interactivo de un Kia Morning (Picanto) TA 2017, motor Kappa 1.25 MPI y caja manual de 5 marchas, pensado para que alguien que no es mecánico entienda cómo es su auto por dentro: qué es cada pieza, para qué sirve, qué necesita para funcionar y qué pasa si falla.
 
-El proyecto tiene tres partes: un modelo procedural hecho con scripts de Blender, los datos de cada pieza y sistema, y un visor web para explorarlo. El objetivo final es una app Android; el visor web es el prototipo de la interacción.
+El proyecto tiene tres partes: un modelo procedural hecho con scripts de Blender, los datos de cada pieza y sistema, y un visor web para explorarlo. El visor web es el frontend del producto: funciona solo (anatomía) o junto al servidor de mantención, que agrega inicio, historial, registro y el estado de cada pieza sobre el modelo.
 
 ![El motor por dentro, en el paso de la explosión](docs/visor-motor.png)
 
@@ -16,18 +16,22 @@ El proyecto tiene tres partes: un modelo procedural hecho con scripts de Blender
 - **Motor por dentro:** cigüeñal, pistones, bielas y válvulas se mueven con su cinemática real, paso a paso por los cuatro tiempos.
 - **Cuándo funciona:** una línea de tiempo desde el contacto hasta el auto en movimiento muestra qué se activa en cada etapa.
 - **Zonas y mantención:** el auto por zonas, y la pauta de mantención por prioridad, kilometraje y sistema.
-- **Uso táctil:** historial con Atrás, encuadre automático de lo seleccionado y modo explorar con el dedo.
+- **Uso en teléfono:** barra de navegación al pulgar, tarjetas cortas con el detalle en modales pequeños, filtros y opciones de vista en hojas, Atrás coherente (también cierra modales) y encuadre automático de lo seleccionado.
 
 ## Cómo verlo
 
-Hace falta solo Python 3 y un navegador con conexión a internet (three.js se carga desde un CDN).
+Hace falta solo Python 3 y un navegador. No usa CDN: three.js y three-mesh-bvh vienen en `viewer/vendor/` con versión fija y su licencia, y todas las rutas son relativas, así que funciona en la raíz o en una subruta.
+
+Solo anatomía, sin servidor:
 
 ```
 cd viewer
 python3 -m http.server 8765
 ```
 
-Luego abre `http://localhost:8765`. Para verlo desde el teléfono en la misma red, agrega `--bind 0.0.0.0` y entra con la IP del computador.
+Luego abre `http://localhost:8765`. Para verlo desde el teléfono en la misma red, agrega `--bind 0.0.0.0` y entra con la IP del computador. La consola muestra un 404 de `api/v1/salud`: es la detección del servidor.
+
+Con servidor: el backend de mantención sirve esta misma carpeta (variable `AUTO_WEB` apuntando a `viewer/`) junto a la API en `/api/v1`. La app lo detecta sola y muestra la navegación completa.
 
 ## Estructura
 
@@ -36,7 +40,7 @@ Luego abre `http://localhost:8765`. Para verlo desde el teléfono en la misma re
 | `model/` | Scripts de Blender que generan el auto: `layout.py` (medidas base), `parts/` (un módulo por grupo de piezas), `lib/geo.py` (primitivas), y los scripts de armado, revisión de choques y exportación. Ver [model/README.md](model/README.md). |
 | `data/` | Pauta de mantención, fichas de conocimiento por sistema (`knowledge/`), nombres de las partes internas y validadores. Ver [data/README.md](data/README.md) y [data/knowledge/README.md](data/knowledge/README.md). |
 | `research/` | Investigación del vehículo: ficha técnica, lista de piezas (`parts.json`), correcciones de fidelidad y fotos de referencia con licencia libre. |
-| `viewer/` | Visor web: `index.html`, el modo de mantención (`mant.js`, `mant.css`) y los generadores de datos. En `assets/` están el modelo exportado (`morning_ta.glb`) y los datos (`app.json`). |
+| `viewer/` | La app web, sin build: `index.html` (cascarón y pantalla del auto), `css/`, `js/main.js` (arranque) y `js/visor.js` (el visor 3D), `app/` (núcleo y módulos de pantallas; contrato en [viewer/app/README.md](viewer/app/README.md)), el modo de mantención (`mant.js`, `mant.css`), `vendor/` (three.js y three-mesh-bvh) y los generadores de datos. En `assets/` están el modelo exportado (`morning_ta.glb`) y los datos (`app.json`). |
 
 ## Regenerar el modelo
 

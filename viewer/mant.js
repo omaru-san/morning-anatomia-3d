@@ -78,6 +78,21 @@ function visitOf(id) {
   return Math.max(s, Math.ceil((store.km || 1) / s) * s);
 }
 const dueTasks = (K) => tasksShown().filter((t) => dueAt(t.id, K)).sort(byLevel);
+const ORDEN = ['vencida', 'pronto', 'al_dia', 'sin_registro'];
+function peor(ids) {
+  let best = null;
+  for (const id of ids) {
+    const e = api.estado ? api.estado(id) : null;
+    if (e && (best == null || ORDEN.indexOf(e) < ORDEN.indexOf(best))) best = e;
+  }
+  return best;
+}
+const estTema = (t) => peor(piecesOf(t.trabajos));
+function stDot(e) {
+  const d = api.el('span', 'dot ' + e);
+  d.setAttribute('aria-hidden', 'true');
+  return d;
+}
 
 function group(rawId) {
   const id = norm(rawId);
@@ -125,6 +140,8 @@ function head(text, n, count) {
 }
 function chip(t, label, onClick) {
   const b = api.btn(label || t.corto || t.nombre, onClick || (() => api.open('tema.' + t.id)), 'mt-chip l' + t.criticidad);
+  const e = estTema(t);
+  if (e) b.prepend(stDot(e));
   b.title = t.impacto;
   b.setAttribute('aria-label', `${label || t.nombre}. ${nivel(t.criticidad).nombre}`);
   return b;
@@ -174,6 +191,8 @@ function taskRow(t) {
   const row = api.btn('', () => { focusJob = job.id; api.open('tema.' + tema.id); }, 'row mt-row');
   const left = api.el('span', 'mt-main');
   left.append(levelDot(tema.criticidad), api.el('span', null, t.nombre));
+  const e = peor(job.entradas.map((x) => x.pieza));
+  if (e) left.append(stDot(e));
   row.append(left, api.el('span', 'tag', shortInterval(t.id)));
   return row;
 }
@@ -289,6 +308,8 @@ function jobBlock(j) {
       for (const e of entries) {
         const b = api.btn('', () => api.selectPart(e.pieza, { tab: 'mant' }));
         b.dataset.pid = e.pieza;
+        const st = api.estado ? api.estado(e.pieza) : null;
+        if (st) b.append(stDot(st));
         b.append(api.info(e.pieza).nombre);
         if (!j.uniforme && j.quien === 'mixto') b.append(api.el('small', 'mt-' + e.quien, e.quien === 'yo' ? 'tú' : 'taller'));
         box.append(b);
@@ -311,6 +332,12 @@ function renderTema(body, g) {
   const why = api.el('div', 'mt-impact l' + t.criticidad);
   why.append(api.el('b', null, nivel(t.criticidad).nombre), api.el('span', null, t.impacto));
   body.append(why);
+  const est = estTema(t);
+  if (est) {
+    const p = api.el('p', 'mt-estado');
+    p.append(api.el('span', 'pastilla ' + est, { vencida: 'Vencida', pronto: 'Pronto', al_dia: 'Al día', sin_registro: 'Sin registro' }[est]));
+    body.append(p);
+  }
   const order = (a, b) => ((a.task_id && eff(a.task_id).km) || 1e9) - ((b.task_id && eff(b.task_id).km) || 1e9);
   const mine = t.trabajos.filter((j) => j.quien !== 'taller').sort(order);
   const shop = t.trabajos.filter((j) => j.quien === 'taller').sort(order);
@@ -333,4 +360,32 @@ function render(body, g) {
   return renderPrioridad(body, g);
 }
 
-export const Mant = { init, home, valid, group, chips, render };
+function resumen(g) {
+  const v = viewOf(g.id);
+  const temaItem = (t, label, fn) => ({ label: label || t.corto || t.nombre, estado: estTema(t), fn: fn || (() => api.open('tema.' + t.id)) });
+  if (v === 'tema') {
+    const t = temaById.get(String(g.id).split('.')[1]);
+    const ids = piecesOf(t.trabajos);
+    const tuyos = t.trabajos.filter((j) => j.quien !== 'taller').length;
+    return { sub: `${api.sysOf(t.sistema).nombre} · ${nivel(t.criticidad).nombre}`, linea: t.impacto, ids,
+      accion: `Qué hacer (${t.trabajos.length})`, titulo: tuyos ? `${tuyos} de ${t.trabajos.length} los puedes hacer tú` : 'Sus piezas',
+      items: ids.map((id) => ({ label: api.info(id).nombre, pid: id, estado: api.estado ? api.estado(id) : null, fn: () => api.selectPart(id, { tab: 'mant' }) })) };
+  }
+  if (v === 'km') {
+    const K = visitOf(g.id), odo = store.km, due = dueTasks(K);
+    const diff = odo ? K - odo : null;
+    return { sub: `Visita de los ${fmt(K)}` + (diff == null ? '' : diff === 0 ? ' · te toca ahora' : diff > 0 ? ` · faltan ${fmt(diff)}` : ` · pasó hace ${fmt(-diff)}`),
+      linea: due.length ? `${due.length} trabajos en esta visita.` : 'Nada programado en esta visita.', accion: 'Ver la visita y la pauta', titulo: 'En esta visita',
+      items: due.map((t) => { const { tema, job } = taskJob.get(t.id); return temaItem(tema, M.plan[t.id].corto || t.nombre, () => { focusJob = job.id; api.open('tema.' + tema.id); }); }) };
+  }
+  if (v === 'rutina') {
+    const temas = [...new Set(M.rutina.momentos.flatMap((m) => m.items.map((i) => i.tema)))].map((id) => temaById.get(id)).filter(Boolean);
+    return { sub: 'Miradas de pocos minutos que haces tú', linea: M.rutina.momentos.map((m) => m.nombre).join(' · '), accion: 'Ver la rutina', titulo: null,
+      items: temas.map((t) => temaItem(t)) };
+  }
+  const temas = temasShown().sort((a, b) => a.criticidad - b.criticidad);
+  return { sub: v === 'sistema' ? 'Los temas por parte del auto' : 'De lo más crítico a lo menos', linea: null, accion: 'Ver todos los temas', titulo: null,
+    items: temas.map((t) => temaItem(t)) };
+}
+
+export const Mant = { init, home, valid, group, chips, render, resumen };

@@ -17,7 +17,9 @@ El usuario final no es mecánico. Todo texto que vea debe ser directo y sin tecn
 - `data/knowledge/<sistema>.json`: fichas por sistema y por pieza. El contrato, incluida la versión 2 (bloque `simple`) y el esquema de partes internas, está en `data/knowledge/README.md`.
 - `data/maintenance.json`, `data/maintenance_groups.json`: pauta de mantención y su agrupación.
 - `data/subpiezas.json`: generado por la exportación; los nombres en español se mantienen en `data/subpiezas_nombres.json` y se reaplican con un script.
-- `viewer/index.html`: visor en un solo archivo (three.js por CDN). `viewer/mant.js` y `viewer/mant.css` son el modo de mantención y se enganchan mediante llamadas `Mant.*`.
+- `viewer/`: la app web, módulos ES sin build. `index.html` es el cascarón y la pantalla «Auto»; `css/app.css` (común) y `css/auto.css` (visor); `js/main.js` arranca el núcleo, el visor y los módulos; `js/visor.js` es el visor 3D. `viewer/mant.js` y `viewer/mant.css` son el modo de mantención y se enganchan mediante llamadas `Mant.*`.
+- `viewer/app/`: `nucleo.js` (navegación de cinco destinos, detección del servidor, cliente de la API, modales, avisos, eventos y enganches con el 3D) y los módulos de pantallas, listados en `modulos.js`. El contrato está en `viewer/app/README.md`; una pantalla nueva es un módulo que se registra ahí, sin tocar el visor.
+- `viewer/vendor/`: three.js 0.160.0 y three-mesh-bvh 0.7.3 con su licencia, versión fija. No se usa CDN; todas las rutas son relativas.
 - `viewer/assets/`: `morning_ta.glb` y `app.json`. Ambos son generados; no se editan a mano.
 - `model/out/`: salidas locales (renders y archivos `.blend`). No se versiona.
 
@@ -35,6 +37,8 @@ python3 data/validate_knowledge.py --v2
 cd viewer && python3 -m http.server 8765
 ```
 
+Eso es el modo «solo anatomía». Con el servidor de mantención, este sirve `viewer/` (variable `AUTO_WEB`) y la API en `/api/v1`; la app lo detecta con `api/v1/salud`. Para forzar el modo sin servidor: `?sinservidor`.
+
 ## Reglas de trabajo
 
 - **Medidas:** ninguna posición se escribe a mano dentro de un módulo; todo sale de `layout.py`. Si un cambio necesita mover una interfaz, cámbiala en `layout.py` y revisa cada módulo que la lee.
@@ -43,7 +47,7 @@ cd viewer && python3 -m http.server 8765
 - **Piezas nuevas:** agrégalas en `research/parts.json`, en el módulo del modelo y en la ficha de `data/knowledge/`, con sus relaciones en ambos sentidos. Los dos validadores deben terminar con 0 errores.
 - **Piezas móviles:** llevan propiedades personalizadas que se exportan al GLB (`axis_origin`, `axis_dir`, `ratio`, y las del motor descritas en la sección "Animación del motor" de `model/README.md`). El visor hace girar cualquier objeto que las tenga.
 - **Fuentes:** lo que venga de una fuente se cita en `research/`; lo estimado se declara como supuesto. No presentes una estimación como dato.
-- **Visor:** ediciones puntuales en `index.html`, sin reescribir el archivo. No renombres las funciones que recibe `Mant.init` ni los enganches `Mant.*`. Diseña primero para pantalla táctil: objetivos de al menos 44 px, historial con Atrás coherente y respeto de `prefers-reduced-motion`.
+- **Visor y app:** ediciones puntuales; `index.html` queda como cascarón (sin script en línea fuera del importmap) y la lógica va en `js/` o en módulos de `app/`. Pantallas y funciones nuevas usan el contrato de `viewer/app/README.md` en vez de editar `js/visor.js`. No renombres las funciones que recibe `Mant.init` ni los enganches `Mant.*` sin actualizar ambos lados. Nada de CDN: dependencias nuevas a `vendor/` con versión y licencia. Diseña primero para teléfono: objetivos de al menos 48 px, detalle en modales cortos, Atrás coherente (cierra modales) y respeto de `prefers-reduced-motion`.
 - **Datos generados:** después de exportar el GLB, reaplica los nombres de las partes internas y regenera `app.json`.
 - **Comentarios:** el código se sube sin comentarios. El porqué va en el mensaje del commit o en la documentación.
 - **Enlaces:** cualquier referencia a un documento, issue o pull request se escribe como hipervínculo con su título.

@@ -62,3 +62,5 @@ details.mt-job > div { padding: 0 0 12px; }
 .mt-pieces small { margin-left: 6px; font-size: 11px; }
 .mt-pieces .mt-yo { color: var(--ok); }
 .mt-pieces .mt-taller { color: var(--bad); }
+.mt-chip .dot, .mt-row .dot, .mt-pieces .dot { margin: 0 6px 0 0; vertical-align: middle; }
+.mt-estado { margin: 8px 0 0; }
