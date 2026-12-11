@@ -857,6 +857,72 @@ function mantOpen(id, replace) {
   go({ mode: 'mant', group: { kind: 'maint', id }, part: null, trail: [], step: null, tab: 'ficha' }, { replace: Boolean(replace) });
 }
 
+const sinTildes = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+let indiceBusca = null;
+function indiceBuscar() {
+  if (indiceBusca) return indiceBusca;
+  indiceBusca = [];
+  for (const s of data.sistemas) indiceBusca.push({ tipo: 'sistema', id: s.id, nombre: s.nombre, sub: 'Sistema', n: sinTildes(s.nombre), x: '' });
+  for (const id of Object.keys(data.piezas)) {
+    if (!known(id)) continue;
+    const p = info(id);
+    indiceBusca.push({ tipo: 'pieza', id, nombre: p.nombre, sub: [sysOf(p.sistema).nombre, p.zona ? zoneName(p.zona) : null].filter(Boolean).join(' · '),
+      n: sinTildes(p.nombre), x: sinTildes([p.descripcion, p.funcion, (p.simple || {}).que_es, p.ubicacion, sysOf(p.sistema).nombre].join(' ')) });
+  }
+  return indiceBusca;
+}
+function buscarEn(texto) {
+  const pals = sinTildes(texto).split(/\s+/).filter(Boolean);
+  if (!pals.length) return [];
+  const res = [];
+  for (const it of indiceBuscar()) {
+    let pts = 0, rel = false;
+    for (const w of pals) {
+      const i = it.n.indexOf(w);
+      if (i === 0) pts += 4;
+      else if (i > 0) pts += it.n[i - 1] === ' ' ? 3 : 2;
+      else if (it.x.includes(w)) { pts += 1; rel = true; }
+      else { pts = -1; break; }
+    }
+    if (pts > 0) res.push({ it, rel, pts: pts + (it.tipo === 'sistema' ? 0.5 : 0) });
+  }
+  return res.sort((a, b) => a.rel - b.rel || b.pts - a.pts || a.it.nombre.localeCompare(b.it.nombre, 'es'));
+}
+function abrirBuscar(ancla) {
+  const campo = el('input', 'b-campo');
+  campo.type = 'search';
+  campo.placeholder = 'Filtro, batería, frenos…';
+  campo.setAttribute('aria-label', 'Buscar una pieza o un sistema');
+  campo.autocomplete = 'off';
+  campo.enterKeyHint = 'search';
+  const cuenta = el('p', 'b-cuenta');
+  cuenta.setAttribute('aria-live', 'polite');
+  const lista = el('div', 'b-lista');
+  nucleo.abrirHoja({ titulo: 'Buscar', tamano: 'chico', ancla: ancla || $('btn-buscar'), clase: 'dlg-buscar', contenido: (c) => { c.append(campo, cuenta, lista); } });
+  const elegir = (it) => { if (it.tipo === 'sistema') selectGroup('system', it.id); else selectPart(it.id); };
+  const pintar = () => {
+    const t = campo.value.trim();
+    const res = buscarEn(t);
+    lista.replaceChildren();
+    cuenta.textContent = !t ? 'Escribe el nombre de una pieza o de un sistema.' : !res.length ? 'Nada con ese nombre.' : res.length === 1 ? '1 resultado' : `${res.length} resultados`;
+    let sep = false;
+    for (const { it, rel } of res.slice(0, 60)) {
+      if (rel && !sep) { sep = true; lista.append(el('p', 'f-tit', 'Relacionadas')); }
+      const b = btn('', () => elegir(it));
+      const e = it.tipo === 'pieza' ? nucleo.estadoDe(it.id) : null;
+      const tx = el('span', 'b-tx');
+      tx.append(el('strong', null, it.nombre), el('small', null, it.sub));
+      b.append(tx);
+      if (e) b.append(el('span', 'dot ' + e));
+      lista.append(b);
+    }
+  };
+  campo.addEventListener('input', pintar);
+  campo.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { const r = buscarEn(campo.value.trim()); if (r.length) { ev.preventDefault(); elegir(r[0].it); } } });
+  pintar();
+  campo.focus();
+}
+
 function abrirFiltros(ancla) {
   let fModo = state.mode;
   let fFam = state.group && state.group.kind === 'family' ? state.group.id : state.group && state.group.kind === 'system' ? sysOf(state.group.id).familia : null;
@@ -2493,6 +2559,8 @@ function snapFromURL(q) {
 $('t-cerrar').append(ICO('cerrar'));
 $('ctx-atras').append(ICO('atras'));
 $('btn-filtros').prepend(ICO('filtros'));
+$('btn-buscar').append(ICO('buscar'));
+$('btn-buscar').addEventListener('click', (e) => abrirBuscar(e.currentTarget));
 $('btn-vista').prepend(ICO('vista'));
 $('btn-encuadrar').append(ICO('encuadrar'));
 $('cam-in').append(ICO('mas'));

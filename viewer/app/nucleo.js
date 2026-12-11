@@ -15,6 +15,7 @@ const ICONOS = {
   cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
   atras: '<path d="M15 5l-7 7 7 7"/>',
   filtros: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  buscar: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
   vista: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   encuadrar: '<circle cx="12" cy="12" r="3"/><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',

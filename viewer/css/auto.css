@@ -204,3 +204,10 @@ details.more > div { padding: 0 0 10px; }
   .acciones button { min-height: 40px; padding: 4px 12px; }
 }
 .verdict .why + .q { margin-top: 8px; }
+.b-campo { width: 100%; min-height: var(--tap); padding: 8px 12px; border-radius: 12px; font-size: 16px; }
+.b-cuenta { color: var(--muted); font-size: 13px; margin: 8px 2px; }
+.b-lista { display: flex; flex-direction: column; gap: 4px; }
+.b-lista button { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: var(--tap); padding: 8px 12px; border-radius: 12px; text-align: left; }
+.b-lista .b-tx { display: flex; flex-direction: column; min-width: 0; }
+.b-lista strong { font-weight: 600; font-size: 15px; }
+.b-lista small { color: var(--muted); font-size: 12px; }
