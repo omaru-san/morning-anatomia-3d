@@ -108,6 +108,8 @@ function outlineMaterial(color, px) {
   outlineMats.push(m);
   return m;
 }
+const ST_MARCA = ['vencida', 'pronto', 'al_dia'];
+const ST_LINE = { vencida: outlineMaterial(0xff4d5e, 1.6), pronto: outlineMaterial(0xffc53d, 1.6), al_dia: outlineMaterial(0x3ee08f, 1.6) };
 const OUTLINE = { need: outlineMaterial(COL.need, 2.5), by: outlineMaterial(COL.by, 2.5), hover: outlineMaterial(0xffffff, 3.5) };
 const hoverFill = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false,
   polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
@@ -998,7 +1000,11 @@ function renderLegend(kind) {
   if (!kind) { lg.hidden = true; return; }
   const sw = (cls, label, off) => { const r = el('span', 'lg' + (off ? ' off' : '')); r.append(el('span', 'sw ' + cls), label); lg.append(r); };
   if (kind === 'stage') { sw('sel', 'Empieza aquí'); sw('carry', 'Ya venía'); }
-  else {
+  else if (kind === 'estado') {
+    const n = {};
+    for (const id of state.group.ids) { const e = nucleo.estadoDe(id); if (e) n[e] = (n[e] || 0) + 1; }
+    for (const e of ST_MARCA) if (n[e]) sw(e, `${nucleo.formato.estado(e)} ${n[e]}`, filtroEstado.size && !filtroEstado.has(e));
+  } else {
     sw('need', 'Necesita', !show.need);
     sw('by', kind === 'system' ? 'Lo necesitan' : 'La necesitan', !show.by);
   }
@@ -1517,8 +1523,9 @@ function applyVisual() {
   } else if (g && g.kind === 'stage') {
     for (const id of g.ids) role.set(id, g.fresh.has(id) ? 'hi' : 'carry');
     legend = 'stage';
-  } else if (modoEstado() && filtroEstado.size) {
-    for (const id of g.ids) if (filtroEstado.has(nucleo.estadoDe(id))) role.set(id, 'lit');
+  } else if (modoEstado()) {
+    for (const id of g.ids) if (!filtroEstado.size || filtroEstado.has(nucleo.estadoDe(id))) role.set(id, 'lit');
+    legend = 'estado';
   } else if (g) for (const id of g.ids) role.set(id, 'lit');
   const all = !state.part && !g;
   const pm = panelMode();
@@ -1553,6 +1560,7 @@ function applyVisual() {
         : r === 'carry' ? TINT.carry : ghost;
     }
   }
+  if (legend === 'estado') for (const [id, r] of role) { const e = nucleo.estadoDe(id); if (r === 'lit' && ST_LINE[e] && parts.has(id)) addOverlay(id, ST_LINE[e], 'line', 120); }
   if (state.part && parts.has(state.part)) addOverlay(state.part, xsel, 'xsel', 200);
   if (partView) for (const it of items) addOverlay(it.id, OUTLINE[it.role], 'line', 120);
   if (hoverId && parts.has(hoverId) && !(openPart && openPart.open && openPart.id === hoverId)) { addOverlay(hoverId, OUTLINE.hover, 'hover', 130); addOverlay(hoverId, hoverFill, 'hover', 131); }
