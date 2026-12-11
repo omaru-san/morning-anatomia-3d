@@ -1,0 +1,1052 @@
+{
+  "sistema": "suspension_front",
+  "como_funciona": {
+    "resumen": "La suspensión delantera mantiene las ruedas pegadas al suelo y absorbe los baches para que el auto sea cómodo y estable. Es de tipo McPherson: en cada lado, un conjunto de resorte y amortiguador sostiene el auto desde arriba y una bandeja con rótula guía la rueda desde abajo. Una barra estabilizadora une ambos lados para que el auto se incline menos en las curvas, y todo se apoya en el subchasis.",
+    "pasos": [
+      {
+        "titulo": "El bache levanta la rueda",
+        "texto": "Al pasar un bache, la rueda sube junto con la mangueta, la pieza que lleva la maza y une todo lo demás.",
+        "part_ids": [
+          "wheels.front_left.wheel_tire",
+          "axles.front_left.wheel_hub_bearing"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El resorte absorbe y el amortiguador frena",
+        "texto": "La mangueta empuja hacia arriba el conjunto McPherson: el resorte se comprime y guarda el golpe, y el amortiguador frena el movimiento para que el auto no siga rebotando. Arriba, el conjunto se apoya en la torre de la carrocería.",
+        "part_ids": [
+          "axles.front_left.wheel_hub_bearing",
+          "suspension_front.left.strut"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La bandeja guía la rueda desde abajo",
+        "texto": "La parte baja de la mangueta está tomada por la rótula a la bandeja, que pivota sobre bujes de goma en el subchasis. Así la rueda sube y baja en un arco controlado sin moverse hacia adelante o atrás.",
+        "part_ids": [
+          "axles.front_left.wheel_hub_bearing",
+          "suspension_front.left.ball_joint",
+          "suspension_front.left.lower_arm",
+          "suspension_front.subframe"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La barra estabilizadora reparte la curva",
+        "texto": "En una curva, la carrocería se inclina y comprime más un lado. Las bieletas transmiten ese movimiento a la barra estabilizadora, que se tuerce y empuja el otro lado, reduciendo la inclinación.",
+        "part_ids": [
+          "suspension_front.left.strut",
+          "suspension_front.left.stabilizer_link",
+          "suspension_front.stabilizer_bar",
+          "suspension_front.right.stabilizer_link",
+          "suspension_front.right.strut"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La dirección gira todo el conjunto",
+        "texto": "El terminal de dirección empuja la mangueta, y el amortiguador gira con ella sobre un rodamiento en su soporte superior; la rótula de abajo hace de pivote.",
+        "part_ids": [
+          "steering.left.tie_rod_end",
+          "axles.front_left.wheel_hub_bearing",
+          "suspension_front.left.strut",
+          "suspension_front.left.ball_joint"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El subchasis sostiene el conjunto",
+        "texto": "El subchasis es la cuna atornillada bajo la carrocería donde se fijan las bandejas, la barra estabilizadora, la cremallera y el soporte inferior del motor.",
+        "part_ids": [
+          "suspension_front.subframe",
+          "suspension_front.left.lower_arm",
+          "suspension_front.stabilizer_bar",
+          "steering.rack",
+          "engine.mounts"
+        ],
+        "flujo": null
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "La suspensión delantera sostiene la parte de adelante del auto y absorbe los baches para que viaje cómodo y estable.",
+    "como_funciona": "En cada lado, un resorte con amortiguador sostiene el auto y frena los rebotes. Abajo, una bandeja con rótula guía la rueda para que solo suba y baje. Una barra estabilizadora une los dos lados para que el auto se incline menos en las curvas.",
+    "cuando_funciona": {
+      "estado": "en_movimiento",
+      "texto": "Sostiene el auto siempre y trabaja a fondo cada vez que pasas un bache, frenas o doblas."
+    },
+    "necesita": [
+      {
+        "sistema": "wheels",
+        "por_que": "Las ruedas son el apoyo contra el suelo."
+      },
+      {
+        "sistema": "axles",
+        "por_que": "Las mazas unen las ruedas con la suspensión."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "wheels",
+        "como": "Recibe los golpes del camino desde las ruedas."
+      },
+      {
+        "sistema": "axles",
+        "como": "Lleva las mazas delanteras y deja pasar los palieres."
+      },
+      {
+        "sistema": "steering",
+        "como": "El subchasis sostiene la cremallera y las ruedas doblan sobre la suspensión."
+      },
+      {
+        "sistema": "brakes",
+        "como": "Aguanta la fuerza del frenado y lleva los frenos delanteros."
+      },
+      {
+        "sistema": "engine",
+        "como": "El subchasis sostiene uno de los soportes del motor."
+      }
+    ]
+  },
+  "piezas": {
+    "suspension_front.left.strut": {
+      "funcion": "Sostiene el peso del auto sobre la rueda delantera izquierda y frena los rebotes después de cada bache.",
+      "como_funciona": "Es un amortiguador con un resorte helicoidal enrollado a su alrededor y un soporte superior de goma con rodamiento, atornillado a la torre de la carrocería. Abajo va apernado a la mangueta, así que también hace de pivote de la dirección. El resorte sostiene el peso y el amortiguador, lleno de aceite, frena el movimiento al obligar al aceite a pasar por pequeños orificios.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Sostiene la mangueta donde gira la maza."
+        },
+        {
+          "id": "suspension_front.left.stabilizer_link",
+          "relacion": "conecta_con",
+          "nota": "La bieleta de la barra estabilizadora se fija en su cuerpo."
+        },
+        {
+          "id": "suspension_front.left.ball_joint",
+          "relacion": "conecta_con",
+          "nota": "Junto con la rótula, define el eje sobre el que gira la rueda al doblar."
+        },
+        {
+          "id": "steering.left.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Gira con la mangueta cuando el terminal la empuja."
+        },
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "conecta_con",
+          "nota": "Se cambian de a pares."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto sigue rebotando después de un lomo de toro",
+        "Aceite escurriendo por el cuerpo del amortiguador",
+        "Golpe seco arriba, en la torre, al pasar baches (soporte superior)",
+        "La nariz se hunde mucho al frenar",
+        "Neumático gastado en parches (desgaste «festoneado»)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del amortiguador",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No apoyarse con todo el peso sobre el capó ni el guardabarros."
+          ],
+          "pasos_resumen": [
+            "Girar el volante a fondo y mirar con linterna el cuerpo del amortiguador detrás de la rueda: no debe tener aceite escurrido.",
+            "Empujar con fuerza la esquina del auto hacia abajo y soltar: debe subir y quedarse quieta, sin seguir rebotando.",
+            "Escuchar golpes en la torre al pasar baches despacio."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de amortiguador, resorte o soporte superior",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Compresor de resortes de calidad",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Amortiguadores (par)",
+            "Soportes superiores y topes, si están gastados"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "El resorte está comprimido con mucha fuerza: desarmar el conjunto exige un compresor de resortes adecuado, y después hay que alinear.",
+          "precauciones": [
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje).",
+            "Nunca soltar la tuerca superior del amortiguador sin el resorte comprimido con el compresor."
+          ],
+          "pasos_resumen": [
+            "El taller desmonta el conjunto McPherson de la mangueta y de la torre.",
+            "Comprime el resorte, cambia el amortiguador o el soporte y vuelve a armar.",
+            "Monta el conjunto, aprieta al torque del manual de taller y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El amortiguador delantero izquierda con su resorte: sostiene el auto sobre esa rueda y frena los rebotes.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "El resorte sostiene el auto siempre; el amortiguador trabaja en cada bache."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.left.ball_joint",
+            "por_que": "Abajo, la rótula y la bandeja mantienen la rueda en su lugar."
+          },
+          {
+            "id": "axles.front_left.wheel_hub_bearing",
+            "por_que": "La rueda le traspasa el peso a través de la maza."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto rebota después de un lomo",
+            "Aceite escurriendo por el amortiguador",
+            "Golpe seco arriba en baches"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar los amortiguadores en el taller y cambiarlos de a pares."
+        }
+      }
+    },
+    "suspension_front.right.strut": {
+      "funcion": "Sostiene el peso del auto sobre la rueda delantera derecha y frena los rebotes después de cada bache.",
+      "como_funciona": "Es un amortiguador con un resorte helicoidal enrollado a su alrededor y un soporte superior de goma con rodamiento, atornillado a la torre de la carrocería. Abajo va apernado a la mangueta, así que también hace de pivote de la dirección. El resorte sostiene el peso y el amortiguador, lleno de aceite, frena el movimiento al obligar al aceite a pasar por pequeños orificios.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Sostiene la mangueta donde gira la maza."
+        },
+        {
+          "id": "suspension_front.right.stabilizer_link",
+          "relacion": "conecta_con",
+          "nota": "La bieleta de la barra estabilizadora se fija en su cuerpo."
+        },
+        {
+          "id": "suspension_front.right.ball_joint",
+          "relacion": "conecta_con",
+          "nota": "Junto con la rótula, define el eje sobre el que gira la rueda al doblar."
+        },
+        {
+          "id": "steering.right.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Gira con la mangueta cuando el terminal la empuja."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "conecta_con",
+          "nota": "Se cambian de a pares."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto sigue rebotando después de un lomo de toro",
+        "Aceite escurriendo por el cuerpo del amortiguador",
+        "Golpe seco arriba, en la torre, al pasar baches (soporte superior)",
+        "La nariz se hunde mucho al frenar",
+        "Neumático gastado en parches (desgaste «festoneado»)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del amortiguador",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No apoyarse con todo el peso sobre el capó ni el guardabarros."
+          ],
+          "pasos_resumen": [
+            "Girar el volante a fondo y mirar con linterna el cuerpo del amortiguador detrás de la rueda: no debe tener aceite escurrido.",
+            "Empujar con fuerza la esquina del auto hacia abajo y soltar: debe subir y quedarse quieta, sin seguir rebotando.",
+            "Escuchar golpes en la torre al pasar baches despacio."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de amortiguador, resorte o soporte superior",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Compresor de resortes de calidad",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Amortiguadores (par)",
+            "Soportes superiores y topes, si están gastados"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "El resorte está comprimido con mucha fuerza: desarmar el conjunto exige un compresor de resortes adecuado, y después hay que alinear.",
+          "precauciones": [
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje).",
+            "Nunca soltar la tuerca superior del amortiguador sin el resorte comprimido con el compresor."
+          ],
+          "pasos_resumen": [
+            "El taller desmonta el conjunto McPherson de la mangueta y de la torre.",
+            "Comprime el resorte, cambia el amortiguador o el soporte y vuelve a armar.",
+            "Monta el conjunto, aprieta al torque del manual de taller y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El amortiguador delantero derecha con su resorte: sostiene el auto sobre esa rueda y frena los rebotes.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "El resorte sostiene el auto siempre; el amortiguador trabaja en cada bache."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.right.ball_joint",
+            "por_que": "Abajo, la rótula y la bandeja mantienen la rueda en su lugar."
+          },
+          {
+            "id": "axles.front_right.wheel_hub_bearing",
+            "por_que": "La rueda le traspasa el peso a través de la maza."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto rebota después de un lomo",
+            "Aceite escurriendo por el amortiguador",
+            "Golpe seco arriba en baches"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar los amortiguadores en el taller y cambiarlos de a pares."
+        }
+      }
+    },
+    "suspension_front.left.lower_arm": {
+      "funcion": "Guía la parte baja de la rueda delantera izquierda para que suba y baje sin moverse hacia adelante, atrás o a los lados.",
+      "como_funciona": "Es un brazo de acero estampado (bandeja) fijado al subchasis por dos bujes de goma, que le permiten pivotar y filtran vibraciones. En su punta exterior lleva la rótula que toma la mangueta. Aguanta las fuerzas de frenar, acelerar y doblar.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.subframe",
+          "relacion": "montada_en",
+          "nota": "Pivota en el subchasis sobre bujes de goma."
+        },
+        {
+          "id": "suspension_front.left.ball_joint",
+          "relacion": "sostiene",
+          "nota": "Lleva la rótula en su extremo exterior."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Por la rótula sostiene la parte baja de la mangueta."
+        },
+        {
+          "id": "axles.left_driveshaft",
+          "relacion": "conecta_con",
+          "nota": "El palier pasa justo sobre ella."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo o crujido desde abajo al frenar o pasar baches (bujes gastados)",
+        "El auto se va hacia un lado al frenar",
+        "Bujes de goma partidos o corridos de su lugar",
+        "Bandeja doblada tras pegar contra una solera: el auto queda desalineado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de bujes de la bandeja",
+          "dificultad": "intermedia",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Gata",
+            "Torres (caballetes)"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "Con linterna, mirar los bujes de goma donde la bandeja se une al subchasis: no deben estar agrietados ni corridos.",
+            "Hacer que alguien frene y suelte el auto despacio en un lugar plano y escuchar golpes desde abajo."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de bandeja o de bujes",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Separador de rótulas",
+            "Prensa (si se cambian solo los bujes)",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Bandeja completa o bujes"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Requiere elevador, a veces prensa para los bujes, y alinear al terminar.",
+          "precauciones": [
+            "Los pernos de los bujes se aprietan con el auto apoyado en sus ruedas, para que la goma no quede torcida."
+          ],
+          "pasos_resumen": [
+            "El taller separa la rótula de la mangueta y saca la bandeja del subchasis.",
+            "Cambia la bandeja o prensa bujes nuevos.",
+            "Monta, aprieta con el auto en el suelo y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La bandeja: un brazo bajo el auto que guía la rueda delantera izquierda para que solo suba y baje.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda, frena o pasa baches."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.subframe",
+            "por_que": "Va abisagrada al subchasis con bujes de goma."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo abajo al frenar o en baches",
+            "El auto se va hacia un lado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llevarlo al taller pronto para revisar los bujes y la alineación."
+        }
+      }
+    },
+    "suspension_front.right.lower_arm": {
+      "funcion": "Guía la parte baja de la rueda delantera derecha para que suba y baje sin moverse hacia adelante, atrás o a los lados.",
+      "como_funciona": "Es un brazo de acero estampado (bandeja) fijado al subchasis por dos bujes de goma, que le permiten pivotar y filtran vibraciones. En su punta exterior lleva la rótula que toma la mangueta. Aguanta las fuerzas de frenar, acelerar y doblar.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.subframe",
+          "relacion": "montada_en",
+          "nota": "Pivota en el subchasis sobre bujes de goma."
+        },
+        {
+          "id": "suspension_front.right.ball_joint",
+          "relacion": "sostiene",
+          "nota": "Lleva la rótula en su extremo exterior."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Por la rótula sostiene la parte baja de la mangueta."
+        },
+        {
+          "id": "axles.right_driveshaft",
+          "relacion": "conecta_con",
+          "nota": "El palier pasa justo sobre ella."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo o crujido desde abajo al frenar o pasar baches (bujes gastados)",
+        "El auto se va hacia un lado al frenar",
+        "Bujes de goma partidos o corridos de su lugar",
+        "Bandeja doblada tras pegar contra una solera: el auto queda desalineado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de bujes de la bandeja",
+          "dificultad": "intermedia",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Gata",
+            "Torres (caballetes)"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "Con linterna, mirar los bujes de goma donde la bandeja se une al subchasis: no deben estar agrietados ni corridos.",
+            "Hacer que alguien frene y suelte el auto despacio en un lugar plano y escuchar golpes desde abajo."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de bandeja o de bujes",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Separador de rótulas",
+            "Prensa (si se cambian solo los bujes)",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Bandeja completa o bujes"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Requiere elevador, a veces prensa para los bujes, y alinear al terminar.",
+          "precauciones": [
+            "Los pernos de los bujes se aprietan con el auto apoyado en sus ruedas, para que la goma no quede torcida."
+          ],
+          "pasos_resumen": [
+            "El taller separa la rótula de la mangueta y saca la bandeja del subchasis.",
+            "Cambia la bandeja o prensa bujes nuevos.",
+            "Monta, aprieta con el auto en el suelo y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La bandeja: un brazo bajo el auto que guía la rueda delantera derecha para que solo suba y baje.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda, frena o pasa baches."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.subframe",
+            "por_que": "Va abisagrada al subchasis con bujes de goma."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo abajo al frenar o en baches",
+            "El auto se va hacia un lado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llevarlo al taller pronto para revisar los bujes y la alineación."
+        }
+      }
+    },
+    "suspension_front.left.ball_joint": {
+      "funcion": "Une la bandeja con la mangueta de la rueda delantera izquierda y le permite girar y subir y bajar a la vez.",
+      "como_funciona": "Es una articulación de bola dentro de una copa, como una cadera, protegida por un guardapolvo de goma con grasa. La mangueta gira sobre ella al doblar y se mueve con ella cuando la suspensión trabaja. Según el repuesto disponible, se cambia sola o junto con la bandeja.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.left.lower_arm",
+          "relacion": "montada_en",
+          "nota": "Va en el extremo exterior de la bandeja."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Sostiene la parte baja de la mangueta."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "conecta_con",
+          "nota": "Con el amortiguador forma el eje de giro de la rueda."
+        },
+        {
+          "id": "steering.left.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Hace de pivote cuando el terminal gira la mangueta."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpe seco desde abajo al pasar baches o al frenar",
+        "Crujido al girar el volante con el auto detenido",
+        "Juego de la rueda al moverla arriba y abajo con el auto levantado",
+        "Guardapolvo roto con grasa afuera"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "rotulas_suspension",
+          "nombre": "Inspección de rótulas de suspensión",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Linterna",
+            "Barra palanca"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Si la rótula tiene juego, no postergar el cambio: si se suelta, la rueda se separa de la bandeja."
+          ],
+          "pasos_resumen": [
+            "Levantar la rueda delantera y apoyar el auto en una torre.",
+            "Tomar la rueda arriba y abajo (a las 12 y a las 6) y moverla: no debe tener juego.",
+            "Con una barra, hacer palanca suave bajo la bandeja y mirar si la rótula se mueve dentro de su copa.",
+            "Revisar el guardapolvo. El manual pide hacerlo cada 15.000 km, y más seguido en caminos malos."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de rótula",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador",
+            "Separador de rótulas",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Rótula o bandeja con rótula"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es una pieza de seguridad que se separa con herramienta especial, y después conviene alinear.",
+          "precauciones": [
+            "Usar tuercas autoblocantes o chavetas nuevas."
+          ],
+          "pasos_resumen": [
+            "El taller separa la rótula de la mangueta.",
+            "Cambia la rótula o la bandeja completa, según el repuesto.",
+            "Aprieta al torque del manual de taller y revisa la alineación."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La rótula: una articulación de bola que une la bandeja con la rueda delantera izquierda y la deja doblar.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda, pasa baches o giras el volante."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.left.lower_arm",
+            "por_que": "Va montada en la punta de la bandeja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpe seco abajo en baches",
+            "Crujido al girar el volante detenido"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No usar el auto hasta revisarla: si se suelta, la rueda se dobla y se pierde el control."
+        }
+      }
+    },
+    "suspension_front.right.ball_joint": {
+      "funcion": "Une la bandeja con la mangueta de la rueda delantera derecha y le permite girar y subir y bajar a la vez.",
+      "como_funciona": "Es una articulación de bola dentro de una copa, como una cadera, protegida por un guardapolvo de goma con grasa. La mangueta gira sobre ella al doblar y se mueve con ella cuando la suspensión trabaja. Según el repuesto disponible, se cambia sola o junto con la bandeja.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.right.lower_arm",
+          "relacion": "montada_en",
+          "nota": "Va en el extremo exterior de la bandeja."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "Sostiene la parte baja de la mangueta."
+        },
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "conecta_con",
+          "nota": "Con el amortiguador forma el eje de giro de la rueda."
+        },
+        {
+          "id": "steering.right.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Hace de pivote cuando el terminal gira la mangueta."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpe seco desde abajo al pasar baches o al frenar",
+        "Crujido al girar el volante con el auto detenido",
+        "Juego de la rueda al moverla arriba y abajo con el auto levantado",
+        "Guardapolvo roto con grasa afuera"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "rotulas_suspension",
+          "nombre": "Inspección de rótulas de suspensión",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Linterna",
+            "Barra palanca"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Si la rótula tiene juego, no postergar el cambio: si se suelta, la rueda se separa de la bandeja."
+          ],
+          "pasos_resumen": [
+            "Levantar la rueda delantera y apoyar el auto en una torre.",
+            "Tomar la rueda arriba y abajo (a las 12 y a las 6) y moverla: no debe tener juego.",
+            "Con una barra, hacer palanca suave bajo la bandeja y mirar si la rótula se mueve dentro de su copa.",
+            "Revisar el guardapolvo. El manual pide hacerlo cada 15.000 km, y más seguido en caminos malos."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de rótula",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador",
+            "Separador de rótulas",
+            "Llave de torque",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Rótula o bandeja con rótula"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es una pieza de seguridad que se separa con herramienta especial, y después conviene alinear.",
+          "precauciones": [
+            "Usar tuercas autoblocantes o chavetas nuevas."
+          ],
+          "pasos_resumen": [
+            "El taller separa la rótula de la mangueta.",
+            "Cambia la rótula o la bandeja completa, según el repuesto.",
+            "Aprieta al torque del manual de taller y revisa la alineación."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La rótula: una articulación de bola que une la bandeja con la rueda delantera derecha y la deja doblar.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda, pasa baches o giras el volante."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.right.lower_arm",
+            "por_que": "Va montada en la punta de la bandeja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpe seco abajo en baches",
+            "Crujido al girar el volante detenido"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No usar el auto hasta revisarla: si se suelta, la rueda se dobla y se pierde el control."
+        }
+      }
+    },
+    "suspension_front.left.stabilizer_link": {
+      "funcion": "Une la barra estabilizadora con el amortiguador delantero izquierdo.",
+      "como_funciona": "Es una varilla corta con una pequeña rótula en cada punta. Sube y baja con el amortiguador y tuerce la barra estabilizadora cuando un lado se mueve más que el otro. Por su trabajo constante es una de las piezas de suspensión que más se gasta.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "montada_en",
+          "nota": "Su punta superior se fija al cuerpo del amortiguador."
+        },
+        {
+          "id": "suspension_front.stabilizer_bar",
+          "relacion": "acciona",
+          "nota": "Su punta inferior tuerce la barra estabilizadora."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico («clac-clac») en calles con hoyos, a baja velocidad",
+        "Ruido al pasar un lomo de toro o una solera con una sola rueda",
+        "Guardapolvos de las rótulas rotos"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de bieleta",
+          "dificultad": "intermedia",
+          "tiempo_min": 40,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Llave de punta corona (medida sin confirmar)",
+            "Llave Allen o Torx para sujetar el pasador mientras se suelta la tuerca (medida sin confirmar)",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Bieletas nuevas (conviene cambiar las dos)",
+            "Lubricante penetrante para las tuercas oxidadas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA).",
+            "Sujetar el pasador con la llave Allen o Torx al soltar y apretar la tuerca: si no, la rótula gira en vacío."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, apoyarlo en torres y sacar la rueda.",
+            "Soltar la tuerca de arriba (en el amortiguador) y la de abajo (en la barra).",
+            "Montar la bieleta nueva y apretar las tuercas al torque del manual de taller.",
+            "Montar la rueda y apretar las tuercas al torque."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "La bieleta: una varilla corta que une la barra estabilizadora con el amortiguador delantero izquierda.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Trabaja en curvas y cuando una sola rueda pasa por un bache."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.left.strut",
+            "por_que": "Va enganchada al amortiguador."
+          },
+          {
+            "id": "suspension_front.stabilizer_bar",
+            "por_que": "Su otro extremo toma la barra estabilizadora."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "«Clac-clac» en calles con hoyos",
+            "Ruido al subir una solera"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cambiarla en la próxima visita al taller; es barata y rápida."
+        }
+      }
+    },
+    "suspension_front.right.stabilizer_link": {
+      "funcion": "Une la barra estabilizadora con el amortiguador delantero derecho.",
+      "como_funciona": "Es una varilla corta con una pequeña rótula en cada punta. Sube y baja con el amortiguador y tuerce la barra estabilizadora cuando un lado se mueve más que el otro. Por su trabajo constante es una de las piezas de suspensión que más se gasta.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "montada_en",
+          "nota": "Su punta superior se fija al cuerpo del amortiguador."
+        },
+        {
+          "id": "suspension_front.stabilizer_bar",
+          "relacion": "acciona",
+          "nota": "Su punta inferior tuerce la barra estabilizadora."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico («clac-clac») en calles con hoyos, a baja velocidad",
+        "Ruido al pasar un lomo de toro o una solera con una sola rueda",
+        "Guardapolvos de las rótulas rotos"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de bieleta",
+          "dificultad": "intermedia",
+          "tiempo_min": 40,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Llave de punta corona (medida sin confirmar)",
+            "Llave Allen o Torx para sujetar el pasador mientras se suelta la tuerca (medida sin confirmar)",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Bieletas nuevas (conviene cambiar las dos)",
+            "Lubricante penetrante para las tuercas oxidadas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA).",
+            "Sujetar el pasador con la llave Allen o Torx al soltar y apretar la tuerca: si no, la rótula gira en vacío."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, apoyarlo en torres y sacar la rueda.",
+            "Soltar la tuerca de arriba (en el amortiguador) y la de abajo (en la barra).",
+            "Montar la bieleta nueva y apretar las tuercas al torque del manual de taller.",
+            "Montar la rueda y apretar las tuercas al torque."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "La bieleta: una varilla corta que une la barra estabilizadora con el amortiguador delantero derecha.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Trabaja en curvas y cuando una sola rueda pasa por un bache."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.right.strut",
+            "por_que": "Va enganchada al amortiguador."
+          },
+          {
+            "id": "suspension_front.stabilizer_bar",
+            "por_que": "Su otro extremo toma la barra estabilizadora."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "«Clac-clac» en calles con hoyos",
+            "Ruido al subir una solera"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cambiarla en la próxima visita al taller; es barata y rápida."
+        }
+      }
+    },
+    "suspension_front.stabilizer_bar": {
+      "funcion": "Reduce la inclinación de la carrocería en las curvas uniendo la suspensión izquierda con la derecha.",
+      "como_funciona": "Es una barra de acero en forma de U que cruza de lado a lado, fijada al subchasis con dos bujes de goma. Si un lado se comprime más que el otro, la barra se tuerce y, como un resorte, empuja hacia abajo el otro lado. Cuando ambos lados se mueven igual, como en un lomo de toro derecho, casi no trabaja.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.subframe",
+          "relacion": "montada_en",
+          "nota": "Va fijada al subchasis con dos bujes."
+        },
+        {
+          "id": "suspension_front.left.stabilizer_link",
+          "relacion": "conecta_con",
+          "nota": "Se une al amortiguador izquierdo por esta bieleta."
+        },
+        {
+          "id": "suspension_front.right.stabilizer_link",
+          "relacion": "conecta_con",
+          "nota": "Se une al amortiguador derecho por esta bieleta."
+        }
+      ],
+      "sintomas_falla": [
+        "Crujidos de goma al pasar baches o girar (bujes resecos o gastados)",
+        "El auto se inclina más que antes en las curvas (bieleta suelta o rota)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La barra estabilizadora: una barra de acero que une las dos ruedas delanteras para que el auto se incline menos al doblar.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Trabaja en las curvas y cuando un solo lado pasa por un bache."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.subframe",
+            "por_que": "Va sujeta al subchasis con bujes de goma."
+          },
+          {
+            "id": "suspension_front.left.stabilizer_link",
+            "por_que": "La bieleta izquierda la une con la rueda."
+          },
+          {
+            "id": "suspension_front.right.stabilizer_link",
+            "por_que": "La bieleta derecha la une con la otra rueda."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Crujido de goma en baches",
+            "El auto se inclina más en curvas"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisar bujes y bieletas en la próxima mantención."
+        }
+      }
+    },
+    "suspension_front.subframe": {
+      "funcion": "Es la base atornillada bajo la carrocería que sostiene la suspensión delantera, la cremallera y el soporte inferior del motor.",
+      "como_funciona": "Es un marco de acero apernado a la carrocería bajo el motor. Concentra en un solo bloque los anclajes de las bandejas, la barra estabilizadora, la cremallera y la barra antitorsión del motor, para que las medidas entre ellos no cambien. No tiene piezas móviles.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_front.left.lower_arm",
+          "relacion": "sostiene",
+          "nota": "La bandeja izquierda pivota en él."
+        },
+        {
+          "id": "suspension_front.right.lower_arm",
+          "relacion": "sostiene",
+          "nota": "La bandeja derecha pivota en él."
+        },
+        {
+          "id": "steering.rack",
+          "relacion": "sostiene",
+          "nota": "La cremallera va atornillada encima."
+        },
+        {
+          "id": "suspension_front.stabilizer_bar",
+          "relacion": "sostiene",
+          "nota": "La barra se fija con bujes al subchasis."
+        },
+        {
+          "id": "engine.mounts",
+          "relacion": "sostiene",
+          "nota": "La barra antitorsión del motor se ancla a su travesaño trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Auto desalineado que no se logra corregir después de un golpe fuerte por abajo",
+        "Óxido profundo en los puntos de anclaje"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El subchasis: un marco de acero atornillado bajo el motor que sostiene la suspensión y la dirección delanteras.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sostiene las piezas de adelante siempre, aunque el auto esté estacionado."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.left.lower_arm",
+            "por_que": "Por la bandeja izquierda recibe el apoyo de la rueda."
+          },
+          {
+            "id": "suspension_front.right.lower_arm",
+            "por_que": "Por la bandeja derecha recibe el apoyo de la otra rueda."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Auto desalineado tras un golpe fuerte",
+            "Óxido profundo en sus anclajes"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Tras un golpe fuerte por abajo, hacer revisar y alinear en un taller."
+        }
+      }
+    }
+  }
+}

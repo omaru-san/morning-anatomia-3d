@@ -1,0 +1,2171 @@
+{
+  "sistema": "engine",
+  "simple": {
+    "que_es": "El motor es la máquina que quema bencina para mover el auto.",
+    "como_funciona": "Aspira aire, le mezcla bencina y una chispa la enciende dentro de cada uno de sus 4 cilindros. Cada pequeña explosión empuja un pistón que hace girar un eje, y ese giro llega a las ruedas por el embrague y la caja de cambios. Una correa aprovecha el mismo giro para mover el alternador, la bomba de agua y el compresor del aire acondicionado.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Parte cuando giras la llave hasta el fondo y sigue andando hasta que la vuelves a apagar."
+    },
+    "necesita": [
+      {
+        "sistema": "fuel",
+        "por_que": "Sin bencina no hay nada que quemar."
+      },
+      {
+        "sistema": "intake",
+        "por_que": "Sin aire la bencina no se puede quemar."
+      },
+      {
+        "sistema": "ignition",
+        "por_que": "Sin chispa la mezcla no se enciende."
+      },
+      {
+        "sistema": "lubrication",
+        "por_que": "Sin aceite las piezas se rozan y el motor se funde en minutos."
+      },
+      {
+        "sistema": "electrical",
+        "por_que": "La batería y el motor de arranque lo hacen girar para que parta."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "cooling",
+        "como": "El refrigerante le saca el calor para que no se recaliente."
+      },
+      {
+        "sistema": "exhaust",
+        "como": "Le entrega los gases quemados para sacarlos por atrás."
+      },
+      {
+        "sistema": "transmission",
+        "como": "Le pasa su giro al embrague y la caja de cambios."
+      },
+      {
+        "sistema": "fuel",
+        "como": "Recibe la bencina que rocían los inyectores."
+      },
+      {
+        "sistema": "intake",
+        "como": "Recibe el aire limpio que va a quemar."
+      },
+      {
+        "sistema": "electronics",
+        "como": "La computadora lee sus sensores y decide cuánta bencina y cuándo la chispa."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "El motor Kappa 1.25 MPI (G4LA) tiene 4 cilindros en línea y transforma la energía de la bencina en giro. En cada cilindro entra aire con bencina, una chispa lo enciende y la explosión empuja un pistón que hace girar el cigüeñal. Ese giro va al embrague y a la caja de cambios para mover las ruedas, y una correa lo aprovecha también para mover el alternador, la bomba de agua y el compresor del aire acondicionado.",
+    "pasos": [
+      {
+        "titulo": "Admisión: entra aire con bencina",
+        "texto": "El pistón baja y la válvula de admisión se abre: entra el aire que reparte el múltiple, con la bencina que rocía el inyector justo antes de la válvula. En este motor la admisión va por delante, hacia el radiador.",
+        "part_ids": [
+          "intake.air_filter",
+          "intake.throttle_body",
+          "intake.intake_manifold",
+          "fuel.rail_injectors",
+          "engine.valves",
+          "engine.pistons"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "Compresión: el pistón aprieta la mezcla",
+        "texto": "Las válvulas se cierran y el pistón sube apretando la mezcla en el espacio de arriba del cilindro. Así la combustión empuja más fuerte.",
+        "part_ids": [
+          "engine.valves",
+          "engine.pistons",
+          "engine.cylinder_liners"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "Combustión: la chispa empuja el pistón",
+        "texto": "Arriba de todo, la bujía hace saltar la chispa que manda la bobina. La mezcla se quema, empuja el pistón hacia abajo y la biela convierte ese empuje en giro del cigüeñal. Los cilindros se encienden en el orden 1-3-4-2, cada media vuelta uno.",
+        "part_ids": [
+          "ignition.coils",
+          "ignition.spark_plugs",
+          "engine.pistons",
+          "engine.connecting_rods",
+          "engine.crankshaft"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Escape: salen los gases quemados",
+        "texto": "El pistón vuelve a subir con la válvula de escape abierta y empuja los gases hacia el múltiple de escape, que va por detrás del motor, y de ahí al catalizador. Luego el ciclo vuelve a empezar: son 2 vueltas de cigüeñal por ciclo.",
+        "part_ids": [
+          "engine.pistons",
+          "engine.valves",
+          "exhaust.manifold",
+          "exhaust.catalytic_converter"
+        ],
+        "flujo": "gases"
+      },
+      {
+        "titulo": "El cigüeñal entrega el giro",
+        "texto": "El giro sale por el lado izquierdo del motor hacia el embrague y la caja de cambios.",
+        "part_ids": [
+          "engine.crankshaft",
+          "transmission.clutch",
+          "transmission.gearbox"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La cadena mueve los árboles de levas",
+        "texto": "En el lado derecho, una cadena une el piñón del cigüeñal con los dos árboles de levas, que giran a la mitad de vueltas y abren las 16 válvulas en el momento justo. Es una cadena metálica, no una correa, y no tiene cambio programado.",
+        "part_ids": [
+          "engine.crankshaft",
+          "engine.timing_chain",
+          "engine.camshafts",
+          "engine.valves"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El CVVT ajusta el momento de las válvulas",
+        "texto": "La computadora comanda dos válvulas eléctricas que mandan aceite a presión a los extremos de los árboles de levas. Así adelanta o atrasa la apertura de las válvulas según las revoluciones, para ganar fuerza y gastar menos.",
+        "part_ids": [
+          "electronics.ecm",
+          "engine.cvvt_oil_control_valves",
+          "engine.camshafts"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "La correa mueve los accesorios",
+        "texto": "Una polea en la punta del cigüeñal mueve la correa de accesorios, que hace girar la bomba de agua, el alternador y el compresor del aire acondicionado.",
+        "part_ids": [
+          "engine.crankshaft",
+          "engine.drive_belt",
+          "cooling.water_pump",
+          "electrical.alternator",
+          "hvac.compressor"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Los soportes sujetan el motor",
+        "texto": "Tres soportes de goma sostienen el motor y la caja: uno en el lado derecho, otro sobre la caja en el izquierdo y una barra abajo atrás que evita que el motor se tuerza al acelerar. La goma absorbe las vibraciones.",
+        "part_ids": [
+          "engine.block",
+          "engine.mounts",
+          "suspension_front.subframe"
+        ],
+        "flujo": null
+      }
+    ]
+  },
+  "piezas": {
+    "engine.block": {
+      "funcion": "Es el cuerpo del motor: el bloque contiene los 4 cilindros, los pistones y el cigüeñal, y la culata encima contiene las válvulas y los árboles de levas.",
+      "como_funciona": "Es de aluminio, con 1.248 cc en total (diámetro 71 mm y carrera 78,8 mm). Por dentro tiene conductos de agua para enfriarse y conductos de aceite para lubricarse. Va montado de lado (transversal): la caja de cambios queda a la izquierda y la cadena de distribución a la derecha.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "recibe_de",
+          "nota": "Recibe el aire por la cara delantera."
+        },
+        {
+          "id": "exhaust.manifold",
+          "relacion": "alimenta",
+          "nota": "Los gases salen por la cara trasera."
+        },
+        {
+          "id": "transmission.clutch",
+          "relacion": "acciona",
+          "nota": "El cigüeñal entrega su giro al embrague."
+        },
+        {
+          "id": "engine.timing_chain",
+          "relacion": "acciona",
+          "nota": "El cigüeñal mueve la cadena que gira las levas."
+        },
+        {
+          "id": "engine.mounts",
+          "relacion": "montada_en",
+          "nota": "Cuelga de tres soportes de goma."
+        },
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "sostiene",
+          "nota": "El cárter va apernado bajo el bloque."
+        }
+      ],
+      "sintomas_falla": [
+        "Humo azul por el escape y consumo de aceite entre cambios",
+        "Golpeteo metálico grave desde abajo del motor",
+        "Pérdida de fuerza con tirones (puede ser una bujía o bobina antes que el motor)",
+        "Fugas de aceite o de refrigerante en las uniones del motor",
+        "Luz de check engine encendida"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el cuerpo del motor: adentro están los cilindros donde se quema la bencina y las piezas que giran.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja desde que el motor parte con la llave hasta que lo apagas."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "Sin aceite a presión sus piezas se rozan y se dañan."
+          },
+          {
+            "id": "cooling.water_pump",
+            "por_que": "El refrigerante que mueve la bomba evita que se recaliente."
+          },
+          {
+            "id": "fuel.rail_injectors",
+            "por_que": "Le ponen la bencina en cada cilindro."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "Encienden la mezcla dentro de los cilindros."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico fuerte desde abajo del motor",
+            "Humo azul por el escape",
+            "Pierde fuerza y tironea"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si suena un golpeteo metálico, apaga el motor, revisa el aceite y llévalo en grúa al taller."
+        }
+      }
+    },
+    "engine.valve_cover": {
+      "funcion": "Cierra la culata por arriba para que el aceite que lubrica las levas no salte afuera.",
+      "como_funciona": "Es una tapa apernada con una junta de goma alrededor. Sobre ella van la tapa de llenado de aceite y, en los agujeros del centro, las 4 bobinas. Tiene un respiradero que conecta con las mangueras de ventilación del cárter (PCV).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Va apernada sobre la culata."
+        },
+        {
+          "id": "engine.oil_filler_cap",
+          "relacion": "sostiene",
+          "nota": "Lleva la boca de llenado de aceite."
+        },
+        {
+          "id": "ignition.coils",
+          "relacion": "sostiene",
+          "nota": "Las bobinas entran por sus agujeros hasta las bujías."
+        },
+        {
+          "id": "intake.pcv_hoses",
+          "relacion": "conecta_con",
+          "nota": "Su respiradero saca los gases del cárter hacia la admisión."
+        }
+      ],
+      "sintomas_falla": [
+        "Aceite escurriendo por el borde de la tapa",
+        "Olor a aceite quemado si gotea sobre el escape",
+        "Aceite en los pozos de las bujías (tirones o falla de un cilindro)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "holgura_valvulas",
+          "nombre": "Inspección de ruido de válvulas (holgura)",
+          "dificultad": "taller",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Estetoscopio de mecánico",
+            "Calibrador de lainas (solo si hay que medir)"
+          ],
+          "insumos": [
+            "Junta de la tapa de válvulas, si se desmonta"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Si hay ruido, medir y corregir la holgura obliga a desmontar la tapa de válvulas y usar los valores del manual de taller; el manual recomienda un concesionario Kia.",
+          "precauciones": [
+            "Un golpeteo metálico rápido que sigue el ritmo del motor puede ser holgura excesiva; no seguir usando el auto mucho tiempo así.",
+            "No es una medición obligada: si no hay ruido ni vibración, no se ajusta nada."
+          ],
+          "pasos_resumen": [
+            "A los 60.000 y 120.000 km, escuchar el motor en ralentí y acelerando, buscando ruido excesivo de válvulas o vibración del motor.",
+            "Si no hay ruido ni vibración anormal, queda registrado y no se desarma nada.",
+            "Si lo hay, el taller desmonta la tapa de válvulas, mide la holgura y la corrige según el manual de taller."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-12 y 7-16, nota *5) y 7-21"
+        },
+        {
+          "task_id": null,
+          "nombre": "Revisión de fugas en la tapa de válvulas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerla con el motor frío.",
+            "Si hay fuga, el cambio de la junta conviene hacerlo en un taller: hay que sacar bobinas y apretar los pernos en orden y con torque."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, mirar el borde de la tapa con la linterna.",
+            "Buscar aceite húmedo o polvo pegado con aceite en la unión con la culata.",
+            "Si hay aceite, avisar en la próxima mantención."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la tapa de arriba del motor que mantiene el aceite adentro.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja con el motor andando, que es cuando el aceite salpica dentro de la parte alta del motor."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Va apernada encima del motor, sobre la culata."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Aceite escurriendo por el borde de la tapa",
+            "Olor a aceite quemado",
+            "Tirones si entra aceite a las bujías"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite, agrega si falta y pide cambiar la junta de la tapa."
+        }
+      }
+    },
+    "engine.timing_chain": {
+      "funcion": "Mantiene sincronizados el cigüeñal y los dos árboles de levas, para que las válvulas abran justo cuando el pistón lo necesita.",
+      "como_funciona": "Es una cadena metálica que corre bañada en aceite dentro de una tapa en el lado derecho del motor. Un tensor la mantiene firme. A diferencia de una correa de distribución, no tiene cambio programado en la pauta.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "accionada_por",
+          "nota": "La mueve el cigüeñal."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "conecta_con",
+          "nota": "Las levas que mueve tienen los mecanismos del CVVT."
+        },
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "conecta_con",
+          "nota": "Comparten la tapa de distribución, que trae la bomba integrada."
+        },
+        {
+          "id": "electronics.sensor_cmp_intake",
+          "relacion": "conecta_con",
+          "nota": "El sensor de levas verifica que la sincronización esté bien."
+        }
+      ],
+      "sintomas_falla": [
+        "Ruido de cadena (traqueteo metálico) al arrancar en frío por algunos segundos",
+        "Luz de check engine por desfase entre cigüeñal y levas",
+        "Motor que pierde fuerza o anda irregular"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Cadena metálica dentro del motor que coordina el giro del motor con la apertura de sus válvulas.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja todo el tiempo que el motor está andando."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "La mueve el cigüeñal, el eje principal del motor."
+          },
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "Corre bañada en aceite y su tensor funciona con presión de aceite."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Traqueteo metálico al partir en frío",
+            "Luz de check engine encendida",
+            "Motor sin fuerza o irregular"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite y llévalo pronto al taller; si el ruido no se va, no lo uses hasta revisarlo."
+        }
+      }
+    },
+    "engine.cvvt_oil_control_valves": {
+      "funcion": "Son dos válvulas eléctricas (una para las levas de admisión y otra para las de escape) que permiten variar el momento en que abren las válvulas del motor.",
+      "como_funciona": "La computadora del motor las abre y cierra para dirigir aceite a presión a unos mecanismos en la punta de cada árbol de levas, que lo hacen girar un poco adelante o atrás. Como funcionan con aceite, necesitan aceite limpio y al nivel correcto. Van en el extremo derecho de la culata: la de admisión por delante y la de escape por detrás.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "La computadora decide cuándo abrirlas."
+        },
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "recibe_de",
+          "nota": "Usan el aceite a presión que envía la bomba."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Van atornilladas a la culata."
+        },
+        {
+          "id": "electronics.sensor_cmp_intake",
+          "relacion": "conecta_con",
+          "nota": "El sensor de levas confirma que el ajuste se hizo."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de check engine con código del sistema CVVT",
+        "Ralentí inestable o motor que se apaga",
+        "Menos fuerza y más consumo"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Dos válvulas eléctricas que adelantan o atrasan la apertura de las válvulas del motor para que rinda mejor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Actúan con el motor andando, sobre todo al acelerar; en ralentí casi no cambian nada."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "Funcionan moviendo aceite a presión."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "La computadora del motor les dice cuándo abrir."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check engine encendida",
+            "Ralentí inestable o se apaga",
+            "Menos fuerza y más consumo"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa que el aceite esté en su nivel y pide leer el código de falla con un escáner."
+        }
+      }
+    },
+    "engine.drive_belt": {
+      "funcion": "Lleva el giro del cigüeñal a la bomba de agua, al alternador y al compresor del aire acondicionado.",
+      "como_funciona": "Es una correa plana con canales (poli-V) que abraza las poleas en el extremo derecho del motor. Si se corta, el alternador deja de cargar la batería y la bomba de agua deja de mover el refrigerante, así que el motor se puede calentar.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "accionada_por",
+          "nota": "La mueve la polea del cigüeñal."
+        },
+        {
+          "id": "cooling.water_pump",
+          "relacion": "acciona",
+          "nota": "Hace girar la bomba de agua."
+        },
+        {
+          "id": "electrical.alternator",
+          "relacion": "acciona",
+          "nota": "Hace girar el alternador."
+        },
+        {
+          "id": "hvac.compressor",
+          "relacion": "acciona",
+          "nota": "Hace girar el compresor del aire acondicionado."
+        }
+      ],
+      "sintomas_falla": [
+        "Chillido al arrancar en frío, al girar la dirección o al prender el aire acondicionado",
+        "Grietas, canales gastados o hilachas en la correa",
+        "Luz de batería encendida (el alternador no gira)",
+        "Temperatura del motor subiendo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "correa_accesorios",
+          "nombre": "Inspección de la correa de accesorios",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Gata",
+            "Caballetes",
+            "Llave de ruedas",
+            "Destornillador para los clips de la tapa del paso de rueda"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Siempre con el motor apagado y la llave fuera: la correa puede atrapar dedos o ropa.",
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar caballetes."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío y apagado, mirar la correa desde arriba en el lado derecho del motor.",
+            "Para verla entera, levantar el lado derecho con gata y caballetes, sacar la rueda y la tapa plástica del paso de rueda.",
+            "Revisar que no tenga grietas, trozos faltantes, brillo ni aceite.",
+            "Si está dañada o chilla, pedir el cambio."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_drive_belt-394.html; intervalo: manual del propietario TA, pauta (OM-TA 7-9 a 7-16)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la correa de accesorios",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata y caballetes",
+            "Llave para el tensor"
+          ],
+          "insumos": [
+            "Correa poli-V del largo correcto (según si el auto tiene aire acondicionado)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Se trabaja desde el paso de rueda con el auto levantado y no hay un diagrama confirmado del recorrido ni del tensor para este motor.",
+          "precauciones": [
+            "Pedir que revisen también el tensor y las poleas: si giran con ruido, la correa nueva dura poco."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar la rueda y la tapa derecha.",
+            "Soltar el tensor y sacar la correa vieja.",
+            "Montar la nueva siguiendo el recorrido de las poleas y tensar.",
+            "Arrancar y verificar que no chille ni se salga."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_drive_belt-394.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Correa de goma que usa el giro del motor para mover el alternador, la bomba de agua y el aire acondicionado.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira todo el tiempo que el motor está andando."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "La hace girar la polea del cigüeñal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Chillido al partir o al prender el aire",
+            "Luz de batería encendida",
+            "Temperatura del motor subiendo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si se prende la luz de batería o sube la temperatura, detente y apaga el motor; si solo chilla, hazla revisar pronto."
+        }
+      }
+    },
+    "engine.mounts": {
+      "funcion": "Sujetan el motor y la caja a la carrocería y absorben sus vibraciones.",
+      "como_funciona": "Son tres: un soporte de goma en el larguero derecho, otro sobre la caja en el izquierdo y una barra antitorsión abajo, hacia el travesaño trasero del subchasis. Esa barra frena el giro del motor cuando acelera o frena con el motor.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "sostiene",
+          "nota": "Cargan el peso del motor."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "sostiene",
+          "nota": "El soporte izquierdo va sobre la caja."
+        },
+        {
+          "id": "suspension_front.subframe",
+          "relacion": "montada_en",
+          "nota": "La barra antitorsión se apoya en el subchasis."
+        },
+        {
+          "id": "exhaust.front_pipe",
+          "relacion": "conecta_con",
+          "nota": "El tubo de escape pasa cerca de la barra antitorsión."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpe o 'clac' al soltar el embrague o al pasar de acelerar a soltar",
+        "Vibración fuerte en el volante y la palanca en ralentí",
+        "El motor se mueve mucho al acelerar en vacío",
+        "Goma agrietada o separada del metal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Inspección de los soportes del motor",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Mirar con el motor apagado. Si alguien acelera mientras otro mira, mantenerse lejos de la correa y del ventilador."
+          ],
+          "pasos_resumen": [
+            "Ubicar el soporte derecho (lado copiloto) y el izquierdo (sobre la caja).",
+            "Buscar gomas agrietadas, separadas o con aceite.",
+            "Si se sienten golpes al soltar el embrague, pedir que revisen la barra antitorsión de abajo."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_engine_mounting-399.html"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de un soporte de motor",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Gata de taller o soporte de motor",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Soporte nuevo"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sostener el motor desde abajo mientras se suelta el soporte y apretar con el torque del manual de taller.",
+          "precauciones": [
+            "Nunca soltar dos soportes a la vez."
+          ],
+          "pasos_resumen": [
+            "Sostener el motor con una gata y un taco de madera.",
+            "Soltar y sacar el soporte dañado.",
+            "Montar el nuevo y apretar al torque indicado."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_engine_mounting-399.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Soportes de goma que sujetan el motor a la carrocería y absorben su vibración.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabajan más al acelerar, al soltar el embrague y al frenar con el motor."
+        },
+        "necesita": [
+          {
+            "id": "suspension_front.subframe",
+            "por_que": "La barra de abajo se apoya en el marco que sostiene la suspensión delantera."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpe seco al soltar el embrague",
+            "Vibración fuerte en volante y palanca",
+            "Motor se sacude al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Maneja suave y pide revisar los soportes del motor en el taller."
+        }
+      }
+    },
+    "engine.oil_filler_cap": {
+      "funcion": "Tapa la boca por donde se agrega aceite al motor.",
+      "como_funciona": "Va sobre la tapa de válvulas, en el extremo derecho del motor, y se saca girándola. El aceite que echas no llena el motor: cae sobre los árboles de levas, escurre por dentro de la culata y el bloque y se junta abajo en el cárter, de donde lo toma la bomba. Por eso hay que esperar unos minutos antes de medir con la varilla. Tiene una junta de goma que sella para que no salga aceite ni entre suciedad.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.valve_cover",
+          "relacion": "montada_en",
+          "nota": "Se atornilla en la tapa de válvulas."
+        },
+        {
+          "id": "lubrication.oil_level",
+          "relacion": "alimenta",
+          "nota": "El aceite que entra cae hasta el cárter y se junta ahí."
+        },
+        {
+          "id": "engine.camshafts",
+          "relacion": "conecta_con",
+          "nota": "El aceite cae primero sobre los árboles de levas."
+        },
+        {
+          "id": "engine.oil_dipstick",
+          "relacion": "conecta_con",
+          "nota": "Se rellena por la tapa y se mide con la varilla."
+        }
+      ],
+      "sintomas_falla": [
+        "Aceite alrededor de la tapa (junta dañada o tapa mal cerrada)",
+        "Tapa perdida: entra suciedad y sale aceite"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aceite_motor_filtro",
+          "nombre": "Llenado de aceite en el cambio de aceite",
+          "dificultad": "intermedia",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Embudo"
+          ],
+          "insumos": [
+            "Aceite de motor SAE 5W-20, API SM / ILSAC GF-4 (API SL si no hay SM); según la temperatura, el manual del TA admite también 5W-30, 10W-30, 15W-40 o 20W-50"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Limpiar la zona antes de abrir para que no caiga tierra al motor.",
+            "No llenar de más: echar de a poco y medir con la varilla.",
+            "Revisar que la junta de la tapa esté en su lugar al cerrar."
+          ],
+          "pasos_resumen": [
+            "Sacar la tapa girándola.",
+            "Con el tapón de drenaje y el filtro ya puestos, echar el aceite con embudo: son unos 3,5 L con filtro.",
+            "Cerrar, arrancar un minuto, apagar, esperar unos minutos y medir con la varilla.",
+            "Completar hasta la marca F si falta."
+          ],
+          "fuente": "manual del propietario TA, cap. 8 (OM-TA 8-5 y 8-6)"
+        }
+      ],
+      "simple": {
+        "que_es": "Tapa por donde se echa aceite; el aceite cae por dentro del motor hasta el cárter de abajo.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Sella la boca de llenado mientras el motor anda; la abres solo con el motor apagado para agregar aceite."
+        },
+        "necesita": [
+          {
+            "id": "engine.valve_cover",
+            "por_que": "Va atornillada en la tapa de arriba del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Aceite salpicado alrededor de la tapa",
+            "Olor a aceite quemado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa que esté bien cerrada; si se perdió o su goma está rota, cámbiala cuanto antes."
+        }
+      }
+    },
+    "engine.oil_dipstick": {
+      "funcion": "Sirve para medir cuánto aceite tiene el motor.",
+      "como_funciona": "Es una varilla de metal con manilla amarilla que entra por un tubo hasta el cárter, por delante del motor y hacia la derecha. En la punta tiene dos marcas: L (mínimo) y F (máximo). El aceite debe quedar entre ambas.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "mide",
+          "nota": "Mide el nivel de aceite en el cárter."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Su tubo baja por la cara delantera del bloque."
+        },
+        {
+          "id": "engine.oil_filler_cap",
+          "relacion": "conecta_con",
+          "nota": "Si falta aceite, se rellena por la tapa."
+        }
+      ],
+      "sintomas_falla": [
+        "Nivel bajo L: el motor está consumiendo o perdiendo aceite",
+        "Aceite lechoso o color café claro: posible entrada de refrigerante (llevar a taller)",
+        "Nivel sobre F: exceso de aceite o bencina mezclada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "inspeccion_niveles",
+          "nombre": "Revisión del nivel de aceite",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño o toalla de papel"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto en plano y el motor apagado al menos 5 minutos.",
+            "Cuidado con el múltiple y el radiador si el motor estuvo andando."
+          ],
+          "pasos_resumen": [
+            "Sacar la varilla de manilla amarilla y limpiarla.",
+            "Meterla hasta el fondo y volver a sacarla.",
+            "Ver que el aceite quede entre L y F.",
+            "Si está cerca de L, agregar aceite del mismo tipo por la tapa de llenado, de a poco."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_1.html"
+        },
+        {
+          "task_id": "aceite_motor_filtro",
+          "nombre": "Control final del nivel tras el cambio de aceite",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño o toalla de papel"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Medir después de hacer andar el motor un minuto y esperar unos minutos, porque el filtro nuevo se llena de aceite."
+          ],
+          "pasos_resumen": [
+            "Arrancar el motor un minuto y revisar que no haya fugas.",
+            "Apagar, esperar y medir con la varilla.",
+            "Completar hasta F si hace falta."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_engine_oil-408.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Varilla para medir cuánto aceite tiene el motor.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La usas tú, con el motor apagado y el auto en plano, para ver el nivel de aceite."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pan",
+            "por_que": "Mide el aceite que hay en la bandeja de abajo del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Manchas de aceite junto al tubo de la varilla",
+            "No puedes medir el nivel"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Pon una varilla nueva cuanto antes: sin ella el tubo queda abierto y puede salir aceite."
+        }
+      }
+    },
+    "engine.crankshaft": {
+      "funcion": "Convierte el sube y baja de los pistones en giro, que va al embrague, a la cadena de distribución y a la correa.",
+      "como_funciona": "Cada biela empuja una muñequilla desviada del eje; así el empuje se vuelve giro. Los contrapesos equilibran el peso de pistones y bielas, y el eje gira sobre 5 apoyos con metales lubricados. Por la derecha mueve la bomba de aceite, la cadena y la polea; por la izquierda, el embrague.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "recibe_de",
+          "nota": "Las bielas le transmiten el empuje de los pistones."
+        },
+        {
+          "id": "engine.timing_chain",
+          "relacion": "acciona",
+          "nota": "Su piñón mueve la cadena de los árboles de levas."
+        },
+        {
+          "id": "engine.drive_belt",
+          "relacion": "acciona",
+          "nota": "Su polea mueve la correa de accesorios."
+        },
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "acciona",
+          "nota": "Mueve directamente la bomba de aceite."
+        },
+        {
+          "id": "transmission.clutch",
+          "relacion": "acciona",
+          "nota": "Le entrega el giro al embrague."
+        },
+        {
+          "id": "lubrication.oil_galleries",
+          "relacion": "recibe_de",
+          "nota": "Sus apoyos y muñequillas reciben aceite a presión."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico grave desde abajo del motor",
+        "Luz de aceite encendida por desgaste de los metales"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El eje principal del motor: transforma el sube y baja de los pistones en giro.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira desde que das el arranque hasta que apagas el motor."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rods",
+            "por_que": "Las bielas le traen el empuje de los pistones."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite en sus apoyos se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico fuerte desde abajo",
+            "Luz roja de aceite encendida"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller."
+        }
+      }
+    },
+    "engine.pistons": {
+      "funcion": "Reciben el empuje de la combustión y lo pasan a las bielas; también aspiran la mezcla y empujan los gases hacia afuera.",
+      "como_funciona": "Cada pistón sube y baja dentro de su cilindro dos veces por cada ciclo de 4 tiempos: baja aspirando la mezcla, sube comprimiéndola, la explosión lo empuja hacia abajo y vuelve a subir echando los gases. Sus 3 anillos sellan contra la camisa y raspan el aceite. Los 4 trabajan en el orden 1-3-4-2.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "acciona",
+          "nota": "Empujan las bielas hacia el cigüeñal."
+        },
+        {
+          "id": "engine.cylinder_liners",
+          "relacion": "montada_en",
+          "nota": "Se deslizan dentro de las camisas."
+        },
+        {
+          "id": "ignition.spark_plugs",
+          "relacion": "conecta_con",
+          "nota": "La chispa enciende la mezcla sobre ellos."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Las válvulas abren y cierran sobre ellos al ritmo del pistón."
+        }
+      ],
+      "sintomas_falla": [
+        "Consumo de aceite y humo azul (anillos gastados)",
+        "Pérdida de compresión y de fuerza"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Piezas que suben y bajan dentro de los cilindros empujadas por la combustión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Suben y bajan miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rods",
+            "por_que": "Los unen al cigüeñal."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "La chispa enciende la mezcla que los empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite",
+            "Pierde fuerza al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite seguido y pide una prueba de compresión en el taller."
+        }
+      }
+    },
+    "engine.connecting_rods": {
+      "funcion": "Unen cada pistón con el cigüeñal y transforman el empuje recto en giro.",
+      "como_funciona": "La punta de arriba gira sobre el pasador del pistón y la de abajo abraza una muñequilla del cigüeñal con un metal de bancada partido en dos y apretado con pernos. El aceite llega a ese metal por un conducto perforado en el cigüeñal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.pistons",
+          "relacion": "recibe_de",
+          "nota": "Reciben el empuje de los pistones."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "acciona",
+          "nota": "Hacen girar el cigüeñal."
+        },
+        {
+          "id": "lubrication.oil_galleries",
+          "relacion": "recibe_de",
+          "nota": "Su metal recibe aceite por el cigüeñal."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico (metal de biela gastado)",
+        "En casos graves, la biela rompe el bloque"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Barras de acero que unen cada pistón con el cigüeñal.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabajan mientras el motor anda, al ritmo de los pistones."
+        },
+        "necesita": [
+          {
+            "id": "engine.pistons",
+            "por_que": "Les traen el empuje de la combustión."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite su metal se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico que sube con las revoluciones",
+            "Luz roja de aceite"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller; una biela suelta rompe el motor."
+        }
+      }
+    },
+    "engine.camshafts": {
+      "funcion": "Abren y cierran las 16 válvulas en el momento justo de cada cilindro.",
+      "como_funciona": "La cadena los hace girar a la mitad de las vueltas del cigüeñal: una vuelta de levas por cada ciclo completo de 4 tiempos. Cada leva tiene una nariz que empuja un taqué y abre una válvula; el resorte la vuelve a cerrar. El de admisión va adelante y el de escape atrás, y el CVVT gira cada uno unos grados para adelantar o atrasar la apertura.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.timing_chain",
+          "relacion": "accionada_por",
+          "nota": "La cadena los hace girar."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "acciona",
+          "nota": "Sus levas abren las válvulas."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "controlada_por",
+          "nota": "El CVVT ajusta su posición con aceite."
+        },
+        {
+          "id": "electronics.sensor_cmp_intake",
+          "relacion": "conecta_con",
+          "nota": "Un sensor lee la posición del de admisión."
+        },
+        {
+          "id": "electronics.sensor_cmp_exhaust",
+          "relacion": "conecta_con",
+          "nota": "Otro sensor lee la posición del de escape."
+        },
+        {
+          "id": "lubrication.oil_galleries",
+          "relacion": "recibe_de",
+          "nota": "Sus apoyos reciben aceite de la culata."
+        }
+      ],
+      "sintomas_falla": [
+        "Ruido de tic-tac por levas o taqués gastados",
+        "Luz de revisar motor por falla del CVVT"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Ejes con levas que abren y cierran las válvulas del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira desde que das el arranque hasta que apagas el motor."
+        },
+        "necesita": [
+          {
+            "id": "engine.timing_chain",
+            "por_que": "La cadena los hace girar."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Necesitan aceite en sus apoyos y levas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac metálico arriba del motor",
+            "Luz de revisar motor",
+            "Marcha irregular"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite y llévalo al taller pronto."
+        }
+      }
+    },
+    "engine.valves": {
+      "funcion": "Abren el paso del aire con bencina hacia el cilindro y la salida de los gases quemados.",
+      "como_funciona": "Por cilindro hay 2 de admisión (adelante) y 2 de escape (atrás). Una leva empuja el taqué de balde, que baja la válvula; el resorte la vuelve a cerrar contra su asiento. Las de admisión se abren mientras el pistón baja aspirando y las de escape mientras sube echando los gases. El juego entre leva y taqué se ajusta cambiando el taqué.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshafts",
+          "relacion": "accionada_por",
+          "nota": "Las levas las abren."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "recibe_de",
+          "nota": "Las de admisión reciben el aire del múltiple."
+        },
+        {
+          "id": "exhaust.manifold",
+          "relacion": "alimenta",
+          "nota": "Las de escape echan los gases al múltiple."
+        },
+        {
+          "id": "engine.pistons",
+          "relacion": "conecta_con",
+          "nota": "Se abren y cierran al ritmo del pistón."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Tapas que abren y cierran la entrada de aire y la salida de gases de cada cilindro.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshafts",
+            "por_que": "Las levas las empujan para abrirlas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.cylinder_liners": {
+      "funcion": "Forman la pared dura y lisa donde se desliza cada pistón.",
+      "como_funciona": "Son tubos de fierro fundido metidos en el bloque de aluminio. Los anillos del pistón sellan contra ellas y una película de aceite evita el roce directo. Alrededor circula el refrigerante.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.pistons",
+          "relacion": "sostiene",
+          "nota": "Guían a los pistones."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Van dentro del bloque."
+        }
+      ],
+      "sintomas_falla": [
+        "Rayas en la pared que hacen gastar aceite",
+        "Pérdida de compresión"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Tubos lisos dentro del bloque donde suben y bajan los pistones.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabajan mientras el motor anda, guiando a los pistones."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Van metidas en el bloque."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Necesitan una película de aceite."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el aceite seguido y pide una prueba de compresión."
+        }
+      }
+    },
+    "engine.piston_1": {
+      "funcion": "Pistón del cilindro 1: recibe el empuje de la combustión y lo pasa a su biela.",
+      "como_funciona": "Sube y baja dentro de la camisa 1. En el orden de encendido 1-3-4-2 es el 1.º: su tiempo de combustión empieza 0° de cigüeñal después del cilindro 1.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rod_1",
+          "relacion": "acciona",
+          "nota": "Empuja la biela 1."
+        },
+        {
+          "id": "engine.cylinder_liners",
+          "relacion": "montada_en",
+          "nota": "Se desliza dentro de su camisa."
+        },
+        {
+          "id": "engine.valves_intake_1",
+          "relacion": "conecta_con",
+          "nota": "Aspira por las válvulas de admisión."
+        },
+        {
+          "id": "engine.valves_exhaust_1",
+          "relacion": "conecta_con",
+          "nota": "Echa los gases por las de escape."
+        },
+        {
+          "id": "engine.pistons",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 4 pistones."
+        }
+      ],
+      "sintomas_falla": [
+        "Consumo de aceite y humo azul (anillos gastados)",
+        "Pérdida de compresión en este cilindro"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El pistón del cilindro 1, que sube y baja empujado por la combustión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Sube y baja miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rod_1",
+            "por_que": "Lo une al cigüeñal."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "La chispa enciende la mezcla que lo empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite",
+            "Pierde fuerza al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite seguido y pide una prueba de compresión en el taller."
+        }
+      }
+    },
+    "engine.connecting_rod_1": {
+      "funcion": "Biela del cilindro 1: une el pistón 1 con el cigüeñal.",
+      "como_funciona": "Arriba gira sobre el pasador del pistón 1 y abajo abraza su muñequilla del cigüeñal con un metal lubricado por un conducto del cigüeñal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.piston_1",
+          "relacion": "recibe_de",
+          "nota": "Recibe el empuje del pistón 1."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "acciona",
+          "nota": "Hace girar el cigüeñal."
+        },
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "conecta_con",
+          "nota": "Es una de las 4 bielas."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico (metal de biela gastado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La barra de acero que une el pistón 1 con el cigüeñal.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja mientras el motor anda, al ritmo de su pistón."
+        },
+        "necesita": [
+          {
+            "id": "engine.piston_1",
+            "por_que": "Le trae el empuje de la combustión."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite su metal se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico que sube con las revoluciones",
+            "Luz roja de aceite"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller; una biela suelta rompe el motor."
+        }
+      }
+    },
+    "engine.piston_2": {
+      "funcion": "Pistón del cilindro 2: recibe el empuje de la combustión y lo pasa a su biela.",
+      "como_funciona": "Sube y baja dentro de la camisa 2. En el orden de encendido 1-3-4-2 es el 4.º: su tiempo de combustión empieza 540° de cigüeñal después del cilindro 1.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rod_2",
+          "relacion": "acciona",
+          "nota": "Empuja la biela 2."
+        },
+        {
+          "id": "engine.cylinder_liners",
+          "relacion": "montada_en",
+          "nota": "Se desliza dentro de su camisa."
+        },
+        {
+          "id": "engine.valves_intake_2",
+          "relacion": "conecta_con",
+          "nota": "Aspira por las válvulas de admisión."
+        },
+        {
+          "id": "engine.valves_exhaust_2",
+          "relacion": "conecta_con",
+          "nota": "Echa los gases por las de escape."
+        },
+        {
+          "id": "engine.pistons",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 4 pistones."
+        }
+      ],
+      "sintomas_falla": [
+        "Consumo de aceite y humo azul (anillos gastados)",
+        "Pérdida de compresión en este cilindro"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El pistón del cilindro 2, que sube y baja empujado por la combustión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Sube y baja miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rod_2",
+            "por_que": "Lo une al cigüeñal."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "La chispa enciende la mezcla que lo empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite",
+            "Pierde fuerza al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite seguido y pide una prueba de compresión en el taller."
+        }
+      }
+    },
+    "engine.connecting_rod_2": {
+      "funcion": "Biela del cilindro 2: une el pistón 2 con el cigüeñal.",
+      "como_funciona": "Arriba gira sobre el pasador del pistón 2 y abajo abraza su muñequilla del cigüeñal con un metal lubricado por un conducto del cigüeñal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.piston_2",
+          "relacion": "recibe_de",
+          "nota": "Recibe el empuje del pistón 2."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "acciona",
+          "nota": "Hace girar el cigüeñal."
+        },
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "conecta_con",
+          "nota": "Es una de las 4 bielas."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico (metal de biela gastado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La barra de acero que une el pistón 2 con el cigüeñal.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja mientras el motor anda, al ritmo de su pistón."
+        },
+        "necesita": [
+          {
+            "id": "engine.piston_2",
+            "por_que": "Le trae el empuje de la combustión."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite su metal se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico que sube con las revoluciones",
+            "Luz roja de aceite"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller; una biela suelta rompe el motor."
+        }
+      }
+    },
+    "engine.piston_3": {
+      "funcion": "Pistón del cilindro 3: recibe el empuje de la combustión y lo pasa a su biela.",
+      "como_funciona": "Sube y baja dentro de la camisa 3. En el orden de encendido 1-3-4-2 es el 2.º: su tiempo de combustión empieza 180° de cigüeñal después del cilindro 1.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rod_3",
+          "relacion": "acciona",
+          "nota": "Empuja la biela 3."
+        },
+        {
+          "id": "engine.cylinder_liners",
+          "relacion": "montada_en",
+          "nota": "Se desliza dentro de su camisa."
+        },
+        {
+          "id": "engine.valves_intake_3",
+          "relacion": "conecta_con",
+          "nota": "Aspira por las válvulas de admisión."
+        },
+        {
+          "id": "engine.valves_exhaust_3",
+          "relacion": "conecta_con",
+          "nota": "Echa los gases por las de escape."
+        },
+        {
+          "id": "engine.pistons",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 4 pistones."
+        }
+      ],
+      "sintomas_falla": [
+        "Consumo de aceite y humo azul (anillos gastados)",
+        "Pérdida de compresión en este cilindro"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El pistón del cilindro 3, que sube y baja empujado por la combustión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Sube y baja miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rod_3",
+            "por_que": "Lo une al cigüeñal."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "La chispa enciende la mezcla que lo empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite",
+            "Pierde fuerza al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite seguido y pide una prueba de compresión en el taller."
+        }
+      }
+    },
+    "engine.connecting_rod_3": {
+      "funcion": "Biela del cilindro 3: une el pistón 3 con el cigüeñal.",
+      "como_funciona": "Arriba gira sobre el pasador del pistón 3 y abajo abraza su muñequilla del cigüeñal con un metal lubricado por un conducto del cigüeñal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.piston_3",
+          "relacion": "recibe_de",
+          "nota": "Recibe el empuje del pistón 3."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "acciona",
+          "nota": "Hace girar el cigüeñal."
+        },
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "conecta_con",
+          "nota": "Es una de las 4 bielas."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico (metal de biela gastado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La barra de acero que une el pistón 3 con el cigüeñal.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja mientras el motor anda, al ritmo de su pistón."
+        },
+        "necesita": [
+          {
+            "id": "engine.piston_3",
+            "por_que": "Le trae el empuje de la combustión."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite su metal se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico que sube con las revoluciones",
+            "Luz roja de aceite"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller; una biela suelta rompe el motor."
+        }
+      }
+    },
+    "engine.piston_4": {
+      "funcion": "Pistón del cilindro 4: recibe el empuje de la combustión y lo pasa a su biela.",
+      "como_funciona": "Sube y baja dentro de la camisa 4. En el orden de encendido 1-3-4-2 es el 3.º: su tiempo de combustión empieza 360° de cigüeñal después del cilindro 1.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.connecting_rod_4",
+          "relacion": "acciona",
+          "nota": "Empuja la biela 4."
+        },
+        {
+          "id": "engine.cylinder_liners",
+          "relacion": "montada_en",
+          "nota": "Se desliza dentro de su camisa."
+        },
+        {
+          "id": "engine.valves_intake_4",
+          "relacion": "conecta_con",
+          "nota": "Aspira por las válvulas de admisión."
+        },
+        {
+          "id": "engine.valves_exhaust_4",
+          "relacion": "conecta_con",
+          "nota": "Echa los gases por las de escape."
+        },
+        {
+          "id": "engine.pistons",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 4 pistones."
+        }
+      ],
+      "sintomas_falla": [
+        "Consumo de aceite y humo azul (anillos gastados)",
+        "Pérdida de compresión en este cilindro"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El pistón del cilindro 4, que sube y baja empujado por la combustión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Sube y baja miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.connecting_rod_4",
+            "por_que": "Lo une al cigüeñal."
+          },
+          {
+            "id": "ignition.spark_plugs",
+            "por_que": "La chispa enciende la mezcla que lo empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Humo azul por el escape",
+            "El motor gasta aceite",
+            "Pierde fuerza al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite seguido y pide una prueba de compresión en el taller."
+        }
+      }
+    },
+    "engine.connecting_rod_4": {
+      "funcion": "Biela del cilindro 4: une el pistón 4 con el cigüeñal.",
+      "como_funciona": "Arriba gira sobre el pasador del pistón 4 y abajo abraza su muñequilla del cigüeñal con un metal lubricado por un conducto del cigüeñal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.piston_4",
+          "relacion": "recibe_de",
+          "nota": "Recibe el empuje del pistón 4."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "acciona",
+          "nota": "Hace girar el cigüeñal."
+        },
+        {
+          "id": "engine.connecting_rods",
+          "relacion": "conecta_con",
+          "nota": "Es una de las 4 bielas."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo metálico (metal de biela gastado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La barra de acero que une el pistón 4 con el cigüeñal.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja mientras el motor anda, al ritmo de su pistón."
+        },
+        "necesita": [
+          {
+            "id": "engine.piston_4",
+            "por_que": "Le trae el empuje de la combustión."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Sin aceite su metal se funde."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo metálico que sube con las revoluciones",
+            "Luz roja de aceite"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y llévalo en grúa al taller; una biela suelta rompe el motor."
+        }
+      }
+    },
+    "engine.camshaft_intake": {
+      "funcion": "Abre y cierra las 8 válvulas de admisión.",
+      "como_funciona": "Va en el lado delantero de la culata. La cadena lo hace girar a la mitad de vueltas que el cigüeñal; cada una de sus 8 levas empuja un taqué. En la punta derecha tiene el variador CVVT, que lo gira unos grados con aceite a presión para adelantar o atrasar las válvulas.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.timing_chain",
+          "relacion": "accionada_por",
+          "nota": "La cadena lo hace girar."
+        },
+        {
+          "id": "engine.valves_intake_1",
+          "relacion": "acciona",
+          "nota": "Abre las válvulas del cilindro 1 (y así los otros 3)."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "controlada_por",
+          "nota": "El CVVT ajusta su posición."
+        },
+        {
+          "id": "electronics.sensor_cmp_intake",
+          "relacion": "conecta_con",
+          "nota": "Un sensor lee su posición."
+        },
+        {
+          "id": "engine.camshafts",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 2 árboles de levas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac por levas gastadas",
+        "Luz de revisar motor por falla del CVVT"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Eje con levas que abre las válvulas de admisión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira desde que das el arranque hasta que apagas el motor."
+        },
+        "necesita": [
+          {
+            "id": "engine.timing_chain",
+            "por_que": "La cadena lo hace girar."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Necesita aceite en sus apoyos."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac metálico arriba del motor",
+            "Luz de revisar motor",
+            "Marcha irregular"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite y llévalo al taller pronto."
+        }
+      }
+    },
+    "engine.valves_intake_1": {
+      "funcion": "Las 2 válvulas de admisión del cilindro 1: dejan entrar el aire con bencina.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón baja aspirando (tiempo de admisión).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_intake",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_1",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de admisión del cilindro 1, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_intake",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_intake_2": {
+      "funcion": "Las 2 válvulas de admisión del cilindro 2: dejan entrar el aire con bencina.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón baja aspirando (tiempo de admisión).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_intake",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_2",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de admisión del cilindro 2, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_intake",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_intake_3": {
+      "funcion": "Las 2 válvulas de admisión del cilindro 3: dejan entrar el aire con bencina.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón baja aspirando (tiempo de admisión).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_intake",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_3",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de admisión del cilindro 3, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_intake",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_intake_4": {
+      "funcion": "Las 2 válvulas de admisión del cilindro 4: dejan entrar el aire con bencina.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón baja aspirando (tiempo de admisión).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_intake",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_4",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de admisión del cilindro 4, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_intake",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.camshaft_exhaust": {
+      "funcion": "Abre y cierra las 8 válvulas de escape.",
+      "como_funciona": "Va en el lado trasero de la culata. La cadena lo hace girar a la mitad de vueltas que el cigüeñal; cada una de sus 8 levas empuja un taqué. En la punta derecha tiene el variador CVVT, que lo gira unos grados con aceite a presión para adelantar o atrasar las válvulas.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.timing_chain",
+          "relacion": "accionada_por",
+          "nota": "La cadena lo hace girar."
+        },
+        {
+          "id": "engine.valves_exhaust_1",
+          "relacion": "acciona",
+          "nota": "Abre las válvulas del cilindro 1 (y así los otros 3)."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "controlada_por",
+          "nota": "El CVVT ajusta su posición."
+        },
+        {
+          "id": "electronics.sensor_cmp_exhaust",
+          "relacion": "conecta_con",
+          "nota": "Un sensor lee su posición."
+        },
+        {
+          "id": "engine.camshafts",
+          "relacion": "conecta_con",
+          "nota": "Es uno de los 2 árboles de levas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac por levas gastadas",
+        "Luz de revisar motor por falla del CVVT"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Eje con levas que abre las válvulas de escape.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira desde que das el arranque hasta que apagas el motor."
+        },
+        "necesita": [
+          {
+            "id": "engine.timing_chain",
+            "por_que": "La cadena lo hace girar."
+          },
+          {
+            "id": "lubrication.oil_galleries",
+            "por_que": "Necesita aceite en sus apoyos."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac metálico arriba del motor",
+            "Luz de revisar motor",
+            "Marcha irregular"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite y llévalo al taller pronto."
+        }
+      }
+    },
+    "engine.valves_exhaust_1": {
+      "funcion": "Las 2 válvulas de escape del cilindro 1: dejan salir los gases quemados.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón sube echando los gases (tiempo de escape).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_exhaust",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_1",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de escape del cilindro 1, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_exhaust",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_exhaust_2": {
+      "funcion": "Las 2 válvulas de escape del cilindro 2: dejan salir los gases quemados.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón sube echando los gases (tiempo de escape).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_exhaust",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_2",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de escape del cilindro 2, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_exhaust",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_exhaust_3": {
+      "funcion": "Las 2 válvulas de escape del cilindro 3: dejan salir los gases quemados.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón sube echando los gases (tiempo de escape).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_exhaust",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_3",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de escape del cilindro 3, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_exhaust",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    },
+    "engine.valves_exhaust_4": {
+      "funcion": "Las 2 válvulas de escape del cilindro 4: dejan salir los gases quemados.",
+      "como_funciona": "Su leva empuja el taqué y las baja; el resorte las cierra. Se abren mientras el pistón sube echando los gases (tiempo de escape).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.camshaft_exhaust",
+          "relacion": "accionada_por",
+          "nota": "Su leva las abre."
+        },
+        {
+          "id": "engine.piston_4",
+          "relacion": "conecta_con",
+          "nota": "Se abren al ritmo de su pistón."
+        },
+        {
+          "id": "engine.valves",
+          "relacion": "conecta_con",
+          "nota": "Son 2 de las 16 válvulas."
+        }
+      ],
+      "sintomas_falla": [
+        "Tic-tac si el juego es grande",
+        "Pérdida de compresión si no cierran bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las 2 válvulas de escape del cilindro 4, con su resorte y su taqué.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se abren y cierran miles de veces por minuto mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.camshaft_exhaust",
+            "por_que": "Su leva las abre."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tic-tac arriba del motor",
+            "Pierde fuerza",
+            "Tironea en marcha mínima"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar el juego de válvulas."
+        }
+      }
+    }
+  }
+}

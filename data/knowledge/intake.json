@@ -1,0 +1,765 @@
+{
+  "sistema": "intake",
+  "simple": {
+    "que_es": "Es el camino por donde entra al motor el aire limpio que necesita para quemar la bencina.",
+    "como_funciona": "El aire entra por un ducto sobre el motor y pasa por un filtro que le saca el polvo. Una mariposa que se abre cuando pisas el acelerador regula cuánto aire entra. Luego el múltiple lo reparte a los 4 cilindros.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Mientras el motor anda está aspirando aire; mientras más aceleras, más aire entra."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "Los pistones del motor son los que aspiran el aire."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "La computadora controla el ralentí y mide el aire que entra."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Le entrega aire limpio a los cilindros."
+      },
+      {
+        "sistema": "fuel",
+        "como": "En el múltiple van los inyectores y llegan los vapores del estanque."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Sus sensores le dicen a la computadora cuánto aire entra."
+      },
+      {
+        "sistema": "brakes",
+        "como": "El vacío del múltiple ayuda al servofreno a que el pedal sea liviano."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "La admisión lleva aire limpio a los cilindros, que el motor necesita para quemar la bencina. El aire entra por un ducto nervado sobre el motor, pasa por el filtro (al costado izquierdo del motor), la mariposa del cuerpo de aceleración regula cuánto entra según el pedal, y el múltiple lo reparte a los 4 cilindros. En este motor la admisión va por la cara delantera, hacia el radiador. Además, el múltiple recibe los gases del cárter (PCV) y los vapores del estanque para quemarlos en vez de botarlos al aire.",
+    "pasos": [
+      {
+        "titulo": "El aire entra por la toma",
+        "texto": "El aire fresco entra por la boca del ducto nervado que va sobre la tapa de válvulas, en el extremo derecho del motor, y llega por un tubo redondo a la parte alta de la caja del filtro, al costado izquierdo.",
+        "part_ids": [
+          "intake.air_intake_duct",
+          "intake.air_filter_box"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "El filtro retiene el polvo",
+        "texto": "Dentro de la caja, el aire atraviesa el filtro de papel, que atrapa el polvo y la arena antes de que lleguen al motor.",
+        "part_ids": [
+          "intake.air_filter_box",
+          "intake.air_filter"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "Pisas el acelerador",
+        "texto": "El pedal de acelerador no tiene cable: su sensor le dice al computador cuánto lo pisas, y el computador abre la mariposa con un motor eléctrico.",
+        "part_ids": [
+          "intake.accelerator_pedal",
+          "electronics.ecm",
+          "intake.throttle_body"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "La mariposa regula cuánto aire entra",
+        "texto": "El aire limpio sale por abajo de la caja y baja por una manguera corrugada corta hasta el cuerpo de aceleración, en el extremo izquierdo del múltiple. Ahí una mariposa se abre más cuando pisas el acelerador y casi se cierra en ralentí.",
+        "part_ids": [
+          "intake.air_filter",
+          "intake.intake_duct",
+          "intake.throttle_body",
+          "intake.intake_manifold"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "Los sensores miden el aire",
+        "texto": "El sensor de la mariposa informa cuánto está abierta y el sensor MAP/IAT del múltiple mide la presión y la temperatura del aire. Con eso la computadora calcula cuánta bencina inyectar.",
+        "part_ids": [
+          "electronics.sensor_tps",
+          "electronics.sensor_map_iat",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El múltiple reparte el aire",
+        "texto": "El múltiple de plástico divide el aire en 4 conductos, uno por cilindro. Al final de cada uno, un inyector rocía bencina y la mezcla entra al cilindro.",
+        "part_ids": [
+          "intake.intake_manifold",
+          "fuel.rail_injectors",
+          "engine.block"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "Los gases del cárter se reciclan",
+        "texto": "Un poco de gas de la combustión se cuela al cárter. El sistema PCV lo saca por la tapa de válvulas y lo manda al múltiple para quemarlo en los cilindros.",
+        "part_ids": [
+          "engine.block",
+          "engine.valve_cover",
+          "intake.pcv_hoses",
+          "intake.intake_manifold"
+        ],
+        "flujo": "gases"
+      },
+      {
+        "titulo": "Los vapores del estanque también se queman",
+        "texto": "Los vapores de bencina que se juntan en el canister pasan por la válvula de purga hacia el múltiple cuando la computadora lo permite.",
+        "part_ids": [
+          "fuel.evap_canister",
+          "fuel.purge_control_valve",
+          "intake.intake_manifold"
+        ],
+        "flujo": "combustible"
+      }
+    ]
+  },
+  "piezas": {
+    "intake.air_filter_box": {
+      "funcion": "Guarda el filtro de aire y lo mantiene sellado para que todo el aire que entra al motor pase por él.",
+      "como_funciona": "Es una caja plástica de dos partes cerradas con clips: el aire entra sucio por un lado, atraviesa el filtro y sale limpio por el otro hacia el cuerpo de aceleración. Su ubicación depende de la generación: en el JA va encima del motor y hace de cubierta, y en el TA va al costado del motor, hacia la batería.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.air_intake_duct",
+          "relacion": "recibe_de",
+          "nota": "Le llega el aire del ducto nervado por un tubo redondo en su parte alta."
+        },
+        {
+          "id": "intake.air_filter",
+          "relacion": "sostiene",
+          "nota": "El filtro va dentro de la caja."
+        },
+        {
+          "id": "intake.intake_duct",
+          "relacion": "alimenta",
+          "nota": "Su salida baja-delantera entrega el aire limpio a la manguera del cuerpo de aceleración."
+        },
+        {
+          "id": "intake.pcv_hoses",
+          "relacion": "conecta_con",
+          "nota": "Una manguera del PCV llega a la caja o al codo de salida."
+        }
+      ],
+      "sintomas_falla": [
+        "Clips rotos o tapa mal cerrada: entra aire sin filtrar",
+        "Caja agrietada",
+        "Silbido de aire al acelerar"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Caja plástica al costado del motor que guarda el filtro de aire.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Todo el aire que el motor aspira mientras anda pasa por ella."
+        },
+        "necesita": [
+          {
+            "id": "intake.air_intake_duct",
+            "por_que": "Le trae el aire de afuera."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapa suelta o clips rotos",
+            "Silbido de aire al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Cierra bien la tapa y cambia los clips rotos; no andes con la caja abierta en caminos de tierra."
+        }
+      }
+    },
+    "intake.air_filter": {
+      "funcion": "Retiene el polvo, la arena y los insectos para que no entren al motor y lo desgasten.",
+      "como_funciona": "Es un panel de papel plegado dentro de la caja del filtro. El aire lo atraviesa y la suciedad queda atrapada en los pliegues. Cuando se tapa, el motor respira peor y gasta más.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.air_filter_box",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la caja del filtro."
+        },
+        {
+          "id": "intake.air_intake_duct",
+          "relacion": "recibe_de",
+          "nota": "Recibe el aire del ducto nervado."
+        },
+        {
+          "id": "intake.throttle_body",
+          "relacion": "alimenta",
+          "nota": "El aire filtrado sigue a la mariposa."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "protege",
+          "nota": "Evita que el polvo raye cilindros y pistones."
+        }
+      ],
+      "sintomas_falla": [
+        "Filtro gris o negro, con polvo acumulado",
+        "Menos fuerza al acelerar",
+        "Mayor consumo de bencina"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "filtro_aire_inspeccion",
+          "nombre": "Inspección y limpieza del filtro de aire",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Destornillador (solo si la tapa tiene tornillos además de clips)",
+            "Aire comprimido a baja presión (opcional)"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Soplar el filtro desde el lado limpio hacia el lado sucio, al revés del paso del aire.",
+            "No lavar el filtro de papel ni aceitarlo.",
+            "Fijarse en cómo estaba puesto para volver a montarlo igual."
+          ],
+          "pasos_resumen": [
+            "Con el motor apagado, soltar los clips de la tapa de la caja.",
+            "Levantar la tapa y sacar el filtro.",
+            "Mirarlo a contraluz: si está muy oscuro o con daño, cambiarlo.",
+            "Si está bien, sacudirlo o soplarlo suave y limpiar el interior de la caja con un paño.",
+            "Montarlo y cerrar todos los clips."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_13_1.html; intervalo: pauta Kia Chile y manual del propietario"
+        },
+        {
+          "task_id": "filtro_aire_reemplazo",
+          "nombre": "Cambio del filtro de aire",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Destornillador (solo si la tapa tiene tornillos además de clips)"
+          ],
+          "insumos": [
+            "Filtro de aire para el Morning/Picanto 1.25 (el JA y el TA pueden usar filtros distintos: llevar el viejo o el VIN al comprar)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "En caminos de tierra o con mucho polvo, cambiarlo más seguido (cada 15.000 km o 12 meses según Kia Chile para uso severo).",
+            "Verificar que el filtro asiente parejo en todo el borde."
+          ],
+          "pasos_resumen": [
+            "Soltar los clips y abrir la caja.",
+            "Sacar el filtro viejo y limpiar la caja con un paño, sin dejar caer tierra hacia la salida.",
+            "Poner el nuevo en la misma posición.",
+            "Cerrar la tapa y todos los clips."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_13_1.html; intervalo: manual del propietario TA (45.000 km o 36 meses, OM-TA 7-10 y 7-13), igual que la pauta Kia Chile del JA"
+        }
+      ],
+      "simple": {
+        "que_es": "Filtro de papel que atrapa el polvo y los bichos para que no entren al motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Filtra el aire todo el tiempo que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "intake.air_filter_box",
+            "por_que": "Va sellado dentro de la caja del filtro."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Menos fuerza al acelerar",
+            "Gasta más bencina"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el filtro: si está gris o negro, cámbialo, es fácil y barato."
+        }
+      }
+    },
+    "intake.air_intake_duct": {
+      "funcion": "Toma el aire fresco y lo lleva hasta la caja del filtro, amortiguando el ruido de la admisión.",
+      "como_funciona": "Es un ducto plástico grande y nervado que va sobre la tapa de válvulas, de punta a punta del motor, apoyado en gomas. Recibe el aire por su boca en el extremo derecho y lo entrega a la caja del filtro por un tubo redondo con abrazadera en la parte alta de la caja. Su volumen también sirve de resonador para bajar el ruido de aspiración. Por dónde toma el aire exactamente en el TA no está confirmado.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.air_filter_box",
+          "relacion": "alimenta",
+          "nota": "Entrega el aire a la caja del filtro por un tubo redondo."
+        },
+        {
+          "id": "intake.air_filter",
+          "relacion": "alimenta",
+          "nota": "El aire que trae pasa por el filtro."
+        },
+        {
+          "id": "engine.valve_cover",
+          "relacion": "montada_en",
+          "nota": "Va apoyado sobre la tapa de válvulas, encima de las bobinas."
+        },
+        {
+          "id": "ignition.coils",
+          "relacion": "protege",
+          "nota": "Cubre las bobinas; hay que sacarlo para llegar a ellas y a las bujías."
+        }
+      ],
+      "sintomas_falla": [
+        "Boca tapada con hojas o basura",
+        "Tubo de unión a la caja suelto o agrietado",
+        "Más ruido de aspiración que lo normal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión del ducto de toma de aire",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor apagado y frío."
+          ],
+          "pasos_resumen": [
+            "Aprovechar la revisión del filtro de aire.",
+            "Revisar que el tubo de unión esté bien calzado en la caja y su abrazadera apretada.",
+            "Sacar hojas o basura de la boca del extremo derecho."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Ducto plástico grande sobre el motor que toma aire fresco y lo lleva al filtro.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Lleva aire todo el tiempo que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.valve_cover",
+            "por_que": "Va apoyado sobre la tapa de arriba del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Más ruido de aspiración al acelerar",
+            "Menos fuerza si la boca está tapada"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Saca hojas o basura de la boca y revisa que el tubo hacia la caja esté bien puesto."
+        }
+      }
+    },
+    "intake.intake_duct": {
+      "funcion": "Lleva el aire limpio desde la caja del filtro hasta el cuerpo de aceleración.",
+      "como_funciona": "En el TA es una manguera corrugada de goma, corta, que sale de la parte baja delantera de la caja del filtro y baja hacia adelante hasta el cuerpo de aceleración, con una abrazadera de tornillo en cada extremo. Lo corrugado le permite moverse con el motor sin romperse. Como va después del filtro, cualquier grieta deja entrar aire sin filtrar y sin medir.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.air_filter_box",
+          "relacion": "recibe_de",
+          "nota": "Recibe el aire limpio de la salida baja de la caja."
+        },
+        {
+          "id": "intake.throttle_body",
+          "relacion": "alimenta",
+          "nota": "Entrega el aire al cuerpo de aceleración."
+        },
+        {
+          "id": "intake.air_filter",
+          "relacion": "recibe_de",
+          "nota": "El aire que lleva ya pasó por el filtro."
+        }
+      ],
+      "sintomas_falla": [
+        "Manguera rota o suelta: entra aire sin filtrar",
+        "Abrazadera suelta en la caja o en la mariposa",
+        "Ruido de aire distinto al acelerar o ralentí inestable"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión del ducto de admisión",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor apagado."
+          ],
+          "pasos_resumen": [
+            "Aprovechar la revisión del filtro de aire.",
+            "Revisar que la manguera no tenga grietas y esté bien calzada en ambos extremos.",
+            "Apretar las abrazaderas si están sueltas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Manguera de goma corta que lleva el aire ya limpio desde el filtro hasta la mariposa.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Lleva aire todo el tiempo que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "intake.air_filter_box",
+            "por_que": "Recibe el aire limpio de la caja del filtro."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Silbido o ruido de aire distinto",
+            "Ralentí inestable",
+            "Luz de check engine"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Mira si la manguera está rota o suelta y aprieta sus abrazaderas; si está rota, cámbiala pronto."
+        }
+      }
+    },
+    "intake.accelerator_pedal": {
+      "funcion": "Le dice al computador del motor cuánta fuerza quieres; el computador abre la mariposa en proporción.",
+      "como_funciona": "Es un pedal colgante con un sensor de posición doble (APS) en su eje, dentro de una carcasa negra atornillada al cortafuego. No tiene cable: el computador lee las dos señales del sensor y abre la mariposa con un motor eléctrico. Si las dos señales no coinciden, el computador limita la potencia (modo de emergencia). Un resorte interno lo devuelve arriba al soltarlo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la posición del pedal por dos señales independientes."
+        },
+        {
+          "id": "intake.throttle_body",
+          "relacion": "controla",
+          "nota": "A través del computador, decide cuánto se abre la mariposa."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Su conector se une al arnés bajo el tablero."
+        },
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "conecta_con",
+          "nota": "Va a la derecha del pedal de freno, a unos 10 cm."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto acelera muy poco aunque pises a fondo (modo de emergencia)",
+        "Luz de check encendida",
+        "Pedal duro o que no vuelve arriba (alfombra o resorte)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que la alfombra no trabe el acelerador",
+          "dificultad": "basica",
+          "tiempo_min": 2,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Usar solo alfombras que vayan sujetas a sus anclajes; nunca poner una alfombra encima de otra."
+          ],
+          "pasos_resumen": [
+            "Con el motor apagado, pisar el acelerador a fondo y soltarlo: debe volver solo y sin roces.",
+            "Revisar que la alfombra del conductor esté en sus anclajes y no toque el pedal."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El pedal de la derecha: le dice al computador cuánto quieres acelerar. No tiene cable, usa un sensor.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Con la llave en ON el sensor ya informa; con el motor andando, el computador abre la mariposa según lo que pises."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "Le da corriente al sensor y lee su señal."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Lleva las señales hasta el computador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto casi no acelera",
+            "Luz de check encendida",
+            "Pedal que no vuelve arriba"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa que la alfombra no trabe el pedal; si sigue igual, ve despacio al taller a leer el código con escáner."
+        }
+      }
+    },
+    "intake.throttle_body": {
+      "funcion": "Regula cuánto aire entra al motor según cuánto pisas el acelerador.",
+      "como_funciona": "Es un tubo con una mariposa (una placa circular que gira) en la entrada del múltiple, en su extremo izquierdo, junto a la batería. Mientras más se abre, más aire entra y más fuerza da el motor. En este motor la mueve un pequeño motor eléctrico: no hay cable desde el pedal; el computador la abre según lo que mide el sensor del pedal de acelerador, y un sensor (TPS) le confirma cuánto está abierta.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.intake_duct",
+          "relacion": "recibe_de",
+          "nota": "Recibe el aire filtrado por la manguera corrugada desde la caja."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "alimenta",
+          "nota": "Entrega el aire al múltiple."
+        },
+        {
+          "id": "electronics.sensor_tps",
+          "relacion": "conecta_con",
+          "nota": "El sensor de posición va en el mismo cuerpo."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "El computador mueve la mariposa con su motor eléctrico."
+        },
+        {
+          "id": "intake.accelerator_pedal",
+          "relacion": "controlada_por",
+          "nota": "Se abre según lo que pisas, a través del computador; no hay cable."
+        }
+      ],
+      "sintomas_falla": [
+        "Ralentí inestable o que sube y baja",
+        "Motor que se apaga al soltar el acelerador",
+        "Respuesta lenta al acelerar",
+        "Luz de check engine"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpieza del cuerpo de aceleración",
+          "dificultad": "avanzada",
+          "tiempo_min": 40,
+          "herramientas": [
+            "Destornillador",
+            "Escáner de diagnóstico"
+          ],
+          "insumos": [
+            "Limpiador de cuerpos de aceleración en aerosol",
+            "Paños que no suelten pelusa"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "La mariposa es electrónica: no se debe mover a mano y después puede necesitar un reaprendizaje del ralentí con escáner.",
+          "precauciones": [
+            "Solo con el contacto apagado.",
+            "No usar limpiador de carburador si la mariposa tiene recubrimiento.",
+            "No mojar el conector ni el sensor."
+          ],
+          "pasos_resumen": [
+            "Soltar el codo de goma que llega desde la caja del filtro.",
+            "Limpiar el hollín de la mariposa y del tubo con el aerosol y un paño.",
+            "Montar el codo.",
+            "Si el ralentí queda inestable, hacer el reaprendizaje con escáner."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Tubo con una tapa que gira (la mariposa) y deja pasar más o menos aire según cuánto pisas el acelerador.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja siempre que el motor anda: casi cerrada en ralentí y más abierta al acelerar."
+        },
+        "necesita": [
+          {
+            "id": "intake.intake_duct",
+            "por_que": "Le llega el aire filtrado por esa manguera."
+          },
+          {
+            "id": "intake.accelerator_pedal",
+            "por_que": "El pedal dice cuánto abrirla."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador la mueve con un motor eléctrico."
+          },
+          {
+            "id": "electronics.sensor_tps",
+            "por_que": "Informa al computador cuánto está abierta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Ralentí que sube y baja",
+            "Se apaga al soltar el acelerador",
+            "Responde lento al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo pronto a limpiar el cuerpo de aceleración y a leer códigos de falla con escáner."
+        }
+      }
+    },
+    "intake.intake_manifold": {
+      "funcion": "Reparte el aire de la mariposa en partes iguales a los 4 cilindros.",
+      "como_funciona": "Es una pieza de plástico apernada a la cara delantera de la culata, con una cámara (plenum) y 4 conductos curvos, uno por cilindro. En ella van los inyectores, el sensor MAP/IAT y las tomas para la válvula de purga, el PCV y el vacío del servofreno.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.throttle_body",
+          "relacion": "recibe_de",
+          "nota": "Recibe el aire de la mariposa."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "alimenta",
+          "nota": "Entrega el aire a cada cilindro."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "sostiene",
+          "nota": "Los inyectores rocían bencina al final de cada conducto."
+        },
+        {
+          "id": "electronics.sensor_map_iat",
+          "relacion": "sostiene",
+          "nota": "El sensor de presión y temperatura va montado en él."
+        },
+        {
+          "id": "brakes.master_cylinder_booster",
+          "relacion": "alimenta",
+          "nota": "Su vacío ayuda al servofreno a hacer el pedal más liviano."
+        },
+        {
+          "id": "intake.pcv_hoses",
+          "relacion": "recibe_de",
+          "nota": "Recibe los gases del cárter."
+        }
+      ],
+      "sintomas_falla": [
+        "Silbido de aire con el motor en ralentí (fuga de vacío)",
+        "Ralentí inestable o alto",
+        "Pedal de freno más duro de lo normal",
+        "Luz de check engine por mezcla pobre"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Pieza de plástico que reparte el aire en partes iguales a los 4 cilindros del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Reparte aire todo el tiempo que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "intake.throttle_body",
+            "por_que": "Recibe el aire que deja pasar la mariposa."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Silbido de aire en ralentí",
+            "Ralentí inestable o alto",
+            "Pedal de freno más duro"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si el pedal de freno está duro no manejes y llévalo en grúa; si solo silba, llévalo pronto al taller."
+        }
+      }
+    },
+    "intake.pcv_hoses": {
+      "funcion": "Sacan del motor los gases que se cuelan al cárter y los mandan a la admisión para quemarlos, y conectan las tomas de vacío.",
+      "como_funciona": "Son mangueras de goma que unen el respiradero de la tapa de válvulas con el múltiple de admisión (y con la entrada de aire limpio). El vacío del múltiple aspira los gases del cárter a través de una válvula PCV. Si se agrietan, el motor aspira aire que la computadora no midió.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.valve_cover",
+          "relacion": "recibe_de",
+          "nota": "Toman los gases del respiradero de la tapa de válvulas."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "alimenta",
+          "nota": "Llevan los gases al múltiple."
+        },
+        {
+          "id": "intake.air_filter_box",
+          "relacion": "conecta_con",
+          "nota": "Una manguera toma aire limpio para ventilar el cárter."
+        },
+        {
+          "id": "fuel.purge_control_valve",
+          "relacion": "conecta_con",
+          "nota": "La válvula de purga también usa una toma de vacío del múltiple."
+        }
+      ],
+      "sintomas_falla": [
+        "Silbido con el motor en ralentí",
+        "Ralentí irregular o luz de check engine por mezcla pobre",
+        "Aceite en la caja del filtro o en el codo de admisión",
+        "Mangueras resecas, agrietadas o blandas"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Inspección de mangueras de vacío y PCV",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor frío y apagado.",
+            "Puede ser necesario retirar la caja del filtro o una cubierta para verlas enteras.",
+            "No tirar de mangueras viejas: se pueden cortar."
+          ],
+          "pasos_resumen": [
+            "Seguir las mangueras desde la tapa de válvulas hacia el múltiple y la entrada de aire.",
+            "Apretarlas suavemente con los dedos: deben estar flexibles, sin grietas.",
+            "Revisar que las abrazaderas estén firmes.",
+            "Si una está agrietada o suelta, cambiarla o avisar en la mantención."
+          ],
+          "fuente": "conocimiento general; el manual del JA las inspeccionaba cada 30.000 km o 24 meses, pero la pauta del manual TA no las incluye"
+        }
+      ],
+      "simple": {
+        "que_es": "Mangueras que sacan los gases de adentro del motor y los mandan a la admisión para quemarlos.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabajan con el motor andando, cuando el múltiple aspira esos gases."
+        },
+        "necesita": [
+          {
+            "id": "intake.intake_manifold",
+            "por_que": "El vacío del múltiple es el que aspira los gases."
+          },
+          {
+            "id": "engine.valve_cover",
+            "por_que": "Los gases salen por el respiradero de la tapa de arriba del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Silbido con el motor en ralentí",
+            "Ralentí irregular",
+            "Aceite dentro de la caja del filtro"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa si hay mangueras agrietadas o sueltas y cámbialas; son baratas."
+        }
+      }
+    }
+  }
+}

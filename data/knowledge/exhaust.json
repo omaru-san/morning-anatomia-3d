@@ -1,0 +1,422 @@
+{
+  "sistema": "exhaust",
+  "simple": {
+    "que_es": "Es el tubo con silenciadores que saca los gases quemados del motor, los limpia y los bota detrás del auto.",
+    "como_funciona": "Los gases salen calientes del motor, pasan por el catalizador que les quita lo más contaminante y siguen por tubos bajo el piso. Los silenciadores bajan el ruido antes de que salgan atrás. Dos sondas le cuentan al computador si la mezcla y el catalizador están bien.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Trabaja todo el rato que el motor está andando; el catalizador limpia bien recién cuando se calienta."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "Solo hay gases que sacar cuando el motor está quemando bencina."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Recibe los gases quemados de los cilindros."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Sus sondas de oxígeno le informan al computador cómo está la mezcla."
+      },
+      {
+        "sistema": "fuel",
+        "como": "Con lo que leen las sondas, el computador corrige cuánta bencina inyectar."
+      },
+      {
+        "sistema": "body",
+        "como": "Cuelga de la carrocería con soportes de goma."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "El escape saca del motor los gases que quedan después de cada combustión, los limpia y los bota detrás del auto con poco ruido. En este motor el escape sale por la cara trasera, la que mira al habitáculo: el múltiple junta los gases de los cuatro cilindros y el catalizador, pegado a él, transforma los gases más dañinos en otros menos contaminantes. Después, los tubos y silenciadores bajo el piso bajan el ruido hasta la salida trasera. Dos sondas de oxígeno, antes y después del catalizador, le informan al computador cómo está la mezcla y si el catalizador funciona.",
+    "pasos": [
+      {
+        "titulo": "Los gases salen de los cilindros",
+        "texto": "Al abrirse las válvulas de escape, los gases calientes de la combustión salen de cada cilindro hacia el múltiple de escape, en la cara trasera del motor.",
+        "part_ids": ["engine.block", "exhaust.manifold"],
+        "flujo": "gases"
+      },
+      {
+        "titulo": "La primera sonda mide el oxígeno",
+        "texto": "La sonda de oxígeno delantera, en el múltiple, mide cuánto oxígeno queda en los gases. Con eso el ECM corrige la cantidad de bencina que inyecta.",
+        "part_ids": ["exhaust.manifold", "electronics.sensor_o2_upstream", "electronics.ecm"],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El catalizador limpia los gases",
+        "texto": "Los gases entran al catalizador, acoplado al múltiple. Su panal interior, recubierto de metales preciosos, convierte el monóxido de carbono, los hidrocarburos y los óxidos de nitrógeno en gases menos dañinos.",
+        "part_ids": ["exhaust.manifold", "exhaust.catalytic_converter"],
+        "flujo": "gases"
+      },
+      {
+        "titulo": "La segunda sonda vigila al catalizador",
+        "texto": "La sonda de oxígeno trasera mide los gases ya tratados. Si su lectura se parece demasiado a la de la sonda delantera, el ECM sabe que el catalizador perdió eficacia y enciende la luz de falla del motor.",
+        "part_ids": ["exhaust.catalytic_converter", "electronics.sensor_o2_downstream", "electronics.ecm"],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Los gases bajan al túnel del piso",
+        "texto": "Desde el catalizador, el tubo delantero lleva los gases hacia abajo, detrás del motor, y entra al túnel central bajo el habitáculo. Su tramo flexible absorbe el movimiento del motor.",
+        "part_ids": ["exhaust.catalytic_converter", "exhaust.front_pipe", "exhaust.center_pipe"],
+        "flujo": "gases"
+      },
+      {
+        "titulo": "Los silenciadores bajan el ruido y los gases salen",
+        "texto": "El tubo central, con su resonador, lleva los gases hacia atrás bajo el piso hasta el silenciador trasero, que apaga el ruido antes de que salgan por la cola de escape bajo el parachoques.",
+        "part_ids": ["exhaust.center_pipe", "exhaust.muffler"],
+        "flujo": "gases"
+      }
+    ]
+  },
+  "piezas": {
+    "exhaust.manifold": {
+      "funcion": "Junta los gases de los cuatro cilindros en un solo conducto y los lleva al catalizador.",
+      "como_funciona": "Es un colector metálico apernado a la cara trasera de la culata, tapado por un protector térmico. Trabaja muy caliente, por eso el protector cuida las piezas cercanas. En él va la sonda de oxígeno delantera y, pegado a su salida, el catalizador.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "engine.block", "relacion": "recibe_de", "nota": "Recibe los gases de los cuatro cilindros."},
+        {"id": "exhaust.catalytic_converter", "relacion": "alimenta", "nota": "Le entrega los gases al catalizador, acoplado a su salida."},
+        {"id": "electronics.sensor_o2_upstream", "relacion": "sostiene", "nota": "La sonda de oxígeno delantera va atornillada en él."}
+      ],
+      "sintomas_falla": [
+        "Golpeteo o soplido rítmico con el motor frío que se va al calentar (junta o perno suelto)",
+        "Ruido metálico de lata vibrando (protector térmico suelto)",
+        "Olor a gases de escape en el vano del motor"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la pieza de metal pegada al motor que junta los gases de los cuatro cilindros en un solo tubo.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Recibe gases calientes apenas el motor parte."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Los gases que recoge vienen de los cilindros del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo o soplido con el motor frío",
+            "Lata que vibra bajo el capó",
+            "Olor a gases bajo el capó"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller a apretar o cambiar la junta; si huele a gases dentro del auto, maneja con ventanas abiertas."
+        }
+      }
+    },
+    "exhaust.catalytic_converter": {
+      "funcion": "Transforma los gases más contaminantes del escape en gases menos dañinos.",
+      "como_funciona": "Por dentro tiene un panal de cerámica con miles de canales, recubierto de metales preciosos. Cuando está caliente, esos metales provocan reacciones químicas que convierten el monóxido de carbono, los hidrocarburos y los óxidos de nitrógeno en dióxido de carbono, agua y nitrógeno. Va acoplado al múltiple, detrás del motor, para calentarse rápido.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "exhaust.manifold", "relacion": "recibe_de", "nota": "Recibe los gases directo del múltiple."},
+        {"id": "exhaust.front_pipe", "relacion": "alimenta", "nota": "Le entrega los gases ya tratados al tubo delantero."},
+        {"id": "electronics.sensor_o2_upstream", "relacion": "conecta_con", "nota": "La sonda delantera mide los gases antes del catalizador."},
+        {"id": "electronics.sensor_o2_downstream", "relacion": "conecta_con", "nota": "La sonda trasera mide los gases después y vigila si el catalizador funciona."},
+        {"id": "ignition.spark_plugs", "relacion": "conecta_con", "nota": "Una bujía o bobina que falla manda bencina sin quemar al catalizador y lo puede dañar."}
+      ],
+      "sintomas_falla": [
+        "Luz de falla del motor encendida",
+        "Olor a huevo podrido en el escape",
+        "Pérdida de fuerza, como si el escape estuviera tapado",
+        "Ruido de piedras sueltas al golpear o al partir (panal interior roto)",
+        "Rechazo en el control de gases de la revisión técnica"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "emisiones_catalizador",
+          "nombre": "Control de emisiones y catalizador (D.S. 211)",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": ["Analizador de gases", "Escáner OBD-II"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se mide con un analizador de gases y se revisan las sondas con escáner.",
+          "precauciones": [
+            "Si la luz de falla del motor parpadea, hay fallas de encendido que pueden dañar el catalizador: manejar suave y llevarlo pronto al taller."
+          ],
+          "pasos_resumen": [
+            "Con el motor a temperatura de trabajo, el taller mide los gases en la cola de escape con el analizador.",
+            "Lee con escáner los códigos de falla y las lecturas de ambas sondas de oxígeno.",
+            "Revisa visualmente el catalizador y sus uniones."
+          ],
+          "fuente": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        },
+        {
+          "task_id": "escape_inspeccion",
+          "nombre": "Inspección del sistema de escape: catalizador",
+          "dificultad": "taller",
+          "tiempo_min": 15,
+          "herramientas": ["Elevador", "Linterna"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "El catalizador queda escondido detrás del motor y solo se ve bien desde abajo, con el auto en elevador.",
+          "precauciones": [
+            "El catalizador sigue muy caliente bastante rato después de apagar el motor.",
+            "No estacionar sobre pasto seco: el catalizador caliente puede encenderlo."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío y el auto en elevador, revisar el catalizador y su unión al múltiple y al tubo delantero.",
+            "Buscar manchas de hollín en las uniones (señal de fuga), golpes y fisuras.",
+            "Golpear suave la carcasa con la mano: no debe sonar a piezas sueltas."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un filtro de metal y cerámica pegado al motor que convierte los gases más tóxicos en otros menos dañinos.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Empieza a limpiar los gases cuando se calienta, un par de minutos después de partir."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.manifold",
+            "por_que": "Le entrega los gases calientes del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del motor encendida",
+            "Olor a huevo podrido",
+            "Le falta fuerza, como ahogado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller a leer el código; si la luz del motor parpadea, no aceleres fuerte y no sigas lejos."
+        }
+      }
+    },
+    "exhaust.front_pipe": {
+      "funcion": "Lleva los gases desde el catalizador, detrás del motor, hasta el túnel bajo el piso.",
+      "como_funciona": "Es un tubo metálico que sale del catalizador detrás del motor, pasa por encima de la cremallera de dirección y del travesaño del subchasis y baja al túnel. Tiene un tramo flexible de malla metálica que deja que el motor se mueva sobre sus soportes sin quebrar el escape. Se une al catalizador y al tubo central con flanges y juntas.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {"id": "exhaust.catalytic_converter", "relacion": "recibe_de", "nota": "Recibe los gases del catalizador."},
+        {"id": "exhaust.center_pipe", "relacion": "alimenta", "nota": "Le pasa los gases al tubo central."},
+        {"id": "electronics.sensor_o2_downstream", "relacion": "conecta_con", "nota": "La sonda trasera va en la salida del catalizador, al comienzo de este tramo."},
+        {"id": "engine.mounts", "relacion": "conecta_con", "nota": "El tramo flexible absorbe el movimiento del motor sobre sus soportes."}
+      ],
+      "sintomas_falla": [
+        "Ruido de escape más fuerte, como un soplido bajo el piso delantero",
+        "Vibración o golpeteo bajo el auto al acelerar",
+        "Olor a gases dentro del habitáculo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "emisiones_catalizador",
+          "nombre": "Control de emisiones: uniones del tubo delantero",
+          "dificultad": "taller",
+          "tiempo_min": 10,
+          "herramientas": ["Analizador de gases", "Elevador"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Una fuga antes de la sonda trasera altera la medición de gases; se revisa con el auto en elevador y con analizador.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "Durante el control de gases, el taller revisa que las uniones del tubo delantero no tengan fugas.",
+            "Una fuga aquí puede falsear la lectura de la sonda trasera y del analizador."
+          ],
+          "fuente": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        },
+        {
+          "task_id": "escape_inspeccion",
+          "nombre": "Inspección del sistema de escape: tubo delantero",
+          "dificultad": "taller",
+          "tiempo_min": 10,
+          "herramientas": ["Elevador", "Linterna"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Pasa detrás del motor y bajo el subchasis; solo se revisa bien con el auto en elevador.",
+          "precauciones": ["Nunca meterse bajo un auto sostenido solo por la gata."],
+          "pasos_resumen": [
+            "Con el motor frío y el auto en elevador, revisar el tramo flexible: la malla no debe estar rota ni deshilachada.",
+            "Revisar las uniones con el catalizador y con el tubo central: sin hollín ni pernos sueltos.",
+            "Revisar que no roce con el subchasis ni con otras piezas."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el primer tubo del escape: lleva los gases desde detrás del motor hasta debajo del piso.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Lleva gases todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.catalytic_converter",
+            "por_que": "Recibe los gases que salen del catalizador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Escape más ruidoso bajo el piso delantero",
+            "Olor a gases dentro del auto"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Maneja con ventanas abiertas solo hasta el taller; los gases del escape dentro del auto son peligrosos."
+        }
+      }
+    },
+    "exhaust.center_pipe": {
+      "funcion": "Lleva los gases bajo el piso del auto hacia atrás y baja una parte del ruido.",
+      "como_funciona": "Es el tramo intermedio que corre por el túnel central bajo el habitáculo. Tiene un resonador (un primer silenciador) que apaga ciertos tonos del ruido. Cuelga de la carrocería con soportes de goma que dejan que el escape se mueva sin transmitir vibración.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {"id": "exhaust.front_pipe", "relacion": "recibe_de", "nota": "Recibe los gases del tubo delantero."},
+        {"id": "exhaust.muffler", "relacion": "alimenta", "nota": "Le entrega los gases al silenciador trasero."},
+        {"id": "fuel.lines", "relacion": "conecta_con", "nota": "Corre bajo el piso cerca de las cañerías de combustible; por eso las fugas de escape son peligrosas."}
+      ],
+      "sintomas_falla": [
+        "Ruido de escape más fuerte bajo el piso",
+        "Golpeteo al pasar lomos de toro (soporte de goma cortado)",
+        "Óxido perforado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "emisiones_catalizador",
+          "nombre": "Control de emisiones: fugas del tubo central",
+          "dificultad": "taller",
+          "tiempo_min": 10,
+          "herramientas": ["Analizador de gases", "Elevador"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se revisa junto con el control de gases, con analizador y el auto en elevador.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "Durante el control de gases, el taller revisa que el tubo central no tenga fugas que diluyan la muestra.",
+            "Revisa uniones, soportes de goma y corrosión."
+          ],
+          "fuente": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        },
+        {
+          "task_id": "escape_inspeccion",
+          "nombre": "Inspección del sistema de escape: tubo central",
+          "dificultad": "intermedia",
+          "tiempo_min": 15,
+          "herramientas": ["Linterna", "Rampas o gata con caballetes"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor frío: el escape quema.",
+            "Nunca meterse bajo un auto sostenido solo por la gata; usar rampas o caballetes en suelo firme."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío y el auto bien sostenido, mirar el tubo central a lo largo del túnel.",
+            "Revisar los soportes de goma: no deben estar cortados ni estirados.",
+            "Buscar óxido perforado, golpes y hollín en las uniones.",
+            "Mover suavemente el tubo con la mano: no debe golpear contra la carrocería."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el tubo del medio del escape, bajo el piso, con un primer silenciador chico.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Lleva gases todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.front_pipe",
+            "por_que": "Recibe los gases del tubo delantero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Escape más ruidoso bajo el piso",
+            "Golpeteo al pasar lomos de toro"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un taller de escapes a revisar soportes de goma y óxido."
+        }
+      }
+    },
+    "exhaust.muffler": {
+      "funcion": "Apaga la mayor parte del ruido del motor antes de que los gases salgan del auto.",
+      "como_funciona": "Es una caja metálica ovalada bajo la parte trasera del auto, detrás del eje, al lado izquierdo de la rueda de repuesto. Por dentro tiene cámaras y tubos perforados que hacen rebotar las ondas de sonido para que se cancelen. La cola de escape sale oculta bajo el faldón del parachoques trasero, a la izquierda (lado no confirmado). Como es la parte más fría del escape, ahí se junta el agua de la combustión y es donde más se oxida.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {"id": "exhaust.center_pipe", "relacion": "recibe_de", "nota": "Recibe los gases del tubo central."},
+        {"id": "suspension_rear.torsion_beam", "relacion": "conecta_con", "nota": "Va detrás del eje trasero."},
+        {"id": "fuel.tank", "relacion": "conecta_con", "nota": "El escape corre bajo el piso cerca del estanque de combustible."}
+      ],
+      "sintomas_falla": [
+        "Ruido de escape fuerte o ronco",
+        "Golpeteo al pasar lomos de toro (soporte de goma cortado)",
+        "Óxido perforado o agujeros en la caja",
+        "Escape colgando más bajo de lo normal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "emisiones_catalizador",
+          "nombre": "Control de emisiones: silenciador y cola de escape",
+          "dificultad": "taller",
+          "tiempo_min": 10,
+          "herramientas": ["Analizador de gases"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "La sonda del analizador de gases se mete en la cola de escape; sin fugas la medición es válida.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "El taller introduce la sonda del analizador en la cola de escape con el motor caliente.",
+            "Revisa que el silenciador no tenga agujeros que diluyan la muestra."
+          ],
+          "fuente": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        },
+        {
+          "task_id": "escape_inspeccion",
+          "nombre": "Inspección del sistema de escape: silenciador trasero",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": ["Linterna"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor frío: el silenciador y la cola queman.",
+            "No meterse bajo el auto; mirar agachado desde atrás."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, agacharse detrás del auto y alumbrar el silenciador.",
+            "Revisar sus soportes de goma: no deben estar cortados ni estirados.",
+            "Buscar agujeros de óxido, golpes y hollín en la unión con el tubo central.",
+            "Con el motor en marcha (desde afuera, sin meter la mano), escuchar si hay soplidos o golpeteos."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://www.kpicanto.com/kia_picanto_ja_muffler-406.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la caja de metal al final del escape que apaga casi todo el ruido del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.center_pipe",
+            "por_que": "Recibe los gases del tubo del medio."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Escape ronco o muy ruidoso",
+            "Escape colgando más bajo",
+            "Golpeteo al pasar lomos de toro"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Llévalo a un taller de escapes; si va colgando, amárralo o sácalo antes de que se suelte."
+        }
+      }
+    }
+  }
+}

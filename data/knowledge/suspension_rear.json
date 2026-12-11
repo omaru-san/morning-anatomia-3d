@@ -1,0 +1,560 @@
+{
+  "sistema": "suspension_rear",
+  "como_funciona": {
+    "resumen": "La suspensión trasera sostiene la parte de atrás del auto y absorbe los baches con un eje de barra de torsión (CTBA), una solución simple, liviana y que casi no necesita mantención. Es una pieza en forma de H: dos brazos que salen desde adelante de las ruedas, unidos por un travesaño que se tuerce. En cada lado, un resorte sostiene el peso y un amortiguador separado frena los rebotes.",
+    "pasos": [
+      {
+        "titulo": "La rueda trasera sube",
+        "texto": "Al pasar un bache, la rueda trasera sube y lleva consigo el extremo del brazo del eje, que pivota sobre sus bujes delanteros.",
+        "part_ids": [
+          "wheels.rear_left.wheel_tire",
+          "axles.rear_left.wheel_hub_bearing",
+          "suspension_rear.torsion_beam"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El resorte sostiene el peso",
+        "texto": "El brazo comprime el resorte contra el piso de la carrocería. El resorte guarda el golpe y es el que sostiene el peso de atrás, incluida la carga del maletero.",
+        "part_ids": [
+          "suspension_rear.torsion_beam",
+          "suspension_rear.left.coil_spring"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El amortiguador frena el rebote",
+        "texto": "El amortiguador, montado detrás del eje, frena el movimiento del resorte para que la cola no siga rebotando.",
+        "part_ids": [
+          "suspension_rear.torsion_beam",
+          "suspension_rear.left.shock_absorber"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El travesaño se tuerce en las curvas",
+        "texto": "Si sube una sola rueda, el travesaño que une los dos brazos se tuerce y empuja el otro lado: actúa como barra estabilizadora y reduce la inclinación.",
+        "part_ids": [
+          "axles.rear_left.wheel_hub_bearing",
+          "suspension_rear.torsion_beam",
+          "axles.rear_right.wheel_hub_bearing"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Los bujes anclan el eje",
+        "texto": "Todo el eje cuelga de dos bujes de goma en la punta delantera de los brazos, apernados a la carrocería. Esos bujes guían el eje y filtran ruidos y vibraciones.",
+        "part_ids": [
+          "suspension_rear.torsion_beam"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "El eje lleva frenos y sensores",
+        "texto": "En los extremos del eje van las mazas traseras, el freno trasero (disco o tambor según la versión) y los sensores de velocidad del ABS.",
+        "part_ids": [
+          "suspension_rear.torsion_beam",
+          "axles.rear_left.wheel_hub_bearing",
+          "electronics.wheel_speed_sensor_rear_left"
+        ],
+        "flujo": null
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "La suspensión trasera sostiene la parte de atrás del auto y absorbe los baches con un eje simple y resortes.",
+    "como_funciona": "Las dos ruedas traseras van en un solo eje en forma de H que se tuerce un poco cuando un lado sube. En cada lado, un resorte sostiene el peso y un amortiguador separado frena los rebotes. Casi no necesita mantención.",
+    "cuando_funciona": {
+      "estado": "en_movimiento",
+      "texto": "Sostiene el auto siempre y trabaja a fondo al pasar baches o llevar carga."
+    },
+    "necesita": [
+      {
+        "sistema": "wheels",
+        "por_que": "Las ruedas traseras son su apoyo contra el suelo."
+      },
+      {
+        "sistema": "axles",
+        "por_que": "Las mazas traseras unen las ruedas con el eje."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "wheels",
+        "como": "Recibe los golpes del camino desde las ruedas traseras."
+      },
+      {
+        "sistema": "axles",
+        "como": "Lleva atornilladas las mazas traseras."
+      },
+      {
+        "sistema": "brakes",
+        "como": "Sostiene los frenos de tambor de atrás y aguanta su fuerza."
+      }
+    ]
+  },
+  "piezas": {
+    "suspension_rear.torsion_beam": {
+      "funcion": "Es el eje trasero: sostiene las ruedas traseras, guía su movimiento y hace de barra estabilizadora.",
+      "como_funciona": "Es una pieza de acero en H: dos brazos tirados que pivotan sobre bujes de goma en la carrocería, delante de las ruedas, unidos por un travesaño en forma de perfil abierto. Si las dos ruedas suben juntas, el eje gira entero sobre los bujes; si sube solo una, el travesaño se tuerce. Por eso se llama semi-independiente.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.left.coil_spring",
+          "relacion": "sostiene",
+          "nota": "El resorte izquierdo se apoya en su brazo."
+        },
+        {
+          "id": "suspension_rear.right.coil_spring",
+          "relacion": "sostiene",
+          "nota": "El resorte derecho se apoya en su brazo."
+        },
+        {
+          "id": "suspension_rear.left.shock_absorber",
+          "relacion": "sostiene",
+          "nota": "El amortiguador izquierdo se fija abajo en el eje."
+        },
+        {
+          "id": "suspension_rear.right.shock_absorber",
+          "relacion": "sostiene",
+          "nota": "El amortiguador derecho se fija abajo en el eje."
+        },
+        {
+          "id": "axles.rear_left.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "La maza izquierda va en su extremo."
+        },
+        {
+          "id": "axles.rear_right.wheel_hub_bearing",
+          "relacion": "sostiene",
+          "nota": "La maza derecha va en su extremo."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpe sordo desde atrás al pasar baches o al frenar (bujes gastados)",
+        "La parte de atrás «se mueve» al cambiar de pista",
+        "Neumáticos traseros gastados por un solo borde (eje doblado por un golpe)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de los bujes del eje trasero",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Mirar desde el costado del auto, sin meterse debajo si no está en torres."
+          ],
+          "pasos_resumen": [
+            "Con linterna, mirar los bujes de goma en la punta delantera de los brazos, delante de las ruedas traseras.",
+            "No deben estar agrietados, corridos ni con la goma separada del metal.",
+            "Revisar también que el eje no tenga golpes ni dobleces."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de bujes del eje trasero",
+          "dificultad": "taller",
+          "tiempo_min": 180,
+          "herramientas": [
+            "Elevador",
+            "Prensa o extractor de bujes",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Bujes del eje trasero (par)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que soltar el eje de la carrocería y sacar y prensar los bujes con herramienta especial.",
+          "precauciones": [
+            "Los pernos de los bujes se aprietan con el auto apoyado en sus ruedas, para que la goma no quede torcida."
+          ],
+          "pasos_resumen": [
+            "El taller sostiene el eje y suelta amortiguadores, cable del freno de mano, cañerías y sensores si hace falta.",
+            "Baja el eje, cambia los bujes con prensa o extractor y lo vuelve a montar.",
+            "Aprieta con el auto en el suelo y revisa el freno de mano."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El eje trasero: una pieza de acero en forma de H que une y sostiene las dos ruedas de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sostiene las ruedas traseras siempre; se tuerce al pasar baches o en curvas."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.left.coil_spring",
+            "por_que": "El resorte izquierdo carga el peso sobre él."
+          },
+          {
+            "id": "suspension_rear.right.coil_spring",
+            "por_que": "El resorte derecho carga el peso del otro lado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpe sordo atrás en baches",
+            "La cola se mueve al cambiar de pista",
+            "Neumáticos traseros gastados de un borde"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llevarlo al taller para revisar los bujes y si el eje quedó doblado."
+        }
+      }
+    },
+    "suspension_rear.left.shock_absorber": {
+      "funcion": "Frena los rebotes de la rueda trasera izquierda.",
+      "como_funciona": "Es un cilindro telescópico lleno de aceite (y normalmente gas). Al estirarse o acortarse, obliga al aceite a pasar por válvulas pequeñas, lo que frena el movimiento. Va del eje trasero a la carrocería, separado del resorte, y no sostiene peso.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Su punta inferior va apernada al eje."
+        },
+        {
+          "id": "suspension_rear.left.coil_spring",
+          "relacion": "conecta_con",
+          "nota": "Frena el movimiento de este resorte."
+        },
+        {
+          "id": "axles.rear_left.wheel_hub_bearing",
+          "relacion": "conecta_con",
+          "nota": "Controla el movimiento de esta rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "La cola rebota varias veces después de un lomo de toro",
+        "Aceite escurriendo por el cuerpo del amortiguador",
+        "Golpeteo desde atrás en calles con hoyos",
+        "Desgaste en parches del neumático trasero"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del amortiguador trasero",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Mirar con linterna detrás de la rueda trasera: el amortiguador no debe tener aceite escurrido.",
+            "Empujar con fuerza la esquina trasera hacia abajo y soltar: debe subir y quedarse quieta."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de amortiguadores traseros",
+          "dificultad": "avanzada",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Llaves y dados (medidas sin confirmar)",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Amortiguadores traseros (par)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje).",
+            "Sostener el eje con la gata antes de soltar el amortiguador: si el eje cae, el resorte puede saltar de su asiento.",
+            "Cambiar un lado a la vez, sin dejar caer el eje.",
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA)."
+          ],
+          "pasos_resumen": [
+            "Levantar la parte de atrás, apoyarla en torres y sacar la rueda.",
+            "Poner la gata bajo el brazo del eje para sostenerlo.",
+            "Soltar los pernos de arriba y de abajo del amortiguador y montar el nuevo, apretando al torque del manual de taller.",
+            "Repetir en el otro lado."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "El amortiguador trasero izquierda: frena los rebotes de esa rueda para que el auto no salte después de cada bache.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cada vez que la rueda sube o baja al pasar baches."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va apernado entre el eje trasero y la carrocería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La cola rebota después de un lomo",
+            "Aceite escurriendo por el amortiguador"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisarlos en el taller y cambiarlos de a pares."
+        }
+      }
+    },
+    "suspension_rear.right.shock_absorber": {
+      "funcion": "Frena los rebotes de la rueda trasera derecha.",
+      "como_funciona": "Es un cilindro telescópico lleno de aceite (y normalmente gas). Al estirarse o acortarse, obliga al aceite a pasar por válvulas pequeñas, lo que frena el movimiento. Va del eje trasero a la carrocería, separado del resorte, y no sostiene peso.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Su punta inferior va apernada al eje."
+        },
+        {
+          "id": "suspension_rear.right.coil_spring",
+          "relacion": "conecta_con",
+          "nota": "Frena el movimiento de este resorte."
+        },
+        {
+          "id": "axles.rear_right.wheel_hub_bearing",
+          "relacion": "conecta_con",
+          "nota": "Controla el movimiento de esta rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "La cola rebota varias veces después de un lomo de toro",
+        "Aceite escurriendo por el cuerpo del amortiguador",
+        "Golpeteo desde atrás en calles con hoyos",
+        "Desgaste en parches del neumático trasero"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del amortiguador trasero",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Mirar con linterna detrás de la rueda trasera: el amortiguador no debe tener aceite escurrido.",
+            "Empujar con fuerza la esquina trasera hacia abajo y soltar: debe subir y quedarse quieta."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de amortiguadores traseros",
+          "dificultad": "avanzada",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Llaves y dados (medidas sin confirmar)",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Amortiguadores traseros (par)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje).",
+            "Sostener el eje con la gata antes de soltar el amortiguador: si el eje cae, el resorte puede saltar de su asiento.",
+            "Cambiar un lado a la vez, sin dejar caer el eje.",
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA)."
+          ],
+          "pasos_resumen": [
+            "Levantar la parte de atrás, apoyarla en torres y sacar la rueda.",
+            "Poner la gata bajo el brazo del eje para sostenerlo.",
+            "Soltar los pernos de arriba y de abajo del amortiguador y montar el nuevo, apretando al torque del manual de taller.",
+            "Repetir en el otro lado."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "El amortiguador trasero derecha: frena los rebotes de esa rueda para que el auto no salte después de cada bache.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cada vez que la rueda sube o baja al pasar baches."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va apernado entre el eje trasero y la carrocería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La cola rebota después de un lomo",
+            "Aceite escurriendo por el amortiguador"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisarlos en el taller y cambiarlos de a pares."
+        }
+      }
+    },
+    "suspension_rear.left.coil_spring": {
+      "funcion": "Sostiene el peso de la parte trasera del auto sobre la rueda izquierda.",
+      "como_funciona": "Es un resorte helicoidal de acero apoyado sobre el brazo del eje y contra el piso de la carrocería, con asientos de goma en cada punta. Está siempre comprimido por el peso del auto; cuando la rueda sube, se comprime más y guarda la energía del golpe.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Se apoya en el brazo del eje trasero."
+        },
+        {
+          "id": "suspension_rear.left.shock_absorber",
+          "relacion": "conecta_con",
+          "nota": "El amortiguador frena su movimiento."
+        }
+      ],
+      "sintomas_falla": [
+        "La parte de atrás queda más baja de un lado",
+        "Golpe metálico o ruido raro atrás (espira quebrada)",
+        "Toca fondo con poca carga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de resortes traseros",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Gata de transmisión o gata hidráulica",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Resortes traseros (par)",
+            "Asientos de goma, si están gastados"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que bajar el eje controlando la tensión del resorte; un resorte que se suelta de golpe es peligroso.",
+          "precauciones": [
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "El taller sostiene el eje, suelta los amortiguadores y baja el eje de a poco hasta liberar los resortes.",
+            "Cambia resortes y asientos.",
+            "Sube el eje, monta los amortiguadores y aprieta con el auto apoyado en sus ruedas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El resorte trasero izquierda: un espiral de acero que sostiene el peso de la parte de atrás sobre esa rueda.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sostiene el auto siempre, aunque esté estacionado."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Se apoya sobre el eje trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Atrás queda más bajo de un lado",
+            "Golpe metálico atrás",
+            "Toca fondo con poca carga"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar si hay una espira quebrada y cambiar los resortes de a pares."
+        }
+      }
+    },
+    "suspension_rear.right.coil_spring": {
+      "funcion": "Sostiene el peso de la parte trasera del auto sobre la rueda derecha.",
+      "como_funciona": "Es un resorte helicoidal de acero apoyado sobre el brazo del eje y contra el piso de la carrocería, con asientos de goma en cada punta. Está siempre comprimido por el peso del auto; cuando la rueda sube, se comprime más y guarda la energía del golpe.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Se apoya en el brazo del eje trasero."
+        },
+        {
+          "id": "suspension_rear.right.shock_absorber",
+          "relacion": "conecta_con",
+          "nota": "El amortiguador frena su movimiento."
+        }
+      ],
+      "sintomas_falla": [
+        "La parte de atrás queda más baja de un lado",
+        "Golpe metálico o ruido raro atrás (espira quebrada)",
+        "Toca fondo con poca carga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de resortes traseros",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Gata de transmisión o gata hidráulica",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Resortes traseros (par)",
+            "Asientos de goma, si están gastados"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que bajar el eje controlando la tensión del resorte; un resorte que se suelta de golpe es peligroso.",
+          "precauciones": [
+            "Los amortiguadores y resortes se cambian siempre de a pares (los dos del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "El taller sostiene el eje, suelta los amortiguadores y baja el eje de a poco hasta liberar los resortes.",
+            "Cambia resortes y asientos.",
+            "Sube el eje, monta los amortiguadores y aprieta con el auto apoyado en sus ruedas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El resorte trasero derecha: un espiral de acero que sostiene el peso de la parte de atrás sobre esa rueda.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sostiene el auto siempre, aunque esté estacionado."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Se apoya sobre el eje trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Atrás queda más bajo de un lado",
+            "Golpe metálico atrás",
+            "Toca fondo con poca carga"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar si hay una espira quebrada y cambiar los resortes de a pares."
+        }
+      }
+    }
+  }
+}

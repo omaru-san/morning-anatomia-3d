@@ -1,0 +1,1748 @@
+{
+  "sistema": "lighting",
+  "como_funciona": {
+    "resumen": "Las luces sirven para ver y, sobre todo, para que otros vean el auto y entiendan qué va a hacer: frenar, doblar o retroceder. Todas se alimentan de la batería a través de fusibles y relés; las palancas e interruptores dan la orden y el módulo de carrocería o los interruptores de freno y reversa encienden cada luz. Casi todas usan ampolletas que el dueño puede cambiar con herramientas simples.",
+    "pasos": [
+      {
+        "titulo": "Pides luz con la palanca",
+        "texto": "La palanca de luces de la columna envía la orden al módulo de carrocería, que activa los relés de luces en la caja de fusibles del vano.",
+        "part_ids": [
+          "steering.column",
+          "electronics.bcm",
+          "electrical.engine_fuse_box"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Los focos delanteros alumbran el camino",
+        "texto": "Desde la batería, la corriente pasa por los fusibles y relés del vano a los focos delanteros: luz baja, alta y posición. Una sola ampolleta H4 hace la baja y la alta.",
+        "part_ids": [
+          "electrical.battery",
+          "electrical.engine_fuse_box",
+          "lighting.headlamp_left",
+          "lighting.headlamp_right"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Posición atrás y patente",
+        "texto": "Con las luces de posición encendidas, se prenden también las luces traseras de posición y las de la patente.",
+        "part_ids": [
+          "electronics.bcm",
+          "lighting.tail_lamp_left",
+          "lighting.tail_lamp_right",
+          "lighting.license_plate_lamps"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Neblineros",
+        "texto": "Con las luces encendidas, el interruptor de neblineros activa su relé en la caja del vano y se encienden los dos neblineros del parachoques.",
+        "part_ids": [
+          "electrical.engine_fuse_box",
+          "lighting.fog_lamp_front_left",
+          "lighting.fog_lamp_front_right"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Intermitente izquierdo",
+        "texto": "Al bajar la palanca, el circuito de destellos hace parpadear a la vez el intermitente delantero, el repetidor del espejo y el intermitente trasero del lado izquierdo.",
+        "part_ids": [
+          "electronics.bcm",
+          "lighting.turn_signal_front_left",
+          "lighting.side_repeater_left",
+          "lighting.tail_lamp_left"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Intermitente derecho",
+        "texto": "Al subir la palanca parpadean los tres intermitentes del lado derecho. Con las balizas, parpadean ambos lados juntos.",
+        "part_ids": [
+          "electronics.bcm",
+          "lighting.turn_signal_front_right",
+          "lighting.side_repeater_right",
+          "lighting.tail_lamp_right"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Luces de freno",
+        "texto": "Al pisar el pedal, su interruptor enciende las dos luces de freno y la tercera luz de freno, aunque las luces del auto estén apagadas.",
+        "part_ids": [
+          "brakes.pedal_stop_switch",
+          "lighting.tail_lamp_left",
+          "lighting.tail_lamp_right",
+          "lighting.high_mount_stop_lamp"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Luces de retroceso",
+        "texto": "Al poner reversa, el interruptor de la caja enciende las luces de retroceso, que en el TA van en la parte transparente de las lámparas del parachoques trasero.",
+        "part_ids": [
+          "electronics.backup_lamp_switch",
+          "lighting.rear_bumper_lamp_left",
+          "lighting.rear_bumper_lamp_right"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Luces interiores",
+        "texto": "Al abrir una puerta, su interruptor avisa al módulo de carrocería, que enciende el plafón y lo apaga solo después de un rato.",
+        "part_ids": [
+          "body.doors_locks_hinges",
+          "electronics.bcm",
+          "lighting.interior_lamps"
+        ],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "Son todas las luces del auto: las que te dejan ver de noche y las que avisan a otros que frenas, doblas o retrocedes.",
+    "como_funciona": "Cuando mueves la palanca o un botón, la corriente pasa por un fusible y llega a la ampolleta. Las luces de freno y de retroceso se encienden solas al pisar el freno o poner reversa. Casi todas usan ampolletas que puedes cambiar tú mismo.",
+    "cuando_funciona": {
+      "estado": "a_demanda",
+      "texto": "Se encienden cuando las pides con la palanca o los botones, o solas al frenar, poner reversa o abrir una puerta."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "Todas las luces se alimentan de la batería y los fusibles."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "El módulo de carrocería recibe las órdenes de la palanca y hace parpadear los intermitentes."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "electrical",
+        "como": "Saca la corriente de la batería y de las cajas de fusibles."
+      },
+      {
+        "sistema": "electronics",
+        "como": "El módulo de carrocería decide cuándo encender y apagar varias luces."
+      },
+      {
+        "sistema": "brakes",
+        "como": "El interruptor del pedal de freno enciende las luces de freno."
+      },
+      {
+        "sistema": "transmission",
+        "como": "Al poner reversa, un interruptor en la caja enciende la luz de retroceso."
+      },
+      {
+        "sistema": "body",
+        "como": "Al abrir una puerta o el portalón se enciende la luz interior."
+      }
+    ]
+  },
+  "piezas": {
+    "lighting.headlamp_left": {
+      "funcion": "Ilumina el camino de noche con luz baja y alta, y lleva además la luz de posición y el intermitente delantero del lado izquierdo.",
+      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). La palanca de luces pide el encendido y relés en la caja del vano entregan la corriente.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Sus fusibles y relés están en la caja del vano."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El módulo de carrocería recibe la orden de la palanca de luces."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "sostiene",
+          "nota": "El intermitente delantero va integrado al mismo foco."
+        },
+        {
+          "id": "lighting.fog_lamp_front_left",
+          "relacion": "conecta_con",
+          "nota": "El neblinero del mismo lado va más abajo, en el parachoques."
+        },
+        {
+          "id": "lighting.headlamp_right",
+          "relacion": "conecta_con",
+          "nota": "Se cambian las ampolletas de a par para que alumbren igual."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz baja o alta no enciende",
+        "Luz amarillenta o débil (ampolleta vieja o mica opaca)",
+        "Mica empañada por dentro o con agua",
+        "Encandila a los otros autos o alumbra muy abajo (foco desalineado)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los focos delanteros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Encender luz de posición, luz baja y luz alta, y revisar que ambos focos alumbren con la misma intensidad y color.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de foco delantero izquierdo",
+          "dificultad": "intermedia",
+          "tiempo_min": 25,
+          "herramientas": [
+            "Guantes de algodón o nitrilo",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta H4 55/60 W (luz baja y alta en la misma ampolleta) o W5W (posición)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "No tocar el vidrio de la ampolleta halógena con los dedos: la grasa de la piel la quema antes. Si se tocó, limpiarla con alcohol.",
+            "No instalar ampolletas LED o xenón que no sean homologadas para este foco: encandilan y pueden rechazar la revisión técnica."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y ubicar la tapa de goma o plástico detrás del foco.",
+            "En el lado izquierdo el acceso queda detrás de la batería y la caja del filtro de aire; puede ser más cómodo con la rueda girada o desde el paso de rueda.",
+            "Desconectar el conector de la ampolleta y sacar la tapa.",
+            "Soltar el resorte o girar la ampolleta para sacarla, según el tipo.",
+            "Poner la nueva sin tocar el vidrio con los dedos, en la misma posición, y armar en orden inverso.",
+            "Probar luz baja y alta; idealmente cambiar la ampolleta de ambos focos a la vez para que alumbren igual."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Pulido de la mica del foco",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Cinta de enmascarar",
+            "Lijas al agua finas",
+            "Paños de microfibra"
+          ],
+          "insumos": [
+            "Ampolleta H4 55/60 W (luz baja y alta en la misma ampolleta) o W5W (posición)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Proteger la pintura con cinta.",
+            "Terminar siempre con sellador UV: sin él la mica vuelve a ponerse amarilla en pocos meses."
+          ],
+          "pasos_resumen": [
+            "Lavar y secar la mica, enmascarar el contorno.",
+            "Lijar al agua de grano grueso a fino siguiendo el kit, pulir y aplicar el sellador."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el foco delantero izquierdo: alumbra el camino de noche con luz baja y alta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Sus fusibles y relés de luz baja y alta están ahí."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "Recibe la orden de la palanca de luces."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Una luz baja o alta no prende",
+            "Luz amarillenta o débil",
+            "Agua o empañado dentro del foco"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "De día puedes seguir; de noche no manejes con un foco apagado: cambia la ampolleta H4."
+        }
+      }
+    },
+    "lighting.headlamp_right": {
+      "funcion": "Ilumina el camino de noche con luz baja y alta, y lleva además la luz de posición y el intermitente delantero del lado derecho.",
+      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). La palanca de luces pide el encendido y relés en la caja del vano entregan la corriente.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Sus fusibles y relés están en la caja del vano."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El módulo de carrocería recibe la orden de la palanca de luces."
+        },
+        {
+          "id": "lighting.turn_signal_front_right",
+          "relacion": "sostiene",
+          "nota": "El intermitente delantero va integrado al mismo foco."
+        },
+        {
+          "id": "lighting.fog_lamp_front_right",
+          "relacion": "conecta_con",
+          "nota": "El neblinero del mismo lado va más abajo, en el parachoques."
+        },
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "conecta_con",
+          "nota": "Se cambian las ampolletas de a par para que alumbren igual."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz baja o alta no enciende",
+        "Luz amarillenta o débil (ampolleta vieja o mica opaca)",
+        "Mica empañada por dentro o con agua",
+        "Encandila a los otros autos o alumbra muy abajo (foco desalineado)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los focos delanteros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Encender luz de posición, luz baja y luz alta, y revisar que ambos focos alumbren con la misma intensidad y color.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de foco delantero derecho",
+          "dificultad": "intermedia",
+          "tiempo_min": 25,
+          "herramientas": [
+            "Guantes de algodón o nitrilo",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta H4 55/60 W (luz baja y alta en la misma ampolleta) o W5W (posición)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "No tocar el vidrio de la ampolleta halógena con los dedos: la grasa de la piel la quema antes. Si se tocó, limpiarla con alcohol.",
+            "No instalar ampolletas LED o xenón que no sean homologadas para este foco: encandilan y pueden rechazar la revisión técnica."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y ubicar la tapa de goma o plástico detrás del foco.",
+            "En el lado derecho el acceso queda cerca del depósito del lavaparabrisas.",
+            "Desconectar el conector de la ampolleta y sacar la tapa.",
+            "Soltar el resorte o girar la ampolleta para sacarla, según el tipo.",
+            "Poner la nueva sin tocar el vidrio con los dedos, en la misma posición, y armar en orden inverso.",
+            "Probar luz baja y alta; idealmente cambiar la ampolleta de ambos focos a la vez para que alumbren igual."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Pulido de la mica del foco",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Cinta de enmascarar",
+            "Lijas al agua finas",
+            "Paños de microfibra"
+          ],
+          "insumos": [
+            "Ampolleta H4 55/60 W (luz baja y alta en la misma ampolleta) o W5W (posición)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Proteger la pintura con cinta.",
+            "Terminar siempre con sellador UV: sin él la mica vuelve a ponerse amarilla en pocos meses."
+          ],
+          "pasos_resumen": [
+            "Lavar y secar la mica, enmascarar el contorno.",
+            "Lijar al agua de grano grueso a fino siguiendo el kit, pulir y aplicar el sellador."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el foco delantero derecho: alumbra el camino de noche con luz baja y alta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Sus fusibles y relés de luz baja y alta están ahí."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "Recibe la orden de la palanca de luces."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Una luz baja o alta no prende",
+            "Luz amarillenta o débil",
+            "Agua o empañado dentro del foco"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "De día puedes seguir; de noche no manejes con un foco apagado: cambia la ampolleta H4."
+        }
+      }
+    },
+    "lighting.fog_lamp_front_left": {
+      "funcion": "Da una luz baja y ancha para ver el borde del camino con neblina o lluvia fuerte (lado izquierdo).",
+      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con su interruptor solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Su fusible y relé están en la caja del vano."
+        },
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "conecta_con",
+          "nota": "Solo se enciende con las luces del foco principal encendidas."
+        },
+        {
+          "id": "lighting.fog_lamp_front_right",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Su interruptor está en la palanca de luces."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende uno o los dos",
+        "Mica trizada o con agua (están bajos y reciben piedras)",
+        "Neblinero suelto después de un golpe al parachoques"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los neblineros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Encender luces bajas y después los neblineros, y revisar que ambos alumbren.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de neblinero izquierdo",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Llave para pernos plásticos o destornillador plano para grapas",
+            "Guantes de algodón o nitrilo",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta GE881 / H27W/1 (27 W o 51 W según la que traiga; confirmar con la que se saca)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "No tocar el vidrio de la ampolleta halógena con los dedos."
+          ],
+          "pasos_resumen": [
+            "Según la generación, se accede desde abajo del parachoques o soltando parte del protector del paso de rueda.",
+            "Desconectar el conector, girar la ampolleta para sacarla.",
+            "Poner la nueva sin tocar el vidrio, conectar y probar."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el neblinero izquierdo del parachoques: da una luz baja y ancha para ver con neblina o lluvia fuerte.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se enciende con su botón, solo si ya tienes prendidas las luces de posición o bajas."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su fusible y relé están en la caja del motor."
+          },
+          {
+            "id": "lighting.headlamp_left",
+            "por_que": "Solo prende si las luces de posición o bajas están encendidas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El neblinero no prende",
+            "Mica trizada o con agua"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: cambia la ampolleta H27W cuando puedas."
+        }
+      }
+    },
+    "lighting.fog_lamp_front_right": {
+      "funcion": "Da una luz baja y ancha para ver el borde del camino con neblina o lluvia fuerte (lado derecho).",
+      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con su interruptor solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Su fusible y relé están en la caja del vano."
+        },
+        {
+          "id": "lighting.headlamp_right",
+          "relacion": "conecta_con",
+          "nota": "Solo se enciende con las luces del foco principal encendidas."
+        },
+        {
+          "id": "lighting.fog_lamp_front_left",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Su interruptor está en la palanca de luces."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende uno o los dos",
+        "Mica trizada o con agua (están bajos y reciben piedras)",
+        "Neblinero suelto después de un golpe al parachoques"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los neblineros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Encender luces bajas y después los neblineros, y revisar que ambos alumbren.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de neblinero derecho",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Llave para pernos plásticos o destornillador plano para grapas",
+            "Guantes de algodón o nitrilo",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta GE881 / H27W/1 (27 W o 51 W según la que traiga; confirmar con la que se saca)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "No tocar el vidrio de la ampolleta halógena con los dedos."
+          ],
+          "pasos_resumen": [
+            "Según la generación, se accede desde abajo del parachoques o soltando parte del protector del paso de rueda.",
+            "Desconectar el conector, girar la ampolleta para sacarla.",
+            "Poner la nueva sin tocar el vidrio, conectar y probar."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el neblinero derecho del parachoques: da una luz baja y ancha para ver con neblina o lluvia fuerte.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se enciende con su botón, solo si ya tienes prendidas las luces de posición o bajas."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su fusible y relé están en la caja del motor."
+          },
+          {
+            "id": "lighting.headlamp_right",
+            "por_que": "Solo prende si las luces de posición o bajas están encendidas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El neblinero no prende",
+            "Mica trizada o con agua"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: cambia la ampolleta H27W cuando puedas."
+        }
+      }
+    },
+    "lighting.turn_signal_front_left": {
+      "funcion": "Avisa con destellos ámbar que el auto va a doblar o cambiar de pista hacia el lado izquierdo; también parpadea con las balizas.",
+      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, un circuito de destellos lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "montada_en",
+          "nota": "Va dentro del conjunto del foco delantero."
+        },
+        {
+          "id": "lighting.side_repeater_left",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el repetidor del espejo."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente trasero."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El destello lo genera un relé o el módulo de carrocería según versión (no confirmado)."
+        }
+      ],
+      "sintomas_falla": [
+        "El intermitente de ese lado parpadea muy rápido (una ampolleta quemada)",
+        "No enciende",
+        "Luz blanca en vez de ámbar (ampolleta descolorida)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los intermitentes",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Poner las balizas y dar la vuelta al auto: deben parpadear todos los intermitentes (delanteros, de los espejos y traseros) al mismo ritmo.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de intermitente delantero izquierdo",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Guantes",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta PY21W (ámbar)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y ubicar el portalámparas del intermitente detrás del foco.",
+            "Girar el portalámparas en contra del reloj y sacarlo.",
+            "Empujar y girar la ampolleta para sacarla; poner la nueva (sus pines desplazados solo calzan en una posición).",
+            "Volver a montar y probar con las balizas."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el intermitente delantero izquierdo: parpadea en ámbar para avisar que vas a doblar o cambiar de pista.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Parpadea cuando bajas la palanca o prendes las balizas, aunque el auto esté apagado si son balizas."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Es el que lo hace parpadear."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llega la corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El intermitente parpadea muy rápido",
+            "No prende",
+            "Luz blanca en vez de ámbar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Usa los brazos para señalizar si hace falta y cambia la ampolleta PY21W pronto."
+        }
+      }
+    },
+    "lighting.turn_signal_front_right": {
+      "funcion": "Avisa con destellos ámbar que el auto va a doblar o cambiar de pista hacia el lado derecho; también parpadea con las balizas.",
+      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, un circuito de destellos lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "lighting.headlamp_right",
+          "relacion": "montada_en",
+          "nota": "Va dentro del conjunto del foco delantero."
+        },
+        {
+          "id": "lighting.side_repeater_right",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el repetidor del espejo."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente trasero."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El destello lo genera un relé o el módulo de carrocería según versión (no confirmado)."
+        }
+      ],
+      "sintomas_falla": [
+        "El intermitente de ese lado parpadea muy rápido (una ampolleta quemada)",
+        "No enciende",
+        "Luz blanca en vez de ámbar (ampolleta descolorida)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los intermitentes",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Poner las balizas y dar la vuelta al auto: deben parpadear todos los intermitentes (delanteros, de los espejos y traseros) al mismo ritmo.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de intermitente delantero derecho",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Guantes",
+            "Linterna"
+          ],
+          "insumos": [
+            "Ampolleta PY21W (ámbar)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y ubicar el portalámparas del intermitente detrás del foco.",
+            "Girar el portalámparas en contra del reloj y sacarlo.",
+            "Empujar y girar la ampolleta para sacarla; poner la nueva (sus pines desplazados solo calzan en una posición).",
+            "Volver a montar y probar con las balizas."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el intermitente delantero derecho: parpadea en ámbar para avisar que vas a doblar o cambiar de pista.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Parpadea cuando subes la palanca o prendes las balizas, aunque el auto esté apagado si son balizas."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Es el que lo hace parpadear."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llega la corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El intermitente parpadea muy rápido",
+            "No prende",
+            "Luz blanca en vez de ámbar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Cambia la ampolleta PY21W pronto; mientras, señaliza con anticipación."
+        }
+      }
+    },
+    "lighting.side_repeater_left": {
+      "funcion": "Repite el intermitente en el espejo izquierdo para que lo vean los autos que vienen al costado.",
+      "como_funciona": "Es una franja de LED ámbar en el borde inferior de la carcasa del espejo exterior, que parpadea con los demás intermitentes de su lado. El TA Sport chileno trae espejos con intermitente (ficha Kia Chile: 'con señalizador'). Al ser LED no tiene ampolleta: si falla se cambia el intermitente completo.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Va en el espejo exterior, montado en la puerta delantera."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente delantero."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente trasero."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Recibe la señal de destello."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende",
+        "Carcasa del espejo rota o con agua"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del repetidor del espejo izquierdo",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Herramienta plástica para palanquear",
+            "Destornillador cruz (Phillips)"
+          ],
+          "insumos": [
+            "Intermitente LED del espejo (repuesto completo; confirmar con la pieza original)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las carcasas de espejo tienen pestañas plásticas frágiles: palanquear despacio y con herramienta plástica."
+          ],
+          "pasos_resumen": [
+            "Inclinar el vidrio del espejo y, según el modelo, soltarlo o desmontar la tapa de la carcasa.",
+            "Sacar el repetidor, desconectarlo y cambiar el intermitente LED completo.",
+            "Armar y probar con las balizas."
+          ],
+          "fuente": "ficha técnica Kia Chile 2015; catálogo Picanto TA ('LED side repeaters'); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la luz ámbar del espejo izquierdo que repite el intermitente para los autos que van al lado.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Parpadea junto con los intermitentes de su lado y con las balizas."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Es el que lo hace parpadear."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Los cables llegan por la puerta hasta el espejo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La luz del espejo no prende",
+            "Carcasa del espejo rota"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: es LED y se cambia completa; pídela cuando puedas."
+        }
+      }
+    },
+    "lighting.side_repeater_right": {
+      "funcion": "Repite el intermitente en el espejo derecho para que lo vean los autos que vienen al costado.",
+      "como_funciona": "Es una franja de LED ámbar en el borde inferior de la carcasa del espejo exterior, que parpadea con los demás intermitentes de su lado. El TA Sport chileno trae espejos con intermitente (ficha Kia Chile: 'con señalizador'). Al ser LED no tiene ampolleta: si falla se cambia el intermitente completo.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Va en el espejo exterior, montado en la puerta delantera."
+        },
+        {
+          "id": "lighting.turn_signal_front_right",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente delantero."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Parpadea junto con el intermitente trasero."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Recibe la señal de destello."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende",
+        "Carcasa del espejo rota o con agua"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del repetidor del espejo derecho",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Herramienta plástica para palanquear",
+            "Destornillador cruz (Phillips)"
+          ],
+          "insumos": [
+            "Intermitente LED del espejo (repuesto completo; confirmar con la pieza original)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las carcasas de espejo tienen pestañas plásticas frágiles: palanquear despacio y con herramienta plástica."
+          ],
+          "pasos_resumen": [
+            "Inclinar el vidrio del espejo y, según el modelo, soltarlo o desmontar la tapa de la carcasa.",
+            "Sacar el repetidor, desconectarlo y cambiar el intermitente LED completo.",
+            "Armar y probar con las balizas."
+          ],
+          "fuente": "ficha técnica Kia Chile 2015; catálogo Picanto TA ('LED side repeaters'); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la luz ámbar del espejo derecho que repite el intermitente para los autos que van al lado.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Parpadea junto con los intermitentes de su lado y con las balizas."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Es el que lo hace parpadear."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Los cables llegan por la puerta hasta el espejo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La luz del espejo no prende",
+            "Carcasa del espejo rota"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: es LED y se cambia completa; pídela cuando puedas."
+        }
+      }
+    },
+    "lighting.tail_lamp_left": {
+      "funcion": "Agrupa las luces traseras altas del lado izquierdo: posición, freno e intermitente.",
+      "como_funciona": "Es un foco vertical en forma de bumerán en la esquina, que abraza el portalón: más ancho arriba, donde va la zona ámbar del intermitente, y angosto abajo. Según el manual del TA, posición y freno comparten una ampolleta P21/5W de dos filamentos (5 W posición, 21 W freno) y el intermitente usa una P21W detrás de la mica ámbar. Algunas versiones son LED. El retroceso no va aquí, sino en las lámparas del parachoques.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "controlada_por",
+          "nota": "El interruptor del pedal de freno enciende la luz de freno."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "lighting.high_mount_stop_lamp",
+          "relacion": "conecta_con",
+          "nota": "Se encienden junto con la tercera luz de freno."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "conecta_con",
+          "nota": "Su intermitente parpadea junto con el delantero."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "La luz de retroceso de ese lado va más abajo, en el parachoques."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende la luz de freno, de posición o el intermitente de ese lado",
+        "La luz de freno queda encendida siempre (interruptor del pedal)",
+        "Agua o empañamiento dentro del foco",
+        "Testigo o parpadeo rápido del intermitente"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los focos traseros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Con ayuda, encender luces de posición, pisar el freno y activar los intermitentes: revisar que cada luz encienda en ambos focos.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de foco trasero izquierdo",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Guantes"
+          ],
+          "insumos": [
+            "Ampolleta P21/5W (freno y posición) o P21W (intermitente), según cuál esté quemada"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "La P21/5W tiene pines desplazados: si entra al revés, freno y posición quedan cambiados."
+          ],
+          "pasos_resumen": [
+            "Abrir el portalón.",
+            "Soltar los tornillos que sujetan el foco por el costado del portalón y sacarlo hacia atrás con cuidado, sin forzar las grapas.",
+            "Girar el portalámparas de la luz quemada y sacarlo; cambiar la ampolleta por una del mismo tipo.",
+            "Armar en orden inverso, sin apretar de más los tornillos, y probar todas las luces."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el foco trasero izquierdo: tiene la luz de posición, la de freno y el intermitente.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La posición prende con las luces; el freno, cada vez que pisas el pedal; el intermitente, con la palanca."
+        },
+        "necesita": [
+          {
+            "id": "brakes.pedal_stop_switch",
+            "por_que": "Enciende la luz de freno al pisar el pedal."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "Enciende la posición y hace parpadear el intermitente."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Los cables llegan por el portalón hasta el foco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende la luz de freno",
+            "Intermitente que parpadea muy rápido",
+            "Agua dentro del foco"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Sin luz de freno te pueden chocar por atrás: cambia la ampolleta P21/5W hoy mismo."
+        }
+      }
+    },
+    "lighting.tail_lamp_right": {
+      "funcion": "Agrupa las luces traseras altas del lado derecho: posición, freno e intermitente.",
+      "como_funciona": "Es un foco vertical en forma de bumerán en la esquina, que abraza el portalón: más ancho arriba, donde va la zona ámbar del intermitente, y angosto abajo. Según el manual del TA, posición y freno comparten una ampolleta P21/5W de dos filamentos (5 W posición, 21 W freno) y el intermitente usa una P21W detrás de la mica ámbar. Algunas versiones son LED. El retroceso no va aquí, sino en las lámparas del parachoques.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "controlada_por",
+          "nota": "El interruptor del pedal de freno enciende la luz de freno."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "lighting.high_mount_stop_lamp",
+          "relacion": "conecta_con",
+          "nota": "Se encienden junto con la tercera luz de freno."
+        },
+        {
+          "id": "lighting.turn_signal_front_right",
+          "relacion": "conecta_con",
+          "nota": "Su intermitente parpadea junto con el delantero."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "La luz de retroceso de ese lado va más abajo, en el parachoques."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende la luz de freno, de posición o el intermitente de ese lado",
+        "La luz de freno queda encendida siempre (interruptor del pedal)",
+        "Agua o empañamiento dentro del foco",
+        "Testigo o parpadeo rápido del intermitente"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de los focos traseros",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Con ayuda, encender luces de posición, pisar el freno y activar los intermitentes: revisar que cada luz encienda en ambos focos.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de foco trasero derecho",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Guantes"
+          ],
+          "insumos": [
+            "Ampolleta P21/5W (freno y posición) o P21W (intermitente), según cuál esté quemada"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "La P21/5W tiene pines desplazados: si entra al revés, freno y posición quedan cambiados."
+          ],
+          "pasos_resumen": [
+            "Abrir el portalón.",
+            "Soltar los tornillos que sujetan el foco por el costado del portalón y sacarlo hacia atrás con cuidado, sin forzar las grapas.",
+            "Girar el portalámparas de la luz quemada y sacarlo; cambiar la ampolleta por una del mismo tipo.",
+            "Armar en orden inverso, sin apretar de más los tornillos, y probar todas las luces."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el foco trasero derecho: tiene la luz de posición, la de freno y el intermitente.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La posición prende con las luces; el freno, cada vez que pisas el pedal; el intermitente, con la palanca."
+        },
+        "necesita": [
+          {
+            "id": "brakes.pedal_stop_switch",
+            "por_que": "Enciende la luz de freno al pisar el pedal."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "Enciende la posición y hace parpadear el intermitente."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Los cables llegan por el portalón hasta el foco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende la luz de freno",
+            "Intermitente que parpadea muy rápido",
+            "Agua dentro del foco"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Sin luz de freno te pueden chocar por atrás: cambia la ampolleta P21/5W hoy mismo."
+        }
+      }
+    },
+    "lighting.high_mount_stop_lamp": {
+      "funcion": "Es la tercera luz de freno: queda alta para que la vean los autos de más atrás.",
+      "como_funciona": "Es una franja roja bajo el alerón del techo, sobre el vidrio del portalón, y se enciende junto con las luces de freno al pisar el pedal. Según el manual del TA usa ampolletas W5W; en algunas versiones es LED y se cambia completa.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "controlada_por",
+          "nota": "Se enciende al pisar el freno."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Se enciende junto con la luz de freno izquierda."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Se enciende junto con la luz de freno derecha."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "recibe_de",
+          "nota": "Su cable pasa por el ramal del portalón."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende o le falta un segmento",
+        "Agua dentro de la mica"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de la tercera luz de freno",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Con ayuda, pisar el freno y revisar que la tercera luz encienda completa.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de la tercera luz de freno",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Herramienta plástica para palanquear"
+          ],
+          "insumos": [
+            "Ampolleta W5W"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca."
+          ],
+          "pasos_resumen": [
+            "Abrir el portalón y ubicar por dentro los tornillos o tapas de la tercera luz (según versión, hay que sacar parte del revestimiento).",
+            "Sacar el conjunto con cuidado, girar el portalámparas y cambiar las W5W quemadas.",
+            "Si es LED, se cambia el conjunto completo.",
+            "Armar y probar pisando el freno."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la tercera luz de freno, arriba del vidrio trasero, para que te vean los autos de más atrás.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Se enciende cada vez que pisas el freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.pedal_stop_switch",
+            "por_que": "El interruptor del pedal la enciende."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Los cables suben por el portalón hasta ella."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende al frenar",
+            "Le falta un pedazo de luz"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge, pero cámbiala pronto: puede causar rechazo en la revisión técnica."
+        }
+      }
+    },
+    "lighting.license_plate_lamps": {
+      "funcion": "Iluminan la patente trasera de noche, como lo exige la ley.",
+      "como_funciona": "Son dos luces pequeñas en el parachoques trasero, sobre la patente (en el TA la patente va en el parachoques, no en el portalón), que se encienden con las luces de posición. Según el manual del TA usan ampolletas W5W.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Se encienden junto con las luces de posición."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Se encienden junto con las luces de posición."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Se encienden con la palanca de luces."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "recibe_de",
+          "nota": "Su cable pasa por el ramal del parachoques trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Una o ambas no encienden (motivo de multa o de rechazo en la revisión técnica)",
+        "Mica opaca o con agua"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de las luces de patente",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Encender las luces de posición y mirar que ambas luces de patente enciendan.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de la luz de patente",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Destornillador cruz (Phillips)",
+            "Herramienta plástica para palanquear"
+          ],
+          "insumos": [
+            "Ampolleta W5W"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca."
+          ],
+          "pasos_resumen": [
+            "Soltar los tornillos de la mica o desmontarla con una herramienta plástica, según versión.",
+            "Sacar la ampolleta W5W tirando derecho y poner la nueva.",
+            "Armar y probar."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las dos luces chicas que iluminan la patente trasera de noche.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se encienden junto con las luces de posición."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Las enciende junto con las luces de posición."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables les llega la corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La patente queda oscura de noche"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cambia las ampolletas W5W; es barato y evita una multa."
+        }
+      }
+    },
+    "lighting.rear_bumper_lamp_left": {
+      "funcion": "Lámpara vertical en la esquina baja izquierda del parachoques trasero: arriba un reflector rojo y abajo la luz blanca de retroceso.",
+      "como_funciona": "Va en una moldura negra en el parachoques. La parte roja de arriba es un reflector que devuelve la luz de los autos de atrás (en versiones con neblinero trasero lleva una P21W). La parte transparente de abajo es la luz de retroceso, con una ampolleta W16W que enciende el interruptor de reversa de la caja.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "electronics.backup_lamp_switch",
+          "relacion": "controlada_por",
+          "nota": "El interruptor de reversa enciende la luz de retroceso."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "El foco trasero del mismo lado lleva freno, posición e intermitente."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "recibe_de",
+          "nota": "Su cable pasa por el ramal del parachoques trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende la luz de retroceso de ese lado",
+        "Mica rota por un golpe de estacionamiento",
+        "Agua o empañamiento dentro de la lámpara"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de las luces de retroceso",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el motor apagado y el contacto puesto, poner reversa con el pedal de embrague pisado y el freno de mano puesto."
+          ],
+          "pasos_resumen": [
+            "Con ayuda o mirando el reflejo en una pared, poner reversa y revisar que ambas luces de retroceso enciendan."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de retroceso izquierda",
+          "dificultad": "intermedia",
+          "tiempo_min": 25,
+          "herramientas": [
+            "Linterna",
+            "Guantes"
+          ],
+          "insumos": [
+            "Ampolleta W16W"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "El acceso es por detrás del parachoques: según el auto puede ser por debajo o soltando el revestimiento del maletero."
+          ],
+          "pasos_resumen": [
+            "Ubicar el portalámparas detrás de la lámpara, por debajo del parachoques.",
+            "Girarlo y sacarlo, cambiar la W16W tirando derecho y volver a montarlo.",
+            "Probar poniendo reversa."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "nueva": true,
+      "simple": {
+        "que_es": "Es la lámpara baja izquierda del parachoques trasero: luz blanca de retroceso y un reflector rojo.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La luz blanca se enciende solo con la marcha atrás puesta; el reflector rojo no usa corriente."
+        },
+        "necesita": [
+          {
+            "id": "electronics.backup_lamp_switch",
+            "por_que": "El interruptor de la caja la enciende al poner reversa."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llega la corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende la luz de retroceso",
+            "Mica rota por un golpe"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cambia la ampolleta W16W; mientras, retrocede con más cuidado de noche."
+        }
+      }
+    },
+    "lighting.rear_bumper_lamp_right": {
+      "funcion": "Lámpara vertical en la esquina baja derecha del parachoques trasero: arriba un reflector rojo y abajo la luz blanca de retroceso.",
+      "como_funciona": "Va en una moldura negra en el parachoques. La parte roja de arriba es un reflector que devuelve la luz de los autos de atrás (en versiones con neblinero trasero lleva una P21W). La parte transparente de abajo es la luz de retroceso, con una ampolleta W16W que enciende el interruptor de reversa de la caja.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "electronics.backup_lamp_switch",
+          "relacion": "controlada_por",
+          "nota": "El interruptor de reversa enciende la luz de retroceso."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "El foco trasero del mismo lado lleva freno, posición e intermitente."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "Funcionan en par."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "recibe_de",
+          "nota": "Su cable pasa por el ramal del parachoques trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende la luz de retroceso de ese lado",
+        "Mica rota por un golpe de estacionamiento",
+        "Agua o empañamiento dentro de la lámpara"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de las luces de retroceso",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el motor apagado y el contacto puesto, poner reversa con el pedal de embrague pisado y el freno de mano puesto."
+          ],
+          "pasos_resumen": [
+            "Con ayuda o mirando el reflejo en una pared, poner reversa y revisar que ambas luces de retroceso enciendan."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de retroceso derecha",
+          "dificultad": "intermedia",
+          "tiempo_min": 25,
+          "herramientas": [
+            "Linterna",
+            "Guantes"
+          ],
+          "insumos": [
+            "Ampolleta W16W"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "El acceso es por detrás del parachoques: según el auto puede ser por debajo o soltando el revestimiento del maletero."
+          ],
+          "pasos_resumen": [
+            "Ubicar el portalámparas detrás de la lámpara, por debajo del parachoques.",
+            "Girarlo y sacarlo, cambiar la W16W tirando derecho y volver a montarlo.",
+            "Probar poniendo reversa."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "nueva": true,
+      "simple": {
+        "que_es": "Es la lámpara baja derecha del parachoques trasero: luz blanca de retroceso y un reflector rojo.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La luz blanca se enciende solo con la marcha atrás puesta; el reflector rojo no usa corriente."
+        },
+        "necesita": [
+          {
+            "id": "electronics.backup_lamp_switch",
+            "por_que": "El interruptor de la caja la enciende al poner reversa."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llega la corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende la luz de retroceso",
+            "Mica rota por un golpe"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cambia la ampolleta W16W; mientras, retrocede con más cuidado de noche."
+        }
+      }
+    },
+    "lighting.interior_lamps": {
+      "funcion": "Iluminan la cabina y el maletero: luces de mapa, plafón central y luz del maletero.",
+      "como_funciona": "Según el manual del TA, la luz de mapa (delante del sunroof) usa W10W, el plafón una ampolleta tubular (festoon) de 8 W y la del maletero una festoon de 5 W. Se encienden con su botón o al abrir una puerta o el portalón, y el módulo de carrocería las apaga solas después de un rato para no descargar la batería.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El módulo de carrocería las prende al abrir puertas y las apaga después de un tiempo."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "controlada_por",
+          "nota": "Los interruptores de las puertas avisan cuando se abren."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su fusible está en la caja interior."
+        },
+        {
+          "id": "electrical.battery",
+          "relacion": "recibe_de",
+          "nota": "Funcionan con el auto apagado, así que una luz que queda encendida descarga la batería."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende al abrir la puerta",
+        "Queda encendida siempre y descarga la batería",
+        "Parpadea o enciende débil"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de las luces interiores",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto; pedir ayuda a otra persona o mirar el reflejo en una pared o vidrio."
+          ],
+          "pasos_resumen": [
+            "Abrir cada puerta y el portalón y revisar que la luz correspondiente encienda y luego se apague.",
+            "Si una luz no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de las luces interiores",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Herramienta plástica para palanquear o destornillador plano envuelto en cinta"
+          ],
+          "insumos": [
+            "Ampolleta W10W (mapa), festoon 8 W (plafón) o festoon 5 W (maletero)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar las luces y el contacto antes de empezar; esperar que la ampolleta se enfríe.",
+            "Los tipos de ampolleta son los del manual del Morning TA (edición Europa 2016); confirmarlos con la ampolleta que se saca.",
+            "La ampolleta puede estar muy caliente si estuvo encendida."
+          ],
+          "pasos_resumen": [
+            "Apagar la luz con su botón.",
+            "Palanquear la mica con una herramienta plástica por su ranura y sacarla.",
+            "Sacar la ampolleta (la festoon es tubular y se suelta de sus dos puntas) y poner la nueva del mismo tipo.",
+            "Calzar la mica y probar."
+          ],
+          "fuente": "manual del propietario Kia Morning TA 2016 (OM-TA, cap. 8 'Bulb wattage', ownersmanual.kia.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las luces de adentro: las de lectura adelante, la del techo y la del maletero.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Se encienden al abrir una puerta o el portalón, o con su botón, y se apagan solas después de un rato."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Reciben su corriente por la caja de fusibles interior."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "Las enciende al abrir puertas y las apaga solas."
+          },
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "El interruptor de cada puerta avisa que se abrió."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende al abrir la puerta",
+            "Queda prendida y descarga la batería"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Si queda prendida, ponla en OFF con su botón para no descargar la batería y revisa los interruptores de puerta."
+        }
+      }
+    }
+  }
+}

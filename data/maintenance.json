@@ -1,0 +1,1945 @@
+{
+  "version_esquema": 1,
+  "generado": "2026-12-11",
+  "vehiculo": {
+    "modelo": "Kia Morning / Picanto (TA) facelift, año-modelo 2017",
+    "generacion": "TA (2.ª generación, facelift 2015-2017)",
+    "version": "MORNING EX 1.2L 5MT SPORT",
+    "mercado": "Chile",
+    "volante": "izquierda",
+    "motor": {
+      "familia": "Kappa 1.25 MPI",
+      "codigo": "G4LA",
+      "cilindrada_cc": 1248,
+      "cilindros": 4,
+      "diametro_carrera_mm": [
+        71.0,
+        78.8
+      ],
+      "compresion": null,
+      "valvulas": "DOHC 16V, Dual CVVT",
+      "alimentacion": "inyección multipunto (MPI)",
+      "potencia": null,
+      "torque": null,
+      "orden_encendido": "1-3-4-2",
+      "distribucion": "cadena",
+      "taques": null
+    },
+    "transmision": {
+      "tipo": "manual 5 marchas, tracción delantera",
+      "codigo": null,
+      "relaciones": null,
+      "embrague": "por cable, sin bomba ni bombín"
+    },
+    "chasis": {
+      "suspension_delantera": "McPherson con barra estabilizadora",
+      "suspension_trasera": "barra de torsión (CTBA) con resortes helicoidales",
+      "frenos_delanteros": "disco ventilado",
+      "frenos_traseros": "tambor (≈180 mm interior según catálogos)",
+      "abs": "ABS + EBD",
+      "direccion": "piñón y cremallera con asistencia eléctrica (MDPS)"
+    },
+    "dimensiones_mm": {
+      "largo": 3595,
+      "ancho": 1595,
+      "alto": 1490,
+      "entre_ejes": 2385,
+      "trocha_delantera": 1415,
+      "trocha_trasera": 1418
+    },
+    "neumaticos": {
+      "medida": "165/60R14 75H",
+      "llanta": "aleación 5.0J x 14",
+      "presion_bar": {
+        "delantera": 2.3,
+        "trasera": 2.3,
+        "plena_carga": 2.5
+      },
+      "repuesto": "temporal T105/70D14 en llanta 4T x 14, 4,2 bar (60 psi), máx. 80 km/h",
+      "torque_tuercas_nm": [
+        88,
+        107
+      ]
+    },
+    "fluidos": {
+      "aceite_motor": {
+        "capacidad_l": 3.5,
+        "con_filtro": true,
+        "especificacion": "API SM / ILSAC GF-4 o superior (API SL si no hay SM)",
+        "viscosidad": "SAE 5W-20 recomendado; 5W-30, 10W-30, 15W-40 o 20W-50 según temperatura",
+        "consumo_max": "1 L / 1.500 km (uso severo: 1 L / 1.000 km)"
+      },
+      "refrigerante": {
+        "capacidad_l": 5.1,
+        "especificacion": "anticongelante de etilenglicol para radiador de aluminio, mezclado con agua desionizada o blanda"
+      },
+      "aceite_caja_manual": {
+        "capacidad_l": 1.9,
+        "especificacion": "SAE 75W/85, API GL-4"
+      },
+      "liquido_frenos": {
+        "capacidad_l": [
+          0.7,
+          0.8
+        ],
+        "especificacion": "DOT-3 o DOT-4 (FMVSS116)"
+      },
+      "combustible": {
+        "capacidad_l": 35,
+        "especificacion": "gasolina sin plomo"
+      },
+      "aire_acondicionado": {
+        "carga_g": null,
+        "refrigerante": "R-134a",
+        "aceite_compresor": null
+      }
+    },
+    "electrico": {
+      "bateria": {
+        "tension_v": 12,
+        "tipo": null,
+        "ah": null,
+        "cca": null
+      },
+      "fusible_principal_a": null,
+      "bujias": {
+        "cantidad": 4,
+        "numero_parte": null,
+        "catalogo": "NGK LKR6D-10E (OE 18843-10062) o SILKR6C10E (OE 18844-10060), sin fuente Kia"
+      },
+      "plumillas_largo_mm": {
+        "conductor": 550,
+        "copiloto": 400,
+        "trasera": null
+      }
+    },
+    "ampolletas": {
+      "faro": "H4 55/60 W",
+      "faro_proyector": "H7 55 W (si equipa)",
+      "neblinero": "GE881 27 o 51 W",
+      "intermitente_delantero": "PY21W",
+      "posicion": "W5W (o LED)",
+      "repetidor_lateral": "WY5W (o LED)",
+      "diurna": "P21W (o LED)",
+      "freno_posicion": "P21/5W (o LED)",
+      "intermitente_trasero": "P21W",
+      "retroceso": "W16W",
+      "neblinero_trasero": "P21W (si equipa)",
+      "tercera_luz_freno": "W5W (o LED)",
+      "patente": "W5W",
+      "mapa": "W10W",
+      "plafon": "festoon 8 W",
+      "maletero": "festoon 5 W"
+    },
+    "pendientes": [
+      "Potencia, torque y compresión del G4LA según la ficha Kia Chile del TA (no transcritos)",
+      "Relaciones de caja y código de la transmisión del TA",
+      "Batería: Ah y CCA (catálogos: 40 Ah sin ISG; mirar la etiqueta)",
+      "Carga de gas del A/C en gramos y aceite del compresor (etiqueta bajo el capó)",
+      "Fusible principal del TA",
+      "Largo de la plumilla trasera",
+      "Número de parte de las bujías",
+      "Si trae rueda de repuesto temporal o kit de reparación"
+    ],
+    "fuente": "research/ta.md §1, §2, §4 y §6; manual del propietario TA cap. 8"
+  },
+  "fuentes": {
+    "manual del propietario TA": {
+      "titulo": "Manual del propietario Kia Morning/Picanto TA 2016 (MY16, en_GB, «Europa general»), cap. 7 «Maintenance» (págs. 7-4 a 7-23 y 7-46) y cap. 8 «Specifications»",
+      "url": "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/index.html",
+      "urls_capitulos": {
+        "7": "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+        "8": "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf"
+      },
+      "alcance": "Específico del TA (1.0, 1.25 y LPG). Edición europea con notas «Except Europe» y por región; se usan las que aplican a Chile: gasolina sin plomo, fuera de Europa, ni Medio Oriente ni Brasil. No hay edición latinoamericana en línea.",
+      "intervalo_base": {
+        "km": 15000,
+        "meses": 12
+      }
+    },
+    "pauta Kia Chile JA (generación siguiente, mismo motor)": {
+      "titulo": "Libreta de Garantía y Mantenimiento Kia Chile, 3 años (diciembre 2020), págs. 23-24 «MORNING (JA) — Programa de mantenimiento»",
+      "url": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf",
+      "alcance": "Secundaria: es la pauta chilena del JA (generación siguiente, mismo motor G4LA). No hay pauta chilena del TA en línea. Edición 2020; tabla transcrita a mano desde imagen.",
+      "intervalo_base": {
+        "km": 15000,
+        "meses": 12,
+        "revision_inicial_km": 1000
+      }
+    },
+    "Kia Chile genérico (uso severo)": {
+      "titulo": "Libreta de Garantía Kia Chile, 5 años, capítulo 4 «Mantenimiento bajo condiciones severas»",
+      "url": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-5a%C3%B1os.pdf",
+      "alcance": "Genérico Kia Chile, no específico de un modelo."
+    }
+  },
+  "condiciones_severas": {
+    "manual del propietario TA": {
+      "A": "Trayectos cortos repetidos",
+      "B": "Ralentí prolongado",
+      "C": "Caminos polvorientos o irregulares",
+      "D": "Zonas con sal u otros corrosivos, o con mucho frío",
+      "E": "Zonas arenosas",
+      "F": "Más del 50 % en tráfico urbano denso con calor sobre 32 °C",
+      "G": "Zonas de montaña",
+      "H": "Remolque",
+      "I": "Uso como patrulla, taxi, vehículo comercial o remolcador",
+      "J": "Manejo sobre 170 km/h",
+      "K": "Detenciones y partidas frecuentes",
+      "L": "Mucho frío"
+    },
+    "Kia Chile genérico (uso severo)": [
+      "Distancias cortas repetidas",
+      "Ralentí prolongado",
+      "Caminos de tierra",
+      "Temperaturas extremas",
+      "Zonas con sal u otros corrosivos",
+      "Caminos irregulares o con barro",
+      "Salinidad permanente (zonas costeras)",
+      "Montaña o altura sobre 1.800 m",
+      "Alta humedad",
+      "Arrastre de remolque"
+    ]
+  },
+  "notas_generales": [
+    "Intervalos: lo que ocurra primero entre km y meses.",
+    "La fuente principal es el manual del propietario TA; la pauta Kia Chile del JA se muestra como variante secundaria. conflicto = true solo cuando discrepan fuentes aplicables al TA (manual TA y Kia Chile genérico).",
+    "La pauta del manual TA llega hasta 120.000 km; después se repiten los intervalos.",
+    "Holgura de válvulas del 1.25: inspección por ruido a los 60.000 y 120.000 km (tarea holgura_valvulas).",
+    "La cadena de distribución (engine.timing_chain) no tiene reemplazo programado.",
+    "Aditivo de combustible (nota *8 del manual TA, «Except Europe»): una botella cada 5.000 km o 6 meses, recomendado solo si no se usa gasolina de buena calidad y hay problemas de partida o marcha. No es una tarea de la pauta.",
+    "Mangueras de vacío y PCV: el manual JA las inspeccionaba cada 30.000 km; la pauta del TA no las incluye, por eso no hay tarea.",
+    "Uso severo según el manual TA: aceite cada 7.500 km o 6 meses; caja manual cada 120.000 km; filtros de aire y de polen, bujías, frenos, freno de mano, dirección, rótulas y palieres «más frecuente según condición» (OM-TA 7-19 y 7-20)."
+  ],
+  "tareas": [
+    {
+      "id": "aceite_motor_filtro",
+      "nombre_es": "Cambio de aceite de motor y filtro",
+      "accion": "reemplazar",
+      "part_ids": [
+        "lubrication.oil_filter",
+        "lubrication.drain_plug",
+        "engine.oil_filler_cap",
+        "engine.oil_dipstick"
+      ],
+      "sistema": "lubrication",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": 7500,
+      "severo_intervalo_meses": 6,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Except Middle East, Brazil» (OM-TA 7-8 a 7-16). Medio Oriente y Brasil: 10.000 km / 12 meses; no aplica a Chile."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 7500,
+          "intervalo_meses": 6,
+          "condiciones": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J",
+            "K",
+            "L"
+          ],
+          "nota": "«Except Middle East, Brazil» (OM-TA 7-19)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 7500,
+          "intervalo_meses": 6
+        }
+      ],
+      "notas": "3,5 L con filtro. Aceite recomendado SAE 5W-20, API SM / ILSAC GF-4 (API SL si no hay SM); la tabla admite 5W-30, 10W-30, 15W-40 y 20W-50 según temperatura (OM-TA 8-5 y 8-6). Revisar nivel y fugas cada 500 km o antes de un viaje largo (nota *2, OM-TA 7-8). Consumo admitido: hasta 1 L / 1.500 km (1 L / 1.000 km en uso severo).",
+      "datos_nulos": []
+    },
+    {
+      "id": "inspeccion_niveles",
+      "nombre_es": "Inspección de niveles (aceite, refrigerante, frenos, lavaparabrisas, batería)",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "engine.oil_dipstick",
+        "cooling.coolant_reservoir",
+        "brakes.fluid_reservoir",
+        "body.washer_reservoir",
+        "electrical.battery"
+      ],
+      "sistema": "varios",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 1000,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "primer_km": 1000,
+          "primer_meses": null,
+          "nota": "En cada visita de la pauta (cada 15.000 km o 12 meses), incluida la revisión de 1.000 km."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Aceite, refrigerante y lavaparabrisas al cargar combustible; refrigerante al menos una vez al mes; líquido de frenos al menos una vez al año (OM-TA 7-5 y 7-6)."
+        }
+      ],
+      "notas": "Intervalo de taller tomado de la pauta Kia Chile JA: el manual TA no tiene un ítem de niveles con kilometraje y lo deja como control del propietario, más frecuente.",
+      "datos_nulos": [
+        "primer_meses: la pauta no lo indica"
+      ]
+    },
+    {
+      "id": "filtro_polen",
+      "nombre_es": "Cambio del filtro de polen",
+      "accion": "reemplazar",
+      "part_ids": [
+        "hvac.cabin_filter"
+      ],
+      "sistema": "hvac",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Climate control air filter (if equipped)» (OM-TA 7-8 a 7-16)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null,
+          "nota": "Además, inspección en la revisión de 1.000 km."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "filtro_aire_inspeccion",
+      "nombre_es": "Inspección y limpieza del filtro de aire",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "intake.air_filter"
+      ],
+      "sistema": "intake",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Except China, India, Middle East»; en los hitos de 45.000 y 90.000 km se cambia (OM-TA 7-8 a 7-16)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null,
+          "nota": "Limpieza."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "filtro_aire_reemplazo",
+      "nombre_es": "Cambio del filtro de aire del motor",
+      "accion": "reemplazar",
+      "part_ids": [
+        "intake.air_filter"
+      ],
+      "sistema": "intake",
+      "intervalo_km": 45000,
+      "intervalo_meses": 36,
+      "primer_km": 45000,
+      "primer_meses": 36,
+      "hitos_km": null,
+      "severo_intervalo_km": 15000,
+      "severo_intervalo_meses": 12,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 45000,
+          "intervalo_meses": 36,
+          "nota": "Hitos de 45.000 y 90.000 km (OM-TA 7-10 y 7-13). China, India y Medio Oriente: cada 15.000 km; no aplica a Chile."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "E"
+          ]
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 45000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "liquido_frenos_reemplazo",
+      "nombre_es": "Cambio de líquido de frenos",
+      "accion": "reemplazar",
+      "part_ids": [
+        "brakes.fluid_reservoir"
+      ],
+      "sistema": "brakes",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": 30000,
+      "severo_intervalo_meses": 24,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "ninguna",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "nota": "«Except Europe» el manual solo pide inspeccionarlo cada 15.000 km (tarea liquido_frenos_inspeccion); el cambio cada 30.000 km / 24 meses es «For Europe» (OM-TA 7-9 a 7-15)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 30000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24
+        }
+      ],
+      "notas": "DOT-3 o DOT-4 (FMVSS116), 0,7–0,8 L (OM-TA 8-5). El embrague es de cable: el depósito alimenta solo los frenos. La edición europea del mismo manual y la pauta chilena del JA lo cambian cada 30.000 km.",
+      "datos_nulos": [
+        "intervalo normal: el manual TA fuera de Europa no programa el cambio; ver variantes"
+      ]
+    },
+    {
+      "id": "liquido_frenos_inspeccion",
+      "nombre_es": "Inspección del líquido de frenos",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "brakes.fluid_reservoir"
+      ],
+      "sistema": "brakes",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "Nivel entre MIN y MAX; «Except Europe» en los hitos de 30.000, 60.000, 90.000 y 120.000 km (OM-TA 7-8 a 7-16, 7-22 y 7-29). Además, control del propietario una vez al año (7-6)."
+        }
+      ],
+      "notas": "La pauta Kia Chile JA lo cubre dentro de la inspección de niveles.",
+      "datos_nulos": []
+    },
+    {
+      "id": "bujias",
+      "nombre_es": "Cambio de bujías",
+      "accion": "reemplazar",
+      "part_ids": [
+        "ignition.spark_plugs"
+      ],
+      "sistema": "ignition",
+      "intervalo_km": 160000,
+      "intervalo_meses": 120,
+      "primer_km": 160000,
+      "primer_meses": 120,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 160000,
+          "intervalo_meses": 120,
+          "nota": "«For Unleaded Gasoline Engine» (OM-TA 7-16). Con gasolina con plomo: a los 60.000 y 120.000 km; no aplica a Chile."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "A",
+            "B",
+            "H",
+            "I",
+            "K"
+          ],
+          "nota": "Según estado."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 150000,
+          "intervalo_meses": null,
+          "nota": "«Hasta los 150.000 km» (pauta del JA)."
+        }
+      ],
+      "notas": "Número de parte sin fuente Kia: catálogos dan NGK LKR6D-10E o SILKR6C10E para el TA 1.25 (research/ta.md §6).",
+      "datos_nulos": []
+    },
+    {
+      "id": "refrigerante_reemplazo",
+      "nombre_es": "Cambio de refrigerante",
+      "accion": "reemplazar",
+      "part_ids": [
+        "cooling.coolant_reservoir",
+        "cooling.radiator"
+      ],
+      "sistema": "cooling",
+      "intervalo_km": 30000,
+      "intervalo_meses": 24,
+      "primer_km": 210000,
+      "primer_meses": 120,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24,
+          "primer_km": 210000,
+          "primer_meses": 120,
+          "nota": "Nota *7: rellenar solo con agua desionizada o blanda (OM-TA 7-16)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "primer_km": 210000,
+          "primer_meses": null,
+          "nota": "«Sin cambio hasta 210.000 km»; no indica intervalo posterior."
+        }
+      ],
+      "notas": "5,1 L; mezcla de anticongelante de etilenglicol para radiador de aluminio y agua (OM-TA 8-5).",
+      "datos_nulos": []
+    },
+    {
+      "id": "sistema_refrigeracion_inspeccion",
+      "nombre_es": "Inspección del sistema de refrigeración (presión y fugas)",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "cooling.radiator",
+        "cooling.radiator_cap",
+        "cooling.hoses",
+        "cooling.water_pump"
+      ],
+      "sistema": "cooling",
+      "intervalo_km": 30000,
+      "intervalo_meses": 24,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24,
+          "primer_km": 60000,
+          "primer_meses": 48,
+          "nota": "Radiador, depósito, mangueras y uniones: fugas y daños (OM-TA 7-12 y 7-22)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "hitos_km": [
+            60000,
+            90000
+          ],
+          "nota": "«R» a los 60.000 y 90.000 km."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "aceite_caja_manual",
+      "nombre_es": "Aceite de la caja manual",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "transmission.gearbox",
+        "transmission.fill_drain_plugs"
+      ],
+      "sistema": "transmission",
+      "intervalo_km": 60000,
+      "intervalo_meses": 48,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": true,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 60000,
+          "intervalo_meses": 48,
+          "hitos_km": [
+            60000,
+            120000
+          ],
+          "nota": "«Inspect manual transaxle fluid (if equipped)» en los hitos de 60.000 y 120.000 km (OM-TA 7-12 y 7-16)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 120000,
+          "intervalo_meses": null,
+          "condiciones": [
+            "A",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ],
+          "nota": "OM-TA 7-19."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 60000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 20000,
+          "intervalo_meses": 18
+        }
+      ],
+      "notas": "1,9 L, API GL-4, SAE 75W/85 (OM-TA 8-5). En uso severo el manual TA lo cambia a 120.000 km y la pauta genérica de Kia Chile cada 20.000 km / 18 meses.",
+      "datos_nulos": [
+        "intervalo severo: el manual TA y Kia Chile genérico difieren, ver variantes"
+      ]
+    },
+    {
+      "id": "filtro_combustible",
+      "nombre_es": "Cambio del filtro de combustible",
+      "accion": "reemplazar",
+      "part_ids": [
+        "fuel.filter"
+      ],
+      "sistema": "fuel",
+      "intervalo_km": 60000,
+      "intervalo_meses": 48,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": null,
+      "severo_intervalo_km": 30000,
+      "severo_intervalo_meses": 24,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 60000,
+          "intervalo_meses": 48,
+          "hitos_km": [
+            60000,
+            120000
+          ],
+          "nota": "«Replace fuel filter (Except Europe)» a los 60.000 y 120.000 km; «Inspect fuel filter (Except Europe)» a los 30.000 y 90.000 km (OM-TA 7-9 a 7-16)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "reemplazar",
+          "intervalo_km": 60000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "reemplazar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24
+        }
+      ],
+      "notas": "Nota *6 del manual: se considera libre de mantención, pero se inspecciona según la calidad del combustible; si hay pérdida de potencia, tirones o mala partida, cambiarlo de inmediato (OM-TA 7-8 y 7-21). Va en el módulo de la bomba, dentro del estanque.",
+      "datos_nulos": []
+    },
+    {
+      "id": "lineas_combustible",
+      "nombre_es": "Inspección de cañerías y mangueras de combustible",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "fuel.lines"
+      ],
+      "sistema": "fuel",
+      "intervalo_km": 60000,
+      "intervalo_meses": 48,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 60000,
+          "intervalo_meses": 48,
+          "hitos_km": [
+            60000,
+            120000
+          ],
+          "nota": "OM-TA 7-12 y 7-16."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 60000,
+          "intervalo_meses": null
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "vapores_tapa_combustible",
+      "nombre_es": "Inspección de manguera de vapores y tapa de combustible",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "fuel.filler_neck_cap",
+        "fuel.evap_canister"
+      ],
+      "sistema": "fuel",
+      "intervalo_km": 60000,
+      "intervalo_meses": 48,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 60000,
+          "intervalo_meses": 48,
+          "hitos_km": [
+            60000,
+            120000
+          ],
+          "nota": "OM-TA 7-12 y 7-16."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "correa_accesorios",
+      "nombre_es": "Inspección de la correa de accesorios",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "engine.drive_belt"
+      ],
+      "sistema": "engine",
+      "intervalo_km": 30000,
+      "intervalo_meses": 24,
+      "primer_km": 30000,
+      "primer_meses": 24,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24,
+          "hitos_km": [
+            30000,
+            60000,
+            90000,
+            120000
+          ],
+          "nota": "Nota *1: ajustar la correa del alternador, bomba de agua y A/C; si suena, retensar antes de cambiarla (OM-TA 7-8 a 7-16)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 30000,
+          "intervalo_meses": null
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "holgura_valvulas",
+      "nombre_es": "Inspección de ruido de válvulas (holgura)",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "engine.valve_cover"
+      ],
+      "sistema": "engine",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": 60000,
+      "primer_meses": 48,
+      "hitos_km": [
+        60000,
+        120000
+      ],
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": 48,
+          "hitos_km": [
+            60000,
+            120000
+          ],
+          "nota": "«Inspect valve clearance *5 (For Gasoline Engine)» en las columnas de 60.000 y 120.000 km, con el texto «Every 95,000 km (60,000 miles) or 48 months» (OM-TA 7-12 y 7-16). Nota *5: revisar si hay ruido excesivo de válvulas o vibración del motor y ajustar si hace falta; se recomienda un concesionario Kia."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "ninguna",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "nota": "En la pauta del JA la holgura de válvulas es solo para el motor 1.0 (90.000 km); no la pide para el 1.2."
+        }
+      ],
+      "notas": "Es una inspección por ruido o vibración, no una medición obligada. Si hay que ajustar, se mide con la tapa de válvulas desmontada.",
+      "datos_nulos": [
+        "intervalo_km: el manual imprime «95,000 km (60,000 miles)» pero pone el ítem en las columnas de 60.000 y 120.000 km; se usan esos hitos"
+      ]
+    },
+    {
+      "id": "emisiones_catalizador",
+      "nombre_es": "Control de emisiones y catalizador (D.S. 211)",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "exhaust.catalytic_converter",
+        "exhaust.front_pipe",
+        "exhaust.center_pipe",
+        "exhaust.muffler"
+      ],
+      "sistema": "exhaust",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": [
+        45000,
+        60000,
+        75000,
+        90000,
+        105000,
+        120000
+      ],
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "hitos_km": [
+            45000,
+            60000,
+            75000,
+            90000,
+            105000,
+            120000
+          ],
+          "nota": "La pauta lista 60, 75, 90, 105 y 120 mil km, y marca también la columna de 45.000 km."
+        }
+      ],
+      "notas": "Ítem de la pauta chilena (norma de emisiones D.S. 211), tomado de la pauta del JA: no hay pauta chilena del TA en línea. El manual TA tiene en cambio la inspección del escape cada 15.000 km (tarea escape_inspeccion).",
+      "datos_nulos": [
+        "intervalo_km e intervalo_meses: la pauta solo da hitos"
+      ]
+    },
+    {
+      "id": "escape_inspeccion",
+      "nombre_es": "Inspección del sistema de escape",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "exhaust.catalytic_converter",
+        "exhaust.front_pipe",
+        "exhaust.center_pipe",
+        "exhaust.muffler"
+      ],
+      "sistema": "exhaust",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "OM-TA 7-8 a 7-16. Además, el propietario revisa silenciador, tubos y abrazaderas dos veces al año (7-6)."
+        }
+      ],
+      "notas": "La pauta chilena del JA no lo lista como tal; tiene el control de emisiones (tarea emisiones_catalizador).",
+      "datos_nulos": []
+    },
+    {
+      "id": "embrague_juego_libre",
+      "nombre_es": "Prueba del embrague y regulación del juego libre (cable)",
+      "accion": "ajustar",
+      "part_ids": [
+        "transmission.clutch_pedal",
+        "transmission.clutch",
+        "transmission.clutch_cable"
+      ],
+      "sistema": "transmission",
+      "intervalo_km": 15000,
+      "intervalo_meses": null,
+      "primer_km": 15000,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "ajustar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null,
+          "nota": "Prueba y regulación."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "«Check manual transaxle operation, including clutch operation» mientras se maneja (OM-TA 7-5)."
+        }
+      ],
+      "notas": "Intervalo de la pauta Kia Chile JA; el manual TA no lo programa. En el TA el embrague es de cable: el juego libre se regula en la tuerca del extremo del cable.",
+      "datos_nulos": [
+        "intervalo_meses no indicado"
+      ]
+    },
+    {
+      "id": "frenos_pastillas_discos",
+      "nombre_es": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "brakes.front_left.pads",
+        "brakes.front_right.pads",
+        "brakes.front_left.disc",
+        "brakes.front_right.disc",
+        "brakes.front_left.caliper",
+        "brakes.front_right.caliper",
+        "brakes.rear_left.drum",
+        "brakes.rear_right.drum",
+        "brakes.rear_left.shoes",
+        "brakes.rear_right.shoes"
+      ],
+      "sistema": "brakes",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": 5000,
+      "severo_intervalo_meses": 4,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Inspect disc brakes and pads» (OM-TA 7-8 a 7-16). La pauta no da intervalo propio para tambores y balatas; el manual explica su revisión («Rear brake drums and linings (if equipped)», 7-23)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "D",
+            "E",
+            "G",
+            "H"
+          ],
+          "nota": "Discos, pastillas, cálipers y rotores (OM-TA 7-20)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null,
+          "nota": "Aseo e inspección de pastillas y balatas."
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": 5000,
+          "intervalo_meses": 4,
+          "nota": "Pastillas y balatas."
+        }
+      ],
+      "notas": "Atrás el auto lleva tambor: tambores y balatas se revisan en la misma visita (la pauta chilena del JA incluye las balatas); no tienen testigo de desgaste.",
+      "datos_nulos": []
+    },
+    {
+      "id": "lineas_freno",
+      "nombre_es": "Inspección de flexibles y cañerías de freno",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "brakes.lines_hoses"
+      ],
+      "sistema": "brakes",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "OM-TA 7-8 a 7-16 y 7-22."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "freno_mano",
+      "nombre_es": "Inspección del freno de mano",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "brakes.parking_brake",
+        "brakes.rear_left.shoes",
+        "brakes.rear_right.shoes"
+      ],
+      "sistema": "brakes",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "Palanca y cables (OM-TA 7-8 a 7-16 y 7-22). Carrera: 6 a 8 clics con 20 kg de fuerza (7-32)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "D",
+            "G",
+            "H"
+          ]
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null
+        }
+      ],
+      "notas": "El cable del freno de mano abre las zapatas de los tambores traseros.",
+      "datos_nulos": []
+    },
+    {
+      "id": "rotacion_neumaticos",
+      "nombre_es": "Rotación de neumáticos",
+      "accion": "rotar",
+      "part_ids": [
+        "wheels.front_left.wheel_tire",
+        "wheels.front_right.wheel_tire",
+        "wheels.rear_left.wheel_tire",
+        "wheels.rear_right.wheel_tire"
+      ],
+      "sistema": "wheels",
+      "intervalo_km": 12000,
+      "intervalo_meses": null,
+      "primer_km": 12000,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "rotar",
+          "intervalo_km": 12000,
+          "intervalo_meses": null,
+          "nota": "«Every 12,000 km (7,500 miles) or sooner if irregular wear develops»; revisar balanceo al rotar (OM-TA 7-46)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "rotar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null
+        }
+      ],
+      "notas": "El manual TA la trae en la sección de neumáticos, no en la tabla de la pauta.",
+      "datos_nulos": [
+        "intervalo_meses no indicado"
+      ]
+    },
+    {
+      "id": "neumaticos_inspeccion",
+      "nombre_es": "Inspección de presión y desgaste de neumáticos",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "wheels.front_left.wheel_tire",
+        "wheels.front_right.wheel_tire",
+        "wheels.rear_left.wheel_tire",
+        "wheels.rear_right.wheel_tire"
+      ],
+      "sistema": "wheels",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "Presión y desgaste (OM-TA 7-8 a 7-16). El propietario revisa la presión al menos una vez al mes, incluido el repuesto (7-6)."
+        }
+      ],
+      "notas": "Presión (OM-TA 8-3, 165/60R14): 2,3 bar (33 psi) adelante y atrás con carga normal; 2,5 bar (36 psi) con carga máxima.",
+      "datos_nulos": []
+    },
+    {
+      "id": "palieres_fuelles",
+      "nombre_es": "Inspección de palieres y fuelles de homocinéticas",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "axles.left_driveshaft",
+        "axles.right_driveshaft"
+      ],
+      "sistema": "axles",
+      "intervalo_km": 30000,
+      "intervalo_meses": 24,
+      "primer_km": 30000,
+      "primer_meses": 24,
+      "hitos_km": null,
+      "severo_intervalo_km": 5000,
+      "severo_intervalo_meses": 4,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 30000,
+          "intervalo_meses": 24,
+          "nota": "Palieres, fuelles y abrazaderas (OM-TA 7-9 a 7-16 y 7-23)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I",
+            "J"
+          ]
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": 5000,
+          "intervalo_meses": 4
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "direccion",
+      "nombre_es": "Inspección de dirección: juego, cremallera, terminales y fuelles",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "steering.rack",
+        "steering.left.tie_rod_end",
+        "steering.right.tie_rod_end"
+      ],
+      "sistema": "steering",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": 5000,
+      "severo_intervalo_meses": 4,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "Kia Chile genérico (uso severo)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "Cremallera, varillaje y fuelles; juego del volante (OM-TA 7-8 a 7-16 y 7-23)."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": null,
+          "nota": "«R»: juego y terminales."
+        },
+        {
+          "fuente": "Kia Chile genérico (uso severo)",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": 5000,
+          "intervalo_meses": 4
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "alineacion",
+      "nombre_es": "Chequeo de alineación",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "steering.rack"
+      ],
+      "sistema": "steering",
+      "intervalo_km": 45000,
+      "intervalo_meses": null,
+      "primer_km": 45000,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "pauta Kia Chile JA (generación siguiente, mismo motor)",
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 45000,
+          "intervalo_meses": null
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Fijarse si el auto se va hacia un lado o el volante cambia su posición recta (OM-TA 7-5)."
+        }
+      ],
+      "notas": "Intervalo de la pauta Kia Chile JA; el manual TA no lo programa.",
+      "datos_nulos": [
+        "intervalo_meses no indicado"
+      ]
+    },
+    {
+      "id": "rotulas_suspension",
+      "nombre_es": "Inspección de rótulas de suspensión",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "suspension_front.left.ball_joint",
+        "suspension_front.right.ball_joint"
+      ],
+      "sistema": "suspension_front",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": "mas_frecuente",
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "OM-TA 7-8 a 7-16 y 7-23."
+        },
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "severo",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "mas_frecuente",
+          "condiciones": [
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ]
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "aire_acondicionado",
+      "nombre_es": "Inspección del compresor y refrigerante de A/C",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "hvac.compressor",
+        "hvac.refrigerant_lines"
+      ],
+      "sistema": "hvac",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Inspect air conditioner refrigerant/compressor (if equipped)» (OM-TA 7-8 a 7-16); el propietario revisa el sistema una vez al año (7-6)."
+        }
+      ],
+      "notas": "Refrigerante R-134a (OM-TA cap. 4). La carga en gramos no está en el manual TA: ver la etiqueta bajo el capó.",
+      "datos_nulos": []
+    },
+    {
+      "id": "bateria",
+      "nombre_es": "Inspección de batería y bornes",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "electrical.battery",
+        "electrical.battery_terminals"
+      ],
+      "sistema": "electrical",
+      "intervalo_km": 15000,
+      "intervalo_meses": 12,
+      "primer_km": 15000,
+      "primer_meses": 12,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA",
+        "pauta Kia Chile JA (generación siguiente, mismo motor)"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "«Inspect battery condition» (OM-TA 7-8 a 7-16); limpiar batería y bornes una vez al año (7-6)."
+        },
+        {
+          "fuente": "pauta Kia Chile JA (generación siguiente, mismo motor)",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": 15000,
+          "intervalo_meses": 12,
+          "nota": "Incluida en la inspección de niveles de cada visita."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": []
+    },
+    {
+      "id": "plumillas",
+      "nombre_es": "Revisión de plumillas",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "body.wiper_front_left",
+        "body.wiper_front_right",
+        "body.wiper_rear"
+      ],
+      "sistema": "body",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Dos veces al año: revisar el chorro y el barrido, y limpiar las plumillas con un paño humedecido en líquido lavaparabrisas (OM-TA 7-6)."
+        }
+      ],
+      "notas": "Reemplazar según estado. Medidas: 550 mm (conductor) y 400 mm (copiloto), de gancho; la trasera, sin dato firme (≈300–310 mm).",
+      "datos_nulos": [
+        "intervalo_km",
+        "intervalo_meses"
+      ]
+    },
+    {
+      "id": "liquido_lavaparabrisas",
+      "nombre_es": "Nivel de líquido lavaparabrisas",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "body.washer_reservoir"
+      ],
+      "sistema": "body",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Al cargar combustible (OM-TA 7-5 y 7-32)."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": [
+        "intervalo_km",
+        "intervalo_meses"
+      ]
+    },
+    {
+      "id": "ampolletas",
+      "nombre_es": "Revisión de ampolletas",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "lighting.headlamp_left",
+        "lighting.headlamp_right",
+        "lighting.fog_lamp_front_left",
+        "lighting.fog_lamp_front_right",
+        "lighting.turn_signal_front_left",
+        "lighting.turn_signal_front_right",
+        "lighting.tail_lamp_left",
+        "lighting.tail_lamp_right",
+        "lighting.rear_bumper_lamp_left",
+        "lighting.rear_bumper_lamp_right",
+        "lighting.high_mount_stop_lamp",
+        "lighting.license_plate_lamps",
+        "lighting.interior_lamps"
+      ],
+      "sistema": "lighting",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Al menos una vez al mes: todas las luces exteriores, incluidas las de freno, intermitentes y balizas; dos veces al año, la alineación de los faros (OM-TA 7-6)."
+        }
+      ],
+      "notas": "Reemplazar las quemadas; tipos en vehiculo.ampolletas.",
+      "datos_nulos": [
+        "intervalo_km",
+        "intervalo_meses"
+      ]
+    },
+    {
+      "id": "fusibles",
+      "nombre_es": "Revisión de fusibles",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "electrical.engine_fuse_box",
+        "electrical.interior_fuse_panel"
+      ],
+      "sistema": "electrical",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Sin intervalo: el manual explica cómo revisarlos y cambiarlos cuando algo deja de funcionar (OM-TA 7-54)."
+        }
+      ],
+      "notas": null,
+      "datos_nulos": [
+        "intervalo_km",
+        "intervalo_meses"
+      ]
+    },
+    {
+      "id": "rueda_repuesto",
+      "nombre_es": "Presión y estado de la rueda de repuesto",
+      "accion": "inspeccionar",
+      "part_ids": [
+        "wheels.spare"
+      ],
+      "sistema": "wheels",
+      "intervalo_km": null,
+      "intervalo_meses": null,
+      "primer_km": null,
+      "primer_meses": null,
+      "hitos_km": null,
+      "severo_intervalo_km": null,
+      "severo_intervalo_meses": null,
+      "severo_regla": null,
+      "fuente": [
+        "manual del propietario TA"
+      ],
+      "conflicto": false,
+      "variantes": [
+        {
+          "fuente": "manual del propietario TA",
+          "uso": "normal",
+          "accion": "inspeccionar",
+          "intervalo_km": null,
+          "intervalo_meses": null,
+          "regla": "propietario",
+          "nota": "Presión al menos una vez al mes, incluida la del repuesto (OM-TA 7-6)."
+        }
+      ],
+      "notas": "Repuesto temporal T105/70D14 en llanta 4T × 14 a 4,2 bar (60 psi), máx. 80 km/h (OM-TA 8-3). El manual también contempla un kit de reparación «si equipa».",
+      "datos_nulos": [
+        "intervalo_km",
+        "intervalo_meses"
+      ]
+    }
+  ]
+}

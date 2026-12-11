@@ -1,0 +1,901 @@
+{
+  "sistema": "body",
+  "simple": {
+    "que_es": "La carrocería es el cuerpo del auto, más lo que usas a diario: puertas, capó, limpiaparabrisas, cinturones y techo corredizo.",
+    "como_funciona": "La estructura de acero sostiene todo y protege a los que van adentro. Varios de sus elementos funcionan con pequeños motores eléctricos: limpiaparabrisas, cierre centralizado y techo corredizo.",
+    "cuando_funciona": {
+      "estado": "siempre",
+      "texto": "La estructura y los cinturones protegen siempre; lo eléctrico funciona con la llave en ON."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "Limpiaparabrisas, techo y cierre centralizado funcionan con corriente."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "Los computadores controlan cierre centralizado y pretensores de cinturón."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "electrical",
+        "como": "Recibe corriente para sus motores eléctricos."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Recibe órdenes del computador de carrocería y de la unidad de airbags."
+      },
+      {
+        "sistema": "lighting",
+        "como": "Al abrir una puerta se enciende la luz interior."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "La carrocería es la estructura de acero que forma el auto y protege a los ocupantes; sobre ella van las puertas, el capó y el portalón. Este sistema agrupa además lo que el dueño usa y revisa a diario: limpiaparabrisas, lavaparabrisas, cerraduras, cinturones y el techo corredizo (sunroof), que este auto trae de serie.",
+    "pasos": [
+      {
+        "titulo": "Las puertas abren y traban",
+        "texto": "El módulo de carrocería recibe la orden de la llave y traba o destraba las chapas de las puertas y el portalón.",
+        "part_ids": [
+          "electronics.immobilizer",
+          "electronics.bcm",
+          "body.doors_locks_hinges"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El capó da acceso al vano",
+        "texto": "Una palanca interior suelta la cerradura y un pestillo de seguridad evita que se abra en marcha. Abajo están los depósitos que revisa el dueño.",
+        "part_ids": [
+          "body.hood",
+          "body.washer_reservoir",
+          "brakes.fluid_reservoir"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "El motor mueve las plumillas",
+        "texto": "Desde la palanca del volante, la corriente pasa por un fusible al motor del limpiaparabrisas, cuyo varillaje mueve los dos brazos a la vez.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "body.wiper_motor_linkage",
+          "body.wiper_front_left",
+          "body.wiper_front_right"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "El lavaparabrisas moja el vidrio",
+        "texto": "Una bomba en el depósito lanza el líquido por mangueras al parabrisas, y las plumillas barren la suciedad.",
+        "part_ids": [
+          "body.washer_reservoir",
+          "body.wiper_front_left",
+          "body.wiper_front_right"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "El limpialuneta trabaja atrás",
+        "texto": "Un motor propio en el portalón mueve la plumilla trasera, que usa el mismo depósito de líquido.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "body.wiper_rear"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Los cinturones retienen en un choque",
+        "texto": "Los carretes se traban ante una desaceleración brusca; si hay pretensores, la unidad de airbags los dispara al mismo tiempo que los airbags.",
+        "part_ids": [
+          "electronics.srs_control_unit",
+          "body.seat_belts",
+          "electronics.airbag_driver",
+          "electronics.airbag_passenger"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El techo corredizo se abre",
+        "texto": "Desde el mando del techo, un motor eléctrico tira de dos cables que corren el vidrio por sus rieles; el agua que entra por el borde se va por cuatro tubos de drenaje que bajan por los pilares.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "body.sunroof"
+        ],
+        "flujo": "electricidad"
+      }
+    ]
+  },
+  "piezas": {
+    "body.wiper_front_left": {
+      "funcion": "Barre el agua y la suciedad del parabrisas en el lado del conductor. Es la más larga (550 mm) y limpia la vista principal.",
+      "como_funciona": "Es una lámina de goma sostenida por una estructura que la reparte con la misma presión sobre todo el vidrio. El brazo, movido por el motor y el varillaje, la hace ir y volver. La goma se endurece con el sol y el tiempo, y entonces empieza a dejar franjas.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "accionada_por",
+          "nota": "El motor y el varillaje la mueven."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "recibe_de",
+          "nota": "Trabaja junto con el chorro del lavaparabrisas."
+        },
+        {
+          "id": "body.wiper_front_right",
+          "relacion": "conecta_con",
+          "nota": "Se mueven sincronizadas por el mismo varillaje."
+        }
+      ],
+      "sintomas_falla": [
+        "Deja franjas o un velo de agua",
+        "Salta o vibra sobre el vidrio",
+        "Chirrido",
+        "Goma cortada o despegada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "plumillas",
+          "nombre": "Revisión de plumillas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No hacer funcionar las plumillas sobre el vidrio seco: se gasta la goma y se raya el vidrio."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo y pasar el dedo por la goma: debe estar blanda, sin cortes ni bordes redondeados.",
+            "Con lluvia o al lavar, ver si dejan franjas, saltan o hacen ruido.",
+            "Limpiar la goma con un paño húmedo para sacar tierra y grasa."
+          ],
+          "fuente": "manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar plumilla",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Huincha de medir"
+          ],
+          "insumos": [
+            "Plumilla de 550 mm con enganche de gancho"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Poner un paño doblado sobre el vidrio: si el brazo se suelta sin plumilla, golpea y puede trizarlo.",
+            "Este auto (Morning TA) usa 550 mm en este lado (conductor) y 400 mm en el otro, con enganche de gancho; igual conviene medir la actual antes de comprar."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo del limpiaparabrisas hasta que quede separado del vidrio.",
+            "Apretar la pestaña del enganche y deslizar la plumilla hacia abajo para sacarla del gancho.",
+            "Calzar la nueva en el gancho hasta oír el clic y bajar el brazo con cuidado.",
+            "Probar con el lavaparabrisas."
+          ],
+          "fuente": "https://www.parts360.com.au/bosch-wiper-blade-set-for-kia-picanto-ta-5-2011-20; https://www.wiperblades.co.uk/kia-picanto-windscreen-wiper-blades; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Plumilla del parabrisas en el lado del conductor, la más larga: una goma que barre el agua.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando mueves la palanca del limpiaparabrisas."
+        },
+        "necesita": [
+          {
+            "id": "body.wiper_motor_linkage",
+            "por_que": "El motor y sus varillas la mueven de ida y vuelta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Deja franjas o velo de agua",
+            "Salta o chirría sobre el vidrio"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Cambia la plumilla; con lluvia fuerte y sin visibilidad, detente."
+        }
+      }
+    },
+    "body.wiper_front_right": {
+      "funcion": "Barre el agua y la suciedad del parabrisas en el lado del copiloto. Es más corta (400 mm) y limpia el lado del acompañante.",
+      "como_funciona": "Es una lámina de goma sostenida por una estructura que la reparte con la misma presión sobre todo el vidrio. El brazo, movido por el motor y el varillaje, la hace ir y volver. La goma se endurece con el sol y el tiempo, y entonces empieza a dejar franjas.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "accionada_por",
+          "nota": "El motor y el varillaje la mueven."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "recibe_de",
+          "nota": "Trabaja junto con el chorro del lavaparabrisas."
+        },
+        {
+          "id": "body.wiper_front_left",
+          "relacion": "conecta_con",
+          "nota": "Se mueven sincronizadas por el mismo varillaje."
+        }
+      ],
+      "sintomas_falla": [
+        "Deja franjas o un velo de agua",
+        "Salta o vibra sobre el vidrio",
+        "Chirrido",
+        "Goma cortada o despegada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "plumillas",
+          "nombre": "Revisión de plumillas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No hacer funcionar las plumillas sobre el vidrio seco: se gasta la goma y se raya el vidrio."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo y pasar el dedo por la goma: debe estar blanda, sin cortes ni bordes redondeados.",
+            "Con lluvia o al lavar, ver si dejan franjas, saltan o hacen ruido.",
+            "Limpiar la goma con un paño húmedo para sacar tierra y grasa."
+          ],
+          "fuente": "manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar plumilla",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Huincha de medir"
+          ],
+          "insumos": [
+            "Plumilla de 400 mm con enganche de gancho"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Poner un paño doblado sobre el vidrio: si el brazo se suelta sin plumilla, golpea y puede trizarlo.",
+            "Este auto (Morning TA) usa 400 mm en este lado (copiloto) y 550 mm en el otro, con enganche de gancho; igual conviene medir la actual antes de comprar."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo del limpiaparabrisas hasta que quede separado del vidrio.",
+            "Apretar la pestaña del enganche y deslizar la plumilla hacia abajo para sacarla del gancho.",
+            "Calzar la nueva en el gancho hasta oír el clic y bajar el brazo con cuidado.",
+            "Probar con el lavaparabrisas."
+          ],
+          "fuente": "https://www.parts360.com.au/bosch-wiper-blade-set-for-kia-picanto-ta-5-2011-20; https://www.wiperblades.co.uk/kia-picanto-windscreen-wiper-blades; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Plumilla del parabrisas en el lado del copiloto, la más corta: una goma que barre el agua.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando mueves la palanca del limpiaparabrisas."
+        },
+        "necesita": [
+          {
+            "id": "body.wiper_motor_linkage",
+            "por_que": "El motor y sus varillas la mueven de ida y vuelta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Deja franjas o velo de agua",
+            "Salta o chirría sobre el vidrio"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Cambia la plumilla; con lluvia fuerte y sin visibilidad, detente."
+        }
+      }
+    },
+    "body.wiper_rear": {
+      "funcion": "Limpia la luneta del portalón para ver hacia atrás con lluvia.",
+      "como_funciona": "Tiene su propio motor pequeño dentro del portalón, que mueve un solo brazo. Se activa desde la palanca del limpiaparabrisas y también puede lanzar líquido del mismo depósito que el parabrisas.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su motor se alimenta a través de un fusible."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "recibe_de",
+          "nota": "El chorro trasero sale del mismo depósito."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Va montada en el portalón."
+        }
+      ],
+      "sintomas_falla": [
+        "Deja franjas en la luneta",
+        "El brazo no se mueve (fusible o motor)",
+        "Goma endurecida o cortada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "plumillas",
+          "nombre": "Revisión de plumillas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No hacer funcionar las plumillas sobre el vidrio seco: se gasta la goma y se raya el vidrio."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo y pasar el dedo por la goma: debe estar blanda, sin cortes ni bordes redondeados.",
+            "Con lluvia o al lavar, ver si dejan franjas, saltan o hacen ruido.",
+            "Limpiar la goma con un paño húmedo para sacar tierra y grasa."
+          ],
+          "fuente": "manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar plumilla",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Huincha de medir"
+          ],
+          "insumos": [
+            "Plumilla nueva del mismo largo y tipo de enganche"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Poner un paño doblado sobre el vidrio: si el brazo se suelta sin plumilla, golpea y puede trizarlo.",
+            "Medir la plumilla actual antes de comprar: para el Morning TA se habla de unos 300 mm, pero no hay dato firme."
+          ],
+          "pasos_resumen": [
+            "Levantar el brazo del limpiaparabrisas hasta que quede separado del vidrio.",
+            "Apretar la pestaña del enganche y deslizar la plumilla hacia abajo para sacarla del gancho.",
+            "Calzar la nueva en el gancho hasta oír el clic y bajar el brazo con cuidado.",
+            "Probar con el lavaparabrisas."
+          ],
+          "fuente": "https://www.parts360.com.au/bosch-wiper-blade-set-for-kia-picanto-ta-5-2011-20; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Plumilla de la luneta trasera, con su propio motor dentro del portalón.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando la activas desde la palanca."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su motor se alimenta desde los fusibles del interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Deja franjas en la luneta",
+            "El brazo no se mueve"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el fusible y la goma; mientras tanto, usa los espejos laterales."
+        }
+      }
+    },
+    "body.wiper_motor_linkage": {
+      "funcion": "Mueve las plumillas delanteras de ida y vuelta, a distintas velocidades.",
+      "como_funciona": "Un motor eléctrico con reductor hace girar una manivela; un juego de varillas convierte ese giro en el vaivén de los dos brazos. Al apagarlo, un contacto interno lo detiene siempre en la posición de reposo, abajo. Está bajo la rejilla plástica del torpedo, al pie del parabrisas.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta a través de su fusible."
+        },
+        {
+          "id": "body.wiper_front_left",
+          "relacion": "acciona",
+          "nota": "Mueve el brazo de la plumilla del conductor."
+        },
+        {
+          "id": "body.wiper_front_right",
+          "relacion": "acciona",
+          "nota": "Mueve el brazo de la plumilla del copiloto."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Según la versión, el módulo de carrocería maneja el modo intermitente."
+        }
+      ],
+      "sintomas_falla": [
+        "Las plumillas no se mueven (revisar primero el fusible)",
+        "No vuelven a la posición de reposo",
+        "Golpeteo o movimiento desparejo (varillaje suelto)",
+        "Funcionan en una sola velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar hojas y tierra de la rejilla del torpedo",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No meter las manos cerca del varillaje con el contacto puesto."
+          ],
+          "pasos_resumen": [
+            "Con el contacto apagado y las plumillas en reposo, sacar hojas y basura de la rejilla al pie del parabrisas.",
+            "Así el agua drena bien y no se acumula humedad sobre el motor del limpiaparabrisas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Motor eléctrico con varillas, al pie del parabrisas, que mueve las plumillas delanteras.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando mueves la palanca del limpiaparabrisas."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Le llega la corriente por un fusible del interior."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de la carrocería le da el ritmo intermitente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Las plumillas no se mueven",
+            "No vuelven abajo al apagarlas",
+            "Golpeteo o movimiento disparejo"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el fusible; si llueve y no limpian, no sigas manejando."
+        }
+      }
+    },
+    "body.washer_reservoir": {
+      "funcion": "Guarda el líquido que se lanza al parabrisas y a la luneta para limpiarlos.",
+      "como_funciona": "Es un depósito plástico con una bomba eléctrica pequeña en su parte baja. Al tirar la palanca, la bomba manda el líquido por mangueras hasta los eyectores. La boca de llenado, con tapa, está en la esquina delantera derecha del vano motor, y el depósito baja escondido hacia el parachoques.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "body.wiper_front_left",
+          "relacion": "alimenta",
+          "nota": "El chorro moja el parabrisas antes del barrido."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "alimenta",
+          "nota": "También alimenta el chorro de la luneta."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "La bomba se alimenta a través de un fusible."
+        }
+      ],
+      "sintomas_falla": [
+        "No sale líquido (depósito vacío, bomba o eyector tapado)",
+        "Se oye la bomba pero no sale nada",
+        "Charco bajo la esquina delantera derecha (depósito o manguera rota)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "inspeccion_niveles",
+          "nombre": "Inspección de niveles: lavaparabrisas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la tapa de la boca de llenado en la esquina delantera derecha del vano y mirar si se ve líquido."
+          ],
+          "fuente": "pauta Kia Chile JA; https://www.kpicanto.com/kia_picanto_ja_washer_fluid-265.html"
+        },
+        {
+          "task_id": "liquido_lavaparabrisas",
+          "nombre": "Rellenar líquido lavaparabrisas",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Embudo"
+          ],
+          "insumos": [
+            "Líquido lavaparabrisas o agua con concentrado"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar refrigerante del motor ni detergente de loza: dañan la pintura y las gomas.",
+            "En zonas de heladas, usar líquido con anticongelante."
+          ],
+          "pasos_resumen": [
+            "Abrir la tapa de llenado.",
+            "Rellenar con el embudo hasta que el líquido se vea en la boca.",
+            "Cerrar y probar el chorro."
+          ],
+          "fuente": "manual del propietario; https://www.kpicanto.com/kia_picanto_ja_washer_fluid-265.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Depósito del agua para lavar el parabrisas y la luneta, con una bombita eléctrica.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Lanza agua cuando tiras la palanca con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su bombita se alimenta desde los fusibles del interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No sale agua al tirar la palanca",
+            "Se oye la bomba pero no sale nada"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Rellena el depósito con agua y líquido limpiaparabrisas."
+        }
+      }
+    },
+    "body.hood": {
+      "funcion": "Tapa y protege el vano del motor y se abre para revisar niveles.",
+      "como_funciona": "Se abre en dos pasos: una palanca dentro del auto, en el lado del conductor, suelta la cerradura principal; luego hay que levantar un poco el capó y mover con los dedos el pestillo de seguridad que queda por delante. Se mantiene abierto apoyado en una varilla que se calza en un agujero marcado del capó.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "cooling.radiator",
+          "relacion": "protege",
+          "nota": "La cerradura va en el travesaño, delante del radiador."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "protege",
+          "nota": "Cubre el motor y todo el vano."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "protege",
+          "nota": "Al abrirlo queda a mano la boca de llenado del lavaparabrisas."
+        }
+      ],
+      "sintomas_falla": [
+        "Cuesta abrir o cerrar (cable o pestillo seco)",
+        "Vibra en carretera (topes mal regulados)",
+        "No queda trabado al cerrar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar cerradura y pestillo del capó",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray o grasa blanca"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Antes de cerrar, verificar que la varilla esté guardada en su clip.",
+            "Para cerrarlo, bajarlo hasta unos 30 cm y dejarlo caer: no empujarlo con la mano sobre el centro."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y limpiar la cerradura y el pestillo.",
+            "Aplicar un poco de grasa en las partes móviles.",
+            "Abrir y cerrar dos o tres veces y verificar que quede bien trabado."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La tapa delantera que cubre el motor; se abre para revisar niveles.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Solo se abre cuando tiras la palanca interior y sueltas el pestillo delantero."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "La palanca que lo suelta está dentro del auto, junto al asiento del conductor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Vibra en carretera",
+            "No queda trabado al cerrar"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si no queda trabado, no manejes: puede abrirse y tapar la vista."
+        }
+      }
+    },
+    "body.doors_locks_hinges": {
+      "funcion": "Las puertas y el portalón dan acceso y cierran el habitáculo; bisagras, chapas y burletes las hacen funcionar y sellar.",
+      "como_funciona": "Cada puerta gira sobre dos bisagras y tiene un retén que la mantiene abierta. La chapa engancha un perno del marco al cerrar; el cierre centralizado la traba con un pequeño motor dentro de la puerta. Los burletes son gomas alrededor del marco que dejan fuera el agua, el polvo y el ruido.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El módulo de carrocería maneja el cierre centralizado."
+        },
+        {
+          "id": "electronics.immobilizer",
+          "relacion": "conecta_con",
+          "nota": "El control remoto de la llave abre y cierra las puertas."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "sostiene",
+          "nota": "El portalón lleva el limpialuneta."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "controla",
+          "nota": "Los interruptores de las puertas encienden la luz interior."
+        }
+      ],
+      "sintomas_falla": [
+        "Puerta que chirría o cae al abrir (bisagra seca o gastada)",
+        "Cuesta cerrar o la chapa se traba",
+        "Una puerta no responde al cierre centralizado",
+        "Filtración de agua o silbido de viento por un burlete"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar bisagras, chapas y burletes",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray o lubricante de bisagras",
+            "Grafito o lubricante para chapas",
+            "Protector de silicona para gomas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar aceite en el interior del cilindro de la llave: junta polvo; usar grafito o un spray para chapas."
+          ],
+          "pasos_resumen": [
+            "Limpiar y aplicar grasa en bisagras y retenes de las cuatro puertas y el portalón.",
+            "Aplicar un poco de lubricante en el mecanismo de la chapa y en el perno del marco.",
+            "Limpiar los burletes y pasarles protector de silicona para que no se resequen ni se peguen."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Las puertas y el portalón, con sus bisagras, chapas y gomas que sellan.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Las chapas traban siempre; el cierre centralizado responde a la llave o al control."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de la carrocería ordena el cierre centralizado."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "Los motorcitos de las chapas usan la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Puerta que chirría o cuesta cerrar",
+            "Una puerta no traba con el control",
+            "Entra agua o silba el viento"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Lubrica bisagras y chapas; si una puerta no queda cerrada, no manejes."
+        }
+      }
+    },
+    "body.sunroof": {
+      "funcion": "Techo corredizo eléctrico sobre los asientos delanteros: se inclina o se corre hacia atrás bajo el techo para ventilar e iluminar el habitáculo. Este auto (EX 1.2 Sport) lo trae de serie.",
+      "como_funciona": "Un motor eléctrico en el frente del marco mueve el vidrio con dos cables que corren por rieles a cada lado; se maneja desde el mando de la consola del techo. No es hermético: el agua que pasa por el borde cae a una canaleta y sale por cuatro tubos de drenaje, dos que bajan por los pilares delanteros (junto al parabrisas) y dos por los traseros. Si esos tubos se tapan, el agua termina en el techo interior, en los pilares o en las alfombras.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su motor se alimenta a través de un fusible."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "conecta_con",
+          "nota": "Su mando va en la consola del techo, entre las luces de lectura."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "conecta_con",
+          "nota": "Igual que los burletes de las puertas, depende de gomas en buen estado para sellar."
+        }
+      ],
+      "sintomas_falla": [
+        "Gotera o manchas de agua en el techo interior o en los pilares",
+        "Alfombras húmedas",
+        "El vidrio se mueve con ruido o a saltos",
+        "No cierra del todo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar drenajes y rieles del techo corredizo",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Paño",
+            "Botella con agua"
+          ],
+          "insumos": [
+            "Lubricante para rieles recomendado por el fabricante"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No meter alambres rígidos por los drenajes: pueden desconectar el tubo dentro del pilar."
+          ],
+          "pasos_resumen": [
+            "Abrir el techo completo y limpiar hojas y tierra de la canaleta y los rieles.",
+            "Echar un poco de agua en cada una de las cuatro esquinas de la canaleta y comprobar que salga: las delanteras bajo las bisagras de las puertas delanteras y las traseras sobre las ruedas traseras.",
+            "Si no drena, pedir que lo destapen con aire a baja presión en un taller."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Techo corredizo eléctrico: un vidrio sobre los asientos delanteros que se inclina o se corre hacia atrás.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se mueve con la llave en ON cuando usas el botón del techo."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su motor se alimenta desde los fusibles del interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Gotera o mancha de agua en el techo",
+            "Alfombras húmedas",
+            "Se mueve con ruido o no cierra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ciérralo bien y destapa sus tubos de drenaje antes de la lluvia."
+        }
+      }
+    },
+    "body.seat_belts": {
+      "funcion": "Sujetan a los ocupantes en un choque o frenada brusca; son el elemento de seguridad más importante.",
+      "como_funciona": "Cada cinturón se enrolla en un carrete con un mecanismo de inercia: deja tirar la cinta lentamente, pero se traba ante un tirón brusco o una desaceleración fuerte. Los delanteros pueden traer pretensor, una carga pirotécnica que tensa la cinta en el instante del choque, comandada por la misma unidad que los airbags.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.srs_control_unit",
+          "relacion": "controlada_por",
+          "nota": "Si tienen pretensor, lo dispara la unidad de airbags."
+        },
+        {
+          "id": "electronics.airbag_driver",
+          "relacion": "conecta_con",
+          "nota": "El airbag solo protege bien si el cinturón está puesto."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "conecta_con",
+          "nota": "El tablero avisa si el cinturón del conductor no está abrochado."
+        }
+      ],
+      "sintomas_falla": [
+        "La cinta no se traba con un tirón fuerte",
+        "La cinta no se recoge sola o se enrolla lento",
+        "Cinta deshilachada, cortada o descolorida",
+        "La hebilla no engancha o se suelta",
+        "Testigo de airbag encendido (puede ser del pretensor)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar los cinturones",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [],
+          "insumos": [
+            "Agua tibia con jabón neutro"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar cloro ni solventes en la cinta: la debilitan.",
+            "Un cinturón que estuvo puesto en un choque se debe reemplazar."
+          ],
+          "pasos_resumen": [
+            "Tirar fuerte de cada cinta: debe trabarse.",
+            "Sacarla completa y revisar cortes o deshilachado.",
+            "Abrochar y soltar cada hebilla.",
+            "Si está sucia, limpiar con agua tibia y jabón neutro y dejar secar extendida."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Reemplazo de un cinturón o pretensor",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner de diagnóstico"
+          ],
+          "insumos": [
+            "Cinturón de repuesto original"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Los pretensores son pirotécnicos como los airbags y se manipulan con la batería desconectada y escáner para borrar fallas.",
+          "precauciones": [
+            "No desarmar el carrete ni el pretensor en casa."
+          ],
+          "pasos_resumen": [
+            "Desconectar la batería y esperar el tiempo indicado.",
+            "Reemplazar el conjunto.",
+            "Reconectar y borrar los códigos de falla con escáner."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Los cinturones de seguridad: te sujetan al asiento en una frenada brusca o un choque.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Se traban ante un tirón aunque el auto esté apagado; el pretensor solo actúa en un choque."
+        },
+        "necesita": [
+          {
+            "id": "electronics.srs_control_unit",
+            "por_que": "La unidad de airbags ordena tensar los cinturones delanteros en un choque."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La cinta no se traba con un tirón",
+            "La cinta no se recoge sola",
+            "La hebilla no engancha"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No uses ese asiento hasta cambiar el cinturón en un taller."
+        }
+      }
+    }
+  }
+}

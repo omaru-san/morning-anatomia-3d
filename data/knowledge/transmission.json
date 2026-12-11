@@ -1,0 +1,1157 @@
+{
+  "sistema": "transmission",
+  "como_funciona": {
+    "resumen": "La transmisión lleva la fuerza del motor a las ruedas delanteras y permite cambiar cuántas vueltas da el motor por cada vuelta de las ruedas. El embrague conecta y desconecta el motor de la caja; la caja manual de 5 marchas elige la multiplicación, y el diferencial, que va dentro de la misma caja, reparte la fuerza a los dos palieres. En el motor 1.2 el embrague se acciona con un cable de acero desde el pedal, no con líquido.",
+    "pasos": [
+      {
+        "titulo": "Pisar el pedal tira del cable",
+        "texto": "Al pisar el pedal de embrague, el cable tira de la palanca sobre la caja. La horquilla empuja el rodamiento de empuje contra el diafragma de la prensa, el disco queda suelto y el motor gira sin mover la caja.",
+        "part_ids": [
+          "transmission.clutch_pedal",
+          "transmission.clutch_cable",
+          "transmission.clutch",
+          "transmission.release_bearing",
+          "transmission.pressure_plate"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El cigüeñal hace girar el volante motor",
+        "texto": "El volante motor es un disco pesado apernado a la punta del cigüeñal. Gira siempre con el motor y suaviza sus golpes.",
+        "part_ids": [
+          "engine.crankshaft",
+          "transmission.flywheel"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La prensa aprieta el disco contra el volante",
+        "texto": "Con el pedal suelto, el resorte de la prensa aprieta el disco de embrague contra el volante y los tres giran juntos. Soltar el pedal de a poco deja que el disco patine un instante y el auto parta sin tirones.",
+        "part_ids": [
+          "transmission.flywheel",
+          "transmission.pressure_plate",
+          "transmission.clutch_disc"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El disco mueve el eje primario",
+        "texto": "El centro estriado del disco calza en el eje primario de la caja, que entra en línea con el cigüeñal.",
+        "part_ids": [
+          "transmission.clutch_disc",
+          "transmission.input_shaft"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La palanca elige la marcha",
+        "texto": "Con el embrague pisado, la palanca mueve los cables de cambio. En la caja, un sincronizador iguala la velocidad del engranaje elegido y lo engancha al eje secundario, para que la marcha entre sin raspar.",
+        "part_ids": [
+          "transmission.shift_lever_cables",
+          "transmission.gearbox",
+          "transmission.output_shaft"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Los engranajes multiplican la fuerza",
+        "texto": "Cada marcha es un par de engranajes de distinto tamaño entre el eje primario y el secundario: en primera el motor da 3,5 vueltas por cada vuelta del eje secundario; en quinta, 0,7. En retroceso, el piñón loco invierte el giro.",
+        "part_ids": [
+          "transmission.input_shaft",
+          "transmission.output_shaft",
+          "transmission.reverse_idler"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El diferencial reparte a las ruedas",
+        "texto": "El piñón del eje secundario mueve la corona del diferencial, que reduce otra vez el giro (4,235 vueltas por una) y lo reparte a los dos palieres; en las curvas deja que la rueda de afuera gire más rápido.",
+        "part_ids": [
+          "transmission.output_shaft",
+          "transmission.differential",
+          "axles.left_driveshaft",
+          "axles.right_driveshaft",
+          "axles.front_left.wheel_hub_bearing",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El aceite lubrica los engranajes",
+        "texto": "La caja no tiene bomba ni filtro: los engranajes giran sumergidos en parte en su aceite y lo salpican por dentro. Se llena y se controla por el tapón de llenado y se vacía por el de drenaje.",
+        "part_ids": [
+          "transmission.fill_drain_plugs",
+          "transmission.gearbox"
+        ],
+        "flujo": "aceite"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "La transmisión es la caja de cambios con su embrague: lleva la fuerza del motor a las ruedas delanteras.",
+    "como_funciona": "Al pisar el embrague separas el motor de la caja para poder cambiar de marcha. Cada marcha cambia cuántas vueltas da el motor por cada vuelta de rueda: la primera para partir, la quinta para la carretera. Dentro de la misma caja, el diferencial reparte la fuerza a las dos ruedas delanteras.",
+    "cuando_funciona": {
+      "estado": "en_movimiento",
+      "texto": "Trabaja siempre que el auto anda con una marcha puesta y el pedal del embrague suelto."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "Toda la fuerza que mueve viene del motor."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Recibe el giro del motor a través del embrague."
+      },
+      {
+        "sistema": "axles",
+        "como": "Le entrega la fuerza a los palieres, que llegan a las ruedas."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Le avisa al computador si pisas el embrague y a qué velocidad vas."
+      },
+      {
+        "sistema": "lighting",
+        "como": "Al poner retroceso enciende las luces de marcha atrás."
+      }
+    ]
+  },
+  "piezas": {
+    "transmission.gearbox": {
+      "funcion": "Cambia la multiplicación entre el motor y las ruedas con 5 marchas adelante y una atrás, y reparte la fuerza a los palieres mediante el diferencial que lleva adentro.",
+      "como_funciona": "Por dentro tiene dos ejes con pares de engranajes siempre engranados; la palanca, por medio de horquillas y sincronizadores, deja fijo al eje solo el par de la marcha elegida. La salida va al diferencial, que está en la misma carcasa. Va atornillada al costado izquierdo del motor, debajo de la batería.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch",
+          "relacion": "recibe_de",
+          "nota": "El embrague le pasa el giro del motor."
+        },
+        {
+          "id": "transmission.shift_lever_cables",
+          "relacion": "controlada_por",
+          "nota": "Los cables de la palanca eligen la marcha."
+        },
+        {
+          "id": "axles.left_driveshaft",
+          "relacion": "acciona",
+          "nota": "Su diferencial hace girar el palier izquierdo."
+        },
+        {
+          "id": "axles.right_driveshaft",
+          "relacion": "acciona",
+          "nota": "Su diferencial hace girar el palier derecho."
+        },
+        {
+          "id": "engine.mounts",
+          "relacion": "montada_en",
+          "nota": "El soporte izquierdo, bajo la batería, sostiene la caja."
+        },
+        {
+          "id": "electronics.backup_lamp_switch",
+          "relacion": "sostiene",
+          "nota": "El interruptor de la luz de retroceso va atornillado en su carcasa."
+        }
+      ],
+      "sintomas_falla": [
+        "Las marchas raspan al entrar aunque el embrague esté bien pisado (sincronizadores gastados)",
+        "Una marcha se sale sola a neutro al acelerar o soltar el acelerador",
+        "Zumbido o aullido que cambia con la velocidad y no con las revoluciones",
+        "Manchas de aceite espeso bajo el lado izquierdo del motor"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aceite_caja_manual",
+          "nombre": "Revisión del nivel de aceite de la caja (y cambio en uso severo)",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Elevador o fosa",
+            "Llave o dado para los tapones (medida sin confirmar)",
+            "Bomba manual de trasvasije para aceite de caja",
+            "Bandeja recolectora",
+            "Linterna"
+          ],
+          "insumos": [
+            "Aceite SAE 75W/85 API GL-4: 1,9 L para un cambio completo (manual del propietario TA, 8-5)",
+            "Arandelas nuevas para los tapones, si las llevan"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "El nivel solo se lee bien con el auto horizontal y elevado, lo que en la práctica exige elevador o fosa.",
+          "precauciones": [
+            "Sacar primero el tapón de llenado y después el de drenaje: si el de llenado no sale, el auto queda sin aceite y sin forma de rellenar.",
+            "Usar el aceite que indica el manual del TA; el SAE 70W que aparece en fuentes del Morning es el de la generación JA.",
+            "No confundir el tapón con el interruptor de retroceso, que también va atornillado en la carcasa."
+          ],
+          "pasos_resumen": [
+            "Con el auto horizontal en un elevador, limpiar alrededor del tapón de llenado y sacarlo.",
+            "En la mayoría de las cajas manuales el nivel correcto llega al borde inferior del orificio; confirmarlo con el manual de taller.",
+            "Si falta, rellenar con la bomba hasta que empiece a rebalsar y buscar de dónde se pierde.",
+            "El manual del TA pide inspeccionarlo a los 60.000 y 120.000 km, como la pauta Kia Chile del JA; en uso severo pide cambiarlo a los 120.000 km (la pauta genérica de Kia Chile dice cada 20.000 km o 18 meses).",
+            "Para cambiarlo: drenar con el aceite tibio, poner el tapón de drenaje y llenar por el de llenado."
+          ],
+          "fuente": "manual del propietario TA (OM-TA 7-12, 7-16, 7-19 y 8-5); data/maintenance.json"
+        }
+      ],
+      "simple": {
+        "que_es": "La caja de cambios: un juego de engranajes que te deja elegir entre cinco marchas adelante y una atrás.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto avanza o retrocede con una marcha puesta."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch",
+            "por_que": "Por el embrague le llega el giro del motor."
+          },
+          {
+            "id": "transmission.shift_lever_cables",
+            "por_que": "Los cables le dicen qué marcha poner."
+          },
+          {
+            "id": "transmission.fill_drain_plugs",
+            "por_que": "Necesita su aceite adentro, y los tapones lo mantienen ahí."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Las marchas raspan al entrar",
+            "Una marcha se sale sola",
+            "Zumbido que sube con la velocidad"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar si gotea aceite bajo la caja y llevarlo al taller pronto."
+        }
+      }
+    },
+    "transmission.clutch": {
+      "funcion": "La horquilla y su palanca convierten el tirón del cable en el empuje que suelta el embrague.",
+      "como_funciona": "La palanca va arriba de la campana, en la punta de un eje vertical. Cuando el cable la tira, el eje gira y la horquilla, dentro de la campana, empuja el rodamiento de empuje contra el centro del diafragma de la prensa. Al soltar el pedal, el diafragma devuelve todo a su lugar.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch_cable",
+          "relacion": "accionada_por",
+          "nota": "El cable tira de la palanca."
+        },
+        {
+          "id": "transmission.release_bearing",
+          "relacion": "acciona",
+          "nota": "La horquilla empuja el rodamiento de empuje."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "El eje de la horquilla pasa por la campana de la caja."
+        },
+        {
+          "id": "transmission.clutch_pedal",
+          "relacion": "accionada_por",
+          "nota": "Todo parte del pedal, a través del cable."
+        }
+      ],
+      "sintomas_falla": [
+        "El pedal se pone duro o cruje",
+        "El embrague no corta del todo y las marchas raspan",
+        "Ruido metálico en la campana al pisar el pedal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "embrague_juego_libre",
+          "nombre": "Prueba del embrague y regulación del cable",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Huincha de medir o regla",
+            "Llaves de punta corona (medida sin confirmar)",
+            "Linterna"
+          ],
+          "insumos": [
+            "Grasa para cables de control (para el gancho del pedal)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Un embrague regulado sin holgura queda apenas pisado todo el tiempo: patina y se quema.",
+            "Si el pedal queda en el piso o no vuelve, no manejar: revisar el cable."
+          ],
+          "pasos_resumen": [
+            "Probar en marcha: partir en subida y acelerar en cuarta a bajas revoluciones; si sube el motor sin acelerar el auto, el disco patina.",
+            "Según el manual de taller JA, el ajuste se hace con la tuerca del extremo del cable: se aprieta hasta que toca el soporte (zapata) del cable.",
+            "Pisar el pedal a fondo varias veces y medir la holgura del pedal: el valor estándar del manual de taller JA es 25–35 mm.",
+            "Si no queda en ese rango, repetir el ajuste."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_cable-495.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Una palanca sobre la caja y una horquilla adentro que, tiradas por el cable, sueltan el embrague.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Se mueve cada vez que pisas el pedal izquierdo."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch_cable",
+            "por_que": "El cable le lleva el movimiento del pedal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Pedal duro o que cruje",
+            "Marchas que raspan al entrar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar la regulación del cable y llevarlo al taller si sigue igual."
+        }
+      }
+    },
+    "transmission.clutch_cable": {
+      "funcion": "Transmite el movimiento del pedal de embrague a la palanca de desembrague que está sobre la caja.",
+      "como_funciona": "Es un cable de acero que corre dentro de una funda, desde la pedalera, a través del cortafuego del lado del conductor, hasta una palanca en la carcasa de la caja; un soporte lo fija cerca de la bandeja de la batería. Dentro del auto, la funda termina en un tope del soporte de la pedalera y el cable se engancha en el pedal, por encima de su eje. Al pisar, el pedal tira del cable y la palanca gira la horquilla del embrague. Una tuerca en el extremo del lado de la caja regula la holgura del pedal a medida que el disco se gasta.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch_pedal",
+          "relacion": "accionada_por",
+          "nota": "El pedal tira del cable desde un gancho sobre su eje."
+        },
+        {
+          "id": "transmission.clutch",
+          "relacion": "acciona",
+          "nota": "Tira de la palanca y la horquilla que desacoplan el embrague."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Su extremo se fija en un soporte de la carcasa de la caja."
+        },
+        {
+          "id": "electrical.battery",
+          "relacion": "conecta_con",
+          "nota": "Un soporte del cable va apernado junto a la bandeja de la batería."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal duro, con tirones o que cruje al pisarlo",
+        "Pedal que no vuelve solo o se queda en el piso",
+        "Embrague que patina o no corta por cable mal regulado",
+        "Si el cable se corta, el pedal cae sin resistencia y no se puede desembragar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "embrague_juego_libre",
+          "nombre": "Prueba del embrague y regulación del juego libre del cable",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Huincha de medir o regla",
+            "Llaves de punta corona (medida sin confirmar)",
+            "Linterna"
+          ],
+          "insumos": [
+            "Grasa para cables de control (para el gancho del pedal)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Sin holgura, el embrague queda apenas pisado todo el tiempo: patina y se quema.",
+            "Si el cable cruje, se traba o tiene hebras cortadas, cambiarlo en vez de regularlo."
+          ],
+          "pasos_resumen": [
+            "Pisar el pedal varias veces: debe bajar parejo, sin tirones, y volver solo.",
+            "Medir la holgura del pedal; el valor estándar del manual de taller JA, con el mismo sistema de cable, es 25–35 mm.",
+            "Si no queda en ese rango, regular con la tuerca del extremo del cable, sobre la caja.",
+            "Probar en marcha que el embrague corte bien y no patine."
+          ],
+          "fuente": "pauta Kia Chile JA (prueba y regulación cada 15.000 km); manual del propietario TA (7-5); https://www.kpicanto.com/kia_picanto_ja_clutch_cable-495.html"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del cable de embrague",
+          "dificultad": "avanzada",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Llaves de punta corona y dados (medidas sin confirmar)",
+            "Linterna",
+            "Alicate"
+          ],
+          "insumos": [
+            "Cable de embrague original o equivalente",
+            "Grasa para cables de control"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Pasar el cable nuevo por el mismo recorrido, sin curvas cerradas ni roces con el escape.",
+            "Regular la holgura del pedal al terminar y probar el embrague antes de salir."
+          ],
+          "pasos_resumen": [
+            "Soltar la tuerca de ajuste y desenganchar el cable de la palanca sobre la caja.",
+            "Soltar los pernos de los soportes (19,6–26,5 N·m al volver a montarlos, según el manual de taller JA) y desenganchar el extremo del pedal.",
+            "Pasar el cable nuevo por el cortafuego, engrasar el gancho del pedal y montar los soportes.",
+            "Regular con la tuerca hasta dejar la holgura del pedal en 25–35 mm."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_cable-495.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Un cable de acero que va del pedal del embrague hasta la caja y la hace desembragar.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Se tensa cada vez que pisas el pedal del embrague."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch_pedal",
+            "por_que": "El pedal es el que tira del cable."
+          },
+          {
+            "id": "transmission.gearbox",
+            "por_que": "Su extremo se engancha en un soporte de la caja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Pedal duro o que cruje",
+            "Pedal que se queda abajo",
+            "Pedal suelto y no entran marchas"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si el pedal quedó suelto no partir y pedir grúa; si solo está duro, ir pronto al taller."
+        }
+      }
+    },
+    "transmission.clutch_pedal": {
+      "funcion": "Es donde el pie izquierdo ordena desembragar: al pisarlo, tira del cable que separa el motor de la caja.",
+      "como_funciona": "Es una palanca de acero que cuelga de un eje, en un soporte bajo el tablero que comparte con el pedal de freno. Por encima del eje lleva el gancho del cable: al pisar, el brazo gira y el gancho tira del cable. Un resorte lo devuelve arriba y, suelto, el brazo descansa contra el interruptor de embrague. La goma, con cubierta de aluminio en esta versión, da agarre a la suela.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch_cable",
+          "relacion": "acciona",
+          "nota": "Tira del cable que llega a la palanca de la caja."
+        },
+        {
+          "id": "transmission.clutch",
+          "relacion": "acciona",
+          "nota": "A través del cable, suelta el disco del embrague."
+        },
+        {
+          "id": "electronics.clutch_switch",
+          "relacion": "acciona",
+          "nota": "Su brazo aprieta el interruptor cuando el pedal está suelto."
+        },
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "montada_en",
+          "nota": "Cuelga del mismo soporte y eje que el pedal de freno."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal que cruje o chirría al pisarlo (eje o bujes secos)",
+        "Pedal que no vuelve arriba solo",
+        "Goma del pedal gastada, suelta o resbalosa"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "embrague_juego_libre",
+          "nombre": "Prueba del embrague y regulación del juego libre del cable",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Huincha de medir o regla",
+            "Llaves de punta corona (medida sin confirmar)",
+            "Linterna"
+          ],
+          "insumos": [
+            "Grasa para cables de control (para el gancho del pedal)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Sin holgura, el embrague queda apenas pisado todo el tiempo: patina y se quema.",
+            "Si el cable cruje, se traba o tiene hebras cortadas, cambiarlo en vez de regularlo."
+          ],
+          "pasos_resumen": [
+            "Pisar el pedal varias veces: debe bajar parejo, sin tirones, y volver solo.",
+            "Medir la holgura del pedal; el valor estándar del manual de taller JA, con el mismo sistema de cable, es 25–35 mm.",
+            "Si no queda en ese rango, regular con la tuerca del extremo del cable, sobre la caja.",
+            "Probar en marcha que el embrague corte bien y no patine."
+          ],
+          "fuente": "pauta Kia Chile JA (prueba y regulación cada 15.000 km); manual del propietario TA (7-5); https://www.kpicanto.com/kia_picanto_ja_clutch_cable-495.html"
+        },
+        {
+          "task_id": null,
+          "nombre": "Engrasar el eje y el gancho del pedal de embrague",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [
+            "Grasa de chasis"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor apagado y sin pisar los pedales con la mano dentro de la pedalera."
+          ],
+          "pasos_resumen": [
+            "Con una linterna, ubicar el eje del pedal y el gancho del cable bajo el tablero.",
+            "Limpiar y aplicar un poco de grasa en el gancho y en los bordes del buje del eje.",
+            "Pisar el pedal varias veces: debe bajar parejo, sin ruidos, y volver solo."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html (lubricante: grasa de chasis en el eje y bujes del pedal)"
+        }
+      ],
+      "simple": {
+        "que_es": "El pedal de la izquierda: al pisarlo separas el motor de las ruedas para partir, cambiar de marcha o detenerte.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Trabaja cada vez que lo pisas para partir, pasar un cambio o detenerte."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch_cable",
+            "por_que": "El cable lleva su movimiento hasta la caja."
+          },
+          {
+            "id": "brakes.pedal_stop_switch",
+            "por_que": "Cuelga del soporte y del eje que comparte con el freno."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Pedal que cruje o chirría",
+            "Pedal que no vuelve arriba",
+            "Pedal suelto, sin resistencia"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si cruje o está duro, ve pronto al taller; si quedó suelto o abajo, no partas y pide grúa."
+        }
+      }
+    },
+    "transmission.shift_lever_cables": {
+      "funcion": "Llevan el movimiento de la palanca de cambios, en la consola, hasta la caja.",
+      "como_funciona": "La palanca mueve dos cables con funda: uno elige la fila de marchas (hacia los lados) y el otro engancha la marcha (adelante y atrás). En la caja, esos cables mueven el eje interno que desplaza las horquillas. Bujes de plástico y goma en los extremos evitan juego y vibraciones.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "acciona",
+          "nota": "Mueven el mecanismo interno que elige la marcha."
+        },
+        {
+          "id": "transmission.clutch",
+          "relacion": "conecta_con",
+          "nota": "Solo se debe mover la palanca con el embrague pisado."
+        },
+        {
+          "id": "electronics.backup_lamp_switch",
+          "relacion": "conecta_con",
+          "nota": "Al poner retroceso, el mecanismo de la caja activa el interruptor de la luz de reversa."
+        }
+      ],
+      "sintomas_falla": [
+        "Palanca con mucho juego o que cuesta encontrar las marchas",
+        "Palanca que no vuelve al centro entre tercera y cuarta",
+        "Palanca trabada en una marcha o suelta (cable cortado o buje salido)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Dos cables que llevan el movimiento de la palanca de cambios hasta la caja.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Se mueven cada vez que pasas un cambio con el embrague pisado."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch",
+            "por_que": "Con el embrague sin cortar, las marchas no entran aunque los cables estén bien."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Palanca con mucho juego",
+            "Cuesta encontrar las marchas",
+            "Palanca suelta o trabada"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la palanca quedó suelta no partir; si solo tiene juego, revisar los cables en el taller."
+        }
+      }
+    },
+    "transmission.fill_drain_plugs": {
+      "funcion": "Permiten llenar, controlar el nivel y vaciar el aceite de la caja.",
+      "como_funciona": "Son dos tapones roscados en la carcasa: el de llenado, en un costado, marca además el nivel máximo; el de drenaje, abajo, sirve para vaciarla. Su ubicación exacta en este auto no está confirmada.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Están roscados en la carcasa de la caja."
+        },
+        {
+          "id": "electronics.backup_lamp_switch",
+          "relacion": "conecta_con",
+          "nota": "También va roscado en la carcasa: no confundirlo con un tapón."
+        }
+      ],
+      "sintomas_falla": [
+        "Goteo de aceite espeso y de olor fuerte bajo la caja",
+        "Tapón flojo o con la rosca dañada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aceite_caja_manual",
+          "nombre": "Revisión del nivel de aceite de la caja (y cambio en uso severo)",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Elevador o fosa",
+            "Llave o dado para los tapones (medida sin confirmar)",
+            "Bomba manual de trasvasije para aceite de caja",
+            "Bandeja recolectora"
+          ],
+          "insumos": [
+            "Aceite SAE 75W/85 API GL-4: 1,9 L (manual del propietario TA, 8-5)",
+            "Arandelas nuevas, si las llevan"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "El nivel solo se lee bien con el auto horizontal y elevado, lo que exige elevador o fosa.",
+          "precauciones": [
+            "Soltar siempre primero el tapón de llenado y después el de drenaje.",
+            "No apretar de más: la carcasa es de aluminio y la rosca se daña."
+          ],
+          "pasos_resumen": [
+            "Limpiar alrededor del tapón de llenado y sacarlo.",
+            "Comprobar que el aceite llega al nivel indicado por el manual de taller (en la mayoría de las cajas, el borde del orificio).",
+            "Si toca cambio, drenar por el tapón inferior, volver a ponerlo y llenar por el de llenado."
+          ],
+          "fuente": "manual del propietario TA (OM-TA 7-12, 7-16, 7-19 y 8-5); data/maintenance.json"
+        }
+      ],
+      "simple": {
+        "que_es": "Los tapones de la caja: uno para echarle aceite y medir el nivel, otro para vaciarla.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Están siempre cerrados, sellando el aceite de la caja, aunque el auto esté apagado."
+        },
+        "necesita": [
+          {
+            "id": "transmission.gearbox",
+            "por_que": "Van atornillados en la carcasa de la caja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Manchas de aceite espeso bajo la caja",
+            "Olor fuerte a aceite de caja"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar que el tapón esté apretado y completar el aceite de la caja pronto."
+        }
+      }
+    },
+    "transmission.flywheel": {
+      "funcion": "Guarda la inercia del motor para que gire parejo y es la cara contra la que aprieta el embrague.",
+      "como_funciona": "Es un disco pesado de fierro apernado a la punta del cigüeñal. Por fuera lleva una corona dentada: al dar la partida, el piñón del motor de partida engrana con ella y hace girar el motor. Su cara pulida es una de las dos superficies que aprietan el disco de embrague.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.crankshaft",
+          "relacion": "montada_en",
+          "nota": "Va apernado a la punta del cigüeñal."
+        },
+        {
+          "id": "transmission.clutch_disc",
+          "relacion": "acciona",
+          "nota": "Hace girar el disco cuando está apretado contra él."
+        },
+        {
+          "id": "transmission.pressure_plate",
+          "relacion": "sostiene",
+          "nota": "La prensa va apernada al volante."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "accionada_por",
+          "nota": "El motor de partida lo gira por la corona al dar la partida."
+        },
+        {
+          "id": "electronics.sensor_ckp",
+          "relacion": "conecta_con",
+          "nota": "Este sensor lee el giro del motor en la campana."
+        }
+      ],
+      "sintomas_falla": [
+        "Ruido metálico al dar la partida (dientes de la corona gastados)",
+        "Vibración o tirones al soltar el embrague si la cara está rayada o recalentada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión o rectificado del volante motor al cambiar el embrague",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador",
+            "Gata de transmisión",
+            "Torno de rectificado"
+          ],
+          "insumos": [
+            "Pernos del volante nuevos, si el taller lo indica"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Solo se ve con la caja desmontada, y rectificarlo exige un torno.",
+          "precauciones": [
+            "Pedir que lo revisen siempre que se cambie el kit de embrague."
+          ],
+          "pasos_resumen": [
+            "Con la caja abajo, el taller mira la cara del volante y la corona.",
+            "Si la cara está rayada o azulada se rectifica o se cambia; si la corona tiene dientes rotos se cambia."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Un disco pesado atornillado al motor, con dientes por fuera, contra el que aprieta el embrague.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira siempre que el motor está en marcha, y lo mueve el motor de partida al dar la llave."
+        },
+        "necesita": [
+          {
+            "id": "engine.crankshaft",
+            "por_que": "Gira con el cigüeñal, al que va apernado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Ruido metálico al dar la partida",
+            "Vibración al soltar el embrague"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llevarlo al taller; se revisa al cambiar el embrague."
+        }
+      }
+    },
+    "transmission.clutch_disc": {
+      "funcion": "Es el disco que, apretado entre el volante y la prensa, pasa el giro del motor a la caja.",
+      "como_funciona": "Mide 190 mm según el manual de taller JA. Tiene dos caras con material de fricción y un centro con estrías que calza en el eje primario de la caja. Unos resortes en el centro suavizan los golpes al soltar el pedal. Cada vez que patina se gasta un poco.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.flywheel",
+          "relacion": "recibe_de",
+          "nota": "El volante lo hace girar por fricción."
+        },
+        {
+          "id": "transmission.pressure_plate",
+          "relacion": "accionada_por",
+          "nota": "La prensa lo aprieta o lo suelta."
+        },
+        {
+          "id": "transmission.input_shaft",
+          "relacion": "alimenta",
+          "nota": "Su centro estriado mueve el eje primario."
+        }
+      ],
+      "sintomas_falla": [
+        "Patina: el motor sube pero el auto no acelera",
+        "Olor a quemado después de partir en subida",
+        "Tirones al soltar el pedal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del kit de embrague (disco, prensa y rodamiento)",
+          "dificultad": "taller",
+          "tiempo_min": 300,
+          "herramientas": [
+            "Elevador",
+            "Gata de transmisión",
+            "Soporte de motor",
+            "Centrador de disco de embrague"
+          ],
+          "insumos": [
+            "Kit de embrague (disco, prensa y rodamiento de empuje)",
+            "Aceite de caja si se pierde al sacar los palieres"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sacar los palieres y bajar la caja de cambios, lo que exige elevador y soportar el motor.",
+          "precauciones": [
+            "Pedir que revisen el volante motor: si está rayado o recalentado se rectifica o cambia junto con el kit."
+          ],
+          "pasos_resumen": [
+            "El taller saca los palieres y baja la caja.",
+            "Cambia disco, prensa y rodamiento; los pernos de la prensa se aprietan a 14,7–21,6 N·m según el manual de taller JA.",
+            "Monta la caja, regula el cable y prueba el auto."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html; https://www.kpicanto.com/kia_picanto_ja_clutch_release_fork_and_clutch_release_bearing-500.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Un disco con forros como de freno que une el motor con la caja cuando sueltas el pedal izquierdo.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Patina un poco al partir y al cambiar; con el pedal suelto gira pegado al motor."
+        },
+        "necesita": [
+          {
+            "id": "transmission.pressure_plate",
+            "por_que": "La prensa lo aprieta contra el volante."
+          },
+          {
+            "id": "transmission.flywheel",
+            "por_que": "El volante es la otra cara que lo aprieta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor sube y el auto no acelera",
+            "Olor a quemado al partir"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Manejar suave y cotizar el cambio del kit de embrague."
+        }
+      }
+    },
+    "transmission.pressure_plate": {
+      "funcion": "Aprieta el disco de embrague contra el volante con un resorte muy fuerte y lo suelta cuando pisas el pedal.",
+      "como_funciona": "Es una tapa de acero apernada al volante. Adentro lleva un plato de fierro y un resorte en forma de plato con dedos (diafragma). El resorte empuja el plato contra el disco; cuando el rodamiento de empuje presiona el centro de los dedos, el borde se levanta y el disco queda libre.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.flywheel",
+          "relacion": "montada_en",
+          "nota": "Va apernada al volante y gira con él."
+        },
+        {
+          "id": "transmission.clutch_disc",
+          "relacion": "acciona",
+          "nota": "Aprieta o suelta el disco."
+        },
+        {
+          "id": "transmission.release_bearing",
+          "relacion": "accionada_por",
+          "nota": "El rodamiento empuja los dedos del diafragma."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal muy duro",
+        "El embrague no corta y las marchas raspan",
+        "Embrague que patina aunque el disco esté bien"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La tapa con resorte que aprieta el disco de embrague contra el volante del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira con el motor y suelta el disco cada vez que pisas el embrague."
+        },
+        "necesita": [
+          {
+            "id": "transmission.release_bearing",
+            "por_que": "El rodamiento la empuja para soltar el disco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Pedal muy duro",
+            "Marchas que raspan"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llevarlo al taller; se cambia junto con el disco."
+        }
+      }
+    },
+    "transmission.release_bearing": {
+      "funcion": "Empuja el centro del diafragma de la prensa, que gira, sin rozarlo, cuando pisas el pedal.",
+      "como_funciona": "Es un rodamiento montado en un manguito que se desliza sobre el tubo guía del eje primario. La horquilla lo empuja hacia el motor; como la prensa gira y la horquilla no, el rodamiento hace de puente entre las dos.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch",
+          "relacion": "accionada_por",
+          "nota": "La horquilla lo empuja."
+        },
+        {
+          "id": "transmission.pressure_plate",
+          "relacion": "acciona",
+          "nota": "Presiona los dedos del diafragma."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Se desliza sobre el tubo guía de la campana."
+        }
+      ],
+      "sintomas_falla": [
+        "Chirrido o zumbido que aparece al pisar el pedal",
+        "Ruido que cambia al pisar y soltar el embrague"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del rodamiento de empuje (junto con el kit de embrague)",
+          "dificultad": "taller",
+          "tiempo_min": 300,
+          "herramientas": [
+            "Elevador",
+            "Gata de transmisión",
+            "Soporte de motor"
+          ],
+          "insumos": [
+            "Rodamiento de empuje",
+            "Grasa para el manguito y la horquilla"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que bajar la caja de cambios para llegar a él.",
+          "precauciones": [
+            "Conviene cambiarlo siempre junto con el disco y la prensa."
+          ],
+          "pasos_resumen": [
+            "El taller baja la caja.",
+            "Cambia el rodamiento y engrasa el manguito y los apoyos de la horquilla.",
+            "Monta la caja y regula el cable."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_clutch_release_fork_and_clutch_release_bearing-500.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Un rodamiento dentro de la campana que empuja la prensa para soltar el embrague.",
+        "cuando_funciona": {
+          "estado": "al_embragar",
+          "texto": "Trabaja solo mientras tienes el pedal izquierdo pisado."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch",
+            "por_que": "La horquilla es la que lo empuja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido al pisar el embrague"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "No dejar el pedal pisado en los semáforos y cotizar el cambio del embrague."
+        }
+      }
+    },
+    "transmission.input_shaft": {
+      "funcion": "Recibe el giro del disco de embrague y lleva los piñones de las cinco marchas y de la marcha atrás.",
+      "como_funciona": "Entra a la caja en línea con el cigüeñal; su punta estriada calza en el disco de embrague. Sus piñones están siempre engranados con los del eje secundario; la marcha la decide qué engranaje queda enganchado en el otro eje.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch_disc",
+          "relacion": "recibe_de",
+          "nota": "El disco lo hace girar por sus estrías."
+        },
+        {
+          "id": "transmission.output_shaft",
+          "relacion": "alimenta",
+          "nota": "Sus piñones mueven los engranajes del eje secundario."
+        },
+        {
+          "id": "transmission.reverse_idler",
+          "relacion": "alimenta",
+          "nota": "Su piñón de retroceso mueve el piñón loco."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Gira sobre rodamientos en la carcasa."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido en la caja que cambia con las revoluciones y desaparece al pisar el embrague"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El eje de la caja que recibe el giro del motor a través del embrague.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira con el motor siempre que el pedal del embrague está suelto."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch_disc",
+            "por_que": "El disco le pasa el giro del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido en la caja con el embrague suelto"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar el nivel de aceite de la caja y llevarlo al taller."
+        }
+      }
+    },
+    "transmission.output_shaft": {
+      "funcion": "Lleva los engranajes de cada marcha y los sincronizadores, y entrega la fuerza al diferencial.",
+      "como_funciona": "Sus engranajes giran sueltos hasta que un sincronizador, movido por los cables de cambio, iguala su velocidad y lo engancha al eje. Las relaciones son 3,545 en primera, 1,895 en segunda, 1,192 en tercera, 0,906 en cuarta y 0,719 en quinta; un piñón chico en la punta mueve la corona del diferencial.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.input_shaft",
+          "relacion": "recibe_de",
+          "nota": "Recibe el giro de los piñones del eje primario."
+        },
+        {
+          "id": "transmission.differential",
+          "relacion": "alimenta",
+          "nota": "Su piñón de ataque mueve la corona."
+        },
+        {
+          "id": "transmission.shift_lever_cables",
+          "relacion": "controlada_por",
+          "nota": "Los cables mueven los sincronizadores que eligen la marcha."
+        },
+        {
+          "id": "transmission.reverse_idler",
+          "relacion": "recibe_de",
+          "nota": "En retroceso recibe el giro invertido del piñón loco."
+        }
+      ],
+      "sintomas_falla": [
+        "Una marcha raspa al entrar (sincronizador gastado)",
+        "Una marcha se sale sola"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El eje de la caja con los engranajes de cada marcha y los anillos que las enganchan sin raspar.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira siempre que las ruedas giran."
+        },
+        "necesita": [
+          {
+            "id": "transmission.input_shaft",
+            "por_que": "Recibe el giro del eje primario."
+          },
+          {
+            "id": "transmission.shift_lever_cables",
+            "por_que": "Los cables eligen la marcha."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Una marcha raspa al entrar",
+            "Una marcha se sale sola"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Evitar esa marcha y llevar el auto al taller."
+        }
+      }
+    },
+    "transmission.reverse_idler": {
+      "funcion": "Invierte el sentido de giro para que el auto pueda ir en retroceso.",
+      "como_funciona": "Es un engranaje intermedio entre el piñón de retroceso del eje primario y el dentado del sincronizador de primera y segunda. Al meter retroceso queda entre los dos y el eje secundario gira al revés. La relación de retroceso es 3,636.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.input_shaft",
+          "relacion": "recibe_de",
+          "nota": "Lo mueve el piñón de retroceso del eje primario."
+        },
+        {
+          "id": "transmission.output_shaft",
+          "relacion": "alimenta",
+          "nota": "Hace girar al revés el eje secundario."
+        },
+        {
+          "id": "transmission.shift_lever_cables",
+          "relacion": "controlada_por",
+          "nota": "La palanca en retroceso lo pone en posición."
+        }
+      ],
+      "sintomas_falla": [
+        "Retroceso que raspa al entrar",
+        "Zumbido fuerte solo en retroceso"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Un engranaje chico dentro de la caja que hace que el auto vaya marcha atrás.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja solo cuando pones el retroceso."
+        },
+        "necesita": [
+          {
+            "id": "transmission.input_shaft",
+            "por_que": "El eje primario lo hace girar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Retroceso que raspa al entrar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Pisar a fondo el embrague, esperar un segundo y meter el retroceso con el auto detenido."
+        }
+      }
+    },
+    "transmission.differential": {
+      "funcion": "Reparte la fuerza a los dos palieres y deja que las ruedas giren a distinta velocidad en las curvas.",
+      "como_funciona": "Una corona grande, movida por el piñón del eje secundario, hace girar una caja con dos satélites. Los satélites empujan los planetarios, uno por cada palier; en recta giran igual y en curva los satélites ruedan entre ellos para que la rueda de afuera gire más rápido. La relación final es 4,235.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.output_shaft",
+          "relacion": "recibe_de",
+          "nota": "Su piñón de ataque mueve la corona."
+        },
+        {
+          "id": "axles.left_driveshaft",
+          "relacion": "alimenta",
+          "nota": "Mueve el palier izquierdo."
+        },
+        {
+          "id": "axles.right_driveshaft",
+          "relacion": "alimenta",
+          "nota": "Mueve el palier derecho."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la misma carcasa de la caja."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido que aumenta con la velocidad",
+        "Golpe metálico al acelerar o soltar el acelerador",
+        "Crujido en curvas cerradas"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Los engranajes al final de la caja que mandan la fuerza a las dos ruedas delanteras.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja siempre que el auto anda; en las curvas deja que cada rueda gire distinto."
+        },
+        "necesita": [
+          {
+            "id": "transmission.output_shaft",
+            "por_que": "El eje secundario le entrega la fuerza."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido que sube con la velocidad",
+            "Golpe al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar el nivel de aceite de la caja y llevarlo al taller."
+        }
+      }
+    }
+  }
+}

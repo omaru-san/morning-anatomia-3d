@@ -1,0 +1,604 @@
+{
+  "sistema": "cooling",
+  "simple": {
+    "que_es": "Es el circuito de líquido refrigerante que le saca el calor al motor para que no se recaliente.",
+    "como_funciona": "Una bomba hace circular el refrigerante por dentro del motor, donde se calienta. Cuando el motor ya está caliente, el termostato lo deja pasar al radiador, donde el aire lo enfría, y el ventilador ayuda si vas lento. Ese mismo líquido caliente es el que da la calefacción.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "La bomba mueve el refrigerante apenas parte el motor; el radiador entra a enfriar cuando el motor ya se calentó."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "La correa del motor mueve la bomba de agua."
+      },
+      {
+        "sistema": "electrical",
+        "por_que": "El ventilador funciona con electricidad."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "El computador lee la temperatura y prende el ventilador."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Le saca el calor al bloque y a la culata."
+      },
+      {
+        "sistema": "hvac",
+        "como": "Le pasa refrigerante caliente para la calefacción, y su ventilador también enfría el condensador del aire acondicionado."
+      },
+      {
+        "sistema": "electronics",
+        "como": "El sensor de temperatura le avisa al computador y a la aguja del tablero."
+      },
+      {
+        "sistema": "electrical",
+        "como": "Recibe la corriente para el ventilador."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "La combustión genera mucho más calor del que el motor puede soportar. El sistema de refrigeración hace circular un líquido (refrigerante: agua con anticongelante) por canales dentro del motor, donde se calienta, y lo lleva al radiador, donde el aire lo enfría. Un termostato mantiene cerrado el paso al radiador mientras el motor está frío, para que se caliente rápido, y el electroventilador ayuda cuando el auto va lento o detenido. El mismo refrigerante caliente es el que calefacciona el habitáculo.",
+    "pasos": [
+      {
+        "titulo": "La correa mueve la bomba de agua",
+        "texto": "Con el motor en marcha, la correa de accesorios hace girar la bomba de agua, en el extremo derecho del motor.",
+        "part_ids": ["engine.drive_belt", "cooling.water_pump"],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El refrigerante recoge el calor del motor",
+        "texto": "La bomba empuja el refrigerante por canales dentro del bloque y la culata, alrededor de los cilindros. Al pasar, el líquido absorbe el calor de la combustión.",
+        "part_ids": ["cooling.water_pump", "engine.block"],
+        "flujo": "refrigerante"
+      },
+      {
+        "titulo": "Con el motor frío, el agua no va al radiador",
+        "texto": "Mientras el motor está frío, el termostato está cerrado y el refrigerante da la vuelta corta: sale del motor, pasa por la calefacción del habitáculo y vuelve a la bomba. Así el motor llega rápido a su temperatura de trabajo.",
+        "part_ids": ["engine.block", "cooling.hoses", "hvac.heater_evaporator_unit", "cooling.water_pump"],
+        "flujo": "refrigerante"
+      },
+      {
+        "titulo": "Caliente, el refrigerante va al radiador",
+        "texto": "Cuando el motor llega a su temperatura de trabajo, el termostato se abre. El refrigerante caliente sale de la culata por la manguera superior y entra al radiador.",
+        "part_ids": ["engine.block", "cooling.hoses", "cooling.radiator"],
+        "flujo": "refrigerante"
+      },
+      {
+        "titulo": "El aire enfría el radiador",
+        "texto": "El aire que entra por la parrilla pasa primero por el condensador del aire acondicionado y después por las aletas del radiador, llevándose el calor. El electroventilador, detrás del radiador, tira aire cuando el auto va lento o detenido.",
+        "part_ids": ["hvac.condenser", "cooling.radiator", "cooling.fan"],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "El computador enciende el ventilador",
+        "texto": "El sensor de temperatura del refrigerante le informa al ECM qué tan caliente está el motor. Si hace falta, el ECM enciende el electroventilador a través de su relé.",
+        "part_ids": ["electronics.sensor_ect", "electronics.ecm", "cooling.fan"],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El refrigerante frío vuelve a la bomba",
+        "texto": "Ya enfriado, el refrigerante sale por la manguera inferior del radiador, pasa por el termostato y vuelve a la bomba para empezar otra vuelta. En este motor el termostato va en la entrada de agua, según el manual de taller.",
+        "part_ids": ["cooling.radiator", "cooling.hoses", "cooling.thermostat", "cooling.water_pump"],
+        "flujo": "refrigerante"
+      },
+      {
+        "titulo": "El depósito recibe lo que sobra al dilatarse",
+        "texto": "Al calentarse, el refrigerante se dilata y sube la presión. La tapa del radiador deja pasar el exceso al depósito de expansión, y al enfriarse el motor lo vuelve a aspirar hacia el radiador.",
+        "part_ids": ["cooling.radiator", "cooling.radiator_cap", "cooling.coolant_reservoir"],
+        "flujo": "refrigerante"
+      }
+    ]
+  },
+  "piezas": {
+    "cooling.radiator": {
+      "funcion": "Enfría el refrigerante caliente que sale del motor usando el aire que entra por la parrilla.",
+      "como_funciona": "Es un panal de aluminio con muchos tubos delgados y aletas, al frente del vano detrás de la parrilla y del condensador del A/C. El refrigerante caliente entra por un costado, recorre los tubos y cede su calor al aire que pasa entre las aletas. Sale frío por el otro costado hacia el motor.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.hoses", "relacion": "recibe_de", "nota": "La manguera superior le trae el refrigerante caliente; la inferior se lo lleva frío."},
+        {"id": "cooling.fan", "relacion": "sostiene", "nota": "El electroventilador va montado en su cara trasera."},
+        {"id": "cooling.radiator_cap", "relacion": "conecta_con", "nota": "La tapa presurizada cierra el circuito sobre el radiador."},
+        {"id": "hvac.condenser", "relacion": "conecta_con", "nota": "El condensador del A/C va justo delante y recibe el aire primero."},
+        {"id": "cooling.coolant_reservoir", "relacion": "conecta_con", "nota": "Una manguera delgada lo une al depósito de expansión."}
+      ],
+      "sintomas_falla": [
+        "La aguja de temperatura sube más de lo normal, sobre todo en taco o en subidas",
+        "Manchas o gotas de líquido de color bajo el frente del auto",
+        "Hay que rellenar refrigerante seguido",
+        "Aletas tapadas de bichos, hojas o barro"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "refrigerante_reemplazo",
+          "nombre": "Cambio de refrigerante",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": ["Bandeja de drenaje", "Embudo", "Alicate para abrazaderas de manguera"],
+          "insumos": ["5,1 L de mezcla de anticongelante de etilenglicol para radiador de aluminio y agua desionizada"],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que purgar el aire del circuito con el motor en marcha y manejar refrigerante caliente y tóxico; un mal purgado puede recalentar el motor.",
+          "precauciones": [
+            "Nunca abrir la tapa del radiador con el motor caliente: el líquido sale a presión y quema.",
+            "No mezclar con refrigerantes de otro tipo o color.",
+            "El refrigerante es tóxico para personas y animales: no botarlo al desagüe."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, vaciar el refrigerante por el drenaje del radiador y vaciar el depósito.",
+            "Cerrar el drenaje y llenar por la boca del radiador con el refrigerante indicado.",
+            "Hacer funcionar el motor con la tapa abierta hasta que se abra el termostato, rellenando a medida que sale el aire.",
+            "Cerrar, dejar enfriar, revisar el nivel en el depósito y completar."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; manual del propietario TA, cap. 8 (OM-TA 8-5) ; https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        },
+        {
+          "task_id": "sistema_refrigeracion_inspeccion",
+          "nombre": "Inspección del radiador (fugas)",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": ["Linterna"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor frío.",
+            "La prueba de presión del sistema la hace el taller con un probador de presión."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, alumbrar el radiador a través de la parrilla y desde arriba.",
+            "Buscar costras blancas o de color, humedad o gotas en los costados y uniones.",
+            "Revisar que las aletas no estén tapadas de suciedad ni muy aplastadas.",
+            "Mirar el suelo bajo el frente del auto después de una noche estacionado."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el panal de aluminio detrás de la parrilla donde el aire enfría el refrigerante caliente del motor.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Recibe refrigerante cuando el termostato se abre, con el motor ya caliente."
+        },
+        "necesita": [
+          {
+            "id": "cooling.water_pump",
+            "por_que": "La bomba empuja el refrigerante hasta él."
+          },
+          {
+            "id": "cooling.thermostat",
+            "por_que": "Le deja pasar el refrigerante cuando el motor se calienta."
+          },
+          {
+            "id": "cooling.hoses",
+            "por_que": "Las mangueras lo conectan con el motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La aguja de temperatura sube",
+            "Manchas de líquido bajo el frente",
+            "Hay que rellenar refrigerante seguido"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si la aguja sube, detente y apaga el motor; con el motor frío revisa el nivel y llévalo al taller."
+        }
+      }
+    },
+    "cooling.radiator_cap": {
+      "funcion": "Cierra el circuito de refrigeración y mantiene el refrigerante bajo presión para que hierva a mayor temperatura.",
+      "como_funciona": "Es una tapa con resorte y sello de goma, sobre el radiador en el travesaño delantero. Al subir la presión, su válvula deja pasar el exceso de refrigerante al depósito de expansión; al enfriarse, otra válvula lo deja volver. Si su sello falla, el sistema pierde presión y el motor puede recalentarse.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.radiator", "relacion": "montada_en", "nota": "Va en la boca de llenado del radiador."},
+        {"id": "cooling.coolant_reservoir", "relacion": "alimenta", "nota": "Deja pasar el refrigerante que sobra al depósito y lo recupera al enfriarse."}
+      ],
+      "sintomas_falla": [
+        "El depósito se llena de más con el motor caliente y queda bajo al enfriarse",
+        "Pérdida de refrigerante sin fuga visible",
+        "Mangueras que se aplastan al enfriarse el motor",
+        "Sello de goma partido o deformado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "sistema_refrigeracion_inspeccion",
+          "nombre": "Prueba de presión de la tapa y del sistema",
+          "dificultad": "taller",
+          "tiempo_min": 20,
+          "herramientas": ["Probador de presión del sistema de refrigeración con adaptador de tapa"],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Para probar la tapa y el sistema se necesita un probador de presión con el adaptador de este radiador.",
+          "precauciones": [
+            "Nunca abrir la tapa del radiador con el motor caliente: el líquido sale a presión y quema.",
+            "Si se cambia, usar una tapa de la misma presión que la original."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, el taller saca la tapa y revisa el sello.",
+            "Prueba la tapa en el probador para ver si abre a la presión correcta.",
+            "Presuriza el sistema con el probador y revisa si la presión baja (fuga)."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la tapa del radiador que mantiene el refrigerante con presión para que no hierva.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Trabaja cuando el motor se calienta y sube la presión del refrigerante."
+        },
+        "necesita": [
+          {
+            "id": "cooling.radiator",
+            "por_que": "Va montada sobre el radiador y cierra su circuito."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Baja el refrigerante sin fuga visible",
+            "Depósito muy lleno en caliente, bajo en frío"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Cámbiala, que es barata; nunca la abras con el motor caliente."
+        }
+      }
+    },
+    "cooling.fan": {
+      "funcion": "Tira aire a través del radiador cuando el viento de la marcha no basta, por ejemplo en taco o detenido.",
+      "como_funciona": "Es un ventilador eléctrico montado detrás del radiador, con su propio relé y fusible. El ECM lo enciende según la temperatura del refrigerante; con el aire acondicionado encendido también suele funcionar para enfriar el condensador. Puede seguir girando un rato después de apagar el motor, y eso es normal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.radiator", "relacion": "montada_en", "nota": "Va en la cara trasera del radiador."},
+        {"id": "electronics.ecm", "relacion": "controlada_por", "nota": "El ECM lo enciende a través de su relé."},
+        {"id": "electronics.sensor_ect", "relacion": "conecta_con", "nota": "La temperatura que mide este sensor decide cuándo se enciende."},
+        {"id": "electrical.engine_fuse_box", "relacion": "recibe_de", "nota": "Su fusible y relé están en la caja de fusibles del vano."},
+        {"id": "hvac.condenser", "relacion": "conecta_con", "nota": "También mueve el aire que enfría el condensador del A/C."}
+      ],
+      "sintomas_falla": [
+        "Temperatura alta en taco que baja al andar rápido",
+        "El aire acondicionado enfría mal con el auto detenido",
+        "No se escucha nunca el ventilador, ni con el A/C encendido",
+        "Ruido de roce o zumbido fuerte desde el frente"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Comprobar que el electroventilador encienda",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No acercar las manos al ventilador: puede partir solo en cualquier momento, incluso con el motor apagado."
+          ],
+          "pasos_resumen": [
+            "Con el motor en marcha, encender el aire acondicionado.",
+            "Abrir el capó y escuchar o mirar desde lejos si el ventilador gira.",
+            "Si no gira, revisar la aguja de temperatura al manejar en taco y llevarlo al taller."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el ventilador eléctrico detrás del radiador que tira aire cuando el auto va lento o detenido.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Se prende solo cuando el motor está muy caliente o el aire acondicionado está encendido; puede seguir girando un rato tras apagar."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Ahí están su fusible y su relé."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador decide cuándo prenderlo."
+          },
+          {
+            "id": "electronics.sensor_ect",
+            "por_que": "El sensor de temperatura avisa que el motor está caliente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Temperatura alta en taco",
+            "El A/C enfría mal detenido",
+            "Nunca se oye el ventilador"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si la aguja sube en taco, detente y apaga; revisa su fusible y llévalo al taller."
+        }
+      }
+    },
+    "cooling.coolant_reservoir": {
+      "funcion": "Guarda el refrigerante que sobra cuando el motor está caliente y permite revisar el nivel sin abrir el radiador.",
+      "como_funciona": "Es un depósito plástico translúcido en el vano del motor, con marcas de mínimo y máximo, unido al cuello del radiador por una manguera delgada. Cuando el refrigerante se dilata con el calor, el exceso llega aquí; al enfriarse vuelve al radiador. En el TA va al frente, al centro-derecha, entre el radiador y el múltiple de admisión, con la tapa justo detrás del travesaño.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.radiator_cap", "relacion": "recibe_de", "nota": "Recibe el refrigerante que deja pasar la tapa del radiador."},
+        {"id": "cooling.radiator", "relacion": "conecta_con", "nota": "Una manguera delgada lo une al cuello del radiador."},
+        {"id": "body.hood", "relacion": "conecta_con", "nota": "Se revisa abriendo el capó."}
+      ],
+      "sintomas_falla": [
+        "Nivel bajo el mínimo con el motor frío",
+        "Hay que rellenar seguido (hay una fuga en alguna parte)",
+        "Refrigerante color café, aceitoso o con espuma",
+        "Depósito agrietado o con costras en la tapa"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "inspeccion_niveles",
+          "nombre": "Revisar el nivel de refrigerante",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": ["Linterna"],
+          "insumos": ["Anticongelante de etilenglicol para radiador de aluminio mezclado con agua desionizada, solo si hay que rellenar"],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Revisar con el motor frío y el auto en terreno plano.",
+            "Nunca abrir la tapa del radiador con el motor caliente.",
+            "No rellenar con agua de la llave ni con otro tipo de refrigerante.",
+            "Si baja seguido, no basta con rellenar: hay una fuga que revisar."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, abrir el capó y ubicar el depósito translúcido del refrigerante.",
+            "Ver que el nivel quede entre las marcas de mínimo y máximo.",
+            "Si está bajo, abrir la tapa del depósito y rellenar hasta el máximo con el refrigerante indicado.",
+            "Revisar de paso el color: debe verse limpio, sin óxido ni aceite."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_1.html ; manual del propietario TA, cap. 8 (OM-TA 8-5)"
+        },
+        {
+          "task_id": "refrigerante_reemplazo",
+          "nombre": "Cambio de refrigerante: vaciar y llenar el depósito",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": ["Bandeja de drenaje", "Embudo"],
+          "insumos": ["Anticongelante de etilenglicol para radiador de aluminio, mezclado con agua desionizada (5,1 L el sistema completo)"],
+          "requiere_taller": true,
+          "motivo_taller": "Es parte del cambio completo de refrigerante, que exige purgar el aire con el motor en marcha y manejar líquido caliente y tóxico.",
+          "precauciones": [
+            "Nunca abrir tapas con el motor caliente.",
+            "El refrigerante usado es tóxico: entregarlo para reciclaje."
+          ],
+          "pasos_resumen": [
+            "Durante el cambio de refrigerante, el taller vacía y limpia el depósito.",
+            "Después de purgar el aire, llena el depósito hasta la marca de máximo.",
+            "Tras unos días de uso, revisar de nuevo el nivel con el motor frío."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el depósito plástico transparente donde se ve y se rellena el nivel de refrigerante.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Recibe el refrigerante que sobra cuando el motor se calienta y lo devuelve al enfriarse."
+        },
+        "necesita": [
+          {
+            "id": "cooling.radiator_cap",
+            "por_que": "La tapa le pasa el exceso de refrigerante y lo recupera."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Nivel bajo el mínimo en frío",
+            "Refrigerante café o aceitoso"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Rellena con refrigerante con el motor frío; si baja seguido o sale café, llévalo al taller."
+        }
+      }
+    },
+    "cooling.water_pump": {
+      "funcion": "Hace circular el refrigerante por el motor, el radiador y la calefacción.",
+      "como_funciona": "Es una bomba centrífuga: un rotor con paletas que gira dentro de una carcasa apernada al extremo derecho del motor. La mueve la correa de accesorios, con su polea entre la del cigüeñal y la del alternador. Tiene un sello y un pequeño agujero de alivio por donde asoma líquido cuando el sello empieza a fallar.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "engine.drive_belt", "relacion": "accionada_por", "nota": "La correa de accesorios la hace girar."},
+        {"id": "engine.block", "relacion": "montada_en", "nota": "Va apernada al extremo derecho del bloque y le empuja el refrigerante."},
+        {"id": "cooling.thermostat", "relacion": "recibe_de", "nota": "Recibe el refrigerante que vuelve del radiador a través del termostato."},
+        {"id": "cooling.hoses", "relacion": "conecta_con", "nota": "Las mangueras la conectan con el radiador y la calefacción."}
+      ],
+      "sintomas_falla": [
+        "Goteo o costra de refrigerante bajo el lado derecho del motor",
+        "Chirrido o zumbido que sube con las revoluciones",
+        "Temperatura alta",
+        "Calefacción tibia aunque el motor esté caliente"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "sistema_refrigeracion_inspeccion",
+          "nombre": "Inspección de la bomba de agua (fugas)",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": ["Linterna"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor apagado y frío: la correa y las poleas pueden atrapar los dedos.",
+            "La bomba se ve mejor desde el paso de rueda derecho; si hay que desmontar la tapa lateral, que lo haga el taller."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, alumbrar el extremo derecho del motor, cerca de la correa.",
+            "Buscar costras blancas o de color, humedad o gotas bajo la polea de la bomba.",
+            "Mirar el suelo bajo el lado derecho del motor después de una noche estacionado.",
+            "Si hay fuga o ruido, llevarlo al taller: cambiar la bomba implica desmontar la correa."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_water_pump-378.html ; manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la bomba que hace circular el refrigerante por el motor, el radiador y la calefacción.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Gira todo el rato que el motor anda, movida por la correa."
+        },
+        "necesita": [
+          {
+            "id": "engine.drive_belt",
+            "por_que": "La correa de accesorios la hace girar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Goteo de refrigerante bajo el lado derecho",
+            "Chirrido que sube al acelerar",
+            "La aguja de temperatura sube"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si la aguja sube, detente y apaga; llévalo en grúa al taller."
+        }
+      }
+    },
+    "cooling.thermostat": {
+      "funcion": "Mantiene cerrado el paso al radiador mientras el motor está frío y lo abre cuando llega a su temperatura de trabajo.",
+      "como_funciona": "Es una válvula con una cápsula de cera que se dilata con el calor y empuja la válvula para abrirla. Así el motor se calienta rápido en las mañanas y después se mantiene a una temperatura estable. Según el manual de taller del JA, va en la entrada de agua, en la cara delantera del bloque hacia la derecha; en el extremo izquierdo de la culata va la salida de agua con el sensor de temperatura.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.hoses", "relacion": "recibe_de", "nota": "Recibe el refrigerante frío por la manguera inferior del radiador."},
+        {"id": "cooling.water_pump", "relacion": "alimenta", "nota": "Deja pasar el refrigerante hacia la bomba."},
+        {"id": "cooling.radiator", "relacion": "controla", "nota": "Decide cuándo circula refrigerante por el radiador."},
+        {"id": "engine.block", "relacion": "montada_en", "nota": "Va en la carcasa de entrada de agua del bloque."}
+      ],
+      "sintomas_falla": [
+        "La aguja de temperatura tarda mucho en subir o se queda baja (termostato pegado abierto)",
+        "Calefacción tibia en invierno",
+        "Más consumo de bencina en frío",
+        "Temperatura que sube rápido y se dispara (termostato pegado cerrado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es una válvula que deja el refrigerante dentro del motor hasta que se calienta y luego lo deja ir al radiador.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Se abre cuando el motor llega a su temperatura de trabajo, unos minutos después de partir."
+        },
+        "necesita": [
+          {
+            "id": "cooling.water_pump",
+            "por_que": "La bomba es la que empuja el refrigerante que pasa por él."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La aguja tarda en subir o queda baja",
+            "Calefacción tibia",
+            "La temperatura se dispara rápido"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si la aguja se dispara, detente y apaga; si solo queda baja, llévalo al taller pronto."
+        }
+      }
+    },
+    "cooling.coolant_outlet_housing": {
+      "funcion": "Saca el refrigerante caliente de la culata hacia el radiador y la calefacción, y aloja el sensor de temperatura.",
+      "como_funciona": "Es una carcasa de aluminio apernada al extremo izquierdo de la culata, con empaquetadura. Tiene un niple grueso para la manguera superior del radiador, dos delgados para las mangueras de la calefacción y un agujero roscado donde va el sensor de temperatura del refrigerante (ECT) que lee el computador. No lleva termostato: en este motor el termostato va en la entrada de agua, adelante a la derecha.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "engine.block", "relacion": "montada_en", "nota": "Va apernada al extremo izquierdo de la culata."},
+        {"id": "cooling.hoses", "relacion": "alimenta", "nota": "De aquí salen la manguera superior y las de calefacción."},
+        {"id": "electronics.sensor_ect", "relacion": "sostiene", "nota": "Aloja el sensor de temperatura del refrigerante."}
+      ],
+      "sintomas_falla": [
+        "Goteo o costra de refrigerante en el extremo izquierdo de la culata",
+        "Lectura de temperatura errática si se suelta o corroe el conector del sensor"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la pieza de aluminio por donde el refrigerante caliente sale del motor; ahí va el sensor de temperatura.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Por ella pasa refrigerante todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Va apernada a la culata y recibe su refrigerante caliente."
+          },
+          {
+            "id": "cooling.water_pump",
+            "por_que": "La bomba empuja el refrigerante a través del motor hasta ella."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Goteo de refrigerante en el lado izquierdo",
+            "La aguja de temperatura hace cosas raras"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de refrigerante cada día y llévalo pronto al taller."
+        }
+      }
+    },
+    "cooling.hoses": {
+      "funcion": "Conectan el motor con el radiador y con la calefacción para que circule el refrigerante.",
+      "como_funciona": "Son mangueras de goma reforzada sujetas con abrazaderas. La superior lleva el refrigerante caliente del motor al radiador, la inferior lo trae de vuelta, y otras dos más delgadas llevan refrigerante a la calefacción del habitáculo. Con los años y el calor se endurecen, se agrietan o se hinchan.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "cooling.coolant_outlet_housing", "relacion": "recibe_de", "nota": "La superior y las de calefacción salen de la carcasa de salida de agua."},
+        {"id": "cooling.radiator", "relacion": "alimenta", "nota": "La manguera superior lleva el refrigerante al radiador."},
+        {"id": "cooling.thermostat", "relacion": "alimenta", "nota": "La manguera inferior devuelve el refrigerante frío al termostato."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Las mangueras de calefacción llevan refrigerante al núcleo calefactor."}
+      ],
+      "sintomas_falla": [
+        "Goteo o costra de refrigerante en las abrazaderas",
+        "Manguera hinchada, blanda o agrietada",
+        "Olor dulce a refrigerante con el motor caliente",
+        "Vapor bajo el capó"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "sistema_refrigeracion_inspeccion",
+          "nombre": "Inspección de las mangueras de refrigerante",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": ["Linterna", "Guantes"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el motor frío: las mangueras calientes queman y el sistema está a presión.",
+            "No tocar cerca del electroventilador: puede partir solo."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, recorrer con la vista las mangueras del radiador y las que van al cortafuego (calefacción).",
+            "Apretarlas suavemente con la mano: deben sentirse firmes, no duras como palo ni blandas.",
+            "Buscar grietas, hinchazones y costras en las abrazaderas.",
+            "Si alguna está dañada, cambiarla en el taller junto con un relleno y purgado de refrigerante."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las mangueras de goma que conectan el motor con el radiador y con la calefacción.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Llevan refrigerante todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "cooling.water_pump",
+            "por_que": "La bomba es la que mueve el refrigerante por ellas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Vapor bajo el capó",
+            "Olor dulce con el motor caliente",
+            "Goteo en las abrazaderas"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente y apaga el motor; con el motor frío revisa las mangueras y el nivel."
+        }
+      }
+    }
+  }
+}

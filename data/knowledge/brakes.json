@@ -1,0 +1,2092 @@
+{
+  "sistema": "brakes",
+  "simple": {
+    "que_es": "Los frenos detienen el auto apretando gomas de fricción contra piezas que giran con cada rueda.",
+    "como_funciona": "Al pisar el pedal, una bomba empuja líquido por cañerías hasta las cuatro ruedas. Adelante ese líquido aprieta pastillas contra un disco y atrás abre zapatas dentro de un tambor. El ABS evita que las ruedas se bloqueen si frenas fuerte.",
+    "cuando_funciona": {
+      "estado": "al_frenar",
+      "texto": "Trabajan cada vez que pisas el pedal; el freno de mano funciona aunque el auto esté apagado."
+    },
+    "necesita": [
+      {
+        "sistema": "intake",
+        "por_que": "El motor da el vacío que hace liviano el pedal."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "Los sensores de rueda le avisan al ABS cuándo actuar."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "intake",
+        "como": "Toma vacío del motor para ayudar al pie."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Recibe la velocidad de cada rueda y enciende luces de aviso."
+      },
+      {
+        "sistema": "wheels",
+        "como": "Frena cada rueda, que transmite la frenada al suelo."
+      },
+      {
+        "sistema": "axles",
+        "como": "Discos y tambores van montados en las mazas."
+      },
+      {
+        "sistema": "lighting",
+        "como": "Al pisar el pedal se encienden las luces de freno."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "Los frenos convierten el movimiento del auto en calor, apretando piezas de fricción contra algo que gira con cada rueda. El pie empuja el pedal, el servofreno multiplica esa fuerza y la bomba la transforma en presión de líquido, que viaja por cañerías hasta las cuatro ruedas. El ABS vigila que ninguna rueda se bloquee. Adelante hay discos ventilados con cáliper; atrás, tambores con zapatas por dentro (se ve mirando entre los rayos de la llanta trasera: no hay disco ni cáliper).",
+    "pasos": [
+      {
+        "titulo": "El servo toma vacío del motor",
+        "texto": "Con el motor en marcha, una manguera conecta el servofreno con el múltiple de admisión. Ese vacío es la ayuda que hace que frenar requiera poca fuerza.",
+        "part_ids": [
+          "intake.intake_manifold",
+          "brakes.master_cylinder_booster"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "El pie empuja el pedal",
+        "texto": "El pie pisa la goma ancha del pedal de freno, al centro de la pedalera. El brazo gira en su eje y empuja una varilla hacia el servofreno, que suma su fuerza y empuja la bomba de freno.",
+        "part_ids": [
+          "brakes.pedal_stop_switch",
+          "brakes.master_cylinder_booster"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La bomba presuriza el líquido",
+        "texto": "El depósito alimenta la bomba de freno, que convierte el empuje en presión de líquido y la manda por dos circuitos hacia la unidad ABS.",
+        "part_ids": [
+          "brakes.fluid_reservoir",
+          "brakes.master_cylinder_booster",
+          "brakes.abs_module"
+        ],
+        "flujo": "liquido_frenos"
+      },
+      {
+        "titulo": "El líquido llega a las ruedas delanteras",
+        "texto": "Desde el ABS, cañerías y flexibles llevan la presión al cáliper, que aprieta las pastillas contra el disco. Las ruedas delanteras hacen la mayor parte del frenado.",
+        "part_ids": [
+          "brakes.abs_module",
+          "brakes.lines_hoses",
+          "brakes.front_left.caliper",
+          "brakes.front_left.pads",
+          "brakes.front_left.disc"
+        ],
+        "flujo": "liquido_frenos"
+      },
+      {
+        "titulo": "Y a las ruedas traseras",
+        "texto": "Otra línea llega a cada rueda trasera, que frena con menos fuerza. Atrás el freno es de tambor: el cilindro de rueda separa las zapatas y sus balatas rozan contra el interior del tambor, que gira con la rueda.",
+        "part_ids": [
+          "brakes.abs_module",
+          "brakes.lines_hoses",
+          "brakes.rear_left.wheel_cylinder",
+          "brakes.rear_left.shoes",
+          "brakes.rear_left.drum"
+        ],
+        "flujo": "liquido_frenos"
+      },
+      {
+        "titulo": "El ABS vigila cada rueda",
+        "texto": "Los sensores de rueda informan su velocidad al módulo ABS. Si una está por bloquearse, el ABS le baja y sube la presión muchas veces por segundo.",
+        "part_ids": [
+          "electronics.wheel_speed_sensor_front_left",
+          "electronics.wheel_speed_sensor_front_right",
+          "electronics.wheel_speed_sensor_rear_left",
+          "electronics.wheel_speed_sensor_rear_right",
+          "brakes.abs_module"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Se encienden las luces de freno",
+        "texto": "Al bajar el pedal, el interruptor de stop enciende las luces de freno traseras y la tercera luz para avisar al que viene atrás.",
+        "part_ids": [
+          "brakes.pedal_stop_switch",
+          "lighting.tail_lamp_left",
+          "lighting.tail_lamp_right",
+          "lighting.high_mount_stop_lamp"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "El freno de mano actúa por cable",
+        "texto": "La palanca tira de cables de acero que, dentro de cada tambor trasero, mueven una palanca que abre las zapatas sin usar el líquido, para dejar el auto inmovilizado.",
+        "part_ids": [
+          "brakes.parking_brake",
+          "brakes.rear_left.shoes",
+          "brakes.rear_left.drum"
+        ],
+        "flujo": "fuerza"
+      }
+    ]
+  },
+  "piezas": {
+    "brakes.front_left.disc": {
+      "funcion": "Es la superficie que gira con la rueda y contra la que aprietan las pastillas para frenar.",
+      "como_funciona": "Va apernado a la maza y gira con la rueda. Al frenar, las pastillas lo aprietan por ambas caras y el roce convierte el movimiento en calor. Es ventilado: tiene canales por dentro para enfriarse, porque las ruedas delanteras hacen la mayor parte del trabajo de frenado.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.front_left.pads",
+          "relacion": "accionada_por",
+          "nota": "Las pastillas lo aprietan para frenar."
+        },
+        {
+          "id": "brakes.front_left.caliper",
+          "relacion": "conecta_con",
+          "nota": "El cáliper lo abraza y empuja las pastillas contra él."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "Va sujeto a la maza y gira con ella."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "La rueda va apernada encima, con el disco entre la maza y la llanta."
+        }
+      ],
+      "sintomas_falla": [
+        "Vibración en el volante o el pedal al frenar (disco alabeado)",
+        "Surcos profundos o un borde marcado en la orilla del disco",
+        "Ruido metálico al frenar si las pastillas se gastaron hasta el metal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio o rectificado de discos",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Llave de torque",
+            "Micrómetro",
+            "Torno de rectificado (si se rectifica)"
+          ],
+          "insumos": [
+            "Discos nuevos para el eje completo",
+            "Pastillas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: requiere medir espesor y alabeo con instrumentos y, si se rectifica, un torno.",
+          "precauciones": [
+            "No se puede rectificar un disco que quedaría bajo su espesor mínimo.",
+            "Con discos nuevos se ponen pastillas nuevas."
+          ],
+          "pasos_resumen": [
+            "Medir espesor y alabeo del disco.",
+            "Decidir entre rectificar o reemplazar.",
+            "Desmontar cáliper y su soporte, cambiar el disco y montar todo al torque."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Plato de fierro que gira con la rueda delantera izquierda; las pastillas lo aprietan para frenar.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Gira siempre con la rueda, pero trabaja solo cuando pisas el freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.front_left.pads",
+            "por_que": "Sin pastillas no hay nada que lo apriete."
+          },
+          {
+            "id": "brakes.front_left.caliper",
+            "por_que": "La pinza es la que empuja las pastillas contra él."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El volante o el pedal vibran al frenar",
+            "Ruido metálico al frenar"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Llévalo al taller sin demora para medir discos y pastillas."
+        }
+      }
+    },
+    "brakes.front_left.pads": {
+      "funcion": "Aprietan el disco para frenar la rueda; son lo que más se gasta en el freno.",
+      "como_funciona": "Son dos placas metálicas con un material de fricción pegado, una a cada lado del disco. El cáliper las empuja contra el disco y ese material se va gastando con el uso, por eso son la pieza de desgaste del freno. Suelen llevar una lengüeta metálica que chilla cuando quedan casi sin material.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.front_left.caliper",
+          "relacion": "accionada_por",
+          "nota": "El pistón del cáliper las empuja contra el disco."
+        },
+        {
+          "id": "brakes.front_left.disc",
+          "relacion": "acciona",
+          "nota": "Rozan contra el disco y lo frenan."
+        },
+        {
+          "id": "brakes.fluid_reservoir",
+          "relacion": "conecta_con",
+          "nota": "A medida que se gastan, el nivel del depósito baja un poco."
+        }
+      ],
+      "sintomas_falla": [
+        "Chillido agudo al frenar (testigo de desgaste)",
+        "Ruido metálico de raspado",
+        "El auto se tira hacia un lado al frenar",
+        "Hay que pisar más el pedal para frenar igual",
+        "El nivel del líquido de frenos va bajando"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del grosor de pastillas",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido, freno de mano puesto y los frenos fríos."
+          ],
+          "pasos_resumen": [
+            "Mirar entre los rayos de la llanta, por el borde del cáliper, cuánto material le queda a la pastilla exterior.",
+            "Como referencia general, con menos de unos 3 mm de material conviene llevarlo a cambiar.",
+            "Si la llanta lleva tapa o los rayos no dejan ver, pedir la revisión en la próxima mantención."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de pastillas de freno",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llave de torque",
+            "Retractor de pistón de cáliper"
+          ],
+          "insumos": [
+            "Pastillas nuevas para el eje completo",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: un error de montaje deja el auto sin frenar bien, y los pernos van a un torque específico.",
+          "precauciones": [
+            "Cambiar siempre las pastillas de ambas ruedas del mismo eje.",
+            "Al retraer el pistón sube el nivel del depósito: vigilar que no rebalse.",
+            "Las pastillas nuevas necesitan unos kilómetros de asentamiento con frenadas suaves."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Soltar el cáliper y retirar las pastillas gastadas.",
+            "Retraer el pistón, limpiar y lubricar guías.",
+            "Montar pastillas nuevas y apretar pernos al torque.",
+            "Bombear el pedal hasta que quede firme antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Las gomas de freno de la rueda delantera izquierda: aprietan el disco y se van gastando.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Trabajan cada vez que pisas el pedal de freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.front_left.caliper",
+            "por_que": "La pinza las empuja con el líquido a presión."
+          },
+          {
+            "id": "brakes.front_left.disc",
+            "por_que": "Necesitan el disco sano para tener contra qué frenar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Chillido agudo al frenar",
+            "Raspado metálico al frenar",
+            "Cuesta más detener el auto"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando: cambia las pastillas antes de que dañen el disco."
+        }
+      }
+    },
+    "brakes.front_left.caliper": {
+      "funcion": "Convierte la presión del líquido de frenos en la fuerza que aprieta las pastillas contra el disco.",
+      "como_funciona": "Es una pinza que abraza el disco. El líquido de frenos llega a presión y empuja un pistón, que aprieta la pastilla interior; como el cuerpo del cáliper es flotante (se desliza sobre guías), al mismo tiempo tira de la pastilla exterior. Así las dos pastillas aprietan el disco con la misma fuerza.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.lines_hoses",
+          "relacion": "recibe_de",
+          "nota": "Le llega el líquido a presión por el flexible de la rueda."
+        },
+        {
+          "id": "brakes.front_left.pads",
+          "relacion": "acciona",
+          "nota": "Empuja las pastillas contra el disco."
+        },
+        {
+          "id": "brakes.front_left.disc",
+          "relacion": "conecta_con",
+          "nota": "Va montado alrededor del disco."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "montada_en",
+          "nota": "Su soporte va apernado al portamaza de la suspensión."
+        }
+      ],
+      "sintomas_falla": [
+        "Una rueda queda caliente o huele a quemado después de andar (cáliper pegado)",
+        "El auto se tira hacia un lado al frenar",
+        "Fuga de líquido en el interior de la llanta",
+        "Desgaste muy disparejo entre las dos pastillas de la misma rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Pinza de la rueda delantera izquierda que, con el líquido de frenos, aprieta las pastillas contra el disco.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Actúa solo mientras tienes el pedal de freno pisado."
+        },
+        "necesita": [
+          {
+            "id": "brakes.lines_hoses",
+            "por_que": "Por la cañería le llega el líquido a presión."
+          },
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "La bomba de freno es la que genera esa presión."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Se tira a un lado al frenar",
+            "Olor a quemado en una rueda",
+            "Líquido por dentro de la llanta"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente y no sigas; pide que lo revisen en un taller de frenos."
+        }
+      }
+    },
+    "brakes.front_right.disc": {
+      "funcion": "Es la superficie que gira con la rueda y contra la que aprietan las pastillas para frenar.",
+      "como_funciona": "Va apernado a la maza y gira con la rueda. Al frenar, las pastillas lo aprietan por ambas caras y el roce convierte el movimiento en calor. Es ventilado: tiene canales por dentro para enfriarse, porque las ruedas delanteras hacen la mayor parte del trabajo de frenado.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.front_right.pads",
+          "relacion": "accionada_por",
+          "nota": "Las pastillas lo aprietan para frenar."
+        },
+        {
+          "id": "brakes.front_right.caliper",
+          "relacion": "conecta_con",
+          "nota": "El cáliper lo abraza y empuja las pastillas contra él."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "Va sujeto a la maza y gira con ella."
+        },
+        {
+          "id": "wheels.front_right.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "La rueda va apernada encima, con el disco entre la maza y la llanta."
+        }
+      ],
+      "sintomas_falla": [
+        "Vibración en el volante o el pedal al frenar (disco alabeado)",
+        "Surcos profundos o un borde marcado en la orilla del disco",
+        "Ruido metálico al frenar si las pastillas se gastaron hasta el metal"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio o rectificado de discos",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Llave de torque",
+            "Micrómetro",
+            "Torno de rectificado (si se rectifica)"
+          ],
+          "insumos": [
+            "Discos nuevos para el eje completo",
+            "Pastillas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: requiere medir espesor y alabeo con instrumentos y, si se rectifica, un torno.",
+          "precauciones": [
+            "No se puede rectificar un disco que quedaría bajo su espesor mínimo.",
+            "Con discos nuevos se ponen pastillas nuevas."
+          ],
+          "pasos_resumen": [
+            "Medir espesor y alabeo del disco.",
+            "Decidir entre rectificar o reemplazar.",
+            "Desmontar cáliper y su soporte, cambiar el disco y montar todo al torque."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Plato de fierro que gira con la rueda delantera derecha; las pastillas lo aprietan para frenar.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Gira siempre con la rueda, pero trabaja solo cuando pisas el freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.front_right.pads",
+            "por_que": "Sin pastillas no hay nada que lo apriete."
+          },
+          {
+            "id": "brakes.front_right.caliper",
+            "por_que": "La pinza es la que empuja las pastillas contra él."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El volante o el pedal vibran al frenar",
+            "Ruido metálico al frenar"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Llévalo al taller sin demora para medir discos y pastillas."
+        }
+      }
+    },
+    "brakes.front_right.pads": {
+      "funcion": "Aprietan el disco para frenar la rueda; son lo que más se gasta en el freno.",
+      "como_funciona": "Son dos placas metálicas con un material de fricción pegado, una a cada lado del disco. El cáliper las empuja contra el disco y ese material se va gastando con el uso, por eso son la pieza de desgaste del freno. Suelen llevar una lengüeta metálica que chilla cuando quedan casi sin material.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.front_right.caliper",
+          "relacion": "accionada_por",
+          "nota": "El pistón del cáliper las empuja contra el disco."
+        },
+        {
+          "id": "brakes.front_right.disc",
+          "relacion": "acciona",
+          "nota": "Rozan contra el disco y lo frenan."
+        },
+        {
+          "id": "brakes.fluid_reservoir",
+          "relacion": "conecta_con",
+          "nota": "A medida que se gastan, el nivel del depósito baja un poco."
+        }
+      ],
+      "sintomas_falla": [
+        "Chillido agudo al frenar (testigo de desgaste)",
+        "Ruido metálico de raspado",
+        "El auto se tira hacia un lado al frenar",
+        "Hay que pisar más el pedal para frenar igual",
+        "El nivel del líquido de frenos va bajando"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Revisión visual del grosor de pastillas",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido, freno de mano puesto y los frenos fríos."
+          ],
+          "pasos_resumen": [
+            "Mirar entre los rayos de la llanta, por el borde del cáliper, cuánto material le queda a la pastilla exterior.",
+            "Como referencia general, con menos de unos 3 mm de material conviene llevarlo a cambiar.",
+            "Si la llanta lleva tapa o los rayos no dejan ver, pedir la revisión en la próxima mantención."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de pastillas de freno",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llave de torque",
+            "Retractor de pistón de cáliper"
+          ],
+          "insumos": [
+            "Pastillas nuevas para el eje completo",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: un error de montaje deja el auto sin frenar bien, y los pernos van a un torque específico.",
+          "precauciones": [
+            "Cambiar siempre las pastillas de ambas ruedas del mismo eje.",
+            "Al retraer el pistón sube el nivel del depósito: vigilar que no rebalse.",
+            "Las pastillas nuevas necesitan unos kilómetros de asentamiento con frenadas suaves."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Soltar el cáliper y retirar las pastillas gastadas.",
+            "Retraer el pistón, limpiar y lubricar guías.",
+            "Montar pastillas nuevas y apretar pernos al torque.",
+            "Bombear el pedal hasta que quede firme antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Las gomas de freno de la rueda delantera derecha: aprietan el disco y se van gastando.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Trabajan cada vez que pisas el pedal de freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.front_right.caliper",
+            "por_que": "La pinza las empuja con el líquido a presión."
+          },
+          {
+            "id": "brakes.front_right.disc",
+            "por_que": "Necesitan el disco sano para tener contra qué frenar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Chillido agudo al frenar",
+            "Raspado metálico al frenar",
+            "Cuesta más detener el auto"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando: cambia las pastillas antes de que dañen el disco."
+        }
+      }
+    },
+    "brakes.front_right.caliper": {
+      "funcion": "Convierte la presión del líquido de frenos en la fuerza que aprieta las pastillas contra el disco.",
+      "como_funciona": "Es una pinza que abraza el disco. El líquido de frenos llega a presión y empuja un pistón, que aprieta la pastilla interior; como el cuerpo del cáliper es flotante (se desliza sobre guías), al mismo tiempo tira de la pastilla exterior. Así las dos pastillas aprietan el disco con la misma fuerza.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "brakes.lines_hoses",
+          "relacion": "recibe_de",
+          "nota": "Le llega el líquido a presión por el flexible de la rueda."
+        },
+        {
+          "id": "brakes.front_right.pads",
+          "relacion": "acciona",
+          "nota": "Empuja las pastillas contra el disco."
+        },
+        {
+          "id": "brakes.front_right.disc",
+          "relacion": "conecta_con",
+          "nota": "Va montado alrededor del disco."
+        },
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "montada_en",
+          "nota": "Su soporte va apernado al portamaza de la suspensión."
+        }
+      ],
+      "sintomas_falla": [
+        "Una rueda queda caliente o huele a quemado después de andar (cáliper pegado)",
+        "El auto se tira hacia un lado al frenar",
+        "Fuga de líquido en el interior de la llanta",
+        "Desgaste muy disparejo entre las dos pastillas de la misma rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos (pastillas, discos y cálipers)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llaves y dados para los pernos del cáliper",
+            "Pie de metro o micrómetro",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray",
+            "Grasa para guías de cáliper"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es el sistema de seguridad principal y el aseo implica desmontar cálipers y apretarlos al torque correcto.",
+          "precauciones": [
+            "Un cáliper mal montado o una guía agarrotada puede dejar el auto sin frenar bien.",
+            "No soplar el polvo de frenos ni respirarlo.",
+            "Si se cambian pastillas o discos, siempre se cambian en pareja (las dos ruedas del mismo eje)."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto y sacar las ruedas.",
+            "Medir el grosor de las pastillas y del disco y comparar con el mínimo.",
+            "Desmontar el cáliper, limpiar y lubricar las guías y los puntos de apoyo de las pastillas.",
+            "Revisar el guardapolvo del pistón y que no haya fugas de líquido.",
+            "Montar, apretar al torque del fabricante y pisar el freno varias veces antes de mover el auto."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Pinza de la rueda delantera derecha que, con el líquido de frenos, aprieta las pastillas contra el disco.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Actúa solo mientras tienes el pedal de freno pisado."
+        },
+        "necesita": [
+          {
+            "id": "brakes.lines_hoses",
+            "por_que": "Por la cañería le llega el líquido a presión."
+          },
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "La bomba de freno es la que genera esa presión."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Se tira a un lado al frenar",
+            "Olor a quemado en una rueda",
+            "Líquido por dentro de la llanta"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente y no sigas; pide que lo revisen en un taller de frenos."
+        }
+      }
+    },
+    "brakes.rear_left.drum": {
+      "funcion": "Tarro de fierro fundido que gira con la rueda trasera; por dentro, las zapatas se abren contra él para frenar.",
+      "como_funciona": "Va montado sobre la maza trasera, entre la maza y la llanta, y gira con la rueda. Por dentro tiene una pista lisa contra la que se abren las balatas cuando el cilindro de rueda empuja las zapatas. Al ser cerrado se protege del agua y el barro, pero guarda el polvo de las balatas y se enfría menos que un disco; como atrás se frena con menos fuerza, alcanza. Su diámetro interior (unos 180 mm) crece a medida que se gasta.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.rear_left.shoes",
+          "relacion": "accionada_por",
+          "nota": "Las zapatas se abren contra su cara interior y lo frenan."
+        },
+        {
+          "id": "brakes.rear_left.wheel_cylinder",
+          "relacion": "conecta_con",
+          "nota": "El cilindro de rueda queda tapado por el tambor; para verlo hay que sacarlo."
+        },
+        {
+          "id": "axles.rear_left.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "Va sobre la maza y gira con ella."
+        },
+        {
+          "id": "wheels.rear_left.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "La rueda va apernada encima, con el tambor entre la maza y la llanta."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal que pulsa o vibración desde atrás al frenar (tambor ovalado)",
+        "Ruido de roce o chirrido desde una rueda trasera",
+        "Una rueda trasera muy caliente después de andar",
+        "Surcos o brillo azulado en la pista interior al desarmar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos traseros (tambor y zapatas)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Calibre o pie de metro para tambores",
+            "Destornillador plano (para retroceder el ajustador)",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que sacar el tambor, medir y ajustar las zapatas; un error deja el auto frenando mal o tirándose a un lado.",
+          "precauciones": [
+            "No soplar el polvo del interior del tambor ni respirarlo: se limpia con limpiador en spray.",
+            "Si el tambor no sale, retroceder el ajustador automático por la ventanilla del plato; no golpearlo con fuerza.",
+            "Tambores y zapatas se cambian por eje, en las dos ruedas traseras a la vez."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, sacar la rueda y bajar el freno de mano.",
+            "Retirar el tambor, que sale tirando hacia afuera.",
+            "Limpiar el polvo con limpiador de frenos y medir el diámetro interior del tambor y el espesor de las balatas.",
+            "Revisar que el cilindro de rueda no tenga fugas y que los resortes estén enteros y en su sitio.",
+            "Montar el tambor, ajustar las zapatas y probar el pedal y el freno de mano antes de andar."
+          ],
+          "fuente": "pauta Kia Chile JA (aseo e inspección de pastillas y balatas); manual del propietario TA (tambores si equipa); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio o rectificado de tambores",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Llave de ruedas",
+            "Calibre para tambores",
+            "Torno de rectificado (si se rectifica)"
+          ],
+          "insumos": [
+            "Tambores nuevos para el eje completo",
+            "Zapatas nuevas si las actuales están gastadas o contaminadas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que medir el diámetro con instrumentos y, si se rectifica, usar un torno.",
+          "precauciones": [
+            "No se rectifica un tambor que quedaría sobre su diámetro máximo (viene grabado en el tambor).",
+            "Cambiar los dos tambores del eje a la vez."
+          ],
+          "pasos_resumen": [
+            "Sacar el tambor y medir su diámetro interior y ovalamiento.",
+            "Decidir entre rectificar o reemplazar.",
+            "Montar, ajustar las zapatas y probar el freno."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Tarro de fierro que gira con la rueda trasera izquierda; por dentro las zapatas se abren contra él para frenar.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Frena al pisar el pedal y también cuando subes el freno de mano."
+        },
+        "necesita": [
+          {
+            "id": "brakes.rear_left.shoes",
+            "por_que": "Las zapatas son las que rozan su interior."
+          },
+          {
+            "id": "brakes.rear_left.wheel_cylinder",
+            "por_que": "El cilindro abre las zapatas con el líquido."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Vibración desde atrás al frenar",
+            "Roce o chirrido en una rueda trasera"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Llévalo al taller pronto para desarmar y medir el tambor."
+        }
+      }
+    },
+    "brakes.rear_left.shoes": {
+      "funcion": "Las dos zapatas con balatas que se abren contra el interior del tambor; son lo que más se gasta en el freno trasero.",
+      "como_funciona": "Son dos medias lunas de acero con un material de fricción pegado (la balata), montadas sobre el plato portafrenos, que va fijo al eje y no gira. Arriba el cilindro de rueda las separa y abajo se apoyan en un tope; resortes las devuelven a su lugar al soltar el pedal. El freno de mano usa las mismas zapatas: su cable mueve una palanca que las abre sin líquido. Un ajustador automático las acerca al tambor a medida que se gastan.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.rear_left.wheel_cylinder",
+          "relacion": "accionada_por",
+          "nota": "Los pistones del cilindro de rueda las empujan hacia afuera."
+        },
+        {
+          "id": "brakes.rear_left.drum",
+          "relacion": "acciona",
+          "nota": "Rozan contra el interior del tambor y lo frenan."
+        },
+        {
+          "id": "brakes.parking_brake",
+          "relacion": "accionada_por",
+          "nota": "El cable del freno de mano las abre mediante una palanca."
+        },
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "El plato portafrenos que las sostiene va apernado al extremo del eje trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "El freno de mano sube muchos más clics que antes",
+        "Ruido de raspado metálico desde atrás al frenar",
+        "El auto se tira hacia un lado al frenar",
+        "Una rueda trasera queda frenada o caliente al andar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos traseros (tambor y zapatas)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Calibre o pie de metro para tambores",
+            "Destornillador plano (para retroceder el ajustador)",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que sacar el tambor, medir y ajustar las zapatas; un error deja el auto frenando mal o tirándose a un lado.",
+          "precauciones": [
+            "No soplar el polvo del interior del tambor ni respirarlo: se limpia con limpiador en spray.",
+            "Si el tambor no sale, retroceder el ajustador automático por la ventanilla del plato; no golpearlo con fuerza.",
+            "Tambores y zapatas se cambian por eje, en las dos ruedas traseras a la vez."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, sacar la rueda y bajar el freno de mano.",
+            "Retirar el tambor, que sale tirando hacia afuera.",
+            "Limpiar el polvo con limpiador de frenos y medir el diámetro interior del tambor y el espesor de las balatas.",
+            "Revisar que el cilindro de rueda no tenga fugas y que los resortes estén enteros y en su sitio.",
+            "Montar el tambor, ajustar las zapatas y probar el pedal y el freno de mano antes de andar."
+          ],
+          "fuente": "pauta Kia Chile JA (aseo e inspección de pastillas y balatas); manual del propietario TA (tambores si equipa); conocimiento general"
+        },
+        {
+          "task_id": "freno_mano",
+          "nombre": "Inspección del freno de mano",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacer la prueba en un lugar despejado, con el pie listo sobre el freno."
+          ],
+          "pasos_resumen": [
+            "En una pendiente, detener el auto, poner el freno de mano y soltar suavemente el pedal: el auto no debe moverse.",
+            "Contar los clics al subir la palanca con fuerza firme: el manual del TA pide entre 6 y 8 clics (con 20 kg de fuerza); si son más o menos, pedir ajuste.",
+            "Verificar que el testigo del tablero se encienda al subirla y se apague al bajarla."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de zapatas (balatas) traseras",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Alicate para resortes de freno",
+            "Herramienta para resortes de retención",
+            "Destornillador plano"
+          ],
+          "insumos": [
+            "Juego de zapatas para el eje completo",
+            "Kit de resortes (recomendado)",
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: los resortes van bajo tensión y un montaje errado deja el freno trasero o el freno de mano sin funcionar.",
+          "precauciones": [
+            "Cambiar las zapatas de las dos ruedas traseras a la vez.",
+            "Desarmar un lado por vez para tener el otro de modelo.",
+            "Si hay líquido sobre las balatas, cambiar también el cilindro de rueda."
+          ],
+          "pasos_resumen": [
+            "Sacar la rueda y el tambor.",
+            "Soltar resortes, pasadores de retención y el cable del freno de mano.",
+            "Pasar la palanca y el ajustador a las zapatas nuevas y montarlas.",
+            "Montar el tambor, ajustar y pisar el pedal y subir el freno de mano varias veces antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Las gomas de freno de la rueda trasera izquierda: se abren dentro del tambor y se van gastando.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Trabajan al pisar el freno y al subir el freno de mano."
+        },
+        "necesita": [
+          {
+            "id": "brakes.rear_left.wheel_cylinder",
+            "por_que": "El cilindro las empuja hacia afuera al frenar."
+          },
+          {
+            "id": "brakes.parking_brake",
+            "por_que": "El cable del freno de mano las abre al estacionar."
+          },
+          {
+            "id": "brakes.rear_left.drum",
+            "por_que": "Necesitan el tambor para tener contra qué frenar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El freno de mano sube muchos clics",
+            "Raspado metálico atrás al frenar",
+            "El auto se tira a un lado"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando: lleva el auto a revisar los frenos traseros."
+        }
+      }
+    },
+    "brakes.rear_left.wheel_cylinder": {
+      "funcion": "Pequeño cilindro hidráulico dentro del tambor que, con la presión del líquido, separa las zapatas.",
+      "como_funciona": "Va apernado arriba en el plato portafrenos, entre las puntas de las dos zapatas. Tiene un pistón en cada extremo: cuando el líquido llega a presión por la cañería trasera, los dos pistones salen y empujan las zapatas contra el tambor. Guardapolvos de goma tapan los pistones y un tornillo purgador por detrás permite sacar el aire del circuito.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.lines_hoses",
+          "relacion": "recibe_de",
+          "nota": "La cañería trasera le trae el líquido a presión."
+        },
+        {
+          "id": "brakes.rear_left.shoes",
+          "relacion": "acciona",
+          "nota": "Sus pistones abren las zapatas contra el tambor."
+        },
+        {
+          "id": "brakes.rear_left.drum",
+          "relacion": "conecta_con",
+          "nota": "Queda dentro del tambor; para verlo hay que sacarlo."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "controlada_por",
+          "nota": "El ABS regula la presión que le llega para que la rueda no se bloquee."
+        }
+      ],
+      "sintomas_falla": [
+        "Humedad o líquido por dentro de la llanta o del neumático trasero",
+        "El nivel del líquido de frenos baja",
+        "Pedal esponjoso o que se va más al fondo",
+        "Una rueda trasera frena más que la otra"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del cilindro de rueda y purgado",
+          "dificultad": "taller",
+          "tiempo_min": 75,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llave para tuercas de cañería de freno",
+            "Llave para el purgador",
+            "Manguera transparente y frasco para purgar"
+          ],
+          "insumos": [
+            "Cilindro de rueda nuevo",
+            "Líquido de frenos del tipo indicado en la tapa del depósito"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Abre el circuito hidráulico de un auto con ABS: hay que purgar bien los frenos.",
+          "precauciones": [
+            "El líquido de frenos daña la pintura: limpiar de inmediato si cae.",
+            "Si hubo fuga sobre las balatas, cambiar también las zapatas: quedan contaminadas."
+          ],
+          "pasos_resumen": [
+            "Sacar la rueda, el tambor y separar las puntas de las zapatas.",
+            "Soltar la cañería y los pernos del cilindro por detrás del plato.",
+            "Montar el cilindro nuevo, conectar la cañería y purgar hasta que salga líquido sin burbujas.",
+            "Montar el tambor y comprobar que el pedal quede firme antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Pequeño pistón dentro del tambor trasero izquierda que, con el líquido de frenos, separa las zapatas.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Empuja solo mientras pisas el pedal; el freno de mano no lo usa."
+        },
+        "necesita": [
+          {
+            "id": "brakes.lines_hoses",
+            "por_que": "Por la cañería le llega el líquido a presión."
+          },
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "La bomba de freno es la que genera esa presión."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Líquido o humedad dentro de la rueda trasera",
+            "Pedal blando o que se va al fondo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No manejes: una fuga de líquido de frenos se revisa en taller de inmediato."
+        }
+      }
+    },
+    "brakes.rear_right.drum": {
+      "funcion": "Tarro de fierro fundido que gira con la rueda trasera; por dentro, las zapatas se abren contra él para frenar.",
+      "como_funciona": "Va montado sobre la maza trasera, entre la maza y la llanta, y gira con la rueda. Por dentro tiene una pista lisa contra la que se abren las balatas cuando el cilindro de rueda empuja las zapatas. Al ser cerrado se protege del agua y el barro, pero guarda el polvo de las balatas y se enfría menos que un disco; como atrás se frena con menos fuerza, alcanza. Su diámetro interior (unos 180 mm) crece a medida que se gasta.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.rear_right.shoes",
+          "relacion": "accionada_por",
+          "nota": "Las zapatas se abren contra su cara interior y lo frenan."
+        },
+        {
+          "id": "brakes.rear_right.wheel_cylinder",
+          "relacion": "conecta_con",
+          "nota": "El cilindro de rueda queda tapado por el tambor; para verlo hay que sacarlo."
+        },
+        {
+          "id": "axles.rear_right.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "Va sobre la maza y gira con ella."
+        },
+        {
+          "id": "wheels.rear_right.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "La rueda va apernada encima, con el tambor entre la maza y la llanta."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal que pulsa o vibración desde atrás al frenar (tambor ovalado)",
+        "Ruido de roce o chirrido desde una rueda trasera",
+        "Una rueda trasera muy caliente después de andar",
+        "Surcos o brillo azulado en la pista interior al desarmar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos traseros (tambor y zapatas)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Calibre o pie de metro para tambores",
+            "Destornillador plano (para retroceder el ajustador)",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que sacar el tambor, medir y ajustar las zapatas; un error deja el auto frenando mal o tirándose a un lado.",
+          "precauciones": [
+            "No soplar el polvo del interior del tambor ni respirarlo: se limpia con limpiador en spray.",
+            "Si el tambor no sale, retroceder el ajustador automático por la ventanilla del plato; no golpearlo con fuerza.",
+            "Tambores y zapatas se cambian por eje, en las dos ruedas traseras a la vez."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, sacar la rueda y bajar el freno de mano.",
+            "Retirar el tambor, que sale tirando hacia afuera.",
+            "Limpiar el polvo con limpiador de frenos y medir el diámetro interior del tambor y el espesor de las balatas.",
+            "Revisar que el cilindro de rueda no tenga fugas y que los resortes estén enteros y en su sitio.",
+            "Montar el tambor, ajustar las zapatas y probar el pedal y el freno de mano antes de andar."
+          ],
+          "fuente": "pauta Kia Chile JA (aseo e inspección de pastillas y balatas); manual del propietario TA (tambores si equipa); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio o rectificado de tambores",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador",
+            "Llave de ruedas",
+            "Calibre para tambores",
+            "Torno de rectificado (si se rectifica)"
+          ],
+          "insumos": [
+            "Tambores nuevos para el eje completo",
+            "Zapatas nuevas si las actuales están gastadas o contaminadas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que medir el diámetro con instrumentos y, si se rectifica, usar un torno.",
+          "precauciones": [
+            "No se rectifica un tambor que quedaría sobre su diámetro máximo (viene grabado en el tambor).",
+            "Cambiar los dos tambores del eje a la vez."
+          ],
+          "pasos_resumen": [
+            "Sacar el tambor y medir su diámetro interior y ovalamiento.",
+            "Decidir entre rectificar o reemplazar.",
+            "Montar, ajustar las zapatas y probar el freno."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Tarro de fierro que gira con la rueda trasera derecha; por dentro las zapatas se abren contra él para frenar.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Frena al pisar el pedal y también cuando subes el freno de mano."
+        },
+        "necesita": [
+          {
+            "id": "brakes.rear_right.shoes",
+            "por_que": "Las zapatas son las que rozan su interior."
+          },
+          {
+            "id": "brakes.rear_right.wheel_cylinder",
+            "por_que": "El cilindro abre las zapatas con el líquido."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Vibración desde atrás al frenar",
+            "Roce o chirrido en una rueda trasera"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Llévalo al taller pronto para desarmar y medir el tambor."
+        }
+      }
+    },
+    "brakes.rear_right.shoes": {
+      "funcion": "Las dos zapatas con balatas que se abren contra el interior del tambor; son lo que más se gasta en el freno trasero.",
+      "como_funciona": "Son dos medias lunas de acero con un material de fricción pegado (la balata), montadas sobre el plato portafrenos, que va fijo al eje y no gira. Arriba el cilindro de rueda las separa y abajo se apoyan en un tope; resortes las devuelven a su lugar al soltar el pedal. El freno de mano usa las mismas zapatas: su cable mueve una palanca que las abre sin líquido. Un ajustador automático las acerca al tambor a medida que se gastan.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.rear_right.wheel_cylinder",
+          "relacion": "accionada_por",
+          "nota": "Los pistones del cilindro de rueda las empujan hacia afuera."
+        },
+        {
+          "id": "brakes.rear_right.drum",
+          "relacion": "acciona",
+          "nota": "Rozan contra el interior del tambor y lo frenan."
+        },
+        {
+          "id": "brakes.parking_brake",
+          "relacion": "accionada_por",
+          "nota": "El cable del freno de mano las abre mediante una palanca."
+        },
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "El plato portafrenos que las sostiene va apernado al extremo del eje trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "El freno de mano sube muchos más clics que antes",
+        "Ruido de raspado metálico desde atrás al frenar",
+        "El auto se tira hacia un lado al frenar",
+        "Una rueda trasera queda frenada o caliente al andar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "frenos_pastillas_discos",
+          "nombre": "Aseo e inspección de frenos traseros (tambor y zapatas)",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Calibre o pie de metro para tambores",
+            "Destornillador plano (para retroceder el ajustador)",
+            "Escobilla de bronce"
+          ],
+          "insumos": [
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: hay que sacar el tambor, medir y ajustar las zapatas; un error deja el auto frenando mal o tirándose a un lado.",
+          "precauciones": [
+            "No soplar el polvo del interior del tambor ni respirarlo: se limpia con limpiador en spray.",
+            "Si el tambor no sale, retroceder el ajustador automático por la ventanilla del plato; no golpearlo con fuerza.",
+            "Tambores y zapatas se cambian por eje, en las dos ruedas traseras a la vez."
+          ],
+          "pasos_resumen": [
+            "Levantar el auto, sacar la rueda y bajar el freno de mano.",
+            "Retirar el tambor, que sale tirando hacia afuera.",
+            "Limpiar el polvo con limpiador de frenos y medir el diámetro interior del tambor y el espesor de las balatas.",
+            "Revisar que el cilindro de rueda no tenga fugas y que los resortes estén enteros y en su sitio.",
+            "Montar el tambor, ajustar las zapatas y probar el pedal y el freno de mano antes de andar."
+          ],
+          "fuente": "pauta Kia Chile JA (aseo e inspección de pastillas y balatas); manual del propietario TA (tambores si equipa); conocimiento general"
+        },
+        {
+          "task_id": "freno_mano",
+          "nombre": "Inspección del freno de mano",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacer la prueba en un lugar despejado, con el pie listo sobre el freno."
+          ],
+          "pasos_resumen": [
+            "En una pendiente, detener el auto, poner el freno de mano y soltar suavemente el pedal: el auto no debe moverse.",
+            "Contar los clics al subir la palanca con fuerza firme: el manual del TA pide entre 6 y 8 clics (con 20 kg de fuerza); si son más o menos, pedir ajuste.",
+            "Verificar que el testigo del tablero se encienda al subirla y se apague al bajarla."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de zapatas (balatas) traseras",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Alicate para resortes de freno",
+            "Herramienta para resortes de retención",
+            "Destornillador plano"
+          ],
+          "insumos": [
+            "Juego de zapatas para el eje completo",
+            "Kit de resortes (recomendado)",
+            "Limpiador de frenos en spray"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Frenos: los resortes van bajo tensión y un montaje errado deja el freno trasero o el freno de mano sin funcionar.",
+          "precauciones": [
+            "Cambiar las zapatas de las dos ruedas traseras a la vez.",
+            "Desarmar un lado por vez para tener el otro de modelo.",
+            "Si hay líquido sobre las balatas, cambiar también el cilindro de rueda."
+          ],
+          "pasos_resumen": [
+            "Sacar la rueda y el tambor.",
+            "Soltar resortes, pasadores de retención y el cable del freno de mano.",
+            "Pasar la palanca y el ajustador a las zapatas nuevas y montarlas.",
+            "Montar el tambor, ajustar y pisar el pedal y subir el freno de mano varias veces antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Las gomas de freno de la rueda trasera derecha: se abren dentro del tambor y se van gastando.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Trabajan al pisar el freno y al subir el freno de mano."
+        },
+        "necesita": [
+          {
+            "id": "brakes.rear_right.wheel_cylinder",
+            "por_que": "El cilindro las empuja hacia afuera al frenar."
+          },
+          {
+            "id": "brakes.parking_brake",
+            "por_que": "El cable del freno de mano las abre al estacionar."
+          },
+          {
+            "id": "brakes.rear_right.drum",
+            "por_que": "Necesitan el tambor para tener contra qué frenar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El freno de mano sube muchos clics",
+            "Raspado metálico atrás al frenar",
+            "El auto se tira a un lado"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando: lleva el auto a revisar los frenos traseros."
+        }
+      }
+    },
+    "brakes.rear_right.wheel_cylinder": {
+      "funcion": "Pequeño cilindro hidráulico dentro del tambor que, con la presión del líquido, separa las zapatas.",
+      "como_funciona": "Va apernado arriba en el plato portafrenos, entre las puntas de las dos zapatas. Tiene un pistón en cada extremo: cuando el líquido llega a presión por la cañería trasera, los dos pistones salen y empujan las zapatas contra el tambor. Guardapolvos de goma tapan los pistones y un tornillo purgador por detrás permite sacar el aire del circuito.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "brakes.lines_hoses",
+          "relacion": "recibe_de",
+          "nota": "La cañería trasera le trae el líquido a presión."
+        },
+        {
+          "id": "brakes.rear_right.shoes",
+          "relacion": "acciona",
+          "nota": "Sus pistones abren las zapatas contra el tambor."
+        },
+        {
+          "id": "brakes.rear_right.drum",
+          "relacion": "conecta_con",
+          "nota": "Queda dentro del tambor; para verlo hay que sacarlo."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "controlada_por",
+          "nota": "El ABS regula la presión que le llega para que la rueda no se bloquee."
+        }
+      ],
+      "sintomas_falla": [
+        "Humedad o líquido por dentro de la llanta o del neumático trasero",
+        "El nivel del líquido de frenos baja",
+        "Pedal esponjoso o que se va más al fondo",
+        "Una rueda trasera frena más que la otra"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del cilindro de rueda y purgado",
+          "dificultad": "taller",
+          "tiempo_min": 75,
+          "herramientas": [
+            "Elevador o gata hidráulica con caballetes",
+            "Llave de ruedas",
+            "Llave para tuercas de cañería de freno",
+            "Llave para el purgador",
+            "Manguera transparente y frasco para purgar"
+          ],
+          "insumos": [
+            "Cilindro de rueda nuevo",
+            "Líquido de frenos del tipo indicado en la tapa del depósito"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Abre el circuito hidráulico de un auto con ABS: hay que purgar bien los frenos.",
+          "precauciones": [
+            "El líquido de frenos daña la pintura: limpiar de inmediato si cae.",
+            "Si hubo fuga sobre las balatas, cambiar también las zapatas: quedan contaminadas."
+          ],
+          "pasos_resumen": [
+            "Sacar la rueda, el tambor y separar las puntas de las zapatas.",
+            "Soltar la cañería y los pernos del cilindro por detrás del plato.",
+            "Montar el cilindro nuevo, conectar la cañería y purgar hasta que salga líquido sin burbujas.",
+            "Montar el tambor y comprobar que el pedal quede firme antes de andar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Pequeño pistón dentro del tambor trasero derecha que, con el líquido de frenos, separa las zapatas.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Empuja solo mientras pisas el pedal; el freno de mano no lo usa."
+        },
+        "necesita": [
+          {
+            "id": "brakes.lines_hoses",
+            "por_que": "Por la cañería le llega el líquido a presión."
+          },
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "La bomba de freno es la que genera esa presión."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Líquido o humedad dentro de la rueda trasera",
+            "Pedal blando o que se va al fondo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No manejes: una fuga de líquido de frenos se revisa en taller de inmediato."
+        }
+      }
+    },
+    "brakes.master_cylinder_booster": {
+      "funcion": "Transforma el empuje del pie en presión de líquido de frenos y la multiplica para que frenar no cueste.",
+      "como_funciona": "El servofreno es el tambor redondo pegado al cortafuego: usa el vacío que genera el motor en la admisión para sumar fuerza al empuje del pedal. Delante va la bomba de freno (cilindro maestro), que con ese empuje presuriza el líquido y lo manda por dos circuitos separados, de modo que si uno falla el otro sigue frenando.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "accionada_por",
+          "nota": "El pedal la empuja mediante una varilla."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "recibe_de",
+          "nota": "Una manguera le trae el vacío del múltiple de admisión."
+        },
+        {
+          "id": "brakes.fluid_reservoir",
+          "relacion": "recibe_de",
+          "nota": "El depósito va montado encima y le entrega el líquido."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "alimenta",
+          "nota": "Manda el líquido a presión hacia la unidad ABS."
+        }
+      ],
+      "sintomas_falla": [
+        "Pedal muy duro con el motor en marcha (falla del servo o fuga de vacío)",
+        "Pedal que se va al fondo lentamente con el pie apoyado (falla interna de la bomba)",
+        "Silbido al pisar el freno",
+        "Ralentí inestable al frenar por una fuga de vacío"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Prueba rápida del servofreno",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacerlo con el auto detenido y el freno de mano puesto."
+          ],
+          "pasos_resumen": [
+            "Con el motor apagado, pisar el freno 4 o 5 veces hasta que quede duro.",
+            "Mantener el pedal pisado y arrancar el motor.",
+            "El pedal debe bajar un poco: eso indica que el servo funciona. Si no baja, llevarlo a revisar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La bomba de freno con su ayuda (servofreno): convierte tu pisada en presión de líquido y la multiplica.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Trabaja al pisar el pedal; la ayuda del servo existe solo con el motor encendido."
+        },
+        "necesita": [
+          {
+            "id": "brakes.pedal_stop_switch",
+            "por_que": "El pedal es el que la empuja."
+          },
+          {
+            "id": "intake.intake_manifold",
+            "por_que": "De ahí saca el vacío que hace liviano el pedal."
+          },
+          {
+            "id": "brakes.fluid_reservoir",
+            "por_que": "Del depósito toma el líquido que manda a las ruedas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Pedal muy duro con el motor andando",
+            "Pedal que se hunde solo",
+            "Silbido al pisar el freno"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando y lleva el auto en grúa a un taller de frenos."
+        }
+      }
+    },
+    "brakes.fluid_reservoir": {
+      "funcion": "Guarda la reserva de líquido de frenos y permite ver si el nivel es correcto.",
+      "como_funciona": "Es un depósito traslúcido sobre la bomba de freno, con marcas MIN y MAX. A medida que las pastillas se gastan, los pistones de los cálipers quedan más afuera y el nivel baja un poco: es normal. Una baja rápida indica una fuga. En este motor 1.2 el embrague es de cable, así que el depósito alimenta solo los frenos, aunque la pauta hable de líquido de frenos y embrague.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "brakes.master_cylinder_booster",
+          "relacion": "alimenta",
+          "nota": "Entrega el líquido a la bomba de freno, sobre la que va montado."
+        },
+        {
+          "id": "brakes.front_left.pads",
+          "relacion": "conecta_con",
+          "nota": "El desgaste de las pastillas hace bajar el nivel."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "conecta_con",
+          "nota": "Un flotador enciende el testigo de freno del tablero si el nivel baja demasiado."
+        }
+      ],
+      "sintomas_falla": [
+        "Nivel bajo la marca MIN",
+        "Testigo rojo de freno encendido en el tablero",
+        "Líquido oscuro (café) en vez de ámbar claro",
+        "Pedal esponjoso"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "inspeccion_niveles",
+          "nombre": "Inspección de niveles: líquido de frenos",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna",
+            "Paño limpio"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No abrir la tapa si no hace falta rellenar: el líquido absorbe humedad del aire."
+          ],
+          "pasos_resumen": [
+            "Con el auto en plano, mirar el nivel por el costado del depósito, en la esquina trasera izquierda del vano.",
+            "Debe estar entre MIN y MAX."
+          ],
+          "fuente": "pauta Kia Chile JA"
+        },
+        {
+          "task_id": "liquido_frenos_inspeccion",
+          "nombre": "Inspección del líquido de frenos",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna",
+            "Paño limpio"
+          ],
+          "insumos": [
+            "Líquido de frenos DOT-3 o DOT-4 (solo si hay que completar)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "El líquido de frenos daña la pintura: limpiar de inmediato cualquier gota.",
+            "Si el nivel bajó mucho de una vez, no basta con rellenar: hay que buscar la fuga."
+          ],
+          "pasos_resumen": [
+            "Revisar nivel y color: debe ser ámbar claro; si está oscuro, toca cambiarlo.",
+            "Limpiar la tapa antes de abrir para que no entre suciedad.",
+            "Si falta, completar con DOT-3 o DOT-4 nuevo de un envase sellado (el manual del TA admite ambos), sin pasar la marca MAX."
+          ],
+          "fuente": "manual del propietario; https://www.kpicanto.com/kia_picanto_ja_master_cylinder-563.html"
+        },
+        {
+          "task_id": "liquido_frenos_reemplazo",
+          "nombre": "Cambio de líquido de frenos",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Elevador",
+            "Llave de purga",
+            "Equipo de purgado a presión o un ayudante"
+          ],
+          "insumos": [
+            "Líquido de frenos DOT-3 o DOT-4: 0,7–0,8 L el sistema completo (manual del propietario TA, 8-5)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que purgar las cuatro ruedas sin dejar aire en el circuito ni en la unidad ABS; si queda aire, el auto no frena bien.",
+          "precauciones": [
+            "Nunca reutilizar líquido purgado.",
+            "No mezclar con líquido DOT 5 (silicona).",
+            "Fuera de Europa el manual del TA solo pide revisarlo cada 15.000 km; su edición europea y la pauta Kia Chile del JA lo cambian cada 30.000 km, y Kia Chile lo pide cada 30.000 km o 24 meses en uso severo."
+          ],
+          "pasos_resumen": [
+            "Retirar el líquido viejo del depósito y rellenar con nuevo.",
+            "Purgar cada rueda en el orden del fabricante hasta que salga líquido limpio y sin burbujas.",
+            "Dejar el nivel en MAX y comprobar que el pedal quede firme."
+          ],
+          "fuente": "manual del propietario TA (OM-TA 7-9 a 7-15 y 8-5); pauta Kia Chile JA; https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html (embrague por cable en el 1.2 MPI)"
+        }
+      ],
+      "simple": {
+        "que_es": "Depósito transparente del líquido de frenos, en el motor, con marcas de mínimo y máximo.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre lleno; el líquido se mueve cada vez que pisas el freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "Va montado sobre la bomba de freno, que es la que usa su líquido."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz roja de freno en el tablero",
+            "Pedal blando o esponjoso"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Mira el nivel; si está bajo el mínimo, no manejes y busca la fuga."
+        }
+      }
+    },
+    "brakes.abs_module": {
+      "funcion": "Evita que las ruedas se bloqueen en una frenada fuerte, para que el auto siga pudiendo esquivar.",
+      "como_funciona": "Es un bloque de válvulas con una pequeña bomba eléctrica y su computador. Recibe la señal de los cuatro sensores de velocidad de rueda; si detecta que una rueda está por bloquearse, alivia y vuelve a aplicar la presión en esa rueda muchas veces por segundo. En ese momento se siente un pulso en el pedal y un ruido de trabajo: es normal.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "brakes.master_cylinder_booster",
+          "relacion": "recibe_de",
+          "nota": "Le llega el líquido a presión desde la bomba de freno."
+        },
+        {
+          "id": "brakes.lines_hoses",
+          "relacion": "alimenta",
+          "nota": "Reparte el líquido a cada rueda por las cañerías."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_front_left",
+          "relacion": "controlada_por",
+          "nota": "Usa la señal de los sensores de rueda para decidir cuándo actuar."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "controla",
+          "nota": "Enciende el testigo ABS del tablero si detecta una falla."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo ABS encendido en el tablero",
+        "Las ruedas se bloquean en una frenada fuerte",
+        "Pulso en el pedal frenando suave en asfalto seco (sensor sucio o dañado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El ABS: un bloque con computador que impide que las ruedas se bloqueen en una frenada fuerte.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Se revisa solo al dar contacto y actúa solo si una rueda está por bloquearse."
+        },
+        "necesita": [
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "Recibe la presión de la bomba de freno."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su bomba y computador se alimentan desde los fusibles del motor."
+          },
+          {
+            "id": "electronics.wheel_speed_sensor_front_left",
+            "por_que": "Como este, los cuatro sensores de rueda le dicen si alguna se frena de golpe."
+          },
+          {
+            "id": "electronics.wheel_speed_sensor_rear_right",
+            "por_que": "Sin la señal de cada rueda no sabe cuándo actuar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz ABS encendida en el tablero",
+            "Las ruedas se bloquean al frenar fuerte"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Frena con más distancia y lleva el auto a leer el error con escáner."
+        }
+      }
+    },
+    "brakes.lines_hoses": {
+      "funcion": "Llevan el líquido de frenos a presión desde la unidad ABS hasta cada rueda.",
+      "como_funciona": "Son tubos metálicos rígidos que recorren la carrocería y, al llegar a cada rueda, un tramo de manguera flexible de goma reforzada que permite que la rueda suba, baje y doble sin cortar el circuito. El líquido no se comprime, así que la presión del pedal llega intacta a los cálipers.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "brakes.abs_module",
+          "relacion": "recibe_de",
+          "nota": "Salen de la unidad ABS, una línea por rueda."
+        },
+        {
+          "id": "brakes.front_left.caliper",
+          "relacion": "alimenta",
+          "nota": "El flexible delantero entrega el líquido al cáliper."
+        },
+        {
+          "id": "brakes.rear_left.wheel_cylinder",
+          "relacion": "alimenta",
+          "nota": "Las líneas traseras llegan al cilindro de rueda de cada tambor."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "montada_en",
+          "nota": "El flexible delantero va sujeto al amortiguador con una grapa."
+        }
+      ],
+      "sintomas_falla": [
+        "Manchas de líquido en la cara interior de una rueda",
+        "Pedal esponjoso o que baja",
+        "Flexibles agrietados, hinchados o rozados",
+        "Óxido fuerte en las cañerías bajo el piso"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "lineas_freno",
+          "nombre": "Inspección de flexibles y cañerías de freno",
+          "dificultad": "taller",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Elevador",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Las cañerías van bajo el piso y solo se revisan bien con el auto en elevador; una fuga es un riesgo de seguridad.",
+          "precauciones": [
+            "Si hay una fuga, no usar el auto hasta repararla."
+          ],
+          "pasos_resumen": [
+            "Con el auto en elevador, recorrer las cañerías desde el vano hasta cada rueda buscando óxido, golpes o humedad.",
+            "Girar el volante a ambos lados y revisar que los flexibles delanteros no rocen ni estén agrietados.",
+            "Revisar las uniones en cada cáliper."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario"
+        }
+      ],
+      "simple": {
+        "que_es": "Cañerías y mangueras que llevan el líquido de frenos a presión hasta cada rueda.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "Siempre están llenas; reciben presión cada vez que pisas el freno."
+        },
+        "necesita": [
+          {
+            "id": "brakes.abs_module",
+            "por_que": "Desde el ABS sale el líquido hacia cada rueda."
+          },
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "La bomba de freno pone la presión."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Mancha de líquido junto a una rueda",
+            "Pedal blando o que se va al fondo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No manejes: llama una grúa, una fuga de frenos puede dejarte sin freno."
+        }
+      }
+    },
+    "brakes.parking_brake": {
+      "funcion": "Mantiene el auto inmovilizado cuando está estacionado, y sirve de freno de emergencia.",
+      "como_funciona": "Es una palanca entre los asientos que, al tirarla, tensa unos cables de acero que llegan a las ruedas traseras y aprietan el freno de cada una de forma mecánica, sin usar el líquido. Un trinquete la mantiene arriba hasta que se aprieta el botón de la punta. Atrás el freno es de tambor: dentro de cada uno, el cable mueve una palanca que abre las zapatas contra el tambor.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "brakes.rear_left.shoes",
+          "relacion": "acciona",
+          "nota": "El cable izquierdo abre las zapatas del tambor trasero izquierdo."
+        },
+        {
+          "id": "brakes.rear_right.shoes",
+          "relacion": "acciona",
+          "nota": "El cable derecho abre las zapatas del tambor trasero derecho."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "conecta_con",
+          "nota": "Un interruptor enciende el testigo de freno mientras está puesto."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto se mueve en pendiente con el freno de mano puesto",
+        "La palanca sube muchos más clics que antes (cables estirados)",
+        "El testigo de freno no se apaga al bajar la palanca",
+        "Una rueda trasera queda frenada o caliente al soltarlo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "freno_mano",
+          "nombre": "Inspección del freno de mano",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Hacer la prueba en un lugar despejado, con el pie listo sobre el freno."
+          ],
+          "pasos_resumen": [
+            "En una pendiente, detener el auto, poner el freno de mano y soltar suavemente el pedal: el auto no debe moverse.",
+            "Contar los clics al subir la palanca con fuerza firme: el manual del TA pide entre 6 y 8 clics (con 20 kg de fuerza); si son más o menos, pedir ajuste.",
+            "Verificar que el testigo del tablero se encienda al subirla y se apague al bajarla."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario"
+        },
+        {
+          "task_id": null,
+          "nombre": "Ajuste del freno de mano",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Elevador",
+            "Llaves para la tuerca de ajuste del cable"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "El ajuste se hace bajo el auto o en la consola y, si queda muy tenso, frena una rueda trasera mientras se anda.",
+          "precauciones": [
+            "Ajustar solo después de revisar el estado de las zapatas (balatas) traseras."
+          ],
+          "pasos_resumen": [
+            "Verificar el desgaste del freno trasero.",
+            "Tensar el cable con la tuerca de ajuste hasta el recorrido indicado.",
+            "Comprobar que las ruedas traseras giren libres con la palanca abajo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Palanca entre los asientos que frena las ruedas traseras con cables, para dejar el auto estacionado.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Actúa solo cuando tiras la palanca, aunque el auto esté apagado."
+        },
+        "necesita": [
+          {
+            "id": "brakes.rear_left.shoes",
+            "por_que": "Abre las zapatas de la rueda trasera izquierda."
+          },
+          {
+            "id": "brakes.rear_right.shoes",
+            "por_que": "Abre las zapatas de la rueda trasera derecha."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Se mueve en pendiente con freno puesto",
+            "La palanca sube muchos clics",
+            "Luz de freno que no se apaga"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Estaciona en plano y con un cambio puesto, y pide ajustar los cables."
+        }
+      }
+    },
+    "brakes.pedal_stop_switch": {
+      "funcion": "El pedal es donde el conductor ordena frenar; el interruptor apoyado en su brazo enciende las luces de freno al pisarlo.",
+      "como_funciona": "El pedal cuelga de un eje en un soporte atornillado a los espárragos del servofreno, el mismo que sostiene el embrague. Su brazo baja alineado con el servo y se acoda hacia la derecha para dejar pasar el eje de la dirección; como palanca, multiplica la fuerza del pie y empuja la varilla del servofreno. Sobre el brazo apoya el émbolo del interruptor de stop: al pisar, el émbolo sale y enciende las luces de freno, y la misma señal le avisa al computador del motor.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "brakes.master_cylinder_booster",
+          "relacion": "acciona",
+          "nota": "Empuja la varilla del servofreno."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "controla",
+          "nota": "El interruptor enciende las luces de freno traseras."
+        },
+        {
+          "id": "lighting.high_mount_stop_lamp",
+          "relacion": "controla",
+          "nota": "También enciende la tercera luz de freno."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "conecta_con",
+          "nota": "Le avisa al computador del motor que se está frenando."
+        },
+        {
+          "id": "transmission.clutch_pedal",
+          "relacion": "sostiene",
+          "nota": "Su soporte y su eje también sostienen el pedal de embrague."
+        },
+        {
+          "id": "intake.accelerator_pedal",
+          "relacion": "conecta_con",
+          "nota": "El acelerador va a su derecha, a unos 10 cm."
+        }
+      ],
+      "sintomas_falla": [
+        "Las luces de freno no encienden o quedan siempre encendidas",
+        "Pedal más bajo o esponjoso que de costumbre",
+        "Chirrido del pedal al pisarlo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que las luces de freno enciendan",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Con el contacto puesto, pedir a alguien que mire atrás mientras se pisa el freno, o retroceder hasta una pared o vidrio y mirar el reflejo.",
+            "Deben encender las dos luces traseras y la tercera luz de freno.",
+            "Si no enciende ninguna, revisar el fusible o el interruptor; si falla una sola, es la ampolleta."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El pedal de freno y el interruptor que enciende las luces de freno al pisarlo.",
+        "cuando_funciona": {
+          "estado": "al_frenar",
+          "texto": "El interruptor enciende las luces de freno apenas el pedal baja."
+        },
+        "necesita": [
+          {
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "El pedal empuja la bomba; sin ella el pedal no frena."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "El interruptor necesita corriente para encender las luces de freno."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Las luces de freno no encienden",
+            "Luces de freno que quedan siempre prendidas"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Pide a alguien que mire las luces al frenar y revisa fusible y ampolletas."
+        }
+      }
+    }
+  }
+}

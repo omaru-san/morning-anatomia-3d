@@ -1,0 +1,340 @@
+{
+  "sistema": "ignition",
+  "simple": {
+    "que_es": "Es el sistema que hace la chispa que enciende la bencina dentro del motor.",
+    "como_funciona": "La computadora del motor sabe en qué posición va cada pistón. En el momento justo le ordena a una de las 4 bobinas que convierta los 12 volts de la batería en miles de volts. Esa corriente salta como chispa en la punta de la bujía y enciende la mezcla.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Empieza a dar chispa al dar el arranque con la llave y sigue mientras el motor anda."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "Las bobinas toman los 12 volts de la batería."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "La computadora decide cuándo salta cada chispa según los sensores."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "electrical",
+        "como": "Recibe corriente por sus fusibles."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Recibe de la computadora la orden de disparar cada bobina."
+      },
+      {
+        "sistema": "engine",
+        "como": "Enciende la mezcla dentro de los cilindros."
+      },
+      {
+        "sistema": "fuel",
+        "como": "Quema la bencina que rocían los inyectores."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "El encendido produce la chispa que quema la mezcla de aire y bencina dentro de cada cilindro. La computadora del motor sabe en qué posición está cada pistón y, en el momento justo, ordena a una de las 4 bobinas que convierta los 12 V de la batería en miles de volts. Ese alto voltaje salta como chispa en la punta de la bujía. Los cilindros se encienden en el orden 1-3-4-2.",
+    "pasos": [
+      {
+        "titulo": "La computadora sabe dónde está cada pistón",
+        "texto": "El sensor del cigüeñal y el de las levas informan a la computadora la posición del motor, para saber qué cilindro está listo para la chispa.",
+        "part_ids": [
+          "electronics.sensor_ckp",
+          "electronics.sensor_cmp_intake",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Las bobinas reciben 12 V",
+        "texto": "Con el contacto puesto, la batería alimenta las bobinas a través de sus fusibles en la caja del vano motor. Un condensador en ese circuito filtra la interferencia eléctrica para que no se escuche en la radio.",
+        "part_ids": [
+          "electrical.battery",
+          "electrical.engine_fuse_box",
+          "ignition.condenser",
+          "ignition.coils"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "La computadora da la orden",
+        "texto": "En el instante calculado, la computadora corta la corriente de la bobina del cilindro que toca. Ese corte es el que dispara la chispa.",
+        "part_ids": [
+          "electronics.ecm",
+          "ignition.coils"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "La bobina eleva el voltaje",
+        "texto": "Cada bobina va montada directamente sobre su bujía. Al cortarse la corriente, transforma los 12 V en un pulso de miles de volts que baja a la bujía.",
+        "part_ids": [
+          "ignition.coils",
+          "ignition.spark_plugs"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Salta la chispa",
+        "texto": "El voltaje salta entre los electrodos de la bujía, dentro del cilindro, y enciende la mezcla comprimida. La explosión empuja el pistón.",
+        "part_ids": [
+          "ignition.spark_plugs",
+          "engine.block"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El sensor de detonación corrige",
+        "texto": "Si la mezcla explota antes de tiempo (cascabeleo), el sensor de detonación lo detecta como una vibración y la computadora atrasa un poco la chispa para proteger el motor.",
+        "part_ids": [
+          "engine.block",
+          "electronics.sensor_knock",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "piezas": {
+    "ignition.coils": {
+      "funcion": "Transforman los 12 V de la batería en el alto voltaje que necesita cada bujía para hacer chispa.",
+      "como_funciona": "Hay una bobina por cilindro, montada directamente sobre su bujía en la tapa de válvulas. Por dentro tiene dos enrollados de alambre: al cortar la corriente del primero, el segundo genera miles de volts. La computadora decide cuándo dispara cada una y cada una tiene su propio fusible.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "La computadora decide cuándo dispara cada bobina."
+        },
+        {
+          "id": "ignition.spark_plugs",
+          "relacion": "alimenta",
+          "nota": "Le entrega el alto voltaje a la bujía de abajo."
+        },
+        {
+          "id": "engine.valve_cover",
+          "relacion": "montada_en",
+          "nota": "Van apernadas sobre la tapa de válvulas."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Cada una se alimenta por su fusible."
+        },
+        {
+          "id": "ignition.condenser",
+          "relacion": "conecta_con",
+          "nota": "Comparten el circuito de alimentación."
+        }
+      ],
+      "sintomas_falla": [
+        "Motor que tiembla en ralentí y tironea al acelerar (un cilindro sin chispa)",
+        "Luz de check engine encendida o parpadeando",
+        "Mayor consumo de bencina",
+        "Grietas o marcas de quemado en el cuerpo de la bobina"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de una bobina de encendido",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Lector OBD-II básico para ver qué cilindro falla",
+            "Juego de dados con chicharra y extensión",
+            "Destornillador"
+          ],
+          "insumos": [
+            "Bobina de encendido para el motor G4LA"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el motor apagado y la llave fuera: el voltaje de la bobina es peligroso con el motor andando.",
+            "Puede ser necesario retirar la caja del filtro de aire o una cubierta plástica para llegar a las bobinas, según la generación del auto.",
+            "Soltar el conector apretando su seguro; no tirar del cable."
+          ],
+          "pasos_resumen": [
+            "Leer el código de falla con el lector OBD-II para identificar el cilindro (por ejemplo, P0302 es el cilindro 2).",
+            "Despejar el acceso a las bobinas.",
+            "Soltar el conector y el perno de la bobina y sacarla tirando hacia arriba.",
+            "Para confirmar la falla, se puede cambiar de lugar con otra bobina y ver si el código se mueve de cilindro.",
+            "Montar la nueva, apernar, conectar y borrar el código."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_ignition_coil-425.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Cuatro bobinas, una sobre cada bujía, que transforman los 12 volts de la batería en el alto voltaje de la chispa.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Disparan desde que das el arranque hasta que apagas el motor, miles de veces por minuto."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Reciben la corriente por sus fusibles."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "La computadora les dice cuándo disparar."
+          },
+          {
+            "id": "electronics.sensor_ckp",
+            "por_que": "Sin la señal de posición del cigüeñal no hay chispa."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Motor tiembla y tironea al acelerar",
+            "Luz de check engine parpadeando",
+            "Gasta más bencina"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Maneja suave hasta el taller sin acelerar fuerte, sobre todo si la luz de check engine parpadea."
+        }
+      }
+    },
+    "ignition.spark_plugs": {
+      "funcion": "Hacen saltar la chispa dentro de cada cilindro para encender la mezcla de aire y bencina.",
+      "como_funciona": "Cada bujía va roscada en el centro de la culata, con la punta dentro del cilindro. El alto voltaje de la bobina salta entre sus dos electrodos separados por alrededor de 1 mm. Son de larga duración (con punta de iridio en los catálogos para este motor), por eso se cambian recién a los 160.000 km o 120 meses.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "ignition.coils",
+          "relacion": "recibe_de",
+          "nota": "Reciben el alto voltaje de la bobina de arriba."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Van roscadas en la culata."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "conecta_con",
+          "nota": "Encienden la bencina que rocían los inyectores."
+        },
+        {
+          "id": "electronics.sensor_o2_upstream",
+          "relacion": "conecta_con",
+          "nota": "Si una bujía falla, la sonda de oxígeno detecta mezcla sin quemar."
+        }
+      ],
+      "sintomas_falla": [
+        "Arranque difícil, sobre todo en frío",
+        "Tirones al acelerar y ralentí irregular",
+        "Mayor consumo de bencina",
+        "Luz de check engine por falla de encendido"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "bujias",
+          "nombre": "Cambio de bujías",
+          "dificultad": "avanzada",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Dado de bujías largo de pared delgada (con goma interior)",
+            "Extensión de dado",
+            "Chicharra",
+            "Llave de torque",
+            "Juego de dados para las bobinas"
+          ],
+          "insumos": [
+            "4 bujías del tipo indicado para el motor G4LA (los catálogos muestran NGK SILKR6C10E o Kia 18846-10060, sin confirmar para este auto)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Solo con el motor frío: la culata es de aluminio y la rosca se daña fácil si está caliente.",
+            "Comenzar a roscar cada bujía a mano para no cruzar la rosca.",
+            "Apretar con llave de torque al valor que indique el fabricante de la bujía o el manual de taller; no hay un valor confirmado para este motor en estos archivos.",
+            "No ajustar la separación de electrodos de una bujía de iridio: viene calibrada de fábrica.",
+            "Si no tienes llave de torque o la bujía vieja está muy apretada, mejor hacerlo en un taller."
+          ],
+          "pasos_resumen": [
+            "Con el motor frío, despejar el acceso a las bobinas.",
+            "Sacar las 4 bobinas y soplar los pozos con aire para que no caiga tierra al cilindro.",
+            "Soltar cada bujía con el dado largo y sacarla.",
+            "Roscar la nueva a mano hasta que asiente y apretar con la llave de torque.",
+            "Montar las bobinas, conectarlas y arrancar para verificar que el motor ande parejo."
+          ],
+          "fuente": "Intervalo: manual del propietario TA (160.000 km o 120 meses, OM-TA 7-16); número de parte: catálogos de terceros (research/ta.md §6)"
+        }
+      ],
+      "simple": {
+        "que_es": "Piezas atornilladas en el motor que hacen saltar la chispa dentro de cada cilindro.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Hacen chispa desde que das el arranque hasta que apagas el motor."
+        },
+        "necesita": [
+          {
+            "id": "ignition.coils",
+            "por_que": "Les entregan el alto voltaje para la chispa."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Cuesta partir, sobre todo en frío",
+            "Tirones al acelerar",
+            "Gasta más bencina"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Fíjate en la pauta cuándo se cambiaron y pide revisarlas junto con las bobinas."
+        }
+      }
+    },
+    "ignition.condenser": {
+      "funcion": "Filtra la interferencia eléctrica que generan las bobinas, para que no afecte a la radio ni a otros equipos.",
+      "como_funciona": "Es un pequeño condensador conectado a la línea de alimentación de las bobinas, junto a ellas en la culata. Absorbe los picos de voltaje rápidos que se producen cada vez que una bobina dispara. No interviene en la chispa misma.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "ignition.coils",
+          "relacion": "protege",
+          "nota": "Filtra la interferencia del circuito de las bobinas."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Va en la misma línea de alimentación de las bobinas."
+        },
+        {
+          "id": "electronics.head_unit",
+          "relacion": "protege",
+          "nota": "Evita ruidos en la radio."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido o chasquido en la radio que sigue las revoluciones del motor",
+        "Rara vez, problemas de encendido si queda en cortocircuito"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Pequeño filtro eléctrico junto a las bobinas que evita que su ruido eléctrico llegue a la radio.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja cada vez que una bobina dispara, o sea, mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Va conectado a la misma alimentación de las bobinas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido en la radio que sigue al motor"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: menciónalo en la próxima mantención para que revisen el condensador y sus conexiones."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,774 @@
+{
+  "sistema": "axles",
+  "como_funciona": {
+    "resumen": "Los palieres llevan el giro desde el diferencial de la caja hasta cada rueda delantera, que son las que mueven el auto. Tienen en cada extremo una junta homocinética que deja que la rueda suba, baje y doble sin cortar la fuerza, protegida por un fuelle de goma lleno de grasa. En las cuatro ruedas, una maza con rodamiento sellado sostiene el peso del auto y deja girar la rueda con muy poco roce.",
+    "pasos": [
+      {
+        "titulo": "El diferencial entrega el giro al lado izquierdo",
+        "texto": "El palier izquierdo, el corto, sale de la caja y lleva el giro hasta la maza delantera izquierda, que hace girar la rueda.",
+        "part_ids": [
+          "transmission.gearbox",
+          "axles.left_driveshaft",
+          "axles.front_left.wheel_hub_bearing",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Y al lado derecho",
+        "texto": "El palier derecho es más largo porque la caja está a la izquierda: cruza por detrás del motor hasta la maza delantera derecha.",
+        "part_ids": [
+          "transmission.gearbox",
+          "axles.right_driveshaft",
+          "axles.front_right.wheel_hub_bearing",
+          "wheels.front_right.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Las homocinéticas permiten doblar y saltar",
+        "texto": "La junta interior deja que el palier se alargue y acorte cuando la rueda sube y baja; la exterior deja que la rueda doble con la dirección. Ambas giran a velocidad pareja aunque estén en ángulo, y su grasa queda encerrada en los fuelles.",
+        "part_ids": [
+          "axles.left_driveshaft",
+          "steering.left.tie_rod_end",
+          "axles.front_left.wheel_hub_bearing"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "Las mazas delanteras cargan el peso",
+        "texto": "El peso del auto baja por el amortiguador a la mangueta, y de ahí al rodamiento de la maza y a la rueda. El rodamiento deja girar la rueda mientras aguanta ese peso, los baches y las curvas.",
+        "part_ids": [
+          "suspension_front.left.strut",
+          "axles.front_left.wheel_hub_bearing",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Atrás las ruedas solo ruedan",
+        "texto": "Las ruedas traseras no reciben fuerza del motor. Sus mazas van montadas en los extremos del eje trasero y solo sostienen el peso y dejan girar la rueda.",
+        "part_ids": [
+          "suspension_rear.torsion_beam",
+          "axles.rear_left.wheel_hub_bearing",
+          "wheels.rear_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La maza le cuenta la velocidad al ABS",
+        "texto": "Un anillo que gira con la maza pasa frente al sensor de velocidad de la rueda, que manda la señal al módulo ABS. Así el ABS sabe si una rueda se está bloqueando al frenar.",
+        "part_ids": [
+          "axles.rear_left.wheel_hub_bearing",
+          "electronics.wheel_speed_sensor_rear_left",
+          "brakes.abs_module"
+        ],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "Los palieres y las mazas: los ejes que llevan la fuerza a las ruedas delanteras y los rodamientos donde giran las cuatro ruedas.",
+    "como_funciona": "Dos palieres salen de la caja y llevan el giro a cada rueda delantera, que son las que mueven el auto. Sus articulaciones dejan que la rueda suba, baje y doble sin cortar la fuerza. En cada rueda, una maza con rodamiento sostiene el peso y deja girar la rueda casi sin roce.",
+    "cuando_funciona": {
+      "estado": "en_movimiento",
+      "texto": "Trabajan cada vez que el auto rueda, en cualquier marcha o en bajada sin acelerar."
+    },
+    "necesita": [
+      {
+        "sistema": "transmission",
+        "por_que": "Los palieres reciben el giro desde la caja."
+      },
+      {
+        "sistema": "suspension_front",
+        "por_que": "Las mazas delanteras van montadas en la suspensión."
+      },
+      {
+        "sistema": "suspension_rear",
+        "por_que": "Las mazas traseras van atornilladas al eje trasero."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "transmission",
+        "como": "Reciben la fuerza del motor desde el diferencial."
+      },
+      {
+        "sistema": "wheels",
+        "como": "Las ruedas se atornillan en las mazas."
+      },
+      {
+        "sistema": "brakes",
+        "como": "Los discos y tambores van montados en las mazas."
+      },
+      {
+        "sistema": "suspension_front",
+        "como": "Las mazas delanteras suben y bajan con la suspensión."
+      },
+      {
+        "sistema": "suspension_rear",
+        "como": "Las mazas traseras van en el eje trasero."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Los sensores del ABS leen la velocidad de cada maza."
+      }
+    ]
+  },
+  "piezas": {
+    "axles.left_driveshaft": {
+      "funcion": "Lleva el giro del diferencial a la rueda delantera izquierda.",
+      "como_funciona": "Es una barra de acero corta con una junta homocinética en cada punta. La interior va metida en la caja y la exterior entra en la maza, donde la sujeta una tuerca central. Cada junta va cubierta por un fuelle de goma con grasa: si el fuelle se rompe, sale la grasa, entra tierra y la junta se gasta en poco tiempo.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "recibe_de",
+          "nota": "Recibe el giro del diferencial."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "acciona",
+          "nota": "Hace girar la maza y, con ella, la rueda."
+        },
+        {
+          "id": "suspension_front.left.lower_arm",
+          "relacion": "conecta_con",
+          "nota": "La bandeja sostiene la mangueta por la que pasa el palier."
+        },
+        {
+          "id": "steering.left.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Cuando la dirección gira la mangueta, la junta exterior se dobla."
+        }
+      ],
+      "sintomas_falla": [
+        "«Clac-clac» rítmico al doblar acelerando, como al salir de un estacionamiento (junta exterior gastada)",
+        "Grasa salpicada en el interior de la rueda, en la bandeja o en el subchasis (fuelle roto)",
+        "Vibración al acelerar fuerte que desaparece al soltar el acelerador (junta interior)",
+        "Goteo de aceite donde el palier entra a la caja (retén)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "palieres_fuelles",
+          "nombre": "Inspección del palier y sus fuelles",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Hacerlo con el motor apagado, freno de mano puesto y en primera."
+          ],
+          "pasos_resumen": [
+            "Girar el volante a fondo hacia el lado contrario para dejar a la vista el fuelle exterior, detrás de la rueda.",
+            "Con la linterna, buscar grietas, cortes, abrazaderas sueltas o grasa salpicada.",
+            "Mirar también el fuelle interior, junto a la caja, desde debajo del parachoques sin meterse bajo el auto.",
+            "El manual del TA pide revisarlo cada 30.000 km o 24 meses (la pauta Kia Chile del JA, cada 15.000 km); en caminos de tierra, más seguido."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de fuelle o de palier",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Dado para la tuerca central de la maza (medida sin confirmar)",
+            "Llave de torque",
+            "Separador de rótulas"
+          ],
+          "insumos": [
+            "Kit de fuelle con grasa y abrazaderas, o palier completo",
+            "Tuerca central nueva si el fabricante lo pide"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que soltar la tuerca central de la maza, que va muy apretada, y separar la mangueta de la suspensión; es trabajo de elevador y herramientas de fuerza.",
+          "precauciones": [
+            "Si la junta ya suena, cambiar solo el fuelle no basta: se cambia la junta o el palier."
+          ],
+          "pasos_resumen": [
+            "El taller saca la rueda, suelta la tuerca central y separa la mangueta.",
+            "Saca el palier de la caja, cambia el fuelle (limpiando y engrasando la junta) o el palier completo.",
+            "Monta todo, aprieta al torque del manual de taller y revisa el nivel de aceite de la caja."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El palier: un eje con articulaciones en las puntas que lleva la fuerza de la caja a la rueda delantera izquierda.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira siempre que el auto se mueve, porque une la caja con la rueda."
+        },
+        "necesita": [
+          {
+            "id": "transmission.gearbox",
+            "por_que": "Recibe el giro del diferencial que va dentro de la caja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "«Clac-clac» al doblar acelerando",
+            "Grasa salpicada en el interior de la rueda",
+            "Vibración al acelerar fuerte"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar el fuelle de goma; si está roto, cambiarlo antes de que se dañe la junta."
+        }
+      }
+    },
+    "axles.right_driveshaft": {
+      "funcion": "Lleva el giro del diferencial a la rueda delantera derecha.",
+      "como_funciona": "Es una barra de acero larga con una junta homocinética en cada punta. La interior va metida en la caja y la exterior entra en la maza, donde la sujeta una tuerca central. Como la caja está a la izquierda, este palier cruza por detrás del motor. Cada junta va cubierta por un fuelle de goma con grasa: si el fuelle se rompe, sale la grasa, entra tierra y la junta se gasta en poco tiempo.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "recibe_de",
+          "nota": "Recibe el giro del diferencial."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "acciona",
+          "nota": "Hace girar la maza y, con ella, la rueda."
+        },
+        {
+          "id": "suspension_front.right.lower_arm",
+          "relacion": "conecta_con",
+          "nota": "La bandeja sostiene la mangueta por la que pasa el palier."
+        },
+        {
+          "id": "steering.right.tie_rod_end",
+          "relacion": "conecta_con",
+          "nota": "Cuando la dirección gira la mangueta, la junta exterior se dobla."
+        }
+      ],
+      "sintomas_falla": [
+        "«Clac-clac» rítmico al doblar acelerando, como al salir de un estacionamiento (junta exterior gastada)",
+        "Grasa salpicada en el interior de la rueda, en la bandeja o en el subchasis (fuelle roto)",
+        "Vibración al acelerar fuerte que desaparece al soltar el acelerador (junta interior)",
+        "Goteo de aceite donde el palier entra a la caja (retén)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "palieres_fuelles",
+          "nombre": "Inspección del palier y sus fuelles",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Hacerlo con el motor apagado, freno de mano puesto y en primera."
+          ],
+          "pasos_resumen": [
+            "Girar el volante a fondo hacia el lado contrario para dejar a la vista el fuelle exterior, detrás de la rueda.",
+            "Con la linterna, buscar grietas, cortes, abrazaderas sueltas o grasa salpicada.",
+            "Mirar también el fuelle interior, junto a la caja, desde debajo del parachoques sin meterse bajo el auto.",
+            "El manual del TA pide revisarlo cada 30.000 km o 24 meses (la pauta Kia Chile del JA, cada 15.000 km); en caminos de tierra, más seguido."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de fuelle o de palier",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Dado para la tuerca central de la maza (medida sin confirmar)",
+            "Llave de torque",
+            "Separador de rótulas"
+          ],
+          "insumos": [
+            "Kit de fuelle con grasa y abrazaderas, o palier completo",
+            "Tuerca central nueva si el fabricante lo pide"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que soltar la tuerca central de la maza, que va muy apretada, y separar la mangueta de la suspensión; es trabajo de elevador y herramientas de fuerza.",
+          "precauciones": [
+            "Si la junta ya suena, cambiar solo el fuelle no basta: se cambia la junta o el palier."
+          ],
+          "pasos_resumen": [
+            "El taller saca la rueda, suelta la tuerca central y separa la mangueta.",
+            "Saca el palier de la caja, cambia el fuelle (limpiando y engrasando la junta) o el palier completo.",
+            "Monta todo, aprieta al torque del manual de taller y revisa el nivel de aceite de la caja."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El palier: un eje con articulaciones en las puntas que lleva la fuerza de la caja a la rueda delantera derecha.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira siempre que el auto se mueve, porque une la caja con la rueda."
+        },
+        "necesita": [
+          {
+            "id": "transmission.gearbox",
+            "por_que": "Recibe el giro del diferencial que va dentro de la caja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "«Clac-clac» al doblar acelerando",
+            "Grasa salpicada en el interior de la rueda",
+            "Vibración al acelerar fuerte"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisar el fuelle de goma; si está roto, cambiarlo antes de que se dañe la junta."
+        }
+      }
+    },
+    "axles.front_left.wheel_hub_bearing": {
+      "funcion": "Sostiene la rueda delantera izquierda y la deja girar con muy poco roce; además recibe el giro del palier.",
+      "como_funciona": "La maza es la pieza donde se apernan el disco de freno y la llanta. Gira dentro de un rodamiento de bolas sellado, montado en la mangueta (la pieza que une amortiguador, rótula y terminal de dirección). El rodamiento viene lubricado de fábrica y no se engrasa: cuando se gasta, se cambia.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.left_driveshaft",
+          "relacion": "recibe_de",
+          "nota": "El palier entra en la maza y la hace girar."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "sostiene",
+          "nota": "La rueda va apernada a la maza."
+        },
+        {
+          "id": "brakes.front_left.disc",
+          "relacion": "sostiene",
+          "nota": "El disco de freno va montado sobre la maza."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "montada_en",
+          "nota": "La mangueta que la contiene va apernada al amortiguador."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_front_left",
+          "relacion": "conecta_con",
+          "nota": "El sensor del ABS lee la velocidad de esta rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido o ronroneo que sube con la velocidad y cambia al doblar hacia un lado",
+        "Juego al mover la rueda levantada desde arriba y abajo",
+        "Luz de ABS encendida si se daña el anillo o el sensor de velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de juego y ruido del rodamiento",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "En marcha, escuchar si un zumbido cambia al doblar: suele venir del rodamiento del lado que queda cargado (el de afuera de la curva).",
+            "Con la rueda levantada, tomarla arriba y abajo y moverla: no debe tener juego.",
+            "Girarla a mano: no debe sonar áspera."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del rodamiento delantero",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Prensa hidráulica o extractor de rodamientos",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Rodamiento de rueda",
+            "Tuerca central nueva si el fabricante lo pide"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "En la mayoría de los autos de este tipo el rodamiento va prensado en la mangueta y se cambia con prensa, desarmando frenos y suspensión.",
+          "precauciones": [
+            "Después de armar la mangueta conviene revisar la alineación."
+          ],
+          "pasos_resumen": [
+            "El taller desmonta freno, palier y mangueta.",
+            "Saca el rodamiento viejo con prensa y monta el nuevo.",
+            "Arma todo al torque del manual de taller."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La maza con su rodamiento: la pieza donde se atornilla la rueda delantera izquierda y que la deja girar suave.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cada vez que la rueda gira; además sostiene la rueda siempre."
+        },
+        "necesita": [
+          {
+            "id": "axles.left_driveshaft",
+            "por_que": "El palier la hace girar con la fuerza del motor."
+          },
+          {
+            "id": "suspension_front.left.strut",
+            "por_que": "Va montada en la mangueta, unida al amortiguador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido que sube con la velocidad",
+            "Ruido que cambia al doblar",
+            "Luz de ABS encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ir al taller pronto: si el ruido crece o la rueda tiene juego, dejar de usar el auto."
+        }
+      }
+    },
+    "axles.front_right.wheel_hub_bearing": {
+      "funcion": "Sostiene la rueda delantera derecha y la deja girar con muy poco roce; además recibe el giro del palier.",
+      "como_funciona": "La maza es la pieza donde se apernan el disco de freno y la llanta. Gira dentro de un rodamiento de bolas sellado, montado en la mangueta (la pieza que une amortiguador, rótula y terminal de dirección). El rodamiento viene lubricado de fábrica y no se engrasa: cuando se gasta, se cambia.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.right_driveshaft",
+          "relacion": "recibe_de",
+          "nota": "El palier entra en la maza y la hace girar."
+        },
+        {
+          "id": "wheels.front_right.wheel_tire",
+          "relacion": "sostiene",
+          "nota": "La rueda va apernada a la maza."
+        },
+        {
+          "id": "brakes.front_right.disc",
+          "relacion": "sostiene",
+          "nota": "El disco de freno va montado sobre la maza."
+        },
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "montada_en",
+          "nota": "La mangueta que la contiene va apernada al amortiguador."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_front_right",
+          "relacion": "conecta_con",
+          "nota": "El sensor del ABS lee la velocidad de esta rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido o ronroneo que sube con la velocidad y cambia al doblar hacia un lado",
+        "Juego al mover la rueda levantada desde arriba y abajo",
+        "Luz de ABS encendida si se daña el anillo o el sensor de velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de juego y ruido del rodamiento",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "En marcha, escuchar si un zumbido cambia al doblar: suele venir del rodamiento del lado que queda cargado (el de afuera de la curva).",
+            "Con la rueda levantada, tomarla arriba y abajo y moverla: no debe tener juego.",
+            "Girarla a mano: no debe sonar áspera."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del rodamiento delantero",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Elevador",
+            "Prensa hidráulica o extractor de rodamientos",
+            "Llave de torque"
+          ],
+          "insumos": [
+            "Rodamiento de rueda",
+            "Tuerca central nueva si el fabricante lo pide"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "En la mayoría de los autos de este tipo el rodamiento va prensado en la mangueta y se cambia con prensa, desarmando frenos y suspensión.",
+          "precauciones": [
+            "Después de armar la mangueta conviene revisar la alineación."
+          ],
+          "pasos_resumen": [
+            "El taller desmonta freno, palier y mangueta.",
+            "Saca el rodamiento viejo con prensa y monta el nuevo.",
+            "Arma todo al torque del manual de taller."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La maza con su rodamiento: la pieza donde se atornilla la rueda delantera derecha y que la deja girar suave.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cada vez que la rueda gira; además sostiene la rueda siempre."
+        },
+        "necesita": [
+          {
+            "id": "axles.right_driveshaft",
+            "por_que": "El palier la hace girar con la fuerza del motor."
+          },
+          {
+            "id": "suspension_front.right.strut",
+            "por_que": "Va montada en la mangueta, unida al amortiguador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido que sube con la velocidad",
+            "Ruido que cambia al doblar",
+            "Luz de ABS encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ir al taller pronto: si el ruido crece o la rueda tiene juego, dejar de usar el auto."
+        }
+      }
+    },
+    "axles.rear_left.wheel_hub_bearing": {
+      "funcion": "Sostiene la rueda trasera izquierda y la deja girar libre, sin fuerza del motor.",
+      "como_funciona": "Según el inventario es una unidad de maza y rodamiento sellado montada en el extremo del eje trasero, con un anillo para el sensor del ABS; sobre ella van el freno trasero y la rueda. El freno trasero es de tambor: el tambor se monta sobre la maza y gira con ella. No se lubrica: si se gasta, se cambia.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Va montada en el extremo del eje trasero."
+        },
+        {
+          "id": "wheels.rear_left.wheel_tire",
+          "relacion": "sostiene",
+          "nota": "La rueda va apernada a la maza."
+        },
+        {
+          "id": "brakes.rear_left.drum",
+          "relacion": "sostiene",
+          "nota": "El tambor del freno trasero va montado sobre la maza y gira con ella."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_rear_left",
+          "relacion": "conecta_con",
+          "nota": "El sensor del ABS lee el anillo de la maza."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido desde atrás que sube con la velocidad",
+        "Juego al mover la rueda trasera levantada",
+        "Luz de ABS encendida por daño del anillo o del sensor"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de juego y ruido del rodamiento",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Cuñas para las ruedas delanteras"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Bloquear las ruedas delanteras con cuñas y dejar el auto en primera: el freno de mano actúa sobre las traseras."
+          ],
+          "pasos_resumen": [
+            "Levantar la rueda trasera y apoyar el auto en una torre.",
+            "Mover la rueda arriba y abajo: no debe tener juego.",
+            "Girarla a mano y escuchar si suena áspera."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la maza trasera",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador o gata y torres",
+            "Llave de torque",
+            "Dados (medidas sin confirmar)"
+          ],
+          "insumos": [
+            "Maza trasera con rodamiento"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el freno trasero y apretar la maza al torque correcto; un error afecta directamente el frenado.",
+          "precauciones": [
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA)."
+          ],
+          "pasos_resumen": [
+            "El taller saca la rueda y el freno trasero.",
+            "Cambia la unidad de maza y rodamiento, cuidando el sensor del ABS.",
+            "Monta el freno, prueba el freno de mano y aprieta todo al torque del manual."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "La maza con su rodamiento: la pieza donde se atornilla la rueda trasera izquierda y que la deja girar suave.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cada vez que la rueda gira; además sostiene la rueda siempre."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va atornillada en el eje trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido desde atrás que sube con la velocidad",
+            "Luz de ABS encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ir al taller pronto: si el ruido crece o la rueda tiene juego, dejar de usar el auto."
+        }
+      }
+    },
+    "axles.rear_right.wheel_hub_bearing": {
+      "funcion": "Sostiene la rueda trasera derecha y la deja girar libre, sin fuerza del motor.",
+      "como_funciona": "Según el inventario es una unidad de maza y rodamiento sellado montada en el extremo del eje trasero, con un anillo para el sensor del ABS; sobre ella van el freno trasero y la rueda. El freno trasero es de tambor: el tambor se monta sobre la maza y gira con ella. No se lubrica: si se gasta, se cambia.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "Va montada en el extremo del eje trasero."
+        },
+        {
+          "id": "wheels.rear_right.wheel_tire",
+          "relacion": "sostiene",
+          "nota": "La rueda va apernada a la maza."
+        },
+        {
+          "id": "brakes.rear_right.drum",
+          "relacion": "sostiene",
+          "nota": "El tambor del freno trasero va montado sobre la maza y gira con ella."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_rear_right",
+          "relacion": "conecta_con",
+          "nota": "El sensor del ABS lee el anillo de la maza."
+        }
+      ],
+      "sintomas_falla": [
+        "Zumbido desde atrás que sube con la velocidad",
+        "Juego al mover la rueda trasera levantada",
+        "Luz de ABS encendida por daño del anillo o del sensor"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de juego y ruido del rodamiento",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Llave de ruedas",
+            "Cuñas para las ruedas delanteras"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano.",
+            "Bloquear las ruedas delanteras con cuñas y dejar el auto en primera: el freno de mano actúa sobre las traseras."
+          ],
+          "pasos_resumen": [
+            "Levantar la rueda trasera y apoyar el auto en una torre.",
+            "Mover la rueda arriba y abajo: no debe tener juego.",
+            "Girarla a mano y escuchar si suena áspera."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la maza trasera",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Elevador o gata y torres",
+            "Llave de torque",
+            "Dados (medidas sin confirmar)"
+          ],
+          "insumos": [
+            "Maza trasera con rodamiento"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el freno trasero y apretar la maza al torque correcto; un error afecta directamente el frenado.",
+          "precauciones": [
+            "Al montar la rueda, apretar las tuercas en cruz al torque del manual (9–11 kgf·m, 88–107 N·m, según el manual del propietario TA)."
+          ],
+          "pasos_resumen": [
+            "El taller saca la rueda y el freno trasero.",
+            "Cambia la unidad de maza y rodamiento, cuidando el sensor del ABS.",
+            "Monta el freno, prueba el freno de mano y aprieta todo al torque del manual."
+          ],
+          "fuente": "conocimiento general; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        }
+      ],
+      "simple": {
+        "que_es": "La maza con su rodamiento: la pieza donde se atornilla la rueda trasera derecha y que la deja girar suave.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cada vez que la rueda gira; además sostiene la rueda siempre."
+        },
+        "necesita": [
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va atornillada en el eje trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Zumbido desde atrás que sube con la velocidad",
+            "Luz de ABS encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ir al taller pronto: si el ruido crece o la rueda tiene juego, dejar de usar el auto."
+        }
+      }
+    }
+  }
+}

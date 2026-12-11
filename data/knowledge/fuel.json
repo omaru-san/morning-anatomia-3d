@@ -1,0 +1,686 @@
+{
+  "sistema": "fuel",
+  "simple": {
+    "que_es": "Es todo lo que guarda la bencina en el estanque y la lleva limpia y a presión hasta el motor.",
+    "como_funciona": "Una bomba eléctrica dentro del estanque empuja la bencina por una cañería bajo el piso hasta el motor. Ahí los inyectores la rocían en la cantidad justa que les pide el computador. Los vapores de bencina se guardan en un filtro de carbón y después el motor los quema.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Al girar la llave a ON la bomba zumba un par de segundos para dar presión; después trabaja todo el rato que el motor anda."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "La bomba y los inyectores funcionan con electricidad."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "El computador del motor decide cuánta bencina inyectar y cuándo."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Le entrega la bencina que el motor quema."
+      },
+      {
+        "sistema": "intake",
+        "como": "Los inyectores rocían la bencina en el aire que entra al motor, y por ahí también se aspiran los vapores del cánister."
+      },
+      {
+        "sistema": "electronics",
+        "como": "El computador manda las órdenes a los inyectores y a la válvula de vapores."
+      },
+      {
+        "sistema": "electrical",
+        "como": "Recibe la corriente para la bomba y los inyectores."
+      },
+      {
+        "sistema": "exhaust",
+        "como": "Las sondas del escape le dicen al computador si está entrando mucha o poca bencina."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "El sistema de combustible guarda la bencina, la lleva desde el estanque trasero hasta el motor y la entrega en la cantidad justa para cada combustión. Una bomba eléctrica dentro del estanque la empuja limpia y a presión por una cañería bajo el piso hasta el riel de inyectores. El computador del motor (ECM) decide cuánto tiempo abre cada inyector. Los vapores de bencina no se botan al aire: se guardan en un cánister de carbón y luego el motor los quema.",
+    "pasos": [
+      {
+        "titulo": "Se carga la bencina",
+        "texto": "La bencina entra por la boca de llenado de la aleta trasera y baja por el tubo de llenado hasta el estanque plástico, que está bajo el asiento trasero, delante del eje trasero.",
+        "part_ids": [
+          "fuel.filler_neck_cap",
+          "fuel.tank"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "La bomba la aspira y la filtra",
+        "texto": "Al dar contacto, la bomba eléctrica sumergida en el estanque se enciende y aspira bencina. Dentro del mismo módulo, el filtro retiene la suciedad antes de que salga hacia el motor.",
+        "part_ids": [
+          "fuel.tank",
+          "fuel.pump_module",
+          "fuel.filter"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "Viaja bajo el piso hasta el motor",
+        "texto": "La bencina ya filtrada sale del módulo a presión y recorre bajo el piso, por cañerías metálicas y tramos de manguera, hasta el riel de inyectores en el vano del motor.",
+        "part_ids": [
+          "fuel.filter",
+          "fuel.lines",
+          "fuel.rail_injectors"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "El computador calcula cuánta bencina hace falta",
+        "texto": "El sensor de presión y temperatura del múltiple le informa al ECM cuánto aire está entrando. Con eso el ECM calcula cuánto tiempo debe abrir cada inyector.",
+        "part_ids": [
+          "electronics.sensor_map_iat",
+          "electronics.ecm",
+          "fuel.rail_injectors"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Los inyectores pulverizan la bencina",
+        "texto": "Cada uno de los cuatro inyectores rocía una niebla fina de bencina en la entrada de aire de su cilindro, justo antes de la válvula de admisión. La mezcla de aire y bencina entra al cilindro y la bujía la enciende.",
+        "part_ids": [
+          "fuel.rail_injectors",
+          "engine.block"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "Los vapores se guardan en el cánister",
+        "texto": "La bencina se evapora dentro del estanque, sobre todo con calor. Esos vapores pasan al cánister, una caja con carbón activo montada sobre el estanque, que los retiene como una esponja.",
+        "part_ids": [
+          "fuel.tank",
+          "fuel.evap_canister"
+        ],
+        "flujo": "combustible"
+      },
+      {
+        "titulo": "El motor quema los vapores guardados",
+        "texto": "Con el motor caliente y andando, el ECM abre de a poco la válvula de purga. El vacío del múltiple de admisión succiona los vapores del cánister y el motor los quema junto con el resto de la mezcla.",
+        "part_ids": [
+          "fuel.evap_canister",
+          "fuel.purge_control_valve",
+          "intake.intake_manifold"
+        ],
+        "flujo": "combustible"
+      }
+    ]
+  },
+  "piezas": {
+    "fuel.tank": {
+      "funcion": "Guarda la bencina del auto: 35 litros de gasolina sin plomo.",
+      "como_funciona": "Es un estanque plástico bajo el asiento trasero, delante del eje trasero. Por arriba lleva una tapa de servicio donde se monta el módulo de la bomba, y conexiones para el tubo de llenado y para los vapores que van al cánister. No tiene mantención propia.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "fuel.filler_neck_cap",
+          "relacion": "recibe_de",
+          "nota": "Recibe la bencina por el tubo de llenado."
+        },
+        {
+          "id": "fuel.pump_module",
+          "relacion": "sostiene",
+          "nota": "El módulo de la bomba va metido dentro del estanque."
+        },
+        {
+          "id": "fuel.evap_canister",
+          "relacion": "alimenta",
+          "nota": "Le manda los vapores de bencina; el cánister va montado sobre el estanque."
+        },
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "conecta_con",
+          "nota": "El estanque queda justo delante del eje trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Olor fuerte a bencina bajo la parte trasera del auto",
+        "Mancha o goteo de bencina bajo el asiento trasero",
+        "El indicador de nivel marca mal (eso suele ser el medidor del módulo, no el estanque)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el estanque plástico bajo el asiento trasero donde se guardan los 35 litros de bencina.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Guarda la bencina siempre, con el auto andando o apagado."
+        },
+        "necesita": [
+          {
+            "id": "fuel.filler_neck_cap",
+            "por_que": "Por ahí entra la bencina y la tapa lo mantiene cerrado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Olor fuerte a bencina atrás",
+            "Goteo de bencina bajo el asiento trasero"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No lo uses ni lo dejes en un lugar cerrado: llévalo en grúa al taller."
+        }
+      }
+    },
+    "fuel.pump_module": {
+      "funcion": "Saca la bencina del estanque y la manda a presión hacia el motor; además mide cuánta bencina queda.",
+      "como_funciona": "Es un conjunto que va dentro del estanque: una bomba eléctrica sumergida, el filtro de combustible y el flotador del medidor de nivel. La bomba funciona solo con el contacto dado o el motor en marcha, y se enfría con la misma bencina que la rodea. Se accede a él por una tapa de servicio bajo el cojín del asiento trasero.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "fuel.tank",
+          "relacion": "montada_en",
+          "nota": "Va dentro del estanque, fijado a su tapa superior."
+        },
+        {
+          "id": "fuel.filter",
+          "relacion": "sostiene",
+          "nota": "El filtro viene integrado en el módulo."
+        },
+        {
+          "id": "fuel.lines",
+          "relacion": "alimenta",
+          "nota": "Empuja la bencina por la cañería hacia el motor."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "El ECM la enciende a través del relé de la bomba."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "Su flotador entrega la señal del indicador de bencina."
+        }
+      ],
+      "sintomas_falla": [
+        "Al dar contacto ya no se escucha el zumbido corto de la bomba bajo el asiento trasero",
+        "El motor gira pero no parte",
+        "El auto se corta o tironea en subidas o al acelerar fuerte",
+        "Zumbido fuerte desde el asiento trasero",
+        "El indicador de bencina marca cualquier cosa"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la bomba eléctrica dentro del estanque que manda la bencina al motor y mide cuánta queda.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Zumba unos segundos al poner la llave en ON y después funciona todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "fuel.tank",
+            "por_que": "Tiene que estar sumergida en la bencina del estanque."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "Funciona con la corriente de la batería."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su fusible y su relé le dan la corriente."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador la enciende y la apaga."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor gira pero no parte",
+            "Se corta o tironea al acelerar",
+            "El indicador de bencina marca cualquier cosa"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si el motor se corta andando, orilla el auto y pide grúa; antes revisa que tenga bencina."
+        }
+      }
+    },
+    "fuel.filter": {
+      "funcion": "Retiene la suciedad de la bencina para que no tape los inyectores.",
+      "como_funciona": "Va integrado en el módulo de la bomba, dentro del estanque, y no es una pieza que se vea desde afuera. La bencina que empuja la bomba pasa por el elemento filtrante antes de salir hacia el motor. El manual del TA lo considera libre de mantención pero, fuera de Europa, pide cambiarlo cada 60.000 km, igual que la pauta de Kia Chile.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "fuel.pump_module",
+          "relacion": "montada_en",
+          "nota": "Va dentro del módulo de la bomba."
+        },
+        {
+          "id": "fuel.lines",
+          "relacion": "alimenta",
+          "nota": "La bencina filtrada sale por la cañería hacia el motor."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "protege",
+          "nota": "Evita que la suciedad tape los inyectores."
+        }
+      ],
+      "sintomas_falla": [
+        "Pérdida de fuerza al acelerar a fondo o en subidas",
+        "Tirones a velocidad constante en carretera",
+        "Le cuesta partir después de cargar bencina de mala calidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "filtro_combustible",
+          "nombre": "Cambio del filtro de combustible",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Escáner o procedimiento para despresurizar el sistema",
+            "Herramienta para desconectar acoples rápidos de combustible",
+            "Extintor a mano"
+          ],
+          "insumos": [
+            "Filtro de combustible o módulo según repuesto original",
+            "Sello de la tapa del módulo si se daña"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que despresurizar el sistema y abrir el estanque desarmando el módulo de la bomba, con bencina y vapores inflamables.",
+          "precauciones": [
+            "El manual del TA pide cambiarlo cada 60.000 km fuera de Europa, igual que la pauta Kia Chile del JA; en uso severo, Kia Chile pide cada 30.000 km o 24 meses. Si hay pérdida de potencia, tirones o mala partida, cambiarlo antes.",
+            "Nunca trabajar con el sistema de combustible cerca de llamas, chispas o cigarros."
+          ],
+          "pasos_resumen": [
+            "El taller despresuriza el sistema de combustible.",
+            "Saca el cojín del asiento trasero y la tapa de servicio del piso.",
+            "Desconecta el conector eléctrico y la cañería del módulo, y saca el módulo del estanque.",
+            "Cambia el filtro (o el conjunto, según el repuesto) y vuelve a montar con el sello en buen estado.",
+            "Da contacto varias veces para cargar presión y revisa que no haya fugas ni olor a bencina."
+          ],
+          "fuente": "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf ; manual del propietario TA (OM-TA 7-8, 7-12 y 7-21) ; https://www.kpicanto.com/kia_picanto_ja_fuel_filter-481.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un filtro dentro del estanque que limpia la bencina antes de que llegue al motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Filtra cada vez que la bomba manda bencina al motor."
+        },
+        "necesita": [
+          {
+            "id": "fuel.pump_module",
+            "por_que": "La bomba empuja la bencina a través de él."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Le falta fuerza en subidas",
+            "Tirones a velocidad pareja en carretera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller para revisar la presión de bencina y cambiar el filtro si toca."
+        }
+      }
+    },
+    "fuel.filler_neck_cap": {
+      "funcion": "Es por donde se carga la bencina; la tapa cierra el estanque para que no se escapen vapores ni entre suciedad.",
+      "como_funciona": "La boca está en la aleta trasera, detrás de una tapita exterior que se abre desde adentro del auto. La tapa de rosca tiene un sello de goma y hace clic cuando queda bien apretada; además deja entrar un poco de aire para que el estanque no quede en vacío. Si la tapa queda suelta, el sistema de vapores detecta la fuga y puede encender la luz de falla del motor.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "fuel.tank",
+          "relacion": "alimenta",
+          "nota": "El tubo de llenado baja hasta el estanque."
+        },
+        {
+          "id": "fuel.evap_canister",
+          "relacion": "conecta_con",
+          "nota": "Si la tapa no sella, los vapores se escapan y el sistema de vapores lo nota."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "conecta_con",
+          "nota": "Una tapa mal cerrada puede encender la luz de falla del motor en el tablero."
+        }
+      ],
+      "sintomas_falla": [
+        "Olor a bencina junto a la tapa",
+        "Luz de falla del motor encendida después de cargar bencina",
+        "La tapa no hace clic o gira loca",
+        "Sello de goma partido o endurecido"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "vapores_tapa_combustible",
+          "nombre": "Inspección de la tapa de combustible",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el motor apagado y lejos de llamas.",
+            "Si hay que cambiarla, usar una tapa original o equivalente para este auto: una tapa que no sella enciende la luz de falla."
+          ],
+          "pasos_resumen": [
+            "Abrir la tapita exterior y sacar la tapa girándola a la izquierda.",
+            "Revisar que el sello de goma esté entero, blando y sin grietas.",
+            "Revisar que la cuerda o tira que la sujeta esté bien.",
+            "Volver a ponerla girando a la derecha hasta que haga clic."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la boca donde se carga la bencina, con su tapa de rosca que cierra el estanque.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "La usas al cargar bencina; el resto del tiempo mantiene cerrado el estanque."
+        },
+        "necesita": [
+          {
+            "id": "fuel.tank",
+            "por_que": "Es la entrada al estanque."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Olor a bencina junto a la tapa",
+            "Luz del motor encendida tras cargar",
+            "La tapa no hace clic"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Aprieta la tapa hasta que haga clic; si sigue el olor o la luz, cámbiala."
+        }
+      }
+    },
+    "fuel.lines": {
+      "funcion": "Llevan la bencina desde el estanque, en la parte trasera, hasta el riel de inyectores en el motor.",
+      "como_funciona": "Son cañerías metálicas que van sujetas al piso del auto, con tramos de manguera y acoples rápidos en los extremos. Por dentro la bencina va a presión, así que una fisura produce fuga. También hay mangueras para los vapores entre el estanque, el cánister y el motor.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "fuel.pump_module",
+          "relacion": "recibe_de",
+          "nota": "Reciben la bencina a presión que manda la bomba."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "alimenta",
+          "nota": "Entregan la bencina al riel de inyectores."
+        },
+        {
+          "id": "fuel.evap_canister",
+          "relacion": "conecta_con",
+          "nota": "Junto a ellas corre la manguera de vapores hacia el motor."
+        },
+        {
+          "id": "fuel.purge_control_valve",
+          "relacion": "conecta_con",
+          "nota": "La manguera de vapores llega a la válvula de purga."
+        }
+      ],
+      "sintomas_falla": [
+        "Olor a bencina dentro o alrededor del auto",
+        "Goteo o mancha húmeda bajo el piso",
+        "Óxido fuerte o golpes en las cañerías bajo el auto",
+        "El auto parte con dificultad después de estar detenido"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "lineas_combustible",
+          "nombre": "Inspección de cañerías y mangueras de combustible",
+          "dificultad": "taller",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Elevador",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Las cañerías recorren todo el piso y hay que revisarlas con el auto en elevador; una fuga de bencina a presión es riesgo de incendio.",
+          "precauciones": [
+            "Si se siente olor a bencina, no partir el motor y llamar a un taller.",
+            "Nunca meterse bajo un auto sostenido solo por la gata."
+          ],
+          "pasos_resumen": [
+            "Con el auto en elevador, recorrer las cañerías desde el estanque hasta el vano del motor.",
+            "Buscar humedad, olor, óxido profundo, golpes y abrazaderas sueltas.",
+            "Revisar las mangueras de goma: no deben estar agrietadas, duras ni hinchadas.",
+            "Revisar los acoples rápidos del riel de inyectores en el vano del motor."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las cañerías bajo el piso que llevan la bencina del estanque al motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Llevan bencina a presión mientras la bomba funciona."
+        },
+        "necesita": [
+          {
+            "id": "fuel.pump_module",
+            "por_que": "La bomba es la que empuja la bencina por ellas."
+          },
+          {
+            "id": "fuel.filter",
+            "por_que": "Reciben la bencina ya filtrada."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Olor a bencina en o cerca del auto",
+            "Goteo o mancha húmeda bajo el piso"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No lo hagas partir: aléjate de llamas y llévalo en grúa al taller."
+        }
+      }
+    },
+    "fuel.rail_injectors": {
+      "funcion": "Reparten la bencina a los cuatro cilindros y la pulverizan en la cantidad que pide el computador.",
+      "como_funciona": "El riel es un tubo que recibe la bencina a presión y la reparte a cuatro inyectores, uno por cilindro. Cada inyector es una válvula eléctrica: cuando el ECM le da corriente se abre por milisegundos y rocía bencina en la entrada de aire del cilindro (inyección multipunto, MPI). En este motor van en la cara delantera, sobre el múltiple de admisión.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "fuel.lines",
+          "relacion": "recibe_de",
+          "nota": "El riel recibe la bencina por la cañería de alimentación."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "El ECM decide cuándo y cuánto abre cada inyector."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "montada_en",
+          "nota": "Van sobre el múltiple de admisión, en la cara delantera del motor."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "alimenta",
+          "nota": "Rocían la bencina hacia la entrada de cada cilindro."
+        }
+      ],
+      "sintomas_falla": [
+        "Motor que tiembla en ralentí o falla de un cilindro",
+        "Luz de falla del motor encendida",
+        "Más consumo de bencina de lo normal",
+        "Olor a bencina en el vano del motor"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Son cuatro válvulas que rocían la bencina en la entrada de cada cilindro del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Rocían bencina desde el arranque y todo el rato que el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "fuel.lines",
+            "por_que": "Les traen la bencina a presión."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador les dice cuándo abrir y por cuánto tiempo."
+          },
+          {
+            "id": "electronics.sensor_ckp",
+            "por_que": "Sin la señal de giro del motor el computador no sabe cuándo inyectar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor tiembla en ralentí",
+            "Luz del motor encendida",
+            "Gasta más bencina"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo pronto al taller a leer el código de falla; si además huele a bencina bajo el capó, no lo uses."
+        }
+      }
+    },
+    "fuel.evap_canister": {
+      "funcion": "Atrapa los vapores de bencina del estanque para que no salgan al aire.",
+      "como_funciona": "Es una caja plástica llena de carbón activo, montada sobre el estanque. Los vapores entran y el carbón los retiene; cuando el motor está caliente, la válvula de purga los succiona hacia la admisión para quemarlos. Incluye una válvula de cierre que el ECM usa para revisar si el sistema tiene fugas.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "fuel.tank",
+          "relacion": "montada_en",
+          "nota": "Va sobre el estanque y recibe sus vapores."
+        },
+        {
+          "id": "fuel.purge_control_valve",
+          "relacion": "alimenta",
+          "nota": "Le entrega los vapores guardados para quemarlos en el motor."
+        },
+        {
+          "id": "fuel.filler_neck_cap",
+          "relacion": "conecta_con",
+          "nota": "La tapa de llenado debe sellar para que el sistema no tenga fugas."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "El ECM maneja su válvula de cierre para revisar fugas."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de falla del motor encendida",
+        "Olor a bencina cerca de la rueda trasera",
+        "Cuesta cargar bencina: la pistola del servicentro se corta una y otra vez"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "vapores_tapa_combustible",
+          "nombre": "Inspección del cánister y sus mangueras de vapores",
+          "dificultad": "taller",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Elevador",
+            "Linterna",
+            "Escáner OBD-II"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "El cánister queda sobre el estanque y solo se ve con el auto en elevador; las fallas del sistema de vapores se confirman con escáner.",
+          "precauciones": [
+            "Nunca meterse bajo un auto sostenido solo por la gata."
+          ],
+          "pasos_resumen": [
+            "Con el auto en elevador, revisar el cánister y sus mangueras: sin grietas, sueltas ni dobladas.",
+            "Revisar la manguera de vapores hasta la válvula de purga en el vano del motor.",
+            "Leer con escáner si hay códigos de falla del sistema de vapores."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://www.kpicanto.com/kia_picanto_ja_evaporative_emission_control_system-435.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Es una caja con carbón sobre el estanque que atrapa los vapores de bencina para que no salgan al aire.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Atrapa vapores siempre, incluso con el auto estacionado al sol."
+        },
+        "necesita": [
+          {
+            "id": "fuel.tank",
+            "por_que": "Recibe los vapores que suben del estanque."
+          },
+          {
+            "id": "fuel.purge_control_valve",
+            "por_que": "Esa válvula lo vacía mandando los vapores al motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del motor encendida",
+            "Olor a bencina cerca de rueda trasera",
+            "La pistola se corta al cargar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa que la tapa de bencina cierre bien y llévalo al taller a leer el código."
+        }
+      }
+    },
+    "fuel.purge_control_valve": {
+      "funcion": "Deja pasar, de a poco, los vapores guardados en el cánister hacia el motor para que se quemen.",
+      "como_funciona": "Es una válvula eléctrica (solenoide) montada sobre el múltiple de admisión. El ECM la abre y la cierra muchas veces por segundo; según cuánto tiempo la deja abierta, entra más o menos vapor. Con el motor frío o en ralentí la mantiene casi cerrada para no desordenar la mezcla.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "fuel.evap_canister",
+          "relacion": "recibe_de",
+          "nota": "Recibe los vapores del cánister por una manguera."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "alimenta",
+          "nota": "Entrega los vapores al múltiple de admisión, donde va montada."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "controlada_por",
+          "nota": "El ECM decide cuánto abrirla."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de falla del motor encendida",
+        "Ralentí inestable, sobre todo justo después de cargar bencina",
+        "Le cuesta partir después de cargar bencina"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es una válvula eléctrica que deja pasar al motor los vapores de bencina guardados para quemarlos.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Se abre de a poco cuando el motor ya está caliente y andando sobre ralentí."
+        },
+        "necesita": [
+          {
+            "id": "fuel.evap_canister",
+            "por_que": "De ahí saca los vapores."
+          },
+          {
+            "id": "intake.intake_manifold",
+            "por_que": "El vacío de la admisión es lo que succiona los vapores."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador la abre y la cierra."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del motor encendida",
+            "Ralentí inestable después de cargar",
+            "Cuesta partir después de cargar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo al taller a leer el código de falla; no es urgente si el motor anda parejo."
+        }
+      }
+    }
+  }
+}

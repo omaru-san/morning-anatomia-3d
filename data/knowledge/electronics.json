@@ -1,0 +1,2487 @@
+{
+  "sistema": "electronics",
+  "como_funciona": {
+    "resumen": "La electrónica es el cerebro y los sentidos del auto. Los sensores miden lo que pasa (giro del motor, aire, temperatura, oxígeno en el escape, velocidad de las ruedas) y los módulos deciden: el computador del motor (ECM) maneja inyección y chispa, el módulo ABS los frenos, la unidad SRS los airbags y el módulo de carrocería (BCM) luces, cierre y limpiaparabrisas. Todos comparten información por el arnés, y por el conector OBD-II un escáner puede leer sus fallas.",
+    "pasos": [
+      {
+        "titulo": "Los sensores miden el giro del motor",
+        "texto": "El sensor del cigüeñal cuenta las vueltas y marca la posición de los pistones; los de los árboles de levas dicen en qué tiempo está cada cilindro. Todo llega al computador del motor.",
+        "part_ids": [
+          "electronics.sensor_ckp",
+          "electronics.sensor_cmp_intake",
+          "electronics.sensor_cmp_exhaust",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Los sensores miden aire, acelerador y temperatura",
+        "texto": "El sensor del pedal dice cuánto se pide acelerar y el de la mariposa cuánto está abierta; el MAP mide cuánto aire entra y a qué temperatura, el de refrigerante si el motor está frío o caliente, y el de detonación si hay golpeteo.",
+        "part_ids": [
+          "intake.accelerator_pedal",
+          "electronics.sensor_tps",
+          "electronics.sensor_map_iat",
+          "electronics.sensor_ect",
+          "electronics.sensor_knock",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "La llave autoriza y el ECM ordena",
+        "texto": "Si el inmovilizador reconoce la llave, el computador del motor calcula y ordena cuánto abrir cada inyector y cuándo hacer saltar la chispa en cada bobina.",
+        "part_ids": [
+          "electronics.immobilizer",
+          "electronics.ecm",
+          "fuel.rail_injectors",
+          "ignition.coils"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El escape confirma la mezcla",
+        "texto": "Los gases pasan por la sonda de oxígeno anterior, el catalizador y la sonda posterior. Con la primera el computador corrige la mezcla; con la segunda vigila que el catalizador funcione.",
+        "part_ids": [
+          "electronics.sensor_o2_upstream",
+          "exhaust.catalytic_converter",
+          "electronics.sensor_o2_downstream",
+          "electronics.ecm"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Las ruedas informan al ABS",
+        "texto": "Cada rueda tiene un sensor que cuenta sus vueltas. El módulo ABS compara las cuatro y, si una se bloquea al frenar, suelta y aplica ese freno muchas veces por segundo. Si hay falla, enciende el testigo en el tablero.",
+        "part_ids": [
+          "electronics.wheel_speed_sensor_front_left",
+          "electronics.wheel_speed_sensor_front_right",
+          "electronics.wheel_speed_sensor_rear_left",
+          "electronics.wheel_speed_sensor_rear_right",
+          "brakes.abs_module",
+          "electronics.instrument_cluster"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Reversa: luces de retroceso",
+        "texto": "Al poner marcha atrás, el interruptor de la caja enciende las luces de retroceso, que van en las lámparas del parachoques trasero. El Morning TA EX Sport no trae sensores ni cámara de retroceso.",
+        "part_ids": [
+          "electronics.backup_lamp_switch",
+          "lighting.rear_bumper_lamp_left",
+          "lighting.rear_bumper_lamp_right"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El módulo de carrocería maneja la cabina",
+        "texto": "Alimentado desde la caja de fusibles interior, el BCM recibe las órdenes de botones y palancas y maneja el cierre centralizado y el limpiaparabrisas, entre otros.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "electronics.bcm",
+          "body.doors_locks_hinges",
+          "body.wiper_motor_linkage"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "En un choque: airbag del conductor",
+        "texto": "La unidad SRS detecta la desaceleración de un choque frontal fuerte y manda la señal, a través de la cinta espiral del volante, para inflar el airbag del conductor.",
+        "part_ids": [
+          "electronics.srs_control_unit",
+          "electronics.clock_spring",
+          "electronics.airbag_driver"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "En un choque: airbag del copiloto",
+        "texto": "En el mismo instante, la unidad SRS dispara el airbag del copiloto, que sale desde el tablero sobre la guantera.",
+        "part_ids": [
+          "electronics.srs_control_unit",
+          "electronics.airbag_passenger"
+        ],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "Son los computadores y sensores del auto: miden lo que pasa y deciden cómo hacer andar el motor, frenar seguro y avisarte.",
+    "como_funciona": "Los sensores miden cosas como la velocidad del motor, el aire, la temperatura y la velocidad de las ruedas. Los computadores usan esos datos para manejar la bencina, la chispa, el ABS y los airbags. Si algo anda mal, encienden una luz en el tablero y guardan un código que se lee con un escáner.",
+    "cuando_funciona": {
+      "estado": "contacto",
+      "texto": "Despiertan cuando giras la llave a ON: el tablero prende todas sus luces unos segundos para revisarse."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "Todos los computadores y sensores funcionan con la corriente de la batería y el alternador."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "electrical",
+        "como": "Recibe la corriente de la batería y los fusibles."
+      },
+      {
+        "sistema": "fuel",
+        "como": "El computador del motor decide cuánta bencina inyectar."
+      },
+      {
+        "sistema": "ignition",
+        "como": "El computador del motor decide cuándo salta la chispa."
+      },
+      {
+        "sistema": "brakes",
+        "como": "Los sensores de rueda le avisan al ABS si una rueda se bloquea."
+      },
+      {
+        "sistema": "engine",
+        "como": "Sensores en el motor le dicen al computador cómo está girando."
+      },
+      {
+        "sistema": "lighting",
+        "como": "El módulo de carrocería enciende y apaga luces."
+      }
+    ]
+  },
+  "piezas": {
+    "electronics.ecm": {
+      "funcion": "Es el computador del motor: decide cuánta bencina inyectar, cuándo hacer saltar la chispa y cuánto abrir el acelerador.",
+      "como_funciona": "Lee decenas de veces por segundo los sensores (giro del cigüeñal y de los árboles de levas, presión y temperatura del aire, temperatura del motor, posición del acelerador, oxígeno en el escape, detonación) y con eso manda a los inyectores, las bobinas, el cuerpo de aceleración y las válvulas del CVVT. Si detecta una falla guarda un código y enciende la luz de 'check'. Va en el vano, detrás de la torre del amortiguador izquierdo, junto al cortafuego y bajo la rejilla del torpedo (posición del JA, sin figura del TA).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electronics.sensor_ckp",
+          "relacion": "recibe_de",
+          "nota": "La señal de giro del cigüeñal es la más importante: sin ella el motor no parte."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "controla",
+          "nota": "Decide cuánto tiempo abre cada inyector."
+        },
+        {
+          "id": "ignition.coils",
+          "relacion": "controla",
+          "nota": "Decide cuándo salta la chispa en cada cilindro."
+        },
+        {
+          "id": "intake.throttle_body",
+          "relacion": "controla",
+          "nota": "Mueve la mariposa del acelerador electrónico."
+        },
+        {
+          "id": "electronics.immobilizer",
+          "relacion": "recibe_de",
+          "nota": "Solo deja partir si el inmovilizador reconoce la llave."
+        },
+        {
+          "id": "electronics.obd2_port",
+          "relacion": "conecta_con",
+          "nota": "Por el conector OBD-II un escáner lee sus códigos."
+        }
+      ],
+      "sintomas_falla": [
+        "El motor no parte aunque el motor de partida gira y hay bencina",
+        "Luz de 'check' encendida con varios códigos sin relación entre sí",
+        "Corte o tirones intermitentes que ningún sensor explica",
+        "El escáner no logra comunicarse con el computador del motor"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio o reprogramación del computador del motor",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Escáner de diagnóstico con función de programación para Kia"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Un computador nuevo o usado hay que programarlo y emparejarlo con el inmovilizador y las llaves; sin eso el auto no parte.",
+          "precauciones": [
+            "Antes de culpar al computador, revisar fusibles, masas, batería y conectores: es raro que falle."
+          ],
+          "pasos_resumen": [
+            "El taller confirma con escáner que la falla es del computador.",
+            "Instala y programa el computador, empareja las llaves y borra los códigos."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el computador del motor: decide cuánta bencina inyectar, cuándo dar la chispa y cuánto acelerar.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Se enciende al girar la llave a ON y manda en el motor todo el tiempo que está andando."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Recibe su corriente por fusibles y un relé del motor."
+          },
+          {
+            "id": "electronics.sensor_ckp",
+            "por_que": "Sin la señal de giro del cigüeñal no inyecta ni da chispa."
+          },
+          {
+            "id": "electronics.immobilizer",
+            "por_que": "Solo deja partir si la llave tiene el chip correcto."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables recibe a los sensores y manda a los inyectores."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor gira pero no parte",
+            "Luz de check con muchas fallas",
+            "Tirones o se apaga sin razón"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No sigas manejando: hazlo leer con un escáner en un taller antes de pensar en cambiar el computador."
+        }
+      }
+    },
+    "electronics.bcm": {
+      "funcion": "Controla las funciones de carrocería: luces, cierre centralizado, alarma, limpiaparabrisas, luz interior y avisos sonoros.",
+      "como_funciona": "Recibe las órdenes de los interruptores (palancas de luces y limpiaparabrisas, botones de puertas, control remoto) y activa los relés o motores que corresponden; también aplica lógicas como apagar la luz interior después de un rato o avisar si quedan las luces encendidas. Según el manual de taller del JA va separado de la caja de fusibles interior, detrás del panel bajo del tablero, junto a la columna; las versiones más simples llevan en su lugar un módulo más básico (SLU).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta de la caja de fusibles interior."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "controla",
+          "nota": "Maneja el cierre centralizado."
+        },
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "controla",
+          "nota": "Maneja los tiempos del limpiaparabrisas."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "controla",
+          "nota": "Prende y apaga la luz interior al abrir las puertas."
+        },
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "controla",
+          "nota": "Recibe la orden de la palanca de luces y activa los focos."
+        }
+      ],
+      "sintomas_falla": [
+        "Varias funciones de carrocería fallan a la vez (cierre, luces, limpiaparabrisas)",
+        "La alarma se dispara sola o el control remoto deja de funcionar",
+        "La luz interior no se apaga y descarga la batería"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio o configuración del módulo de carrocería",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [
+            "Escáner de diagnóstico con funciones de configuración para Kia"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Un módulo nuevo hay que configurarlo con escáner según el equipamiento del auto y volver a emparejar los controles remotos.",
+          "precauciones": [
+            "Primero revisar los fusibles de la caja interior: una falla de varias funciones a la vez suele ser un fusible."
+          ],
+          "pasos_resumen": [
+            "Revisar fusibles y batería.",
+            "Si sigue fallando, el taller diagnostica con escáner, cambia el módulo y lo configura."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el módulo que maneja la carrocería: luces, cierre central, alarma, limpiaparabrisas y avisos sonoros.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está despierto aunque el auto esté apagado, para el cierre central, la alarma y la luz interior."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por esa caja de fusibles."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por ahí le llegan los botones y salen sus órdenes."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Fallan juntas luces, cierre y limpiaparabrisas",
+            "La alarma suena sola",
+            "Luz interior que no se apaga"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa los fusibles de la caja interior y lleva el auto a un taller eléctrico pronto."
+        }
+      }
+    },
+    "electronics.sensor_ckp": {
+      "funcion": "Le dice al computador del motor a qué velocidad gira el cigüeñal y en qué posición está cada pistón.",
+      "como_funciona": "Es un sensor magnético que mira una rueda con dientes (con un diente faltante como marca) que gira con el cigüeñal o el volante del motor. Cada diente que pasa produce un pulso; el hueco marca el punto de referencia. Con eso el computador sabe las revoluciones y cuándo inyectar y dar chispa. Su ubicación exacta en este motor no está confirmada.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "mide",
+          "nota": "Mide el giro del cigüeñal."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la señal de giro al computador del motor."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Según el inventario va en la campana de la caja, sobre el volante del motor (no confirmado)."
+        }
+      ],
+      "sintomas_falla": [
+        "El motor gira con el motor de partida pero no parte",
+        "El motor se apaga de golpe en marcha, sobre todo cuando está caliente, y vuelve a partir al enfriarse",
+        "El cuentarrevoluciones no se mueve al dar partida",
+        "Luz de 'check' encendida"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de cigüeñal",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que le dice al computador a qué velocidad gira el motor y en qué posición está.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja desde que el motor empieza a girar al dar partida y durante todo el tiempo que anda."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Lee una rueda dentada que gira con el cigüeñal dentro del motor."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Su señal llega al computador por esos cables."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor gira pero no parte",
+            "Se apaga de golpe andando",
+            "Aguja de revoluciones quieta al partir"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si se apaga andando, detente en un lugar seguro y pide grúa; hazlo revisar con escáner."
+        }
+      }
+    },
+    "electronics.sensor_cmp_intake": {
+      "funcion": "Le dice al computador del motor la posición del árbol de levas de admisión.",
+      "como_funciona": "Es un sensor de efecto Hall que lee una rueda con marcas en el árbol de levas de admisión. Con esa señal y la del cigüeñal, el computador sabe qué cilindro está en su ciclo de admisión y controla el CVVT, que adelanta o atrasa ese árbol para ganar potencia y ahorrar bencina. Va en el extremo izquierdo de la culata, lado admisión (adelante).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la posición del árbol de levas."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "conecta_con",
+          "nota": "El computador usa su señal para controlar la válvula del CVVT de admisión."
+        },
+        {
+          "id": "engine.valve_cover",
+          "relacion": "montada_en",
+          "nota": "Va en el extremo de la culata, junto a la tapa de válvulas."
+        },
+        {
+          "id": "electronics.sensor_ckp",
+          "relacion": "conecta_con",
+          "nota": "El computador compara ambas señales."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de 'check' encendida",
+        "Partida más larga de lo normal",
+        "Pérdida de potencia o ralentí irregular"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor del árbol de levas de admisión",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que le dice al computador en qué posición va el eje de levas que abre las válvulas de admisión.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja todo el tiempo que el motor está andando."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador le da la corriente para funcionar."
+          },
+          {
+            "id": "engine.timing_chain",
+            "por_que": "La cadena hace girar el eje de levas que él lee."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check encendida",
+            "Cuesta más que parta",
+            "Le falta fuerza o tiembla en ralentí"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes llegar a destino; haz leer el código con un escáner pronto."
+        }
+      }
+    },
+    "electronics.sensor_cmp_exhaust": {
+      "funcion": "Le dice al computador del motor la posición del árbol de levas de escape.",
+      "como_funciona": "Es un sensor de efecto Hall igual al de admisión, pero lee el árbol de levas de escape. El motor G4LA tiene CVVT en ambos árboles (según la ficha de Australia), y el computador usa esta señal para controlar el de escape. Va en el extremo izquierdo de la culata, lado escape (atrás).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la posición del árbol de levas de escape."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "conecta_con",
+          "nota": "El computador usa su señal para controlar el CVVT de escape."
+        },
+        {
+          "id": "engine.valve_cover",
+          "relacion": "montada_en",
+          "nota": "Va en el extremo de la culata."
+        },
+        {
+          "id": "electronics.sensor_cmp_intake",
+          "relacion": "conecta_con",
+          "nota": "Es su par del lado de admisión."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de 'check' encendida",
+        "Ralentí irregular o pérdida de potencia",
+        "Mayor consumo de bencina"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor del árbol de levas de escape",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que le dice al computador en qué posición va el eje de levas que abre las válvulas de escape.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja todo el tiempo que el motor está andando."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador le da la corriente para funcionar."
+          },
+          {
+            "id": "engine.timing_chain",
+            "por_que": "La cadena hace girar el eje de levas que él lee."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check encendida",
+            "Tiembla en ralentí o le falta fuerza",
+            "Gasta más bencina"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes llegar a destino; haz leer el código con un escáner pronto."
+        }
+      }
+    },
+    "electronics.sensor_map_iat": {
+      "funcion": "Mide la presión y la temperatura del aire dentro del múltiple de admisión.",
+      "como_funciona": "La presión del múltiple indica cuánta carga lleva el motor: acelerado a fondo es casi la atmosférica; en ralentí hay mucho vacío. Junto con la temperatura del aire, el computador calcula cuánto aire entra a los cilindros y cuánta bencina inyectar. En el JA va en el plenum de admisión, adelante del motor.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "montada_en",
+          "nota": "Va atornillado al plenum del múltiple de admisión."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "mide",
+          "nota": "Mide presión y temperatura del aire dentro del múltiple."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía sus lecturas al computador del motor."
+        },
+        {
+          "id": "intake.throttle_body",
+          "relacion": "conecta_con",
+          "nota": "La presión que mide depende de cuánto abre la mariposa."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de 'check' encendida",
+        "Consumo alto o humo negro",
+        "Ralentí inestable o tirones al acelerar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor MAP y de temperatura de aire",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide la presión y la temperatura del aire que entra al motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Mide todo el tiempo que el motor está andando, para calcular cuánta bencina poner."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador le da la corriente para funcionar."
+          },
+          {
+            "id": "intake.intake_manifold",
+            "por_que": "Va montado ahí y mide el aire de adentro."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check encendida",
+            "Gasta más bencina o sale humo negro",
+            "Tirones al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes llegar a destino; haz leer el código y limpiar o revisar el sensor."
+        }
+      }
+    },
+    "electronics.sensor_tps": {
+      "funcion": "Le dice al computador del motor cuánto está abierta la mariposa del acelerador.",
+      "como_funciona": "Va integrado al cuerpo de aceleración, que en este motor es electrónico: el pedal no tira de un cable; su sensor le dice al computador cuánto se pisa y el computador mueve la mariposa con un pequeño motor. Este sensor confirma la posición real de la mariposa para que el computador la corrija. No se vende por separado en los cuerpos electrónicos habituales: se cambia el cuerpo completo.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "intake.throttle_body",
+          "relacion": "montada_en",
+          "nota": "Va integrado al cuerpo de aceleración y mide el ángulo de su mariposa."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la posición de la mariposa."
+        },
+        {
+          "id": "electronics.sensor_map_iat",
+          "relacion": "conecta_con",
+          "nota": "El computador cruza ambas lecturas para calcular la carga del motor."
+        },
+        {
+          "id": "intake.accelerator_pedal",
+          "relacion": "conecta_con",
+          "nota": "El computador compara lo que pide el pedal con lo que mide este sensor."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto no acelera o queda en modo de emergencia (acelera muy poco)",
+        "Luz de 'check' encendida",
+        "Ralentí alto o que sube y baja"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del cuerpo de aceleración con su sensor",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Cuerpo de aceleración completo"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que confirmar la falla con escáner y, tras el cambio, el computador debe reaprender la posición de la mariposa.",
+          "precauciones": [
+            "No mover la mariposa con los dedos con el contacto dado: el motor eléctrico la puede cerrar de golpe."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos con escáner.",
+            "Revisar el conector del cuerpo de aceleración.",
+            "Si se confirma la falla, cambiar el cuerpo completo y hacer el reaprendizaje con el procedimiento del fabricante."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que le dice al computador cuánto está abierta la mariposa que deja pasar aire al motor.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Desde que giras la llave a ON informa la posición de la mariposa, y sigue haciéndolo con el motor andando."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador le da la corriente y lee su señal."
+          },
+          {
+            "id": "intake.throttle_body",
+            "por_que": "Va dentro del cuerpo de aceleración y lee su mariposa."
+          },
+          {
+            "id": "intake.accelerator_pedal",
+            "por_que": "La mariposa que mide solo se abre cuando el pedal lo pide."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto acelera muy poco",
+            "Luz de check encendida",
+            "Ralentí alto o que sube y baja"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Evita la carretera, que puede no acelerar al adelantar; ve al taller a leer el código."
+        }
+      }
+    },
+    "electronics.sensor_ect": {
+      "funcion": "Mide la temperatura del refrigerante del motor.",
+      "como_funciona": "Es un termistor: su resistencia cambia con la temperatura. El computador lo usa para enriquecer la mezcla en frío, ajustar el ralentí, encender el electroventilador y mover la aguja o las barras de temperatura del tablero. Según el manual de taller del JA va en la carcasa de salida de agua, en el extremo izquierdo de la culata.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "cooling.thermostat",
+          "relacion": "conecta_con",
+          "nota": "Va en el circuito de refrigerante, en la salida de agua de la culata."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la temperatura del motor."
+        },
+        {
+          "id": "cooling.fan",
+          "relacion": "controla",
+          "nota": "Su lectura decide cuándo se enciende el electroventilador (a través del computador)."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "La temperatura del tablero sale de este sensor."
+        }
+      ],
+      "sintomas_falla": [
+        "El indicador de temperatura no se mueve o marca siempre frío o siempre caliente",
+        "El electroventilador no prende o no se apaga",
+        "Partida difícil en frío o consumo alto",
+        "Luz de 'check' encendida"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de temperatura del refrigerante",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores.",
+            "Con el motor frío: al soltarlo sale refrigerante; después hay que rellenar y purgar el aire del sistema."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide la temperatura del motor y la muestra en el tablero.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Desde que giras la llave a ON mide; con eso el computador decide cuándo prender el ventilador."
+        },
+        "necesita": [
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador le da la corriente y lee su señal."
+          },
+          {
+            "id": "cooling.coolant_outlet_housing",
+            "por_que": "Va metido ahí; sin refrigerante alrededor mide mal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Indicador de temperatura quieto o al máximo",
+            "El ventilador no prende o no para",
+            "Cuesta partir en frío"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No manejes sin saber la temperatura real: revisa el nivel de refrigerante con el motor frío y llévalo al taller."
+        }
+      }
+    },
+    "electronics.sensor_knock": {
+      "funcion": "Detecta la detonación (golpeteo) dentro de los cilindros para que el computador la corrija.",
+      "como_funciona": "Es un sensor piezoeléctrico atornillado al bloque: transforma las vibraciones en una señal eléctrica. Si la bencina se enciende antes de tiempo, aparece una vibración característica y el computador atrasa la chispa para proteger el motor. Va bajo el múltiple de admisión (posición exacta no confirmada).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Va atornillado al bloque del motor."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "mide",
+          "nota": "Escucha las vibraciones del bloque."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Avisa al computador cuando hay detonación."
+        },
+        {
+          "id": "ignition.coils",
+          "relacion": "conecta_con",
+          "nota": "El computador atrasa la chispa de las bobinas cuando detecta golpeteo."
+        }
+      ],
+      "sintomas_falla": [
+        "Cascabeleo metálico al acelerar en subida",
+        "Pérdida de potencia o más consumo",
+        "Luz de 'check' encendida"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de detonación",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores.",
+            "Va bajo el múltiple de admisión: para llegar suele haber que desarmar parte de la admisión."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que escucha si el motor golpetea por dentro, para que el computador lo corrija.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja con el motor andando, sobre todo al acelerar con carga o en subida."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Va atornillado al motor y siente sus vibraciones."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador lee su señal y atrasa la chispa."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Cascabeleo metálico al acelerar en subida",
+            "Menos fuerza o más consumo",
+            "Luz de check encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Usa bencina del octanaje que pide el manual y evita acelerar a fondo hasta revisarlo."
+        }
+      }
+    },
+    "electronics.sensor_o2_upstream": {
+      "funcion": "Mide el oxígeno en los gases de escape antes del catalizador para que el computador ajuste la mezcla.",
+      "como_funciona": "Si queda mucho oxígeno, la mezcla está pobre (falta bencina); si queda poco, está rica. El computador corrige la inyección continuamente para mantener la mezcla justa que el catalizador necesita. Tiene un calefactor interno para funcionar desde que el motor está frío. En el JA va arriba del múltiple de escape, atrás del motor, junto al cortafuego.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "exhaust.manifold",
+          "relacion": "montada_en",
+          "nota": "Va roscada en el múltiple de escape."
+        },
+        {
+          "id": "exhaust.manifold",
+          "relacion": "mide",
+          "nota": "Mide el oxígeno de los gases que salen del motor."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía la lectura de mezcla al computador."
+        },
+        {
+          "id": "fuel.rail_injectors",
+          "relacion": "conecta_con",
+          "nota": "Con su señal el computador corrige cuánto inyectan."
+        },
+        {
+          "id": "exhaust.catalytic_converter",
+          "relacion": "protege",
+          "nota": "Una mezcla bien ajustada evita dañar el catalizador."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de 'check' encendida",
+        "Consumo de bencina más alto que antes",
+        "Olor fuerte a escape o a huevo podrido",
+        "Falla en la revisión técnica por emisiones"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de oxígeno anterior",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Llave o dado para sonda lambda"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores.",
+            "El escape quema: trabajar con el motor frío.",
+            "Usar una llave de sonda lambda (dado con ranura para el cable)."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la sonda que mide los gases de escape para que el computador ajuste la mezcla de aire y bencina.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Empieza a trabajar a los pocos minutos de partir, cuando su calefactor interno la calienta."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.manifold",
+            "por_que": "Va metida en el múltiple y necesita los gases de escape."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador alimenta su calefactor y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check encendida",
+            "Gasta más bencina que antes",
+            "Olor fuerte a escape"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes seguir usándolo unos días; cámbiala pronto para no dañar el catalizador."
+        }
+      }
+    },
+    "electronics.sensor_o2_downstream": {
+      "funcion": "Mide el oxígeno después del catalizador para comprobar que el catalizador está trabajando.",
+      "como_funciona": "Un catalizador sano guarda y usa oxígeno, así que después de él la señal es mucho más estable que antes. El computador compara las dos sondas: si la de atrás empieza a copiar a la de adelante, el catalizador está gastado y enciende la luz de 'check'. Va en el tubo, después del catalizador, bajo el auto.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "exhaust.catalytic_converter",
+          "relacion": "mide",
+          "nota": "Vigila el trabajo del catalizador."
+        },
+        {
+          "id": "exhaust.front_pipe",
+          "relacion": "montada_en",
+          "nota": "Va roscada en el tubo de escape después del catalizador."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "Le envía su lectura al computador."
+        },
+        {
+          "id": "electronics.sensor_o2_upstream",
+          "relacion": "conecta_con",
+          "nota": "El computador compara ambas sondas."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de 'check' encendida (por ejemplo, código de eficiencia del catalizador)",
+        "Falla en la revisión técnica por emisiones"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de oxígeno posterior",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Llave o dado para sonda lambda",
+            "Gata y torres de seguridad"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores.",
+            "Se trabaja bajo el auto: levantarlo con torres de seguridad, nunca solo con la gata.",
+            "El escape quema: trabajar con el motor frío."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la sonda después del catalizador que revisa si el catalizador sigue limpiando los gases.",
+        "cuando_funciona": {
+          "estado": "motor_caliente",
+          "texto": "Solo sirve cuando el motor y el catalizador ya están calientes."
+        },
+        "necesita": [
+          {
+            "id": "exhaust.catalytic_converter",
+            "por_que": "Mide los gases que salen del catalizador."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador alimenta su calefactor y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de check encendida",
+            "Rechazo en la revisión técnica"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No urge: haz leer el código antes de la revisión técnica."
+        }
+      }
+    },
+    "electronics.sensor_vehicle_speed": {
+      "funcion": "Informa a qué velocidad va el auto.",
+      "como_funciona": "Según el inventario, es un sensor en la caja de cambios que cuenta las vueltas de un engranaje de salida. La velocidad la usan el computador del motor, el tablero y la dirección asistida. En muchos autos de esta época la velocidad se toma en cambio de los sensores de rueda del ABS; no está confirmado cuál usa este auto.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Va en la carcasa de la caja (no confirmado)."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "mide",
+          "nota": "Cuenta las vueltas de la salida de la caja."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "El computador del motor usa la velocidad."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "Mueve el velocímetro."
+        },
+        {
+          "id": "steering.mdps_motor",
+          "relacion": "alimenta",
+          "nota": "La dirección asistida ajusta su ayuda según la velocidad."
+        }
+      ],
+      "sintomas_falla": [
+        "El velocímetro o el cuentakilómetros no funcionan o saltan",
+        "Luz de 'check' encendida",
+        "La dirección queda muy dura o muy liviana"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de velocidad",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner OBD-II con lectura de datos en vivo",
+            "Multímetro digital",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de reemplazo para G4LA (verificar el número de parte con el VIN)"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber si el sensor de verdad falla hace falta un escáner que lea los códigos y los datos en vivo; cambiarlo a ciegas muchas veces no resuelve nada.",
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar conectores."
+          ],
+          "pasos_resumen": [
+            "Leer los códigos de falla con un escáner en el conector OBD-II.",
+            "Revisar el conector y el cable del sensor (sulfato, pines doblados, cables pelados) antes de culpar al sensor.",
+            "Si el diagnóstico lo confirma, cambiar el sensor, borrar los códigos y probar el auto."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que informa a qué velocidad va el auto.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja solo cuando el auto rueda."
+        },
+        "necesita": [
+          {
+            "id": "transmission.gearbox",
+            "por_que": "Lee el giro de un engranaje de la caja."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables llega su señal al tablero y al computador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Velocímetro quieto o saltando",
+            "Dirección muy dura o muy liviana",
+            "Luz de check encendida"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Maneja despacio, sin velocímetro no sabes tu velocidad; llévalo al taller pronto."
+        }
+      }
+    },
+    "electronics.clutch_switch": {
+      "funcion": "Avisa cuando el pedal de embrague está pisado; sin él pisado el auto no da partida.",
+      "como_funciona": "Es un interruptor roscado en el soporte de la pedalera, detrás del brazo del pedal de embrague y bajo su eje: con el pedal suelto, el brazo aprieta su émbolo. Al pisar el embrague a fondo el émbolo sale y cierra el circuito de partida, para que el auto no salte hacia adelante si se dejó una marcha puesta.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "transmission.clutch_pedal",
+          "relacion": "mide",
+          "nota": "Detecta si el pedal de embrague está pisado; el brazo lo presiona."
+        },
+        {
+          "id": "brakes.pedal_stop_switch",
+          "relacion": "montada_en",
+          "nota": "Va atornillado al soporte común de la pedalera."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "controla",
+          "nota": "Da el permiso para que el motor de partida funcione."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "conecta_con",
+          "nota": "Su señal llega al relé de partida."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "alimenta",
+          "nota": "En muchos autos el computador del motor también usa esta señal; no confirmado para este auto."
+        }
+      ],
+      "sintomas_falla": [
+        "El auto no da partida aunque el embrague está pisado a fondo",
+        "A veces parte y a veces no, según cuánto se pise el pedal",
+        "Interruptor desajustado o con el tope de goma perdido"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el interruptor del pedal de embrague: sin el embrague pisado a fondo, el auto no da partida.",
+        "cuando_funciona": {
+          "estado": "arranque",
+          "texto": "Se usa al dar partida, para exigir el embrague pisado; además avisa al computador cada vez que embragas."
+        },
+        "necesita": [
+          {
+            "id": "transmission.clutch_pedal",
+            "por_que": "El brazo del pedal es el que lo acciona."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Por ahí pasa la corriente del circuito de partida."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Lo une con el relé de partida y el computador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No parte con el embrague pisado",
+            "Parte solo pisando de cierta forma"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si ya está andando, puedes seguir; revisa el tope de goma del pedal y llévalo a ajustar."
+        }
+      }
+    },
+    "electronics.backup_lamp_switch": {
+      "funcion": "Avisa que se puso la marcha atrás, para encender las luces de retroceso.",
+      "como_funciona": "Es un interruptor roscado en la caja de cambios. Al poner reversa, el mecanismo interno de la caja lo empuja y cierra el circuito que enciende la luz de retroceso. Este auto no tiene sensores ni cámara de retroceso.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Va roscado en la carcasa de la caja."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_left",
+          "relacion": "controla",
+          "nota": "Enciende la luz de retroceso del parachoques trasero."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_right",
+          "relacion": "controla",
+          "nota": "Enciende la luz de retroceso del parachoques trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Las luces de retroceso no encienden con la ampolleta buena",
+        "Luces de retroceso siempre encendidas"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el interruptor de la caja de cambios que enciende la luz de retroceso cuando pones marcha atrás.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Solo actúa mientras tienes puesta la marcha atrás."
+        },
+        "necesita": [
+          {
+            "id": "transmission.shift_lever_cables",
+            "por_que": "Al poner reversa, la caja empuja el interruptor."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables manda la corriente a las luces de retroceso."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No enciende la luz de retroceso",
+            "Luz de retroceso siempre encendida"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa primero la ampolleta W16W y su fusible; si están buenos, cambia el interruptor."
+        }
+      }
+    },
+    "electronics.wheel_speed_sensor_front_left": {
+      "funcion": "Mide la velocidad de giro de la rueda delantera izquierda para el ABS.",
+      "como_funciona": "Un sensor magnético frente a un anillo dentado (o magnético) que gira con la maza genera pulsos: más pulsos por segundo, más rápido gira la rueda. El módulo ABS compara las cuatro ruedas para detectar si una se está bloqueando al frenar. En muchos autos de esta época esa misma señal se usa para el velocímetro; no está confirmado para este auto.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "mide",
+          "nota": "Lee el giro de la maza de esa rueda."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "alimenta",
+          "nota": "Le envía la señal de velocidad al módulo ABS."
+        },
+        {
+          "id": "brakes.front_left.caliper",
+          "relacion": "conecta_con",
+          "nota": "Va junto al freno de esa rueda; su cable corre cerca de la manguera de freno."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Su cable se une al arnés en el paso de rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo de ABS encendido en el tablero",
+        "El ABS actúa a baja velocidad o al frenar suave sin motivo",
+        "Cable del sensor cortado o rozado en el paso de rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de rueda",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al ABS",
+            "Gata y torres de seguridad o elevador",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de velocidad de rueda para esa posición"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber qué rueda falla y borrar la falla del ABS hace falta un escáner que entre al módulo ABS; el lector OBD-II básico no lo ve.",
+          "precauciones": [
+            "El ABS es un sistema de seguridad: si el testigo queda encendido, el auto frena pero sin ABS."
+          ],
+          "pasos_resumen": [
+            "Leer el código del ABS con escáner para saber qué rueda falla.",
+            "Revisar el cable y el conector, y limpiar el sensor y el anillo si tienen barro u óxido.",
+            "Si el sensor está malo, cambiarlo y borrar la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide cuán rápido gira la rueda delantera izquierda para que el ABS no la deje bloquearse.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda; es clave al frenar fuerte."
+        },
+        "necesita": [
+          {
+            "id": "axles.front_left.wheel_hub_bearing",
+            "por_que": "Lee el anillo dentado que gira con la maza."
+          },
+          {
+            "id": "brakes.abs_module",
+            "por_que": "El módulo del ABS le da corriente y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de ABS encendida",
+            "El freno vibra al frenar suave"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Los frenos siguen funcionando, pero sin ABS: frena con más distancia y llévalo al taller."
+        }
+      }
+    },
+    "electronics.wheel_speed_sensor_front_right": {
+      "funcion": "Mide la velocidad de giro de la rueda delantera derecha para el ABS.",
+      "como_funciona": "Un sensor magnético frente a un anillo dentado (o magnético) que gira con la maza genera pulsos: más pulsos por segundo, más rápido gira la rueda. El módulo ABS compara las cuatro ruedas para detectar si una se está bloqueando al frenar. En muchos autos de esta época esa misma señal se usa para el velocímetro; no está confirmado para este auto.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "mide",
+          "nota": "Lee el giro de la maza de esa rueda."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "alimenta",
+          "nota": "Le envía la señal de velocidad al módulo ABS."
+        },
+        {
+          "id": "brakes.front_right.caliper",
+          "relacion": "conecta_con",
+          "nota": "Va junto al freno de esa rueda; su cable corre cerca de la manguera de freno."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Su cable se une al arnés en el paso de rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo de ABS encendido en el tablero",
+        "El ABS actúa a baja velocidad o al frenar suave sin motivo",
+        "Cable del sensor cortado o rozado en el paso de rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de rueda",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al ABS",
+            "Gata y torres de seguridad o elevador",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de velocidad de rueda para esa posición"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber qué rueda falla y borrar la falla del ABS hace falta un escáner que entre al módulo ABS; el lector OBD-II básico no lo ve.",
+          "precauciones": [
+            "El ABS es un sistema de seguridad: si el testigo queda encendido, el auto frena pero sin ABS."
+          ],
+          "pasos_resumen": [
+            "Leer el código del ABS con escáner para saber qué rueda falla.",
+            "Revisar el cable y el conector, y limpiar el sensor y el anillo si tienen barro u óxido.",
+            "Si el sensor está malo, cambiarlo y borrar la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide cuán rápido gira la rueda delantera derecha para que el ABS no la deje bloquearse.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda; es clave al frenar fuerte."
+        },
+        "necesita": [
+          {
+            "id": "axles.front_right.wheel_hub_bearing",
+            "por_que": "Lee el anillo dentado que gira con la maza."
+          },
+          {
+            "id": "brakes.abs_module",
+            "por_que": "El módulo del ABS le da corriente y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de ABS encendida",
+            "El freno vibra al frenar suave"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Los frenos siguen funcionando, pero sin ABS: frena con más distancia y llévalo al taller."
+        }
+      }
+    },
+    "electronics.wheel_speed_sensor_rear_left": {
+      "funcion": "Mide la velocidad de giro de la rueda trasera izquierda para el ABS.",
+      "como_funciona": "Un sensor magnético frente a un anillo dentado (o magnético) que gira con la maza genera pulsos: más pulsos por segundo, más rápido gira la rueda. El módulo ABS compara las cuatro ruedas para detectar si una se está bloqueando al frenar. En muchos autos de esta época esa misma señal se usa para el velocímetro; no está confirmado para este auto.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "axles.rear_left.wheel_hub_bearing",
+          "relacion": "mide",
+          "nota": "Lee el giro de la maza de esa rueda."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "alimenta",
+          "nota": "Le envía la señal de velocidad al módulo ABS."
+        },
+        {
+          "id": "brakes.rear_left.drum",
+          "relacion": "conecta_con",
+          "nota": "Va junto al tambor de esa rueda; su cable corre cerca de la cañería de freno."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Su cable se une al arnés en el paso de rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo de ABS encendido en el tablero",
+        "El ABS actúa a baja velocidad o al frenar suave sin motivo",
+        "Cable del sensor cortado o rozado en el paso de rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de rueda",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al ABS",
+            "Gata y torres de seguridad o elevador",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de velocidad de rueda para esa posición"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber qué rueda falla y borrar la falla del ABS hace falta un escáner que entre al módulo ABS; el lector OBD-II básico no lo ve.",
+          "precauciones": [
+            "El ABS es un sistema de seguridad: si el testigo queda encendido, el auto frena pero sin ABS."
+          ],
+          "pasos_resumen": [
+            "Leer el código del ABS con escáner para saber qué rueda falla.",
+            "Revisar el cable y el conector, y limpiar el sensor y el anillo si tienen barro u óxido.",
+            "Si el sensor está malo, cambiarlo y borrar la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide cuán rápido gira la rueda trasera izquierda para que el ABS no la deje bloquearse.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda; es clave al frenar fuerte."
+        },
+        "necesita": [
+          {
+            "id": "axles.rear_left.wheel_hub_bearing",
+            "por_que": "Lee el anillo dentado que gira con la maza."
+          },
+          {
+            "id": "brakes.abs_module",
+            "por_que": "El módulo del ABS le da corriente y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de ABS encendida",
+            "El freno vibra al frenar suave"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Los frenos siguen funcionando, pero sin ABS: frena con más distancia y llévalo al taller."
+        }
+      }
+    },
+    "electronics.wheel_speed_sensor_rear_right": {
+      "funcion": "Mide la velocidad de giro de la rueda trasera derecha para el ABS.",
+      "como_funciona": "Un sensor magnético frente a un anillo dentado (o magnético) que gira con la maza genera pulsos: más pulsos por segundo, más rápido gira la rueda. El módulo ABS compara las cuatro ruedas para detectar si una se está bloqueando al frenar. En muchos autos de esta época esa misma señal se usa para el velocímetro; no está confirmado para este auto.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "axles.rear_right.wheel_hub_bearing",
+          "relacion": "mide",
+          "nota": "Lee el giro de la maza de esa rueda."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "alimenta",
+          "nota": "Le envía la señal de velocidad al módulo ABS."
+        },
+        {
+          "id": "brakes.rear_right.drum",
+          "relacion": "conecta_con",
+          "nota": "Va junto al tambor de esa rueda; su cable corre cerca de la cañería de freno."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Su cable se une al arnés en el paso de rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo de ABS encendido en el tablero",
+        "El ABS actúa a baja velocidad o al frenar suave sin motivo",
+        "Cable del sensor cortado o rozado en el paso de rueda"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y cambio del sensor de rueda",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al ABS",
+            "Gata y torres de seguridad o elevador",
+            "Juego de dados con chicharra"
+          ],
+          "insumos": [
+            "Sensor de velocidad de rueda para esa posición"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Para saber qué rueda falla y borrar la falla del ABS hace falta un escáner que entre al módulo ABS; el lector OBD-II básico no lo ve.",
+          "precauciones": [
+            "El ABS es un sistema de seguridad: si el testigo queda encendido, el auto frena pero sin ABS."
+          ],
+          "pasos_resumen": [
+            "Leer el código del ABS con escáner para saber qué rueda falla.",
+            "Revisar el cable y el conector, y limpiar el sensor y el anillo si tienen barro u óxido.",
+            "Si el sensor está malo, cambiarlo y borrar la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sensor que mide cuán rápido gira la rueda trasera derecha para que el ABS no la deje bloquearse.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja cuando el auto rueda; es clave al frenar fuerte."
+        },
+        "necesita": [
+          {
+            "id": "axles.rear_right.wheel_hub_bearing",
+            "por_que": "Lee el anillo dentado que gira con la maza."
+          },
+          {
+            "id": "brakes.abs_module",
+            "por_que": "El módulo del ABS le da corriente y lee su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de ABS encendida",
+            "El freno vibra al frenar suave"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Los frenos siguen funcionando, pero sin ABS: frena con más distancia y llévalo al taller."
+        }
+      }
+    },
+    "electronics.srs_control_unit": {
+      "funcion": "Decide en un choque si hay que inflar los airbags y los dispara.",
+      "como_funciona": "Tiene sensores de aceleración que miden la desaceleración brusca de un choque. Si el golpe frontal supera cierto umbral, manda la corriente que enciende la carga de cada airbag en milésimas de segundo. También revisa el sistema cada vez que se da contacto y enciende el testigo si encuentra una falla. Va bajo la consola central, sobre el túnel.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.airbag_driver",
+          "relacion": "controla",
+          "nota": "Dispara el airbag del conductor."
+        },
+        {
+          "id": "electronics.airbag_passenger",
+          "relacion": "controla",
+          "nota": "Dispara el airbag del copiloto."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "conecta_con",
+          "nota": "La señal al airbag del conductor pasa por la cinta espiral."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "Enciende el testigo del airbag si hay falla."
+        },
+        {
+          "id": "body.seat_belts",
+          "relacion": "controla",
+          "nota": "En muchos autos también dispara los pretensores de cinturón; no confirmado para este auto."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo del airbag encendido o parpadeando",
+        "Testigo que no enciende nunca al dar contacto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar el testigo del airbag al dar contacto",
+          "dificultad": "basica",
+          "tiempo_min": 1,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Si el testigo queda encendido o parpadea, los airbags podrían no inflarse en un choque: llevarlo pronto a revisar."
+          ],
+          "pasos_resumen": [
+            "Al dar contacto, el testigo del airbag debe encenderse unos segundos y apagarse.",
+            "Si no enciende nunca, o queda encendido, hay una falla en el sistema SRS."
+          ],
+          "fuente": "manual del propietario (testigos del tablero); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico o cambio de la unidad de airbags",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al sistema SRS"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Es parte del sistema de airbags: manipularlo sin el procedimiento correcto puede inflar un airbag y causar lesiones, y después hay que borrar la falla con escáner.",
+          "precauciones": [
+            "No golpear, desarmar ni medir con multímetro ninguna pieza del airbag.",
+            "En taller: desconectar la batería y esperar el tiempo que indica el manual antes de tocar el sistema."
+          ],
+          "pasos_resumen": [
+            "Si el testigo del airbag queda encendido, llevar el auto a un taller o al servicio Kia.",
+            "El taller lee el código con escáner, cambia la pieza con el procedimiento del fabricante y borra la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el módulo que detecta un choque fuerte y decide inflar los airbags.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Al girar la llave a ON se revisa a sí mismo y queda atento a un choque mientras manejas."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por un fusible de la caja interior."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables llega a cada airbag."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del airbag encendida o parpadeando",
+            "La luz del airbag nunca prende"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "El auto anda, pero los airbags podrían no inflarse: llévalo pronto a un taller con escáner."
+        }
+      }
+    },
+    "electronics.airbag_driver": {
+      "funcion": "Infla una bolsa frente al conductor en un choque frontal fuerte para proteger cabeza y pecho.",
+      "como_funciona": "Dentro del centro del volante hay una bolsa doblada y un generador de gas. Cuando la unidad SRS lo ordena, el generador se enciende y la infla en milésimas de segundo; luego se desinfla por unos orificios. Funciona junto con el cinturón: sin cinturón puesto el airbag puede herir.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.wheel",
+          "relacion": "montada_en",
+          "nota": "Va en el centro del volante."
+        },
+        {
+          "id": "electronics.srs_control_unit",
+          "relacion": "controlada_por",
+          "nota": "La unidad SRS decide cuándo inflarlo."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "recibe_de",
+          "nota": "Recibe la señal por la cinta espiral, que permite girar el volante sin cortar el cable."
+        },
+        {
+          "id": "body.seat_belts",
+          "relacion": "conecta_con",
+          "nota": "Protege junto con el cinturón de seguridad."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo del airbag encendido",
+        "Tapa del centro del volante suelta, rota o deformada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar el testigo del airbag al dar contacto",
+          "dificultad": "basica",
+          "tiempo_min": 1,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Si el testigo queda encendido o parpadea, los airbags podrían no inflarse en un choque: llevarlo pronto a revisar."
+          ],
+          "pasos_resumen": [
+            "Al dar contacto, el testigo del airbag debe encenderse unos segundos y apagarse.",
+            "Si no enciende nunca, o queda encendido, hay una falla en el sistema SRS."
+          ],
+          "fuente": "manual del propietario (testigos del tablero); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico o cambio del airbag del conductor",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al sistema SRS"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Es parte del sistema de airbags: manipularlo sin el procedimiento correcto puede inflar un airbag y causar lesiones, y después hay que borrar la falla con escáner.",
+          "precauciones": [
+            "No golpear, desarmar ni medir con multímetro ninguna pieza del airbag.",
+            "En taller: desconectar la batería y esperar el tiempo que indica el manual antes de tocar el sistema."
+          ],
+          "pasos_resumen": [
+            "Si el testigo del airbag queda encendido, llevar el auto a un taller o al servicio Kia.",
+            "El taller lee el código con escáner, cambia la pieza con el procedimiento del fabricante y borra la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la bolsa en el centro del volante que se infla en un choque frontal fuerte para proteger al conductor.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Solo se infla en un choque frontal fuerte, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electronics.srs_control_unit",
+            "por_que": "Es el módulo que da la orden de inflarlo."
+          },
+          {
+            "id": "electronics.clock_spring",
+            "por_que": "Lleva la señal hasta el volante aunque gire."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del airbag encendida",
+            "Tapa del volante suelta o rota"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes manejar con cinturón, pero llévalo pronto a un taller; no lo desarmes tú."
+        }
+      }
+    },
+    "electronics.airbag_passenger": {
+      "funcion": "Infla una bolsa frente al copiloto en un choque frontal fuerte.",
+      "como_funciona": "Va dentro del tablero sobre la guantera, con su bolsa y generador de gas. La unidad SRS lo dispara junto con el del conductor. Nunca se debe poner una silla de niño mirando hacia atrás en el asiento del copiloto con este airbag activo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.srs_control_unit",
+          "relacion": "controlada_por",
+          "nota": "La unidad SRS decide cuándo inflarlo."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Se conecta a la unidad SRS por el arnés del tablero."
+        },
+        {
+          "id": "body.seat_belts",
+          "relacion": "conecta_con",
+          "nota": "Protege junto con el cinturón de seguridad."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo del airbag encendido",
+        "Tapa del tablero sobre la guantera levantada o trizada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar el testigo del airbag al dar contacto",
+          "dificultad": "basica",
+          "tiempo_min": 1,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Si el testigo queda encendido o parpadea, los airbags podrían no inflarse en un choque: llevarlo pronto a revisar."
+          ],
+          "pasos_resumen": [
+            "Al dar contacto, el testigo del airbag debe encenderse unos segundos y apagarse.",
+            "Si no enciende nunca, o queda encendido, hay una falla en el sistema SRS."
+          ],
+          "fuente": "manual del propietario (testigos del tablero); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico o cambio del airbag del copiloto",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al sistema SRS"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Es parte del sistema de airbags: manipularlo sin el procedimiento correcto puede inflar un airbag y causar lesiones, y después hay que borrar la falla con escáner.",
+          "precauciones": [
+            "No golpear, desarmar ni medir con multímetro ninguna pieza del airbag.",
+            "En taller: desconectar la batería y esperar el tiempo que indica el manual antes de tocar el sistema."
+          ],
+          "pasos_resumen": [
+            "Si el testigo del airbag queda encendido, llevar el auto a un taller o al servicio Kia.",
+            "El taller lee el código con escáner, cambia la pieza con el procedimiento del fabricante y borra la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la bolsa escondida sobre la guantera que se infla en un choque frontal fuerte para proteger al copiloto.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Solo se infla en un choque frontal fuerte, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electronics.srs_control_unit",
+            "por_que": "Es el módulo que da la orden de inflarlo."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llega la señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del airbag encendida",
+            "Tapa sobre la guantera levantada o trizada"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes manejar con cinturón, pero llévalo pronto a un taller; nunca pongas una silla de niño mirando hacia atrás adelante."
+        }
+      }
+    },
+    "electronics.clock_spring": {
+      "funcion": "Conecta eléctricamente el volante con el auto aunque el volante gire: lleva la señal del airbag, la bocina y los mandos del volante.",
+      "como_funciona": "Es una cinta plana enrollada como un resorte de reloj dentro de una carcasa detrás del volante. Al girar el volante la cinta se enrolla o desenrolla, sin cortarse, dentro de su recorrido. Si se monta descentrada, se corta al girar a fondo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "Va en la columna, detrás del volante."
+        },
+        {
+          "id": "electronics.airbag_driver",
+          "relacion": "alimenta",
+          "nota": "Lleva la señal de disparo al airbag del conductor."
+        },
+        {
+          "id": "electrical.horn",
+          "relacion": "controla",
+          "nota": "Lleva la señal del botón de la bocina."
+        },
+        {
+          "id": "electronics.head_unit",
+          "relacion": "conecta_con",
+          "nota": "Lleva los mandos de radio del volante (en las versiones que los traen)."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo del airbag encendido",
+        "La bocina no suena o suena solo con el volante en cierta posición",
+        "Los botones del volante dejan de funcionar",
+        "Ruido de roce o 'clic' detrás del volante al girar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de la cinta espiral del volante",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con acceso al sistema SRS"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Es parte del sistema de airbags: manipularlo sin el procedimiento correcto puede inflar un airbag y causar lesiones, y después hay que borrar la falla con escáner.",
+          "precauciones": [
+            "No golpear, desarmar ni medir con multímetro ninguna pieza del airbag.",
+            "En taller: desconectar la batería y esperar el tiempo que indica el manual antes de tocar el sistema."
+          ],
+          "pasos_resumen": [
+            "Si el testigo del airbag queda encendido, llevar el auto a un taller o al servicio Kia.",
+            "El taller lee el código con escáner, cambia la pieza con el procedimiento del fabricante y borra la falla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es una cinta enrollada detrás del volante que mantiene conectados el airbag y la bocina aunque gires el volante.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre mantiene la conexión; se enrolla y desenrolla cada vez que giras el volante."
+        },
+        "necesita": [
+          {
+            "id": "steering.column",
+            "por_que": "Va montada en la columna, detrás del volante."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por ahí recibe las señales del airbag y la bocina."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz del airbag encendida",
+            "La bocina falla en ciertas posiciones",
+            "Roce o clic detrás del volante al girar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo pronto a un taller: el airbag del conductor podría no funcionar."
+        }
+      }
+    },
+    "electronics.instrument_cluster": {
+      "funcion": "Muestra al conductor la velocidad, las revoluciones, la bencina, la temperatura y los testigos de advertencia.",
+      "como_funciona": "Tiene tres esferas en tubos: tacómetro a la izquierda, velocímetro al centro y, a la derecha, combustible, temperatura y la pantalla del computador a bordo. Recibe datos de los demás módulos (computador del motor, ABS, SRS, carrocería) y de algunos sensores directos. Al dar contacto enciende todos los testigos unos segundos como autoprueba. También guarda el kilometraje.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "recibe_de",
+          "nota": "Recibe revoluciones, temperatura y la luz de 'check'."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "recibe_de",
+          "nota": "Muestra el testigo del ABS."
+        },
+        {
+          "id": "electronics.srs_control_unit",
+          "relacion": "recibe_de",
+          "nota": "Muestra el testigo del airbag."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta de la caja de fusibles interior."
+        },
+        {
+          "id": "electronics.sensor_ect",
+          "relacion": "recibe_de",
+          "nota": "Muestra la temperatura del motor."
+        }
+      ],
+      "sintomas_falla": [
+        "Agujas que se quedan pegadas o saltan",
+        "Pantalla o iluminación apagada",
+        "Testigos que no encienden en la autoprueba al dar contacto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar los testigos al dar contacto",
+          "dificultad": "basica",
+          "tiempo_min": 2,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Un testigo rojo (aceite, temperatura, frenos, batería) significa detenerse apenas sea seguro."
+          ],
+          "pasos_resumen": [
+            "Dar contacto sin partir: deben encender los testigos (check, aceite, batería, ABS, airbag, entre otros).",
+            "Partir el motor: todos deben apagarse en pocos segundos.",
+            "Anotar cualquiera que quede encendido y buscarlo en el manual del propietario."
+          ],
+          "fuente": "manual del propietario (testigos); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el tablero frente al volante: muestra velocidad, revoluciones, bencina, temperatura y luces de aviso.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Se enciende al girar la llave a ON y prende todas sus luces unos segundos para revisarse."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por la caja de fusibles interior."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Por esos cables le llegan los datos de sensores y computadores."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Agujas pegadas o que saltan",
+            "Tablero apagado",
+            "Testigos que no prenden al dar contacto"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Sin tablero no ves la temperatura ni los avisos: revisa su fusible y llévalo pronto al taller."
+        }
+      }
+    },
+    "electronics.obd2_port": {
+      "funcion": "Es el enchufe estándar donde se conecta un escáner para leer las fallas del auto.",
+      "como_funciona": "Es un conector de 16 pines obligatorio en los autos modernos. Da acceso a la red de módulos del auto y a los códigos de falla del computador del motor. Va bajo el tablero, lado conductor, a la izquierda de la columna (confianza media).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "conecta_con",
+          "nota": "Por aquí se leen los códigos del computador del motor."
+        },
+        {
+          "id": "brakes.abs_module",
+          "relacion": "conecta_con",
+          "nota": "Un escáner completo también entra al ABS por aquí."
+        },
+        {
+          "id": "electronics.srs_control_unit",
+          "relacion": "conecta_con",
+          "nota": "Y a la unidad de airbags."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "montada_en",
+          "nota": "Está en un ramal del arnés del tablero."
+        }
+      ],
+      "sintomas_falla": [
+        "El escáner no enciende al conectarlo (revisar el fusible del conector o del encendedor)",
+        "El escáner no logra comunicarse con el auto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Leer y borrar códigos de falla con un escáner OBD-II",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Escáner OBD-II (lector básico o adaptador Bluetooth ELM327 con app)"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Borrar un código no repara la falla: anotarlo antes de borrarlo.",
+            "No dejar el adaptador Bluetooth conectado con el auto apagado por días: consume batería."
+          ],
+          "pasos_resumen": [
+            "Con el auto apagado, enchufar el escáner en el conector OBD-II bajo el tablero, a la izquierda de la columna.",
+            "Dar contacto (o partir el motor) y leer los códigos guardados.",
+            "Buscar el significado del código (por ejemplo P0420) y anotarlo.",
+            "Solo después de reparar, borrar los códigos y comprobar que la luz de 'check' no vuelva."
+          ],
+          "fuente": "conocimiento general (norma OBD-II)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el enchufe bajo el volante donde se conecta un escáner para leer las fallas del auto.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Solo se usa cuando conectas un escáner, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "Lo une con todos los computadores del auto."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe corriente por un fusible de la caja interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El escáner no enciende",
+            "El escáner no conecta con el auto"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el fusible del encendedor o del conector en la caja interior."
+        }
+      }
+    },
+    "electronics.immobilizer": {
+      "funcion": "Impide que el motor parta con una llave que no es del auto.",
+      "como_funciona": "La llave tiene un chip (transponder) que una antena alrededor del cilindro de encendido lee al dar contacto. Si el código coincide, el computador del motor permite inyectar y dar chispa. El Morning TA parte con llave; no tiene Smart Key.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.ecm",
+          "relacion": "controla",
+          "nota": "Le dice al computador del motor si la llave es válida."
+        },
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "La antena va en la columna, alrededor del cilindro de encendido."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "conecta_con",
+          "nota": "Comparte con el módulo de carrocería la función de la llave y la alarma."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "Enciende el testigo de la llave si no la reconoce."
+        }
+      ],
+      "sintomas_falla": [
+        "El motor de partida gira pero el motor no parte, con el testigo de la llave encendido o parpadeando",
+        "Parte con una llave y no con la otra",
+        "El control remoto de la llave no abre (pila agotada)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar la pila del control remoto de la llave",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Destornillador plano pequeño o moneda"
+          ],
+          "insumos": [
+            "Pila de botón del tipo que viene marcado en la pila original (no confirmado para este auto)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Mirar la polaridad (+) de la pila vieja antes de sacarla.",
+            "No tocar el circuito con los dedos mojados ni doblar sus contactos."
+          ],
+          "pasos_resumen": [
+            "Abrir la carcasa de la llave por su ranura con el destornillador o una moneda.",
+            "Anotar el código impreso en la pila (por ejemplo CR2032) y la posición del polo positivo.",
+            "Poner la pila nueva igual, cerrar y probar abrir y cerrar el auto."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Programar una llave nueva",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner con función de programación de llaves Kia"
+          ],
+          "insumos": [
+            "Llave nueva con chip, cortada para el auto"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "El chip de la llave hay que registrarlo en el inmovilizador con un escáner de programación.",
+          "precauciones": [
+            "Llevar todas las llaves que se usarán: al programar, las que no estén pueden quedar anuladas."
+          ],
+          "pasos_resumen": [
+            "Conseguir la llave nueva y cortarla.",
+            "En el servicio Kia o un cerrajero automotriz con equipo, registrarla en el inmovilizador."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el sistema que lee el chip de la llave y no deja partir el motor con una llave ajena.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Lee el chip de la llave apenas la giras a ON, antes de dar partida."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por la caja de fusibles interior."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador del motor compara el código y autoriza la partida."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor gira pero no parte",
+            "Luz de la llave parpadeando en el tablero",
+            "Parte con una llave y no con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Prueba con la otra llave; si parte, el problema es el chip de la primera."
+        }
+      }
+    },
+    "electronics.head_unit": {
+      "funcion": "Es la radio del auto: música, Bluetooth para el teléfono y pantalla.",
+      "como_funciona": "El TA EX Sport traía de fábrica una radio CD-MP3-AUX-USB-iPod con Bluetooth y mandos al volante, empotrada en la consola central sobre los mandos del aire. Este auto lleva en su lugar una Pioneer 2-DIN de pantalla, no original, montada con un marco adaptador. Recibe la señal de la antena de varilla del techo por un cable coaxial que baja por el pilar del parabrisas.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su fusible está en la caja interior."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "conecta_con",
+          "nota": "Los mandos de radio del volante llegan por la cinta espiral."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "conecta_con",
+          "nota": "Se conecta a parlantes y antena por el arnés del tablero."
+        },
+        {
+          "id": "electronics.roof_antenna",
+          "relacion": "recibe_de",
+          "nota": "La señal de radio llega desde la antena del techo por el cable coaxial."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende (revisar primero su fusible)",
+        "Pierde las radios y la hora cada vez que se apaga el auto",
+        "Bluetooth que no conecta o se corta"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la radio del auto, en este caso una Pioneer con pantalla, con música y Bluetooth para el teléfono.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la enciendes, con la llave en ACC u ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por la caja de fusibles interior."
+          },
+          {
+            "id": "electronics.main_wiring_harness",
+            "por_que": "La conecta con los parlantes y la corriente del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La radio no enciende",
+            "Pierde la hora y las emisoras",
+            "Bluetooth que se corta"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa primero su fusible; si no es eso, llévala a un instalador de radios."
+        }
+      }
+    },
+    "electronics.main_wiring_harness": {
+      "funcion": "Es la red de cables que une batería, fusibles, módulos, sensores y consumos de todo el auto.",
+      "como_funciona": "Son haces de cables con conectores, envueltos en cinta o tubo corrugado, que recorren el vano, el tablero, el piso y el portalón. Además de la corriente, lleva la red de datos por la que los módulos comparten información. Su recorrido exacto no está confirmado; los puntos débiles típicos son los conectores expuestos al agua, los pasos por bisagras y los cables que roen los ratones.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Nace en las cajas de fusibles."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Ramal del tablero."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "conecta_con",
+          "nota": "Lleva las señales de los sensores al computador del motor."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "conecta_con",
+          "nota": "Une el módulo de carrocería con puertas, luces y limpiaparabrisas."
+        },
+        {
+          "id": "electronics.obd2_port",
+          "relacion": "conecta_con",
+          "nota": "El conector de diagnóstico está en el arnés."
+        }
+      ],
+      "sintomas_falla": [
+        "Fallas que van y vienen al pasar por baches o con lluvia",
+        "Cables mordidos o pelados en el vano",
+        "Conectores verdes o sulfatados",
+        "Olor a cable quemado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Inspección del cableado del vano (roedores y roces)",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el motor apagado y frío. No tirar de los cables ni de los conectores."
+          ],
+          "pasos_resumen": [
+            "Revisar el vano buscando cables mordidos, aislación pelada, restos de nidos o excrementos de ratón.",
+            "Revisar que ningún cable roce con piezas calientes (escape) o que se muevan (correa).",
+            "Si hay daño, llevarlo a un eléctrico automotriz; no reparar con cinta aisladora cables del computador o del airbag."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son todos los cables del auto juntos, que unen batería, fusibles, computadores, sensores y luces.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre está conectado; algunos cables tienen corriente aunque el auto esté apagado."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery",
+            "por_que": "Toda la corriente que lleva sale de la batería."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Recibe la corriente ya protegida por los fusibles."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Fallas que aparecen con baches o lluvia",
+            "Cables mordidos o pelados en el motor",
+            "Olor a cable quemado"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si huele a quemado, detente, apaga el auto y suelta el negativo de la batería; si no, llévalo a un taller eléctrico."
+        }
+      }
+    },
+    "electronics.roof_antenna": {
+      "funcion": "Capta las emisoras de radio AM y FM para la radio.",
+      "como_funciona": "Es una varilla de goma con un conductor adentro que se atornilla a una base en el techo, atrás al centro. Se puede desatornillar para entrar a un lavado o a un estacionamiento bajo. Bajo el techo, la base lleva un pequeño amplificador y de ahí sale un cable coaxial que corre por el borde del techo y baja por el pilar del parabrisas hasta la parte de atrás de la radio.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "electronics.head_unit",
+          "relacion": "alimenta",
+          "nota": "Le entrega la señal de radio por el cable coaxial."
+        },
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "recibe_de",
+          "nota": "El amplificador de la base recibe 12 V por el arnés cuando la radio está encendida."
+        }
+      ],
+      "sintomas_falla": [
+        "Radio con mucho ruido o que pierde emisoras",
+        "Varilla suelta o doblada",
+        "Filtración de agua en el techo por la base"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la varilla en el techo que capta las emisoras de radio AM y FM.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja cuando escuchas la radio AM o FM."
+        },
+        "necesita": [
+          {
+            "id": "electronics.head_unit",
+            "por_que": "La radio es la que recibe y usa su señal."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Radio con ruido o que pierde emisoras",
+            "Varilla suelta o doblada",
+            "Agua que gotea del techo"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Aprieta o cambia la varilla; si entra agua por la base, cambia el sello pronto."
+        }
+      }
+    }
+  }
+}

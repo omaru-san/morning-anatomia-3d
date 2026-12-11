@@ -1,0 +1,664 @@
+{
+  "sistema": "steering",
+  "como_funciona": {
+    "resumen": "La dirección convierte el giro del volante en el giro de las ruedas delanteras. El volante mueve la columna, la columna mueve un piñón que desliza una barra dentada (la cremallera) hacia un lado, y los terminales empujan las ruedas. La ayuda es eléctrica: un motor montado en la columna, bajo el tablero, suma fuerza según cuánto empuja el conductor y a qué velocidad va el auto. No hay líquido de dirección que revisar.",
+    "pasos": [
+      {
+        "titulo": "El conductor gira el volante",
+        "texto": "El volante hace girar la columna de dirección, que baja desde el tablero hacia el cortafuego.",
+        "part_ids": [
+          "steering.wheel",
+          "steering.column"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "La columna mide el esfuerzo",
+        "texto": "Dentro de la columna, un sensor de torque mide cuánta fuerza hace el conductor y un sensor de ángulo mide cuánto giró el volante. Ambos le avisan al computador de la dirección, que va pegado al motor eléctrico.",
+        "part_ids": [
+          "steering.column",
+          "steering.mdps_motor"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El motor recibe corriente",
+        "texto": "El motor de la dirección se alimenta de la batería por un fusible propio de alto amperaje en la caja de fusibles del vano. No depende del motor del auto sino de la electricidad: con la batería baja, la ayuda disminuye.",
+        "part_ids": [
+          "electrical.battery",
+          "electrical.engine_fuse_box",
+          "steering.mdps_motor"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "El motor eléctrico ayuda a girar",
+        "texto": "Según esas señales, el motor empuja la misma columna por medio de un engranaje reductor. Un eje intermedio con cardán lleva el giro, ya ayudado, hasta la cremallera.",
+        "part_ids": [
+          "steering.mdps_motor",
+          "steering.column",
+          "steering.rack"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El piñón desliza la cremallera",
+        "texto": "En la punta de la columna, un piñón engrana con la cremallera, una barra dentada que se desliza hacia la izquierda o la derecha según el giro.",
+        "part_ids": [
+          "steering.column",
+          "steering.rack"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Los terminales giran la rueda izquierda",
+        "texto": "Cada punta de la cremallera empuja un terminal de dirección, que mueve el brazo de la mangueta y hace girar la rueda.",
+        "part_ids": [
+          "steering.rack",
+          "steering.left.tie_rod_end",
+          "axles.front_left.wheel_hub_bearing",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Y la rueda derecha",
+        "texto": "Al mismo tiempo, el otro extremo de la cremallera tira del terminal derecho, y las dos ruedas giran juntas.",
+        "part_ids": [
+          "steering.rack",
+          "steering.right.tie_rod_end",
+          "axles.front_right.wheel_hub_bearing",
+          "wheels.front_right.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Más ayuda al estacionar, menos en carretera",
+        "texto": "El computador de la dirección recibe la velocidad del auto por la red de datos y ajusta la ayuda: mucha al estacionar, poca en carretera para que el volante se sienta firme.",
+        "part_ids": [
+          "electronics.ecm",
+          "steering.mdps_motor"
+        ],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "La dirección es lo que hace doblar las ruedas delanteras cuando mueves el volante, con ayuda de un motor eléctrico.",
+    "como_funciona": "El volante gira una columna que baja hasta una barra dentada, la cremallera, que se desliza de lado a lado. Esa barra empuja las ruedas delanteras por los terminales. Un motor eléctrico en la columna suma fuerza para que el volante se sienta liviano; no hay líquido que revisar.",
+    "cuando_funciona": {
+      "estado": "al_girar",
+      "texto": "Trabaja cada vez que mueves el volante; la ayuda eléctrica solo actúa con el motor en marcha."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "El motor de ayuda se alimenta de la batería y el alternador."
+      },
+      {
+        "sistema": "electronics",
+        "por_que": "La ayuda necesita saber la velocidad del auto y que el motor está andando."
+      },
+      {
+        "sistema": "suspension_front",
+        "por_que": "La cremallera va montada en el subchasis y empuja las manguetas."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "electrical",
+        "como": "Saca corriente para el motor de ayuda."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Comparte datos con los computadores y prende su testigo en el tablero."
+      },
+      {
+        "sistema": "suspension_front",
+        "como": "Hace girar las ruedas sobre la suspensión."
+      },
+      {
+        "sistema": "wheels",
+        "como": "Orienta las ruedas delanteras hacia donde quieres ir."
+      },
+      {
+        "sistema": "axles",
+        "como": "Gira las mazas delanteras junto con las ruedas."
+      }
+    ]
+  },
+  "piezas": {
+    "steering.wheel": {
+      "funcion": "Es donde el conductor da la orden de girar; además lleva el airbag del conductor y los mandos de audio.",
+      "como_funciona": "Va apernado al eje de la columna. Detrás de él, un resorte de reloj (una cinta eléctrica enrollada) mantiene conectados el airbag y los botones aunque el volante gire varias vueltas.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "acciona",
+          "nota": "Hace girar el eje de la columna."
+        },
+        {
+          "id": "electronics.airbag_driver",
+          "relacion": "sostiene",
+          "nota": "Lleva el airbag del conductor en el centro."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "conecta_con",
+          "nota": "El resorte de reloj conecta sus botones y el airbag."
+        }
+      ],
+      "sintomas_falla": [
+        "Volante chueco con el auto andando derecho (alineación)",
+        "Vibración en el volante a cierta velocidad (balanceo de ruedas)",
+        "Botones del volante o bocina que dejan de funcionar al girar (resorte de reloj)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El volante: donde das la orden de doblar; también lleva el airbag del conductor y los botones de la radio.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Trabaja cada vez que lo mueves para doblar."
+        },
+        "necesita": [
+          {
+            "id": "steering.column",
+            "por_que": "Va encajado en la columna, que lleva el giro hacia abajo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Volante chueco andando derecho",
+            "Vibración en el volante a cierta velocidad"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Hacer alinear y balancear las ruedas en un taller de neumáticos."
+        }
+      }
+    },
+    "steering.column": {
+      "funcion": "Une el volante con la cremallera y sostiene el motor de la asistencia eléctrica; se acorta en un choque para proteger al conductor.",
+      "como_funciona": "Es un eje dentro de un tubo que se puede regular en altura. Lleva por dentro los sensores de torque y de ángulo, y abajo un eje intermedio con cardán que llega a la cremallera. Es colapsable: en un choque se acorta para no empujar el volante hacia el conductor. Según el manual de taller del JA, la columna, el motor y el computador no se desarman: si fallan, se cambian.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.wheel",
+          "relacion": "recibe_de",
+          "nota": "Recibe el giro del volante."
+        },
+        {
+          "id": "steering.mdps_motor",
+          "relacion": "accionada_por",
+          "nota": "El motor eléctrico la ayuda a girar."
+        },
+        {
+          "id": "steering.rack",
+          "relacion": "acciona",
+          "nota": "Su piñón mueve la cremallera."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "sostiene",
+          "nota": "El resorte de reloj va en su parte superior."
+        }
+      ],
+      "sintomas_falla": [
+        "«Clac» o golpeteo bajo el tablero al girar el volante (cardán intermedio)",
+        "Volante que no queda firme después de regular la altura"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La columna: el eje bajo el tablero que une el volante con la cremallera y lleva el motor de ayuda.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Gira cada vez que mueves el volante."
+        },
+        "necesita": [
+          {
+            "id": "steering.wheel",
+            "por_que": "Recibe el giro del volante."
+          },
+          {
+            "id": "steering.mdps_motor",
+            "por_que": "El motor de ayuda le suma fuerza para que el volante sea liviano."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "«Clac» bajo el tablero al girar",
+            "Volante que queda suelto"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No manejar hasta que la revise un taller: es la unión entre el volante y las ruedas."
+        }
+      }
+    },
+    "steering.mdps_motor": {
+      "funcion": "Es la dirección asistida: un motor eléctrico con su propio computador que suma fuerza al giro del volante.",
+      "como_funciona": "Va en la columna, bajo el tablero del lado del conductor (C-MDPS según el manual de taller JA). Su computador lee los sensores de torque y ángulo de la columna y la velocidad del auto, y decide cuánta corriente dar al motor. Si detecta una falla, enciende el testigo de la dirección en el tablero y deja de ayudar: el auto se sigue pudiendo manejar, pero el volante se pone mucho más pesado. Según el manual de taller del JA, la columna, el motor y el computador no se desarman: si fallan, se cambian.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "acciona",
+          "nota": "Empuja la columna por un engranaje reductor."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta por un fusible propio de alto amperaje."
+        },
+        {
+          "id": "electrical.battery",
+          "relacion": "recibe_de",
+          "nota": "Su energía viene de la batería y el alternador."
+        },
+        {
+          "id": "electronics.ecm",
+          "relacion": "conecta_con",
+          "nota": "Comparte la red de datos con los demás computadores."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "controla",
+          "nota": "Enciende el testigo de la dirección si hay una falla."
+        }
+      ],
+      "sintomas_falla": [
+        "Dirección pesada de golpe con el testigo de la dirección encendido",
+        "Ayuda que va y viene con la batería baja o justo al dar la partida",
+        "Volante que no vuelve solo al centro o se siente disparejo a un lado y otro"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico de la dirección eléctrica",
+          "dificultad": "taller",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Escáner de diagnóstico compatible con Kia (GDS o equivalente)"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Requiere escáner para leer los códigos de falla y, tras ciertos cambios o fallas, reiniciar el sensor de ángulo.",
+          "precauciones": [
+            "Con el testigo encendido se puede manejar, pero con mucha más fuerza: ir despacio al taller.",
+            "Antes de culpar al motor, revisar la batería: con poco voltaje la ayuda falla."
+          ],
+          "pasos_resumen": [
+            "Revisar el estado de la batería y sus bornes.",
+            "El taller lee los códigos de la dirección con el escáner.",
+            "Según el código, revisa conectores, reinicia el sensor de ángulo o cambia la columna, el motor o el computador como conjunto."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_motor_driven_power_steering-537.html"
+        }
+      ],
+      "simple": {
+        "que_es": "La dirección asistida: un motor eléctrico en la columna que te ayuda a girar el volante sin esfuerzo.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Ayuda al mover el volante, solo con el motor en marcha; con la llave en contacto no ayuda."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery",
+            "por_que": "Toda su energía viene de la batería."
+          },
+          {
+            "id": "electrical.alternator",
+            "por_que": "Con el motor andando, el alternador le da la corriente que gasta."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Tiene un fusible grande propio; si se quema, no ayuda."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "Necesita saber que el motor anda y a qué velocidad vas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Volante muy pesado de repente",
+            "Testigo de la dirección encendido"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Se puede seguir doblando con más fuerza: ir despacio al taller y revisar la batería."
+        }
+      }
+    },
+    "steering.rack": {
+      "funcion": "Transforma el giro del volante en un movimiento de lado a lado que hace girar las ruedas.",
+      "como_funciona": "Es una barra dentada dentro de un tubo, atornillada al subchasis. El piñón de la columna engrana con sus dientes y la desliza; en cada punta tiene una rótula interior, protegida por un fuelle de goma, a la que se enrosca el terminal. Como la ayuda viene de la columna, la cremallera es puramente mecánica: no lleva líquido.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "recibe_de",
+          "nota": "Recibe el giro por el piñón de la columna."
+        },
+        {
+          "id": "steering.left.tie_rod_end",
+          "relacion": "acciona",
+          "nota": "Empuja el terminal izquierdo."
+        },
+        {
+          "id": "steering.right.tie_rod_end",
+          "relacion": "acciona",
+          "nota": "Empuja el terminal derecho."
+        },
+        {
+          "id": "suspension_front.subframe",
+          "relacion": "montada_en",
+          "nota": "Va atornillada al subchasis delantero."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo sordo desde adelante al pasar baches, sobre todo doblando",
+        "Juego en el volante que no viene de los terminales",
+        "Fuelle de la cremallera roto (entra tierra y agua a la rótula interior)",
+        "El auto no va derecho o el volante queda chueco (alineación)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "direccion",
+          "nombre": "Inspección de la dirección: juego, cremallera y fuelles",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Linterna",
+            "Gata",
+            "Torres (caballetes)"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "Con el auto detenido y el motor en marcha, mover el volante un poco a cada lado: las ruedas deben responder casi de inmediato.",
+            "Con linterna, mirar los fuelles de goma en las puntas de la cremallera, detrás de las ruedas: no deben estar rotos ni sueltos.",
+            "Revisar los terminales (ver esa pieza).",
+            "La pauta pide revisarla cada 15.000 km; en uso severo, cada 5.000 km o 4 meses según Kia Chile."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": "alineacion",
+          "nombre": "Chequeo de alineación",
+          "dificultad": "taller",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Alineadora"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se mide y ajusta con una alineadora computarizada.",
+          "precauciones": [
+            "Alinear también después de cambiar terminales, bandejas o amortiguadores, o de un golpe fuerte contra una solera."
+          ],
+          "pasos_resumen": [
+            "La pauta Kia Chile del JA pide revisarla a los 45.000 km, o antes si el volante queda chueco o el auto se va hacia un lado.",
+            "El taller mide los ángulos de las ruedas y ajusta la convergencia girando las barras de los terminales.",
+            "Pedir el informe impreso de antes y después."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        }
+      ],
+      "simple": {
+        "que_es": "La cremallera: una barra dentada bajo el motor que convierte el giro del volante en el giro de las ruedas.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Se desliza de lado a lado cada vez que mueves el volante."
+        },
+        "necesita": [
+          {
+            "id": "steering.column",
+            "por_que": "Recibe el giro de la columna."
+          },
+          {
+            "id": "suspension_front.subframe",
+            "por_que": "Va atornillada en el subchasis."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo sordo adelante al pasar baches",
+            "Volante con juego",
+            "El auto no va derecho"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No usar el auto hasta que un taller revise la dirección."
+        }
+      }
+    },
+    "steering.left.tie_rod_end": {
+      "funcion": "Une la cremallera con la mangueta de la rueda delantera izquierda para hacerla girar.",
+      "como_funciona": "Es una varilla con una rótula en la punta, enroscada a la barra de la cremallera. La rótula deja que la rueda suba y baje mientras sigue empujándola para doblar. La parte enroscada sirve para ajustar la convergencia en la alineación.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "steering.rack",
+          "relacion": "recibe_de",
+          "nota": "La cremallera la empuja o tira de ella."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "acciona",
+          "nota": "Mueve el brazo de la mangueta donde va la maza."
+        },
+        {
+          "id": "suspension_front.left.strut",
+          "relacion": "conecta_con",
+          "nota": "El amortiguador gira junto con la mangueta que ella empuja."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "acciona",
+          "nota": "Al final, es la que orienta la rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo al pasar baches con el volante doblado",
+        "Juego en el volante: hay que moverlo un poco antes de que el auto responda",
+        "Desgaste del borde interior o exterior del neumático",
+        "Guardapolvo de goma de la rótula roto o con grasa afuera"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "direccion",
+          "nombre": "Inspección del terminal de dirección",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Linterna",
+            "Llave de ruedas"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "Con la rueda delantera levantada, tomarla por los costados (a las 3 y a las 9) y moverla: no debe haber juego ni golpeteo.",
+            "Si hay juego, pedir a alguien que mire mientras se mueve la rueda: si se mueve la rótula del terminal, está gastado.",
+            "Revisar que el guardapolvo de goma no esté roto.",
+            "La pauta pide revisarlo cada 15.000 km (cada 5.000 km o 4 meses en uso severo según Kia Chile)."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del terminal de dirección",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Separador de rótulas",
+            "Llave de torque",
+            "Llaves (medidas sin confirmar)",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Terminal de dirección nuevo",
+            "Chaveta o tuerca autoblocante nueva"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es una pieza de la dirección: después hay que alinear con alineadora, y una tuerca mal apretada puede dejar la rueda sin dirección.",
+          "precauciones": [
+            "Contar las vueltas al sacar el terminal viejo para dejar el nuevo en la misma posición antes de alinear."
+          ],
+          "pasos_resumen": [
+            "El taller suelta la tuerca de la rótula y separa el terminal de la mangueta.",
+            "Lo desenrosca contando las vueltas y monta el nuevo en la misma posición.",
+            "Aprieta al torque del manual de taller y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El terminal de dirección: una barra con rótula que empuja la rueda delantera izquierda para hacerla doblar.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Empuja la rueda cada vez que mueves el volante."
+        },
+        "necesita": [
+          {
+            "id": "steering.rack",
+            "por_que": "La cremallera es la que lo empuja de lado a lado."
+          },
+          {
+            "id": "suspension_front.left.strut",
+            "por_que": "Se engancha en la mangueta, unida al amortiguador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo al pasar baches doblando",
+            "Volante con juego antes de responder",
+            "Neumático gastado por un borde"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No usar el auto hasta revisar la dirección: si el terminal se suelta, la rueda queda sin control."
+        }
+      }
+    },
+    "steering.right.tie_rod_end": {
+      "funcion": "Une la cremallera con la mangueta de la rueda delantera derecha para hacerla girar.",
+      "como_funciona": "Es una varilla con una rótula en la punta, enroscada a la barra de la cremallera. La rótula deja que la rueda suba y baje mientras sigue empujándola para doblar. La parte enroscada sirve para ajustar la convergencia en la alineación.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "steering.rack",
+          "relacion": "recibe_de",
+          "nota": "La cremallera la empuja o tira de ella."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "acciona",
+          "nota": "Mueve el brazo de la mangueta donde va la maza."
+        },
+        {
+          "id": "suspension_front.right.strut",
+          "relacion": "conecta_con",
+          "nota": "El amortiguador gira junto con la mangueta que ella empuja."
+        },
+        {
+          "id": "wheels.front_right.wheel_tire",
+          "relacion": "acciona",
+          "nota": "Al final, es la que orienta la rueda."
+        }
+      ],
+      "sintomas_falla": [
+        "Golpeteo al pasar baches con el volante doblado",
+        "Juego en el volante: hay que moverlo un poco antes de que el auto responda",
+        "Desgaste del borde interior o exterior del neumático",
+        "Guardapolvo de goma de la rótula roto o con grasa afuera"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "direccion",
+          "nombre": "Inspección del terminal de dirección",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Gata",
+            "Torres (caballetes)",
+            "Linterna",
+            "Llave de ruedas"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca trabajar bajo el auto sostenido solo por la gata: usar torres (caballetes) sobre piso firme y plano."
+          ],
+          "pasos_resumen": [
+            "Con la rueda delantera levantada, tomarla por los costados (a las 3 y a las 9) y moverla: no debe haber juego ni golpeteo.",
+            "Si hay juego, pedir a alguien que mire mientras se mueve la rueda: si se mueve la rótula del terminal, está gastado.",
+            "Revisar que el guardapolvo de goma no esté roto.",
+            "La pauta pide revisarlo cada 15.000 km (cada 5.000 km o 4 meses en uso severo según Kia Chile)."
+          ],
+          "fuente": "data/maintenance.json (pauta Kia Chile JA y manual del propietario)"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del terminal de dirección",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Separador de rótulas",
+            "Llave de torque",
+            "Llaves (medidas sin confirmar)",
+            "Alineadora"
+          ],
+          "insumos": [
+            "Terminal de dirección nuevo",
+            "Chaveta o tuerca autoblocante nueva"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Es una pieza de la dirección: después hay que alinear con alineadora, y una tuerca mal apretada puede dejar la rueda sin dirección.",
+          "precauciones": [
+            "Contar las vueltas al sacar el terminal viejo para dejar el nuevo en la misma posición antes de alinear."
+          ],
+          "pasos_resumen": [
+            "El taller suelta la tuerca de la rótula y separa el terminal de la mangueta.",
+            "Lo desenrosca contando las vueltas y monta el nuevo en la misma posición.",
+            "Aprieta al torque del manual de taller y alinea."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El terminal de dirección: una barra con rótula que empuja la rueda delantera derecha para hacerla doblar.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Empuja la rueda cada vez que mueves el volante."
+        },
+        "necesita": [
+          {
+            "id": "steering.rack",
+            "por_que": "La cremallera es la que lo empuja de lado a lado."
+          },
+          {
+            "id": "suspension_front.right.strut",
+            "por_que": "Se engancha en la mangueta, unida al amortiguador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo al pasar baches doblando",
+            "Volante con juego antes de responder",
+            "Neumático gastado por un borde"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "No usar el auto hasta revisar la dirección: si el terminal se suelta, la rueda queda sin control."
+        }
+      }
+    }
+  }
+}

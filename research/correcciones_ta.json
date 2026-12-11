@@ -1,0 +1,1154 @@
+{
+  "fecha": "2026-12-10",
+  "vehiculo": "Kia Morning TA facelift, versión chilena MORNING EX 1.2L 5MT SPORT, año-modelo 2017, G4LA, 5MT, volante a la izquierda, 5 puertas",
+  "nota": "Coordenadas en metros (layout.py) con el layout TA propuesto abajo. Reemplaza a research/correcciones.json (JA). 'origen' dice si la corrección viene del JA y sigue valiendo (motor idéntico), si cambia por la carrocería TA o si es nueva. Detalle y fuentes en research/ta.md.",
+  "layout": {
+    "L": 3.595,
+    "W": 1.595,
+    "H": 1.49,
+    "FRONT_AXLE_X": 0.7,
+    "REAR_AXLE_X": 3.085,
+    "TRACK": 1.416,
+    "TIRE_R": 0.277,
+    "anterior_JA": {
+      "L": 3.595,
+      "W": 1.595,
+      "H": 1.495,
+      "FRONT_AXLE_X": 0.676,
+      "REAR_AXLE_X": 3.076,
+      "TRACK": 1.4,
+      "TIRE_R": 0.2915
+    },
+    "detalle": {
+      "distancia_entre_ejes": 2.385,
+      "voladizo_delantero": 0.7,
+      "voladizo_trasero": 0.51,
+      "trocha_delantera_165_60R14": 1.415,
+      "trocha_trasera_165_60R14": 1.418,
+      "despeje": 0.152,
+      "neumatico": "165/60R14",
+      "radio_neumatico_calculo": "177,8 + 0,60 × 165 = 276,8 mm"
+    },
+    "fuentes": [
+      "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)",
+      "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+      "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf"
+    ],
+    "confianza": "alta"
+  },
+  "sin_cambio_confirmado": [
+    "cooling.radiator_cap (adelante izquierda)",
+    "brakes.master_cylinder_booster (ubicación)",
+    "body.washer_reservoir (adelante derecha)",
+    "engine.oil_filler_cap (tapa de válvulas, derecha)",
+    "electrical.alternator",
+    "hvac.compressor",
+    "electrical.starter_motor",
+    "cooling.water_pump",
+    "ignition.coils",
+    "engine.mounts (3, roll rod trasero)",
+    "transmission.gearbox (izquierda)",
+    "engine.timing_chain / drive_belt (derecha)",
+    "fuel.pump_module",
+    "hvac.cabin_filter",
+    "electrical.interior_fuse_panel (bolster del conductor, OM-TA 7-54)"
+  ],
+  "correcciones": [
+    {
+      "part_id": "layout.INTERFACES",
+      "accion": "cambiar_interfaz",
+      "ubicacion_real": "Motor Kappa transversal: admisión (múltiple de plástico, plenum, riel) en la cara DELANTERA del motor, hacia el radiador; escape (múltiple, catalizador acoplado) en la cara TRASERA, hacia el cortafuego.",
+      "posicion_estimada": {
+        "intake_ports_x": 0.57,
+        "exhaust_ports_x": 0.796
+      },
+      "cambio_respecto_al_modelo": "Intercambiar exhaust_ports.x (0.570→0.796) e intake_ports.x (0.796→0.570). Revisar en consecuencia intake_plenum, fuel_rail, throttle_body, tps_housing, map_sensor_boss, purge_valve, o2_upstream_boss, o2_downstream_boss, catalytic_converter, booster_vacuum_nipple y dipstick_ring. Es la corrección de mayor impacto.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_mounting-399.html",
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html",
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)",
+        "https://commons.wikimedia.org/wiki/File:2018_Kia_Picanto_GT-Line_S_-_Engine_1.jpg"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "exhaust.manifold",
+      "accion": "mover",
+      "ubicacion_real": "Cara trasera de la culata, con pantalla térmica, mirando al cortafuego; sonda O2 arriba.",
+      "posicion_estimada": {
+        "x": [
+          0.8,
+          0.89
+        ],
+        "y": [
+          0.74,
+          1.02
+        ],
+        "z": [
+          0.5,
+          0.66
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover desde la cara delantera (x 0.40–0.58) a la trasera.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html",
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "exhaust.catalytic_converter",
+      "accion": "mover",
+      "ubicacion_real": "Acoplado al múltiple, bajando por detrás del bloque entre el motor y el cortafuego/cremallera hacia el túnel.",
+      "posicion_estimada": {
+        "eje_xy": [
+          0.9,
+          0.88
+        ],
+        "z": [
+          0.3,
+          0.52
+        ],
+        "r": 0.065
+      },
+      "cambio_respecto_al_modelo": "Mover desde delante del motor (x≈0.475) a detrás (x≈0.90). Ojo con la cremallera (x 0.834–0.966, z 0.22–0.40) y el servo: el cat probablemente pasa por encima o entre ellos y la salida queda bajo el subchasis.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_mounting-399.html",
+        "https://www.kpicanto.com/kia_picanto_ja_muffler-406.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "exhaust.front_pipe",
+      "accion": "mover",
+      "ubicacion_real": "Desde la salida del catalizador detrás del motor, bajo el travesaño trasero del subchasis, al túnel. El roll rod se saca tras quitar este tubo, así que pasa cerca de él.",
+      "posicion_estimada": {
+        "inicio": [
+          0.92,
+          0.88,
+          0.28
+        ],
+        "fin": [
+          1.3,
+          0.85,
+          0.19
+        ]
+      },
+      "cambio_respecto_al_modelo": "Ya no debe nacer delante del motor (x 0.415): acortar y empezar detrás del bloque.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_mounting-399.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_o2_upstream",
+      "accion": "mover",
+      "ubicacion_real": "Arriba del múltiple de escape, cara trasera, junto al cortafuego.",
+      "posicion_estimada": {
+        "x": 0.86,
+        "y": 0.9,
+        "z": 0.62
+      },
+      "cambio_respecto_al_modelo": "Mover de delante (0.463, 0.898, 0.641) a detrás.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_o2_downstream",
+      "accion": "mover",
+      "ubicacion_real": "Después del catalizador, bajo el auto, detrás del motor.",
+      "posicion_estimada": {
+        "x": 0.95,
+        "y": 0.88,
+        "z": 0.27
+      },
+      "cambio_respecto_al_modelo": "Mover desde x≈0.45 a detrás del motor.",
+      "confianza": "baja",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "intake.intake_manifold",
+      "accion": "mover",
+      "ubicacion_real": "Cara delantera del motor: runners curvos de plástico con el plenum abajo, mirando al radiador; el alternador queda debajo de su extremo derecho y el motor de partida bajo su extremo izquierdo.",
+      "posicion_estimada": {
+        "x": [
+          0.43,
+          0.57
+        ],
+        "y": [
+          0.7,
+          1.04
+        ],
+        "z": [
+          0.42,
+          0.68
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover desde la cara trasera (x 0.79–0.94) a la delantera; resolver el choque con alternador y radiador (radiador x 0.23–0.31: queda ~0.12 m de holgura).",
+      "confianza": "alta",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)",
+        "research/ref_vano/commons_2016_Morning_TA_kappa.jpg",
+        "https://commons.wikimedia.org/wiki/File:2018_Kia_Picanto_GT-Line_S_-_Engine_1.jpg"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "intake.throttle_body",
+      "accion": "mover",
+      "ubicacion_real": "Extremo IZQUIERDO del plenum, cara delantera; en el TA recibe una manguera corrugada que baja hacia adelante desde la caja del filtro, que está al costado izquierdo del motor (no encima).",
+      "posicion_estimada": {
+        "eje_xy": [
+          0.52,
+          0.67
+        ],
+        "z": [
+          0.56,
+          0.66
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover de (0.893, 0.69) atrás a delante (x≈0.52). y prácticamente igual.",
+      "confianza": "media",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)",
+        "research/ref_vano/commons_2016_Morning_TA_kappa.jpg",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-33)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_tps",
+      "accion": "mover",
+      "ubicacion_real": "Integrado al cuerpo de aceleración electrónico (ETC).",
+      "posicion_estimada": {
+        "x": 0.52,
+        "y": 0.64,
+        "z": 0.61
+      },
+      "cambio_respecto_al_modelo": "Acompaña al cuerpo de aceleración hacia delante.",
+      "confianza": "media",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "fuel.rail_injectors",
+      "accion": "mover",
+      "ubicacion_real": "Riel sobre los runners de admisión, cara delantera, inyectores hacia las lumbreras delanteras.",
+      "posicion_estimada": {
+        "x": 0.58,
+        "y": [
+          0.745,
+          1.02
+        ],
+        "z": 0.66
+      },
+      "cambio_respecto_al_modelo": "Mover de x 0.84 a x≈0.58.",
+      "confianza": "alta",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)",
+        "research/ref_vano/commons_GrandI10_2021_12_kappa.jpg"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_map_iat",
+      "accion": "mover",
+      "ubicacion_real": "En el plenum de admisión (delante).",
+      "posicion_estimada": {
+        "x": 0.47,
+        "y": 0.85,
+        "z": 0.52
+      },
+      "cambio_respecto_al_modelo": "Mover de (0.898, 0.885) a delante.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_manifold_absolute_pressure_sensor_maps_-447.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "fuel.purge_control_valve",
+      "accion": "mover",
+      "ubicacion_real": "Montada en el surge tank (plenum) de admisión, bajo la caja del filtro.",
+      "posicion_estimada": {
+        "x": 0.5,
+        "y": 0.78,
+        "z": 0.62
+      },
+      "cambio_respecto_al_modelo": "Mover de atrás-derecha (0.928, 1.126) a delante sobre el plenum. y exacto no confirmado.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_purge_control_solenoid_valve_pcsv_-461.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "intake.pcv_hoses",
+      "accion": "mover",
+      "ubicacion_real": "Del respiradero de la tapa de válvulas al plenum de admisión (ahora delante).",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Reenrutar hacia delante.",
+      "confianza": "baja",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_cmp_intake",
+      "accion": "mover",
+      "ubicacion_real": "Extremo izquierdo de la culata, lado admisión (ahora delante).",
+      "posicion_estimada": {
+        "x": 0.62,
+        "y": 0.7,
+        "z": 0.6
+      },
+      "cambio_respecto_al_modelo": "Intercambiar x con sensor_cmp_exhaust.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_cmp_exhaust",
+      "accion": "mover",
+      "ubicacion_real": "Extremo izquierdo de la culata, lado escape (ahora detrás).",
+      "posicion_estimada": {
+        "x": 0.77,
+        "y": 0.7,
+        "z": 0.6
+      },
+      "cambio_respecto_al_modelo": "Intercambiar x con sensor_cmp_intake.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "electronics.sensor_knock",
+      "accion": "mover",
+      "ubicacion_real": "Atornillado al bloque, bajo el múltiple de admisión (cara delantera).",
+      "posicion_estimada": {
+        "x": 0.56,
+        "y": 0.88,
+        "z": 0.47
+      },
+      "cambio_respecto_al_modelo": "Pasar de la cara trasera a la delantera.",
+      "confianza": "baja",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "brakes.master_cylinder_booster",
+      "accion": "ajustar",
+      "ubicacion_real": "Sin cambio de lugar, pero la toma de vacío sale ahora del plenum delantero: la manguera de vacío cruza por encima del motor, bajo la caja del filtro o por el costado izquierdo.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Mover booster_vacuum_nipple / manguera hacia el plenum delantero. En el TA la manguera pasa por detrás de la caja del filtro (costado izquierdo del motor).",
+      "confianza": "media",
+      "fuentes": [
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "engine.oil_dipstick",
+      "accion": "mover",
+      "ubicacion_real": "Manija amarilla delante del motor, mitad derecha, sobre el alternador; tubo baja por la cara delantera del bloque.",
+      "posicion_estimada": {
+        "manija": [
+          0.53,
+          1.0,
+          0.74
+        ],
+        "tubo_base": [
+          0.56,
+          0.98,
+          0.4
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover de la cara trasera (0.823, 1.079) a la delantera; dipstick_ring pasa de (0.828,1.105,0.766) a ≈(0.53,1.00,0.74).",
+      "confianza": "alta",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00590.html",
+        "https://commons.wikimedia.org/wiki/File:2018_Kia_Picanto_GT-Line_S_-_Engine_1.jpg",
+        "research/ref_vano/commons_Hyundai_12Kappa.jpg (Wikimedia Commons, Hyundai Grand i10 Kappa 1.2 MPI LHD)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "brakes.fluid_reservoir",
+      "accion": "ajustar",
+      "ubicacion_real": "Sobre la bomba de freno, cortafuego izquierdo. En el 1.2 MPI alimenta SOLO los frenos (embrague de cable): sin manguera al embrague.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Quitar la salida/manguera hacia el embrague si existe.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html",
+        "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00590.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "transmission.clutch_master_cylinder",
+      "accion": "quitar",
+      "ubicacion_real": "No existe en el 1.2 MPI: embrague por cable.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "QUITAR. Reemplazar por un cable de embrague (funda) desde el pedal, a través del cortafuego lado conductor, hasta la palanca de desembrague sobre la caja.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "transmission.clutch_slave_cylinder",
+      "accion": "quitar",
+      "ubicacion_real": "No existe en el 1.2 MPI: la horquilla se acciona con una palanca externa en el eje de la horquilla, tirada por el cable.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "QUITAR y reemplazar por palanca de desembrague + soporte del cable en la carcasa de la caja (posición exacta no confirmada; normalmente arriba de la campana).",
+      "confianza": "alta",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html",
+        "https://www.kpicanto.com/kia_picanto_ja_clutch_release_fork_and_clutch_release_bearing-500.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "transmission.clutch_cable (nuevo)",
+      "accion": "agregar",
+      "ubicacion_real": "Cable con funda: pedal de embrague → cortafuego izquierdo → palanca sobre la caja, con soporte en la carcasa.",
+      "posicion_estimada": {
+        "pedal": [
+          1.3,
+          0.3,
+          0.55
+        ],
+        "palanca_caja": [
+          0.66,
+          0.52,
+          0.56
+        ]
+      },
+      "cambio_respecto_al_modelo": "AGREGAR pieza nueva (id sugerido transmission.clutch_cable).",
+      "confianza": "alta (existencia, también en el TA); baja (recorrido)",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_clutch_system-489.html",
+        "https://www.winparts.co.uk/drivetrain-suspension/clutches/clutch-cable/c707/clutch-cable/p1623859.html (TA G4LA, OE 41510-1Y000)"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "cooling.thermostat",
+      "accion": "mover",
+      "ubicacion_real": "En la entrada de agua (water inlet fitting), cara delantera del bloque, extremo derecho, entre alternador (arriba) y compresor (abajo). La pieza del extremo izquierdo de la culata es la carcasa de salida de agua con el sensor ECT.",
+      "posicion_estimada": {
+        "x": 0.55,
+        "y": 1.08,
+        "z": 0.46
+      },
+      "cambio_respecto_al_modelo": "Mover el termostato de (0.725, 0.663, 0.632) a la entrada de agua; mantener en el extremo izquierdo una carcasa de salida (coolant_outlet) sin termostato.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_thermostat-380.html",
+        "https://www.kpicanto.com/kia_picanto_ja_water_temperature_control_assembly-379.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "lubrication.oil_filter",
+      "accion": "mover",
+      "ubicacion_real": "Cara delantera del bloque, abajo, hacia el centro respecto del compresor de A/C (extremo derecho del motor, no el izquierdo); se cambia desde abajo.",
+      "posicion_estimada": {
+        "x": 0.52,
+        "y": 0.9,
+        "z": 0.38
+      },
+      "cambio_respecto_al_modelo": "Mover de y 0.768 (extremo izquierdo) a y≈0.90. Mismo x (cara delantera).",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_oil-408.html",
+        "research/ref_vano/sm_JA_thermostat_water_inlet.png"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "engine.cvvt_oil_control_valves",
+      "accion": "ajustar",
+      "ubicacion_real": "OCV de admisión en la cara delantera de la culata, extremo derecho (ya modelada); OCV de escape en la cara trasera, extremo derecho (motor D-CVVT).",
+      "posicion_estimada": {
+        "ocv_admision": [
+          0.546,
+          1.05,
+          0.66
+        ],
+        "ocv_escape": [
+          0.82,
+          1.05,
+          0.66
+        ]
+      },
+      "cambio_respecto_al_modelo": "Agregar la segunda válvula en la cara trasera.",
+      "confianza": "media",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_cvvt_oil_control_valve_ocv_-461.html"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "fuel.filter",
+      "accion": "ajustar",
+      "ubicacion_real": "Integrado dentro del módulo de la bomba en el estanque; 'lifetime'.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Dejarlo dentro del módulo de la bomba (no como pieza separada visible junto a él).",
+      "confianza": "media",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00602.html",
+        "https://www.kpicanto.com/kia_picanto_ja_fuel_filter-481.html",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (págs. 7-8 y 7-12: 'maintenance free', cambio a 60.000 km 'Except Europe')"
+      ],
+      "origen": "JA, vale para TA (motor G4LA idéntico)"
+    },
+    {
+      "part_id": "intake.air_filter_box",
+      "accion": "mover",
+      "ubicacion_real": "TA 1.25 LHD: caja alta y angosta al COSTADO IZQUIERDO del motor, entre el motor y la batería, sobre la caja de cambios y delante del depósito de frenos. Tapa con clips arriba; salida por abajo-adelante hacia el cuerpo de aceleración.",
+      "posicion_estimada": {
+        "x": [
+          0.6,
+          0.82
+        ],
+        "y": [
+          0.44,
+          0.66
+        ],
+        "z": [
+          0.6,
+          0.9
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover desde encima del motor (x 0.52–0.88, y 0.665–0.99, z 0.795–0.925) al costado izquierdo. Obliga a correr la batería hacia el guardabarros. airbox_bottom_z y el bloque 'airbox' de INTERFACES cambian.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-4, ítem 4)",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-33)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)",
+        "research/ref_vano/commons_2012_Picanto_TA_125.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "intake.air_filter",
+      "accion": "mover",
+      "ubicacion_real": "Elemento dentro de la caja del filtro, ahora al costado izquierdo del motor.",
+      "posicion_estimada": {
+        "x": [
+          0.62,
+          0.8
+        ],
+        "y": [
+          0.46,
+          0.64
+        ],
+        "z": [
+          0.74,
+          0.78
+        ]
+      },
+      "cambio_respecto_al_modelo": "Acompaña a la caja.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-33)"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "intake.air_intake_duct (nuevo)",
+      "accion": "agregar",
+      "ubicacion_real": "Ducto/resonador grande y nervado SOBRE la tapa de válvulas, de punta a punta del motor; entra a la caja del filtro por un tubo redondo en su costado superior derecho. Toma aire por el extremo derecho (detalle de la boca sin confirmar).",
+      "posicion_estimada": {
+        "x": [
+          0.58,
+          0.8
+        ],
+        "y": [
+          0.66,
+          1.08
+        ],
+        "z": [
+          0.8,
+          0.9
+        ],
+        "union_caja": [
+          0.7,
+          0.66,
+          0.85
+        ]
+      },
+      "cambio_respecto_al_modelo": "AGREGAR. Ocupa aproximadamente el volumen que hoy tiene la caja del filtro del JA encima del motor: se puede reutilizar esa malla rehaciéndola como ducto nervado. Respetar la línea del capó (hood_z ≈ 0.89 en x 0.58).",
+      "confianza": "media (existencia y forma); baja (boca de entrada)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-4)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)",
+        "research/ref_vano/commons_2012_Picanto_TA_125.jpg"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "intake.intake_duct",
+      "accion": "mover",
+      "ubicacion_real": "Manguera corrugada corta desde la parte baja delantera de la caja del filtro hasta el cuerpo de aceleración (cara delantera, extremo izquierdo del plenum), con abrazadera de tornillo en la caja.",
+      "posicion_estimada": {
+        "salida_caja": [
+          0.62,
+          0.6,
+          0.66
+        ],
+        "cuerpo_aceleracion": [
+          0.53,
+          0.67,
+          0.61
+        ]
+      },
+      "cambio_respecto_al_modelo": "Reemplaza el recorrido del JA (toma al frente derecho → esquina trasera derecha de la caja → codo al cuerpo de aceleración).",
+      "confianza": "alta",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-33, OTA070012)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "electrical.battery",
+      "accion": "mover",
+      "ubicacion_real": "Lado izquierdo, entre la caja del filtro (adentro) y la caja de fusibles (afuera); borne + adelante hacia adentro con tapa roja, borne − atrás.",
+      "posicion_estimada": {
+        "x": [
+          0.46,
+          0.68
+        ],
+        "y": [
+          0.2,
+          0.4
+        ],
+        "z": [
+          0.62,
+          0.82
+        ]
+      },
+      "cambio_respecto_al_modelo": "Correr ~0.14 m hacia el guardabarros (y 0.34–0.58 → 0.20–0.40) para dejar sitio a la caja del filtro. ENVELOPES['electrical.battery'] center ≈ (0.57, 0.30, 0.72).",
+      "confianza": "alta (lado y orden transversal); media (cotas)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-4, ítems 9 y 10)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "electrical.engine_fuse_box",
+      "accion": "mover",
+      "ubicacion_real": "Por fuera de la batería, contra el guardabarros izquierdo, a media profundidad (al costado de la mitad trasera de la batería), caja vertical negra. 'In the engine compartment near the battery'.",
+      "posicion_estimada": {
+        "x": [
+          0.56,
+          0.72
+        ],
+        "y": [
+          0.09,
+          0.18
+        ],
+        "z": [
+          0.62,
+          0.8
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover desde junto al cortafuego (0.905, 0.161) hacia delante. Igual que la corrección JA pero un poco más atrás y más pegada al guardabarros.",
+      "confianza": "alta",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-4, ítem 8)",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-54)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)"
+      ],
+      "origen": "TA: cambia respecto a la corrección JA (ligero)"
+    },
+    {
+      "part_id": "cooling.coolant_reservoir",
+      "accion": "mover",
+      "ubicacion_real": "TA: al FRENTE del motor, al centro-derecha, entre el radiador y el múltiple de admisión, bajo; la tapa queda justo detrás del travesaño superior.",
+      "posicion_estimada": {
+        "x": [
+          0.32,
+          0.42
+        ],
+        "y": [
+          0.92,
+          1.08
+        ],
+        "z": [
+          0.5,
+          0.68
+        ],
+        "tapa": [
+          0.37,
+          1.0,
+          0.68
+        ]
+      },
+      "cambio_respecto_al_modelo": "Mover desde (0.38, 0.445, 0.672) al frente centro-derecha. NO aplicar la corrección JA (junto a la torre derecha). Reenrutar la manguera al cuello del radiador.",
+      "confianza": "alta (ubicación); media (cotas)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-4, ítem 1)",
+        "research/ref_ta/manual_TA_engine_compartment.png (OM-TA pág. 2-4, 1.25 Gasoline)",
+        "research/ref_vano/commons_2016_Morning_TA_kappa.jpg (TA 1.0: tapa 'COOLANT' al frente)"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "electronics.ecm",
+      "accion": "mover",
+      "ubicacion_real": "Sin figura del TA. Se asume la posición del JA: detrás de la batería, junto al cortafuego izquierdo, bajo la rejilla del torpedo.",
+      "posicion_estimada": {
+        "x": 0.78,
+        "y": 0.32,
+        "z": 0.8
+      },
+      "cambio_respecto_al_modelo": "Mover desde (0.573, 0.599, 0.71). En el TA ese hueco entre batería y motor lo ocupa la caja del filtro.",
+      "confianza": "baja",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_engine_control_system-444.html (JA)"
+      ],
+      "origen": "JA asumido"
+    },
+    {
+      "part_id": "brakes.abs_module",
+      "accion": "ajustar",
+      "ubicacion_real": "Sin figura del TA. Se asume la del JA: detrás del motor, zona trasera derecha; en el TA queda bajo el ducto nervado (ya no bajo la caja del filtro).",
+      "posicion_estimada": {
+        "x": 0.88,
+        "y": 1.15,
+        "z": 0.62
+      },
+      "cambio_respecto_al_modelo": "Correr hacia el centro (y 1.293 → ≈1.15).",
+      "confianza": "baja",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_abs_control_unit-572.html (JA)"
+      ],
+      "origen": "JA asumido"
+    },
+    {
+      "part_id": "fuel.evap_canister",
+      "accion": "mover",
+      "ubicacion_real": "Sin fuente TA. Se asume la del JA: sobre el estanque, junto a la tapa del módulo de bomba.",
+      "posicion_estimada": {
+        "x": 2.45,
+        "y": 1.08,
+        "z": 0.35
+      },
+      "cambio_respecto_al_modelo": "Igual que la corrección JA.",
+      "confianza": "baja",
+      "fuentes": [
+        "https://www.kpicanto.com/kia_picanto_ja_evaporative_emission_control_system-435.html (JA)"
+      ],
+      "origen": "JA asumido"
+    },
+    {
+      "part_id": "wheels.*.wheel_tire",
+      "accion": "cambiar",
+      "ubicacion_real": "Sport chilena: 165/60 R14 75H en llanta de ALEACIÓN 5.0J × 14 (diseño de 5 rayos dobles). Presión 2,3 bar normal / 2,5 bar carga máxima. Torque de tuercas 9–11 kgf·m.",
+      "posicion_estimada": {
+        "radio_neumatico_m": 0.277,
+        "diametro_m": 0.554,
+        "ancho_m": 0.165,
+        "llanta_diam_m": 0.356,
+        "llanta_ancho_m": 0.127,
+        "centros": {
+          "del_izq": [
+            0.7,
+            0.0895,
+            0.277
+          ],
+          "del_der": [
+            0.7,
+            1.5055,
+            0.277
+          ],
+          "tras_izq": [
+            3.085,
+            0.0895,
+            0.277
+          ],
+          "tras_der": [
+            3.085,
+            1.5055,
+            0.277
+          ]
+        }
+      },
+      "cambio_respecto_al_modelo": "TIRE_R 0.2915 → 0.277; ancho 175 → 165 mm; mantener aleación (no acero con tapa). Posiciones según el nuevo layout.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (págs. 8-2 y 8-3)",
+        "research/ref_ta/detalle_llanta_14_prefacelift.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "brakes.rear_left / rear_right (tambor)",
+      "accion": "verificar",
+      "ubicacion_real": "Freno trasero probablemente de TAMBOR (≈180 mm interior según catálogos; el manual TA dice 'Rear drum brakes (if equipped)'; auto-data indica tambor para el Morning facelift 1.2). Ninguna ficha chilena lo dice.",
+      "posicion_estimada": {
+        "tambor_diam_m": 0.2,
+        "tambor_ancho_m": 0.06
+      },
+      "cambio_respecto_al_modelo": "Si se confirma: QUITAR rear_*.disc, rear_*.caliper y rear_*.pads; AGREGAR rear_*.drum y rear_*.shoes (zapatas, cilindro de rueda, plato) y el cable del freno de mano al plato. Mirar por los rayos de la llanta trasera antes de aplicar.",
+      "confianza": "media-baja",
+      "fuentes": [
+        "https://www.auto-data.net/en/kia-morning-ii-facelift-2015-1.2-86hp-57611",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/index.html (cap. 5, 'Rear drum brakes (if equipped)')",
+        "https://www.bmf.uk.com/kia-picanto-1.0-petrol-2013/product/drum-br-drums/brake-drum/DRM9223",
+        "https://simple.ripley.cl/kit-tambor-freno-kia-morning-2012-2017-mpm10003304118"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "wheels.spare",
+      "accion": "cambiar",
+      "ubicacion_real": "Rueda temporal T105/70 D14 en llanta 4T × 14 (4,2 bar, máx. 80 km/h) bajo el piso del maletero; el manual contempla también kit de reparación 'si equipa'.",
+      "posicion_estimada": {
+        "x": 3.15,
+        "y": 0.8,
+        "z": 0.3,
+        "diametro_m": 0.503,
+        "ancho_m": 0.105
+      },
+      "cambio_respecto_al_modelo": "Cambiar de T115/70D15 (Ø≈0.54) a T105/70D14 (Ø≈0.50). Posición según el nuevo eje trasero; verificar en el auto si hay rueda o kit.",
+      "confianza": "alta (medida); baja (que traiga rueda)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-3)",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/index.html"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "body.sunroof",
+      "accion": "agregar",
+      "ubicacion_real": "Techo corredizo eléctrico delantero ('Sunroof delantero'), de serie solo en la EX 1.2 Sport. Desliza e inclina; mando en la consola del techo entre las luces de lectura.",
+      "posicion_estimada": {
+        "x": [
+          1.62,
+          2.22
+        ],
+        "y": [
+          0.6,
+          1.0
+        ],
+        "z": 1.47
+      },
+      "cambio_respecto_al_modelo": "AGREGAR panel de vidrio y marco en el techo sobre los asientos delanteros (medidas del vano estimadas), y el mando en la consola del techo.",
+      "confianza": "alta (existencia); baja (tamaño)",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (pág. 4-31)"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "electronics.head_unit",
+      "accion": "cambiar",
+      "ubicacion_real": "Original: radio CD-MP3-AUX-USB-iPod con Bluetooth y mandos al volante. El auto tiene una Pioneer 2-DIN no original.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Modelar una radio Pioneer 2-DIN genérica en la consola central (no pantalla Kia de 7''). Mantener los mandos de audio al volante.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "electronics.rear_camera",
+      "accion": "quitar",
+      "ubicacion_real": "No existe en el Morning TA chileno.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "QUITAR.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "electronics.rear_parking_sensors",
+      "accion": "quitar",
+      "ubicacion_real": "No aparece en la ficha chilena de la Sport (el manual TA lo trae 'if equipped').",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "QUITAR salvo que se vean sensores en el parachoques trasero del auto.",
+      "confianza": "media",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "lighting.side_repeater_left / right",
+      "accion": "mantener",
+      "ubicacion_real": "Intermitente LED integrado en el borde inferior de la carcasa del espejo (espejos 'con señalizador'). Sin repetidor en la aleta.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Mantener en el espejo; quitar cualquier repetidor en la aleta delantera.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+        "research/ref_ta/34_delantero_izq_facelift.jpg"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "lighting.fog_lamp_front_left / right",
+      "accion": "ajustar",
+      "ubicacion_real": "Neblineros redondos con aro cromado dentro de un marco vertical negro en las esquinas del parachoques, a cada lado de la toma inferior trapezoidal. Ampolleta GE881 (27 o 51 W).",
+      "posicion_estimada": {
+        "izq": [
+          0.09,
+          0.17,
+          0.42
+        ],
+        "der": [
+          0.09,
+          1.425,
+          0.42
+        ],
+        "diametro_m": 0.07
+      },
+      "cambio_respecto_al_modelo": "Rehacer con la forma TA facelift (marco vertical + lente redonda).",
+      "confianza": "alta (forma); media (cotas)",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-69)",
+        "research/ref_ta/frontal_facelift.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "lighting.headlamp_left / right",
+      "accion": "cambiar",
+      "ubicacion_real": "Foco en forma de gota que sube hacia el capó y se mete en la aleta; borde interior baja hasta la parrilla. Dentro: intermitente PY21W, faro H4 55/60 W, posición W5W (Tipo B) o anillo LED de posición/DRL (Tipo A, proyector). Tipo de la Sport chilena sin confirmar.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Rehacer con la forma TA facelift.",
+      "confianza": "alta (forma); baja (Tipo A o B)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-69)",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)",
+        "research/ref_ta/frontal_facelift.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "lighting.tail_lamp_left / right",
+      "accion": "cambiar",
+      "ubicacion_real": "Focos verticales tipo bumerán en las esquinas, abrazando el portalón: más anchos arriba con la zona ámbar del intermitente (P21W) arriba-adentro, angostos abajo. Freno/cola P21/5W o LED.",
+      "posicion_estimada": {
+        "x": [
+          3.42,
+          3.585
+        ],
+        "z": [
+          0.7,
+          1.08
+        ]
+      },
+      "cambio_respecto_al_modelo": "Rehacer con la forma TA.",
+      "confianza": "alta (forma); media (cotas)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)",
+        "research/ref_ta/detalle_focos_traseros_facelift.jpg",
+        "research/ref_ta/trasera_facelift.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "lighting.rear_bumper_lamps (nuevo)",
+      "accion": "agregar",
+      "ubicacion_real": "Dos lámparas verticales en molduras negras en las esquinas bajas del parachoques trasero: roja arriba (reflector o neblinero trasero 'if equipped') y transparente abajo (retroceso W16W).",
+      "posicion_estimada": {
+        "izq": [
+          3.58,
+          0.18,
+          0.42
+        ],
+        "der": [
+          3.58,
+          1.415,
+          0.42
+        ]
+      },
+      "cambio_respecto_al_modelo": "AGREGAR.",
+      "confianza": "media",
+      "fuentes": [
+        "research/ref_ta/detalle_focos_traseros_facelift.jpg",
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "lighting.high_mount_stop_lamp",
+      "accion": "mover",
+      "ubicacion_real": "Franja roja horizontal bajo el alerón del techo, sobre el vidrio del portalón (no en el vidrio). W5W o LED.",
+      "posicion_estimada": {
+        "x": 3.3,
+        "y": 0.8,
+        "z": 1.4
+      },
+      "cambio_respecto_al_modelo": "Ubicar bajo el alerón.",
+      "confianza": "alta (ubicación); media (cotas)",
+      "fuentes": [
+        "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf ('located under the rear spoiler')",
+        "research/ref_ta/detalle_focos_traseros_facelift.jpg"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "body.roof_antenna (nuevo)",
+      "accion": "agregar",
+      "ubicacion_real": "Antena de varilla desmontable en el techo, atrás, al centro, delante del alerón.",
+      "posicion_estimada": {
+        "x": 3.0,
+        "y": 0.8,
+        "z": 1.49
+      },
+      "cambio_respecto_al_modelo": "AGREGAR (base + varilla inclinada hacia atrás).",
+      "confianza": "alta (ubicación); media (cotas)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/index.html (cap. 4, 'Roof antenna')",
+        "research/ref_ta/detalle_focos_traseros_facelift.jpg"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "body.exterior_door_handles",
+      "accion": "ajustar",
+      "ubicacion_real": "Manillas de tirador horizontales, cromadas en la Sport.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Cromar y dar forma de tirador.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "research/ref_ta/34_delantero_der_facelift.jpg"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "fuel.filler_neck_cap",
+      "accion": "mantener",
+      "ubicacion_real": "Aleta trasera IZQUIERDA, tapa redonda; palanca en el piso a la izquierda del asiento del conductor.",
+      "posicion_estimada": {
+        "tapa_centro": [
+          3.25,
+          0.0,
+          0.75
+        ],
+        "diametro_m": 0.17
+      },
+      "cambio_respecto_al_modelo": "Mantener a la izquierda; ajustar al nuevo eje trasero (x≈3.25, z≈0.75).",
+      "confianza": "alta (lado); media (cotas)",
+      "fuentes": [
+        "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (pág. 4-28)",
+        "research/ref_ta/lateral_izq_facelift_2016_corea.jpg",
+        "research/ref_ta/34_trasero_der_facelift.jpg (lado derecho sin tapa)"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "exhaust.muffler",
+      "accion": "verificar",
+      "ubicacion_real": "Silenciador trasero transversal bajo el parachoques; salida simple oculta tras el faldón negro. La versión deportiva pre-facelift con escape doble lo saca a la izquierda.",
+      "posicion_estimada": {
+        "salida": [
+          3.55,
+          0.45,
+          0.22
+        ]
+      },
+      "cambio_respecto_al_modelo": "Probable espejo de y≈1.16 a y≈0.45. No aplicar sin mirar el auto.",
+      "confianza": "baja",
+      "fuentes": [
+        "research/ref_ta/trasera_facelift.jpg",
+        "research/ref_ta/detalle_escape_doble_prefacelift.jpg"
+      ],
+      "origen": "TA"
+    },
+    {
+      "part_id": "body.tailgate",
+      "accion": "cambiar",
+      "ubicacion_real": "Portalón con vidrio grande casi plano y desempañador, alerón de techo encima, limpiaparabrisas trasero con eje abajo; moldura cromada con logo KIA y la manilla de apertura integrada debajo. La patente trasera va en el parachoques.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Rehacer el portalón; mover la patente al parachoques.",
+      "confianza": "alta",
+      "fuentes": [
+        "research/ref_ta/detalle_focos_traseros_facelift.jpg"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "body.wiper_front_left / right / rear",
+      "accion": "ajustar",
+      "ubicacion_real": "Plumillas delanteras 550 mm (conductor) y 400 mm (copiloto); trasera ≈300 mm.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Ajustar largos (el JA usa 600/340).",
+      "confianza": "media (delanteras); baja (trasera)",
+      "fuentes": [
+        "https://www.parts360.com.au/bosch-wiper-blade-set-for-kia-picanto-ta-5-2011-20"
+      ],
+      "origen": "TA: cambia"
+    },
+    {
+      "part_id": "interior.sport_trim (nuevo)",
+      "accion": "agregar",
+      "ubicacion_real": "Interior deportivo rojo, pedales de aluminio, volante y pomo de cuero.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Materiales del interior.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+      ],
+      "origen": "TA: nuevo"
+    },
+    {
+      "part_id": "electronics.airbag_driver / airbag_passenger",
+      "accion": "mantener",
+      "ubicacion_real": "2 airbags frontales; sin laterales, cortina ni rodilla; ABS + EBD sin ESC.",
+      "posicion_estimada": null,
+      "cambio_respecto_al_modelo": "Correcto: no agregar airbags laterales ni módulo ESC.",
+      "confianza": "alta",
+      "fuentes": [
+        "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+        "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+      ],
+      "origen": "TA"
+    }
+  ]
+}

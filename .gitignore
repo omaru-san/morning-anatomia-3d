@@ -1,0 +1,8 @@
+model/out/
+__pycache__/
+*.pyc
+.DS_Store
+*.blend1
+research/ref_vano/
+model/ref/
+research/ref_ta/manual_TA_*.png

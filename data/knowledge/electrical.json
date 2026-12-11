@@ -1,0 +1,1015 @@
+{
+  "sistema": "electrical",
+  "como_funciona": {
+    "resumen": "El sistema eléctrico de potencia guarda, genera y reparte la electricidad de 12 V del auto. La batería entrega la fuerza para partir el motor; una vez en marcha, el alternador produce la corriente, recarga la batería y alimenta todo lo demás. Las cajas de fusibles reparten esa corriente a cada circuito y la cortan si algo se pone en corto, y los cables de masa cierran el circuito por la carrocería y el motor.",
+    "pasos": [
+      {
+        "titulo": "La batería guarda la energía",
+        "texto": "Con el motor apagado, toda la electricidad sale de la batería. Del borne positivo pasa a la caja de fusibles del vano, que la reparte a cada circuito con su fusible.",
+        "part_ids": [
+          "electrical.battery",
+          "electrical.battery_terminals",
+          "electrical.engine_fuse_box"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Pedir la partida",
+        "texto": "Al girar la llave (o apretar el botón en las versiones con llave inteligente) con el embrague pisado, el interruptor del embrague da el permiso y el relé de partida de la caja de fusibles activa el motor de partida.",
+        "part_ids": [
+          "electronics.clutch_switch",
+          "electrical.engine_fuse_box",
+          "electrical.starter_motor"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "El motor de partida hace girar el motor",
+        "texto": "Un cable grueso lleva la corriente fuerte directo del borne positivo al motor de partida. Este engrana con el volante del motor y lo hace girar hasta que el motor arranca solo.",
+        "part_ids": [
+          "electrical.battery",
+          "electrical.battery_terminals",
+          "electrical.starter_motor",
+          "engine.block"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "La corriente vuelve por la masa",
+        "texto": "La electricidad necesita un camino de vuelta: regresa por el metal del motor y de la carrocería, y los cables de masa la llevan al borne negativo. Una masa suelta o sulfatada causa fallas raras en todo el auto.",
+        "part_ids": [
+          "engine.block",
+          "electrical.ground_straps",
+          "electrical.battery_terminals",
+          "electrical.battery"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "El motor mueve el alternador",
+        "texto": "Con el motor en marcha, la correa de accesorios hace girar el alternador, que transforma ese giro en electricidad.",
+        "part_ids": [
+          "engine.block",
+          "engine.drive_belt",
+          "electrical.alternator"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El alternador recarga la batería",
+        "texto": "La corriente del alternador pasa por el fusible principal de la caja del vano (125 A según el manual del JA) y llega a la batería para recargarla, mientras alimenta al resto del auto.",
+        "part_ids": [
+          "electrical.alternator",
+          "electrical.engine_fuse_box",
+          "electrical.battery_terminals",
+          "electrical.battery"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Los fusibles reparten la corriente",
+        "texto": "Desde la caja del vano la corriente sigue a la caja de fusibles interior, que alimenta los módulos y accesorios de la cabina. Cada fusible se corta si su circuito consume de más, para que no se quemen los cables.",
+        "part_ids": [
+          "electrical.engine_fuse_box",
+          "electrical.interior_fuse_panel",
+          "electronics.bcm"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Un ejemplo: la bocina",
+        "texto": "Al apretar el centro del volante, la señal pasa por la cinta espiral y activa el relé de la bocina en la caja del vano, que deja pasar la corriente a la bocina.",
+        "part_ids": [
+          "steering.wheel",
+          "electronics.clock_spring",
+          "electrical.engine_fuse_box",
+          "electrical.horn"
+        ],
+        "flujo": "electricidad"
+      }
+    ]
+  },
+  "simple": {
+    "que_es": "Es la parte del auto que guarda, produce y reparte la electricidad para partir y para todo lo que lleva cables.",
+    "como_funciona": "La batería da la fuerza para hacer partir el motor. Con el motor andando, el alternador produce la electricidad y recarga la batería. Los fusibles reparten la corriente y se cortan si algo hace corto, para que no se quemen los cables.",
+    "cuando_funciona": {
+      "estado": "siempre",
+      "texto": "La batería tiene carga aunque el auto esté apagado; el alternador recién produce cuando el motor está andando."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "El motor hace girar el alternador con la correa; sin motor andando, solo queda lo que tenga la batería."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "El motor mueve el alternador; el motor de partida lo hace girar para arrancar."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Le da corriente a los computadores, sensores y tablero."
+      },
+      {
+        "sistema": "lighting",
+        "como": "Le da corriente a todas las luces."
+      },
+      {
+        "sistema": "fuel",
+        "como": "Alimenta la bomba de bencina por un relé."
+      },
+      {
+        "sistema": "cooling",
+        "como": "Alimenta el ventilador del radiador."
+      },
+      {
+        "sistema": "steering",
+        "como": "Alimenta el motor eléctrico que hace liviana la dirección."
+      }
+    ]
+  },
+  "piezas": {
+    "electrical.battery": {
+      "funcion": "Guarda electricidad para partir el motor y para alimentar el auto cuando está apagado o cuando el alternador no alcanza.",
+      "como_funciona": "Es una batería de plomo-ácido de 12 V, libre de mantención: no se le agrega agua. Por dentro, placas de plomo en un electrolito transforman energía química en eléctrica y al revés cuando el alternador la recarga. La capacidad (Ah) y la corriente de arranque (CCA) no están confirmadas para este auto: hay que leerlas en la etiqueta de la batería antes de comprar una nueva.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.battery_terminals",
+          "relacion": "conecta_con",
+          "nota": "Los bornes conectan la batería con todo el auto."
+        },
+        {
+          "id": "electrical.alternator",
+          "relacion": "recibe_de",
+          "nota": "El alternador la recarga con el motor en marcha."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "alimenta",
+          "nota": "Le entrega la corriente fuerte para partir."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "alimenta",
+          "nota": "La caja de fusibles del vano va al lado, por fuera de la batería, y reparte su corriente."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Va sobre la caja de cambios, adelante a la izquierda del vano."
+        }
+      ],
+      "sintomas_falla": [
+        "El motor de partida gira lento o solo se escucha un 'clic' al dar contacto",
+        "Luces del tablero débiles o que parpadean al intentar partir",
+        "El reloj o las radios guardadas se borran",
+        "Testigo de batería encendido en el tablero",
+        "Batería hinchada, con fugas o con polvo blanco o verdoso en los bornes",
+        "El auto queda sin batería después de unos días estacionado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "inspeccion_niveles",
+          "nombre": "Revisión de la batería en la inspección de niveles",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No apoyar herramientas metálicas sobre la batería: pueden unir los dos bornes y hacer chispa."
+          ],
+          "pasos_resumen": [
+            "Con el motor apagado, mirar que la batería esté firme en su soporte y que no se mueva.",
+            "Revisar que la caja no esté hinchada, trizada ni con fugas.",
+            "Si la batería tiene visor de carga, mirar su color y compararlo con lo que indica la etiqueta."
+          ],
+          "fuente": "pauta Kia Chile JA; conocimiento general"
+        },
+        {
+          "task_id": "bateria",
+          "nombre": "Inspección de batería y bornes",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Multímetro digital",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Usar guantes y lentes: el polvo de los bornes es ácido.",
+            "No fumar ni hacer chispas cerca: la batería puede liberar hidrógeno."
+          ],
+          "pasos_resumen": [
+            "Con el auto apagado varias horas, medir el voltaje entre los bornes: cerca de 12,6 V es carga completa; bajo 12,2 V está descargada.",
+            "Con el motor en marcha, medir de nuevo: si el voltaje no sube por sobre lo medido apagado, el alternador no está cargando.",
+            "Revisar que los bornes estén apretados y limpios, sin polvo blanco o verdoso.",
+            "Revisar la fecha de la batería: sobre 4 o 5 años conviene hacerle una prueba de carga en una tienda de baterías."
+          ],
+          "fuente": "pauta Kia Chile JA; manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Hacer puente (partir con otra batería)",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Cables de puente con pinzas"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las dos baterías deben ser de 12 V.",
+            "No hacer puente si la batería está congelada, hinchada o con fuga.",
+            "No juntar las pinzas entre sí mientras estén conectadas."
+          ],
+          "pasos_resumen": [
+            "Apagar ambos autos y todos los consumos (luces, radio, aire).",
+            "Pinza roja al positivo (+) de la batería descargada y el otro extremo rojo al positivo del auto que ayuda.",
+            "Pinza negra al negativo (−) de la batería del auto que ayuda y el otro extremo negro a una pieza de metal sin pintar del motor del Morning, lejos de la batería.",
+            "Partir el auto que ayuda, esperar unos minutos y luego partir el Morning.",
+            "Sacar los cables en orden inverso: primero el negro del Morning, al final el rojo.",
+            "Manejar al menos 30 minutos para que el alternador recargue la batería; si se vuelve a descargar, revisar batería y alternador."
+          ],
+          "fuente": "manual del propietario (procedimiento general de partida con puente); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de batería",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Juego de dados con chicharra y extensión",
+            "Llave punta corona",
+            "Guantes",
+            "Lentes de seguridad"
+          ],
+          "insumos": [
+            "Batería nueva 12 V del mismo tamaño, polaridad, Ah y CCA que la original (leerlos en la etiqueta)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar siempre primero el negativo (−) y conectarlo al final, para evitar chispas si la llave toca la carrocería.",
+            "La batería vieja se entrega para reciclaje (la tienda la recibe); no botarla a la basura.",
+            "Al desconectar se pueden borrar el reloj, las radios guardadas y los datos del computador a bordo."
+          ],
+          "pasos_resumen": [
+            "Apagar el auto y sacar la llave.",
+            "Soltar y sacar el borne negativo (−), luego el positivo (+).",
+            "Soltar la fijación que sujeta la batería a su base y sacarla con cuidado (pesa).",
+            "Limpiar la base y los bornes, poner la batería nueva con los polos en la misma posición.",
+            "Apretar la fijación, conectar primero el positivo (+) y después el negativo (−).",
+            "Partir el auto, ajustar el reloj y la radio."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la caja que guarda electricidad para hacer partir el auto y mantener la alarma y la radio con el auto apagado.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre tiene carga, aunque el auto esté apagado; trabaja más fuerte al girar la llave para partir."
+        },
+        "necesita": [
+          {
+            "id": "electrical.alternator",
+            "por_que": "El alternador la recarga mientras el motor anda."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto parte lento o solo hace clic",
+            "Luces del tablero débiles al partir",
+            "Queda sin batería tras unos días parado"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Haz partir con cables desde otro auto y haz medir la batería; si tiene más de 4 años, cámbiala."
+        }
+      }
+    },
+    "electrical.battery_terminals": {
+      "funcion": "Unen los cables del auto con los polos de la batería: el positivo lleva la corriente al auto y el negativo la devuelve por la masa.",
+      "como_funciona": "Son abrazaderas que se aprietan con una tuerca sobre los polos de plomo. El positivo lleva un multifusible que protege los cables gruesos que salen de la batería. Si el contacto se sulfata (polvo blanco o verdoso) o queda suelto, pasa menos corriente aunque la batería esté buena.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.battery",
+          "relacion": "montada_en",
+          "nota": "Van sobre los polos de la batería."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "alimenta",
+          "nota": "El positivo alimenta la caja de fusibles del vano."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "alimenta",
+          "nota": "El cable grueso del motor de partida sale del positivo."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "El negativo va a la carrocería por el cable de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Polvo blanco, verdoso o azulado sobre los bornes",
+        "El auto a veces no parte y otras sí, aunque la batería esté cargada",
+        "Borne que se mueve con la mano",
+        "Luces que bajan de intensidad al partir"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "bateria",
+          "nombre": "Inspección de los bornes",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No tocar los dos bornes a la vez con una herramienta metálica."
+          ],
+          "pasos_resumen": [
+            "Intentar mover cada borne con la mano: no debe girar ni soltarse.",
+            "Buscar polvo blanco o verdoso y cables pelados o con la funda dañada."
+          ],
+          "fuente": "pauta Kia Chile JA; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpieza de bornes",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Llave punta corona o dado para las tuercas de los bornes",
+            "Escobilla de alambre o limpiador de bornes",
+            "Guantes",
+            "Lentes de seguridad"
+          ],
+          "insumos": [
+            "Bicarbonato de sodio y agua",
+            "Paño",
+            "Grasa o protector en aerosol para bornes"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Sacar primero el negativo (−) y conectarlo al final.",
+            "Que la mezcla con bicarbonato no entre a la batería ni caiga sobre pintura."
+          ],
+          "pasos_resumen": [
+            "Soltar el borne negativo y luego el positivo.",
+            "Aplicar agua con bicarbonato sobre el polvo: hace espuma mientras neutraliza el ácido.",
+            "Escobillar el polo y el interior del borne hasta ver el metal brillante, enjuagar con poca agua y secar.",
+            "Conectar el positivo, después el negativo, apretar firme y cubrir con una capa delgada de grasa o protector."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las abrazaderas que unen los cables del auto a los dos polos de la batería.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre están conectados; se nota si fallan al partir, que es cuando pasa más corriente."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery",
+            "por_que": "Son el paso de la corriente que sale y entra a la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Polvo blanco o verdoso en los polos",
+            "A veces parte y a veces no",
+            "Borne que se mueve con la mano"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Limpia los bornes y apriétalos con el motor apagado, soltando primero el negativo."
+        }
+      }
+    },
+    "electrical.alternator": {
+      "funcion": "Produce la electricidad del auto con el motor en marcha y recarga la batería.",
+      "como_funciona": "La correa de accesorios hace girar su rotor dentro de unas bobinas, lo que genera corriente. Un regulador interno mantiene el voltaje dentro de un rango seguro para la batería y los módulos. En el JA va en la cara delantera del motor, extremo derecho, arriba y bajo el múltiple de admisión; su salida pasa por el fusible principal de 125 A (según el manual del JA).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.drive_belt",
+          "relacion": "accionada_por",
+          "nota": "La correa de accesorios lo hace girar."
+        },
+        {
+          "id": "electrical.battery",
+          "relacion": "alimenta",
+          "nota": "Recarga la batería."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "alimenta",
+          "nota": "Su corriente pasa por el fusible principal de la caja del vano."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Va apernado al motor, en el extremo de la distribución."
+        },
+        {
+          "id": "intake.intake_manifold",
+          "relacion": "conecta_con",
+          "nota": "En el JA queda justo bajo el múltiple de admisión, lo que dificulta el acceso."
+        }
+      ],
+      "sintomas_falla": [
+        "Testigo de batería encendido con el motor en marcha",
+        "La batería se descarga una y otra vez aunque sea nueva",
+        "Luces que bajan de intensidad en ralentí o suben y bajan",
+        "Chillido o zumbido desde el lado derecho del motor",
+        "Voltaje en marcha bajo 13 V o sobre 15 V medido en la batería"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Prueba de carga con multímetro",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Multímetro digital"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Mantener manos, pelo y ropa suelta lejos de la correa y del ventilador con el motor en marcha."
+          ],
+          "pasos_resumen": [
+            "Medir el voltaje de la batería con el motor apagado.",
+            "Partir el motor y medir de nuevo: lo normal es que suba a unos 13,5–14,5 V.",
+            "Encender luces, ventilador y desempañador: el voltaje puede bajar un poco, pero no debería caer bajo 13 V.",
+            "Si no sube o se dispara, llevar a revisar el alternador y la correa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del alternador",
+          "dificultad": "avanzada",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Juego de dados con chicharra y extensiones",
+            "Llave para soltar el tensor de la correa",
+            "Gata y torres de seguridad"
+          ],
+          "insumos": [
+            "Alternador nuevo o reconstruido para G4LA"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de empezar: el cable grueso del alternador siempre tiene corriente.",
+            "Tomar una foto del recorrido de la correa antes de sacarla."
+          ],
+          "pasos_resumen": [
+            "Desconectar la batería.",
+            "Soltar el tensor y sacar la correa de accesorios (se ve desde el paso de rueda derecho).",
+            "Desconectar el cable grueso y el conector del alternador, sacar sus pernos y retirarlo.",
+            "Montar el nuevo, poner la correa siguiendo el recorrido original y conectar la batería.",
+            "Comprobar el voltaje de carga con el motor en marcha."
+          ],
+          "fuente": "manual de taller JA (ubicación del alternador y la correa, kpicanto.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el generador que produce la electricidad con el motor andando y recarga la batería.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Solo produce corriente con el motor andando; con la llave en ON pero sin partir, no carga."
+        },
+        "necesita": [
+          {
+            "id": "engine.drive_belt",
+            "por_que": "La correa del motor lo hace girar."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "Necesita un poco de corriente de la batería para empezar a cargar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de batería prendida con el motor andando",
+            "Luces que bajan o suben de intensidad",
+            "Chillido en el lado derecho del motor"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga lo que no necesites y ve directo al taller más cercano: el auto se apagará cuando se agote la batería y la dirección se pondrá dura."
+        }
+      }
+    },
+    "electrical.starter_motor": {
+      "funcion": "Hace girar el motor para que parta.",
+      "como_funciona": "Es un motor eléctrico pequeño y muy fuerte. Al dar partida, su solenoide empuja un piñón que engrana con la corona del volante del motor y lo hace girar; cuando el motor arranca, el piñón se retira. En el JA va en la cara delantera del motor, en la campana de la caja, bajo el múltiple de admisión (confianza media).",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.battery",
+          "relacion": "recibe_de",
+          "nota": "Recibe la corriente fuerte directo de la batería."
+        },
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "controlada_por",
+          "nota": "El relé de partida de la caja del vano lo activa."
+        },
+        {
+          "id": "electronics.clutch_switch",
+          "relacion": "controlada_por",
+          "nota": "Sin el embrague pisado no recibe la orden de partir."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "montada_en",
+          "nota": "Va apernado a la campana de la caja."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "acciona",
+          "nota": "Hace girar el cigüeñal a través del volante del motor."
+        }
+      ],
+      "sintomas_falla": [
+        "Solo se escucha un 'clic' al dar partida, con la batería buena",
+        "Ruido de engranajes raspando al partir",
+        "El motor de partida sigue sonando después de que el motor arrancó",
+        "No hace nada al dar partida, aunque las luces del tablero encienden bien"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio del motor de partida",
+          "dificultad": "avanzada",
+          "tiempo_min": 120,
+          "herramientas": [
+            "Juego de dados con chicharra y extensiones largas",
+            "Elevador o gata con torres de seguridad"
+          ],
+          "insumos": [
+            "Motor de partida para G4LA con caja manual"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Está escondido bajo el múltiple de admisión y contra la caja, y para llegar con seguridad hay que levantar el auto en elevador o torres.",
+          "precauciones": [
+            "Desconectar el negativo de la batería: el cable grueso del motor de partida siempre tiene corriente."
+          ],
+          "pasos_resumen": [
+            "Antes de cambiarlo, descartar batería, bornes y masas (son la causa más común del 'clic').",
+            "En taller: desconectar la batería, soltar los cables, sacar los pernos a la campana y cambiarlo."
+          ],
+          "fuente": "manual de taller JA (Starter, kpicanto.com); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el motor eléctrico chico que hace girar el motor del auto para que parta.",
+        "cuando_funciona": {
+          "estado": "arranque",
+          "texto": "Solo trabaja los segundos en que giras la llave hasta el fondo con el embrague pisado."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery",
+            "por_que": "Le da la corriente fuerte que necesita para girar."
+          },
+          {
+            "id": "electronics.clutch_switch",
+            "por_que": "Si el embrague no está pisado a fondo, no le llega la orden."
+          },
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su relé de partida está en esa caja."
+          },
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente vuelve por las trenzas de masa del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Solo suena un clic al dar partida",
+            "Ruido de engranajes raspando al partir",
+            "Sigue sonando después de que el motor partió"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si ya está andando, ve al taller sin apagarlo; si no parte, revisa primero la batería y los bornes."
+        }
+      }
+    },
+    "electrical.engine_fuse_box": {
+      "funcion": "Reparte la corriente de la batería a los circuitos grandes del auto y los protege con fusibles y relés.",
+      "como_funciona": "Tiene el multifusible y el fusible principal (125 A según el manual del JA) y fusibles más chicos para cada circuito, además de relés: interruptores eléctricos que con una señal débil conectan una corriente fuerte (partida, ventilador, bomba de combustible, luces, bocina, aire acondicionado). Si un circuito hace corto, su fusible se corta y protege los cables. En el JA va adelante a la izquierda, por fuera de la batería, entre ella y el guardabarros; el mapa de fusibles viene impreso en la tapa.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.battery_terminals",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta del borne positivo."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "alimenta",
+          "nota": "Le pasa la corriente a la caja de fusibles de la cabina."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "controla",
+          "nota": "El relé de partida activa el motor de partida."
+        },
+        {
+          "id": "cooling.fan",
+          "relacion": "alimenta",
+          "nota": "El relé del electroventilador está aquí."
+        },
+        {
+          "id": "fuel.pump_module",
+          "relacion": "alimenta",
+          "nota": "El relé de la bomba de combustible está aquí."
+        },
+        {
+          "id": "electrical.horn",
+          "relacion": "alimenta",
+          "nota": "El relé de la bocina está aquí."
+        }
+      ],
+      "sintomas_falla": [
+        "Un sistema completo deja de funcionar de golpe (ventilador, bocina, luces, bomba)",
+        "Fusible que se vuelve a cortar apenas se cambia",
+        "Olor a quemado o plástico derretido cerca de la caja",
+        "Relé que hace 'clic' repetido o se calienta"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "fusibles",
+          "nombre": "Revisión de fusibles del vano",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna",
+            "Pinza saca fusibles o alicate de punta"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el contacto apagado. No tocar el fusible principal ni el multifusible: van apernados y su cambio es de taller."
+          ],
+          "pasos_resumen": [
+            "Abrir la tapa (adelante a la izquierda del vano, junto a la batería) apretando sus pestañas.",
+            "Revisar que no haya humedad, suciedad ni plástico derretido.",
+            "Mirar los fusibles por arriba o sacarlos de uno en uno: el filamento interior debe estar entero.",
+            "Comprobar que haya fusibles de repuesto; si faltan, comprar del mismo tipo y amperaje."
+          ],
+          "fuente": "manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar un fusible quemado",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Pinza saca fusibles o alicate de punta",
+            "Linterna"
+          ],
+          "insumos": [
+            "Fusible del mismo amperaje y tipo que el quemado"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Apagar el contacto y el accesorio antes de sacar el fusible.",
+            "Nunca poner un fusible de más amperaje, un alambre o papel de aluminio: el cable se puede quemar.",
+            "Si el fusible nuevo se corta de nuevo, hay un corto: llevarlo a un eléctrico automotriz."
+          ],
+          "pasos_resumen": [
+            "Buscar en el mapa de la tapa el fusible del sistema que falla.",
+            "Sacarlo con la pinza y mirarlo a contraluz: si el filamento está cortado, está quemado.",
+            "Poner uno nuevo del mismo amperaje (el número y el color coinciden).",
+            "Dar contacto y probar el sistema."
+          ],
+          "fuente": "manual del propietario; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la caja del motor con fusibles y relés que reparte la corriente a los circuitos grandes y los protege.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre tiene corriente; cada circuito se activa cuando lo usas o cuando el motor lo pide."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery",
+            "por_que": "Toda su corriente viene de la batería y el alternador."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Algo deja de funcionar de golpe",
+            "Fusible que se vuelve a cortar",
+            "Olor a plástico quemado en el motor"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Mira el mapa en la tapa y cambia el fusible quemado por uno del mismo amperaje; si se vuelve a cortar, al taller."
+        }
+      }
+    },
+    "electrical.interior_fuse_panel": {
+      "funcion": "Protege con fusibles los circuitos de la cabina: radio, tablero, encendedor o toma de 12 V, alzavidrios, módulos y luces interiores.",
+      "como_funciona": "Recibe corriente desde la caja del vano y la reparte en circuitos más pequeños, cada uno con su fusible. Va en la parte baja del tablero, a la izquierda de la columna, detrás de una tapa; el mapa de fusibles viene en la tapa. Según el inventario trae además un fusible de memoria, que alimenta reloj y memorias con el auto apagado.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta desde la caja de fusibles del vano."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "alimenta",
+          "nota": "El módulo de carrocería va al lado y se alimenta de aquí."
+        },
+        {
+          "id": "electronics.head_unit",
+          "relacion": "alimenta",
+          "nota": "La radio tiene su fusible aquí."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "alimenta",
+          "nota": "El tablero de instrumentos se alimenta de aquí."
+        },
+        {
+          "id": "electronics.obd2_port",
+          "relacion": "conecta_con",
+          "nota": "El conector de diagnóstico queda cerca, bajo el tablero."
+        }
+      ],
+      "sintomas_falla": [
+        "Deja de funcionar la radio, la toma de 12 V, un alzavidrios o la luz interior",
+        "El reloj se borra cada vez que se apaga el auto",
+        "Fusible que se corta cada vez que se enchufa un cargador"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "fusibles",
+          "nombre": "Revisión de fusibles interiores",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna",
+            "Pinza saca fusibles o alicate de punta"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el contacto apagado."
+          ],
+          "pasos_resumen": [
+            "Sacar la tapa del lado bajo del tablero, a la izquierda del volante.",
+            "Ubicar con el mapa de la tapa los fusibles del sistema que interesa.",
+            "Revisar el filamento de cada uno y que haya repuestos."
+          ],
+          "fuente": "manual del propietario; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar un fusible quemado de la cabina",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Pinza saca fusibles o alicate de punta",
+            "Linterna"
+          ],
+          "insumos": [
+            "Fusible del mismo amperaje y tipo que el quemado"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca poner un fusible de más amperaje.",
+            "Si se vuelve a cortar, hay un corto o un accesorio defectuoso (por ejemplo un cargador): revisarlo antes de seguir cambiando fusibles."
+          ],
+          "pasos_resumen": [
+            "Apagar el contacto.",
+            "Buscar el fusible en el mapa de la tapa, sacarlo y revisarlo a contraluz.",
+            "Poner uno nuevo del mismo amperaje y probar."
+          ],
+          "fuente": "manual del propietario; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la caja de fusibles bajo el volante que protege la radio, el tablero, los alzavidrios y las luces interiores.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Algunos fusibles tienen corriente siempre (reloj, memorias) y la mayoría solo con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Recibe la corriente desde la caja de fusibles del motor."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Deja de funcionar la radio o un alzavidrios",
+            "El reloj se borra al apagar el auto",
+            "El cargador del encendedor no carga"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Busca en el mapa de la tapa el fusible de lo que falla y cámbialo por uno del mismo amperaje."
+        }
+      }
+    },
+    "electrical.ground_straps": {
+      "funcion": "Cierran el circuito eléctrico: devuelven la corriente desde el motor y la carrocería al borne negativo de la batería.",
+      "como_funciona": "Son cables o trenzas de cobre que unen el negativo de la batería con la carrocería, y el motor y la caja con la carrocería. Como el motor va sobre soportes de goma, sin esta trenza la corriente del motor de partida no tendría buen camino de vuelta. Su recorrido exacto en este auto no está confirmado.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "electrical.battery_terminals",
+          "relacion": "conecta_con",
+          "nota": "Salen del borne negativo."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "conecta_con",
+          "nota": "Dan masa al motor."
+        },
+        {
+          "id": "transmission.gearbox",
+          "relacion": "conecta_con",
+          "nota": "Una masa suele ir a la caja o a su soporte."
+        },
+        {
+          "id": "electrical.starter_motor",
+          "relacion": "conecta_con",
+          "nota": "El motor de partida devuelve su corriente por la masa del motor."
+        }
+      ],
+      "sintomas_falla": [
+        "Partida lenta aunque la batería esté buena",
+        "Fallas eléctricas intermitentes o testigos que se encienden sin razón",
+        "Luces que bajan al acelerar o al prender accesorios",
+        "Terminal de masa oxidado o trenza cortada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de masas",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable desde el borne negativo hasta la carrocería y buscar la trenza entre motor o caja y carrocería.",
+            "Revisar que no haya óxido, hilos cortados ni pernos sueltos.",
+            "Si hay óxido, soltar el perno, limpiar terminal y superficie hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son los cables que devuelven la corriente desde el motor y la carrocería al negativo de la batería.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre están cerrando el circuito; se exigen más al partir."
+        },
+        "necesita": [
+          {
+            "id": "electrical.battery_terminals",
+            "por_que": "Terminan en el borne negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Partida lenta con la batería buena",
+            "Luces del tablero que se encienden solas",
+            "Luces que bajan al acelerar"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa que los cables de masa estén apretados y sin óxido; si hay fallas eléctricas raras, llévalo a revisar pronto."
+        }
+      }
+    },
+    "electrical.horn": {
+      "funcion": "Emite el sonido de advertencia al apretar el centro del volante.",
+      "como_funciona": "Es una membrana metálica que un electroimán hace vibrar muy rápido. El botón del volante no lleva toda la corriente: solo activa un relé en la caja de fusibles del vano, que alimenta la bocina. Va detrás del parachoques delantero (ubicación exacta no confirmada).",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "recibe_de",
+          "nota": "Su fusible y su relé están en la caja del vano."
+        },
+        {
+          "id": "steering.wheel",
+          "relacion": "controlada_por",
+          "nota": "Se acciona desde el centro del volante."
+        },
+        {
+          "id": "electronics.clock_spring",
+          "relacion": "controlada_por",
+          "nota": "La señal del botón pasa por la cinta espiral del volante."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Devuelve la corriente por la masa de la carrocería."
+        }
+      ],
+      "sintomas_falla": [
+        "No suena",
+        "Suena débil, ronca o cortada",
+        "Suena sola o no se detiene (relé pegado)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Si la bocina no suena: revisar fusible y relé",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Pinza saca fusibles o alicate de punta",
+            "Linterna"
+          ],
+          "insumos": [
+            "Fusible del mismo amperaje"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No desarmar el centro del volante: ahí está el airbag."
+          ],
+          "pasos_resumen": [
+            "Buscar en la tapa de la caja del vano el fusible y el relé de la bocina.",
+            "Revisar el fusible y cambiarlo si está cortado.",
+            "Se puede probar el relé cambiándolo por otro igual de la misma caja (mirar el número del relé).",
+            "Si sigue sin sonar, puede ser la bocina, su conector o la cinta espiral: llevarlo a un eléctrico."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la bocina: suena cuando aprietas el centro del volante.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Suena solo mientras aprietas el centro del volante."
+        },
+        "necesita": [
+          {
+            "id": "electrical.engine_fuse_box",
+            "por_que": "Su fusible y su relé están en la caja del motor."
+          },
+          {
+            "id": "electronics.clock_spring",
+            "por_que": "Lleva la señal del botón del volante aunque el volante gire."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La bocina no suena",
+            "Suena débil o ronca",
+            "Suena sola y no para"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa su fusible y relé; si suena sola, saca el fusible de la bocina y llévalo al taller."
+        }
+      }
+    }
+  }
+}

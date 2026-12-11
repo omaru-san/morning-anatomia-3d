@@ -1,0 +1,487 @@
+{
+  "sistema": "hvac",
+  "simple": {
+    "que_es": "Es la calefacción, el ventilador y el aire acondicionado que manejan la temperatura y el aire dentro del auto.",
+    "como_funciona": "Un ventilador bajo el tablero toma aire, lo pasa por un filtro y lo empuja por una caja con un radiador frío y otro caliente. El calor sale del refrigerante caliente del motor y el frío lo hace el aire acondicionado, con un compresor que mueve la correa del motor. Con las perillas eliges cuánto frío o calor, cuánto aire y por dónde sale.",
+    "cuando_funciona": {
+      "estado": "a_demanda",
+      "texto": "El ventilador anda con la llave en ON cuando lo prendes; el aire acondicionado y la calefacción caliente solo con el motor andando."
+    },
+    "necesita": [
+      {
+        "sistema": "electrical",
+        "por_que": "El ventilador, los mandos y el embrague del compresor funcionan con electricidad."
+      },
+      {
+        "sistema": "engine",
+        "por_que": "La correa del motor hace girar el compresor del aire acondicionado."
+      },
+      {
+        "sistema": "cooling",
+        "por_que": "La calefacción usa el refrigerante caliente del motor."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Su correa mueve el compresor, que le quita algo de fuerza al motor."
+      },
+      {
+        "sistema": "cooling",
+        "como": "Recibe refrigerante caliente para calefaccionar, y el ventilador del radiador enfría el condensador."
+      },
+      {
+        "sistema": "electronics",
+        "como": "El computador del motor recibe el pedido de A/C y conecta el compresor."
+      },
+      {
+        "sistema": "electrical",
+        "como": "Recibe la corriente para el ventilador y el compresor."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "La climatización ventila, calefacciona y enfría el aire del habitáculo. Un ventilador (blower) toma aire, lo pasa por el filtro de polen y lo empuja a través de una caja bajo el tablero que tiene dos radiadores chicos: el evaporador, que enfría, y el núcleo calefactor, que calienta con el refrigerante caliente del motor. El frío lo produce el aire acondicionado: un compresor movido por el motor hace circular un gas refrigerante en un circuito cerrado que saca el calor del habitáculo y lo bota al frente del auto.",
+    "pasos": [
+      {
+        "titulo": "Se pide el aire acondicionado",
+        "texto": "Al apretar el botón A/C, el panel de control le avisa al computador del motor, que conecta el embrague magnético del compresor si las condiciones lo permiten.",
+        "part_ids": ["hvac.control_panel", "electronics.ecm", "hvac.compressor"],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "La correa mueve el compresor",
+        "texto": "Con el embrague conectado, la correa de accesorios hace girar el compresor, que va en la cara delantera del motor, abajo a la derecha.",
+        "part_ids": ["engine.drive_belt", "hvac.compressor"],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El compresor aprieta el gas y lo manda al frente",
+        "texto": "El compresor aspira el gas refrigerante frío y lo comprime; al comprimirlo se calienta mucho. Por la cañería de alta presión lo manda al condensador, delante del radiador.",
+        "part_ids": ["hvac.compressor", "hvac.refrigerant_lines", "hvac.condenser"],
+        "flujo": "refrigerante_ac"
+      },
+      {
+        "titulo": "El condensador bota el calor afuera",
+        "texto": "El aire que entra por la parrilla enfría el gas en el condensador hasta volverlo líquido. Ese líquido viaja por las cañerías hacia la caja de climatización, detrás del tablero.",
+        "part_ids": ["hvac.condenser", "hvac.refrigerant_lines", "hvac.heater_evaporator_unit"],
+        "flujo": "refrigerante_ac"
+      },
+      {
+        "titulo": "El evaporador enfría y seca el aire",
+        "texto": "Una válvula deja pasar el líquido al evaporador, donde se evapora y absorbe el calor del aire que lo atraviesa. Por eso el aire sale frío y seco, y el agua condensada gotea bajo el auto. El gas vuelve por la cañería de baja presión al compresor.",
+        "part_ids": ["hvac.heater_evaporator_unit", "hvac.refrigerant_lines", "hvac.compressor"],
+        "flujo": "refrigerante_ac"
+      },
+      {
+        "titulo": "El ventilador empuja el aire filtrado",
+        "texto": "El blower toma aire de afuera (o del habitáculo, en recirculación), lo pasa por el filtro de polen y lo empuja a través del evaporador y del núcleo calefactor hacia las salidas del tablero.",
+        "part_ids": ["hvac.cabin_filter", "hvac.blower_motor", "hvac.heater_evaporator_unit"],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "La calefacción usa el calor del motor",
+        "texto": "El refrigerante caliente del motor llega por mangueras al núcleo calefactor de la caja de climatización. Por eso la calefacción solo calienta cuando el motor ya tomó temperatura.",
+        "part_ids": ["engine.block", "cooling.hoses", "hvac.heater_evaporator_unit"],
+        "flujo": "refrigerante"
+      },
+      {
+        "titulo": "El panel reparte y regula",
+        "texto": "Con las perillas del panel se elige la velocidad del blower, la mezcla de aire frío y caliente y por qué salidas sale el aire.",
+        "part_ids": ["hvac.control_panel", "hvac.blower_motor", "hvac.heater_evaporator_unit"],
+        "flujo": "senal"
+      }
+    ]
+  },
+  "piezas": {
+    "hvac.compressor": {
+      "funcion": "Es el corazón del aire acondicionado: comprime el gas refrigerante y lo hace circular.",
+      "como_funciona": "Lo mueve la correa de accesorios a través de una polea con embrague magnético: cuando se pide A/C, el embrague se conecta y el compresor gira junto con la polea. Comprime el gas, que sale caliente y a alta presión hacia el condensador. Se lubrica con un aceite especial (PAG) que viaja mezclado con el refrigerante.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "engine.drive_belt", "relacion": "accionada_por", "nota": "La correa de accesorios lo hace girar."},
+        {"id": "electronics.ecm", "relacion": "controlada_por", "nota": "El computador conecta o desconecta su embrague."},
+        {"id": "hvac.refrigerant_lines", "relacion": "alimenta", "nota": "Manda el gas comprimido por la cañería de alta presión."},
+        {"id": "hvac.condenser", "relacion": "alimenta", "nota": "El gas caliente va al condensador para enfriarse."},
+        {"id": "engine.block", "relacion": "montada_en", "nota": "Va apernado a la cara delantera del motor, abajo a la derecha."}
+      ],
+      "sintomas_falla": [
+        "El aire sale a temperatura ambiente con el A/C encendido",
+        "No se escucha el clic del embrague al encender el A/C",
+        "Ruido o chirrido al encender el A/C",
+        "El motor pierde mucha fuerza o el ralentí cae al encender el A/C",
+        "Manchas de aceite en el compresor o sus conexiones"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aire_acondicionado",
+          "nombre": "Inspección del compresor y del refrigerante de A/C",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": ["Juego de manómetros de A/C", "Máquina recuperadora y cargadora de refrigerante", "Termómetro para salidas de aire"],
+          "insumos": ["Refrigerante R-134a (manual del TA), con la carga de la etiqueta bajo el capó, solo si falta", "Aceite de compresor según la etiqueta, solo si se abre el circuito"],
+          "requiere_taller": true,
+          "motivo_taller": "Medir y corregir la carga de gas requiere manómetros y una recuperadora; el refrigerante no se puede liberar al aire.",
+          "precauciones": [
+            "El manual del TA indica R-134a; confirmarlo en la etiqueta bajo el capó: no se mezcla con R-1234yf.",
+            "El manual del TA no da la carga en gramos (los 400 ± 25 g y el aceite PAG 30 son del JA): el taller debe usar la carga de la etiqueta.",
+            "Desconfiar de las latas de recarga con sellador: pueden dañar los equipos del taller y el circuito."
+          ],
+          "pasos_resumen": [
+            "El dueño puede chequear: con el motor en marcha y el A/C al máximo, el aire debe salir frío en un par de minutos y se debe oír el clic del embrague.",
+            "En el taller conectan los manómetros a los puertos de servicio y miden las presiones de alta y baja.",
+            "Revisan el embrague, la polea y si hay manchas de aceite (fuga).",
+            "Si falta gas, buscan la fuga, recuperan, hacen vacío y cargan la cantidad exacta de la etiqueta."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_6.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la bomba del aire acondicionado, movida por la correa del motor, que hace circular el gas que enfría.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se conecta cuando aprietas el botón A/C con el motor andando y el ventilador encendido."
+        },
+        "necesita": [
+          {
+            "id": "engine.drive_belt",
+            "por_que": "La correa de accesorios lo hace girar."
+          },
+          {
+            "id": "hvac.control_panel",
+            "por_que": "Desde el panel se pide el aire acondicionado."
+          },
+          {
+            "id": "electronics.ecm",
+            "por_que": "El computador conecta su embrague."
+          },
+          {
+            "id": "hvac.refrigerant_lines",
+            "por_que": "Necesita el circuito cargado con gas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El aire sale tibio con el A/C",
+            "Chirrido al encender el A/C",
+            "El motor se ahoga al encender A/C"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Deja el A/C apagado y llévalo al taller: si se traba puede cortar la correa que mueve la bomba de agua."
+        }
+      }
+    },
+    "hvac.condenser": {
+      "funcion": "Enfría el gas caliente que sale del compresor hasta convertirlo en líquido, botando el calor al aire.",
+      "como_funciona": "Es un panal de aluminio muy delgado, parecido a un radiador, ubicado al frente del auto entre la parrilla y el radiador del motor. El gas a alta presión recorre sus tubos y el aire que entra por la parrilla, o el que mueve el electroventilador, le saca el calor. Al enfriarse, el gas se condensa en líquido.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "hvac.compressor", "relacion": "recibe_de", "nota": "Recibe el gas caliente y comprimido del compresor."},
+        {"id": "hvac.refrigerant_lines", "relacion": "alimenta", "nota": "Manda el refrigerante líquido hacia la caja de climatización."},
+        {"id": "cooling.radiator", "relacion": "conecta_con", "nota": "Va justo delante del radiador del motor; el aire pasa primero por él."},
+        {"id": "cooling.fan", "relacion": "conecta_con", "nota": "El electroventilador también mueve el aire que lo enfría."}
+      ],
+      "sintomas_falla": [
+        "El A/C enfría bien en carretera pero mal en taco",
+        "Aletas tapadas de bichos, barro u hojas",
+        "Golpe de piedra con mancha de aceite (fuga)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar el frente del condensador",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": ["Manguera de jardín", "Escobilla de cerdas suaves"],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar hidrolavadora a presión: dobla las aletas.",
+            "Hacerlo con el motor apagado y frío."
+          ],
+          "pasos_resumen": [
+            "Mirar el condensador a través de la parrilla con una linterna.",
+            "Sacar con la escobilla los bichos, hojas o barro pegados.",
+            "Enjuagar con agua a baja presión desde afuera hacia adentro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un panal delgado delante del radiador que bota al aire el calor sacado del interior del auto.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja cuando el aire acondicionado está encendido."
+        },
+        "necesita": [
+          {
+            "id": "hvac.compressor",
+            "por_que": "Recibe de él el gas caliente a presión."
+          },
+          {
+            "id": "cooling.fan",
+            "por_que": "En taco necesita el aire del ventilador para enfriarse."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El A/C enfría mal en taco",
+            "Aletas tapadas de bichos o barro"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Lávalo suave con agua desde atrás hacia adelante; si sigue igual, revisión de A/C en taller."
+        }
+      }
+    },
+    "hvac.refrigerant_lines": {
+      "funcion": "Conectan las piezas del aire acondicionado en un circuito cerrado y tienen los puertos para medir y cargar el gas.",
+      "como_funciona": "Son cañerías de aluminio con tramos de manguera flexible. Una, de alta presión, más delgada y tibia, lleva el refrigerante del compresor al condensador y de ahí a la caja de climatización; otra, de baja presión, más gruesa y fría, lo devuelve al compresor. Cada una tiene un puerto de servicio con tapita donde el taller conecta sus equipos.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "hvac.compressor", "relacion": "conecta_con", "nota": "Salen del compresor y vuelven a él."},
+        {"id": "hvac.condenser", "relacion": "conecta_con", "nota": "Llevan el gas al condensador y sacan el líquido."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Llevan el refrigerante al evaporador a través del cortafuego."}
+      ],
+      "sintomas_falla": [
+        "El A/C enfría cada vez menos con las semanas (fuga lenta)",
+        "Manchas de aceite en uniones o en los puertos de servicio",
+        "Tapitas de los puertos de servicio perdidas",
+        "Silbido o burbujeo en el tablero"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aire_acondicionado",
+          "nombre": "Inspección de las líneas y la carga de refrigerante",
+          "dificultad": "taller",
+          "tiempo_min": 30,
+          "herramientas": ["Juego de manómetros de A/C", "Detector de fugas de refrigerante", "Máquina recuperadora y cargadora de refrigerante"],
+          "insumos": ["Refrigerante R-134a (manual del TA), con la carga de la etiqueta bajo el capó, solo si falta"],
+          "requiere_taller": true,
+          "motivo_taller": "Revisar presiones y fugas requiere manómetros y detector, y cualquier carga se hace con recuperadora; el gas no se puede liberar al aire.",
+          "precauciones": [
+            "No aflojar ninguna unión del A/C: el gas sale a presión, congela la piel y daña los ojos.",
+            "Confirmar el tipo de gas en la etiqueta bajo el capó antes de cargar."
+          ],
+          "pasos_resumen": [
+            "El dueño puede revisar a la vista que las tapitas de los puertos de servicio estén puestas y que no haya manchas de aceite en las uniones.",
+            "En el taller miden las presiones de alta y baja en los puertos de servicio.",
+            "Si la carga está baja, buscan la fuga con el detector antes de recargar."
+          ],
+          "fuente": "manual del propietario TA, pauta (OM-TA 7-8 a 7-20) ; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_6.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Son las cañerías de aluminio que llevan el gas del aire acondicionado entre sus piezas.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Llevan gas en movimiento cuando el aire acondicionado está encendido."
+        },
+        "necesita": [
+          {
+            "id": "hvac.compressor",
+            "por_que": "El compresor es el que mueve el gas por ellas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El A/C enfría cada vez menos",
+            "Manchas de aceite en las uniones"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Llévalo a un taller de aire acondicionado a buscar la fuga antes de recargar gas."
+        }
+      }
+    },
+    "hvac.blower_motor": {
+      "funcion": "Es el ventilador que empuja el aire hacia el habitáculo por las salidas del tablero.",
+      "como_funciona": "Es un motor eléctrico con una turbina, bajo el tablero al lado del copiloto, detrás de la guantera. Toma aire de afuera o del habitáculo, lo pasa por el filtro de polen y lo empuja a la caja de climatización. Las velocidades se logran con una resistencia que baja la corriente que le llega.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {"id": "hvac.cabin_filter", "relacion": "recibe_de", "nota": "Recibe el aire ya filtrado."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Empuja el aire a través del evaporador y del núcleo calefactor."},
+        {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "La perilla del panel elige su velocidad."},
+        {"id": "electrical.interior_fuse_panel", "relacion": "recibe_de", "nota": "Se alimenta a través de un fusible."}
+      ],
+      "sintomas_falla": [
+        "No sale aire por ninguna velocidad",
+        "Solo funciona en la velocidad máxima (resistencia dañada)",
+        "Ruido, zumbido o golpeteo bajo la guantera",
+        "Sale poco aire aunque el ventilador suene fuerte (filtro de polen tapado)"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el ventilador bajo la guantera que empuja el aire hacia las salidas del tablero.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando giras la perilla del ventilador."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su fusible le da la corriente."
+          },
+          {
+            "id": "hvac.control_panel",
+            "por_que": "La perilla elige su velocidad."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No sale aire en ninguna velocidad",
+            "Solo funciona en la velocidad máxima",
+            "Zumbido bajo la guantera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa su fusible; mientras no funcione no podrás desempañar, así que evita manejar con lluvia o frío."
+        }
+      }
+    },
+    "hvac.cabin_filter": {
+      "funcion": "Limpia el aire que entra al habitáculo de polvo, polen y partículas.",
+      "como_funciona": "Es un filtro de papel o tela plegada que va detrás de la guantera, en la entrada del blower. Todo el aire que entra al habitáculo pasa por él. Cuando se tapa, sale menos aire, los vidrios se empañan más y puede haber mal olor.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {"id": "hvac.blower_motor", "relacion": "alimenta", "nota": "El blower aspira el aire a través de él."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "protege", "nota": "Evita que el polvo y las hojas ensucien el evaporador."}
+      ],
+      "sintomas_falla": [
+        "Sale poco aire por las salidas aunque el ventilador esté al máximo",
+        "Mal olor al encender la ventilación",
+        "Los vidrios se empañan con facilidad",
+        "Más polvo o alergia dentro del auto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "filtro_polen",
+          "nombre": "Cambio del filtro de polen",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [],
+          "insumos": ["Filtro de polen para Kia Morning/Picanto (confirmar la generación del auto al comprarlo)"],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Instalar el filtro nuevo con la flecha de flujo de aire en el mismo sentido que el viejo.",
+            "En caminos de tierra, con mucho polvo o en zonas de montaña, cambiarlo más seguido."
+          ],
+          "pasos_resumen": [
+            "Abrir la guantera y vaciarla.",
+            "Apretar los dos costados de la guantera para soltar sus topes y dejarla colgar hacia abajo.",
+            "Soltar la tapa del filtro y sacar el filtro viejo, fijándose en el sentido de la flecha.",
+            "Poner el filtro nuevo con la flecha en el mismo sentido, cerrar la tapa y subir la guantera."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00624.html ; manual del propietario TA, pauta (OM-TA 7-8 a 7-20)"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el filtro detrás de la guantera que limpia de polvo y polen el aire que entra al auto.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Filtra cada vez que el ventilador está encendido."
+        },
+        "necesita": [
+          {
+            "id": "hvac.blower_motor",
+            "por_que": "El ventilador hace pasar el aire a través de él."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Sale poco aire con ventilador al máximo",
+            "Mal olor al prender la ventilación",
+            "Vidrios que se empañan fácil"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cámbialo: se saca por detrás de la guantera sin herramientas."
+        }
+      }
+    },
+    "hvac.heater_evaporator_unit": {
+      "funcion": "Es la caja bajo el tablero donde el aire se enfría, se calienta y se reparte a las salidas.",
+      "como_funciona": "Adentro tiene el evaporador del aire acondicionado, que enfría y seca el aire, y el núcleo calefactor, un radiador chico por el que pasa refrigerante caliente del motor. Unas compuertas movidas desde el panel mezclan aire frío y caliente y lo mandan al parabrisas, a la cara o a los pies. El agua que se condensa en el evaporador sale por un tubo de drenaje bajo el auto.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {"id": "hvac.blower_motor", "relacion": "recibe_de", "nota": "Recibe el aire que empuja el blower."},
+        {"id": "hvac.refrigerant_lines", "relacion": "recibe_de", "nota": "El evaporador recibe el refrigerante del A/C."},
+        {"id": "cooling.hoses", "relacion": "recibe_de", "nota": "El núcleo calefactor recibe refrigerante caliente del motor."},
+        {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "Sus compuertas se mueven desde el panel."}
+      ],
+      "sintomas_falla": [
+        "Charco de agua en el piso del copiloto (drenaje tapado o núcleo con fuga)",
+        "Olor dulce y vidrios empañados con película grasosa (fuga del núcleo calefactor)",
+        "Mal olor a humedad al encender el A/C",
+        "No cambia de frío a caliente o el aire no sale por la salida elegida"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la caja bajo el tablero donde el aire se enfría o se calienta y se reparte a las salidas.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja cuando prendes el ventilador; calienta con el motor caliente y enfría con el A/C encendido."
+        },
+        "necesita": [
+          {
+            "id": "hvac.blower_motor",
+            "por_que": "El ventilador empuja el aire a través de ella."
+          },
+          {
+            "id": "cooling.hoses",
+            "por_que": "Las mangueras de calefacción le traen refrigerante caliente."
+          },
+          {
+            "id": "hvac.refrigerant_lines",
+            "por_que": "Le traen el gas frío del aire acondicionado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Agua en el piso del copiloto",
+            "Olor dulce y vidrios con película grasosa",
+            "Olor a humedad con el A/C"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si huele dulce o empaña grasoso, revisa el nivel de refrigerante del motor y llévalo al taller."
+        }
+      }
+    },
+    "hvac.control_panel": {
+      "funcion": "Son los mandos con que se elige la temperatura, la velocidad del ventilador, las salidas de aire y el A/C.",
+      "como_funciona": "Está al centro del tablero. Sus perillas y botones mueven las compuertas de la caja de climatización, regulan la velocidad del blower y piden el aire acondicionado al computador del motor. También tiene el botón de recirculación, que deja de tomar aire de afuera.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {"id": "hvac.blower_motor", "relacion": "controla", "nota": "Elige la velocidad del ventilador."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "controla", "nota": "Mueve las compuertas de temperatura y salidas."},
+        {"id": "electronics.ecm", "relacion": "conecta_con", "nota": "Le pide al computador del motor que conecte el compresor."}
+      ],
+      "sintomas_falla": [
+        "La luz del botón A/C no enciende o el A/C no se activa",
+        "Una perilla gira suelta sin cambiar nada",
+        "El aire no sale por la salida elegida"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Son las perillas y botones del centro del tablero para elegir temperatura, ventilador, salidas y A/C.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Lo usas cuando quieres cambiar el aire; el A/C solo responde con el motor andando."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su fusible le da la corriente a los botones y luces."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La luz del botón A/C no prende",
+            "Una perilla gira suelta",
+            "El aire no sale por donde eliges"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el fusible del A/C; si una perilla gira suelta, se cortó su cable y hay que cambiarlo."
+        }
+      }
+    }
+  }
+}

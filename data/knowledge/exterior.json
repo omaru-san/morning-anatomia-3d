@@ -1,0 +1,3501 @@
+{
+  "sistema": "exterior",
+  "simple": {
+    "que_es": "Son las piezas que forman la cáscara del auto: capó, puertas, vidrios, parachoques, tapabarros, techo y portalón.",
+    "como_funciona": "Una jaula de acero soldada (pilares, techo y zócalos) sostiene todo y protege a los que van adentro. Sobre ella se apernan las piezas que se abren o se cambian: capó, puertas, portalón y parachoques. Los vidrios cierran la cabina y dejan ver.",
+    "cuando_funciona": {
+      "estado": "siempre",
+      "texto": "La carrocería protege siempre; puertas, vidrios y espejos se mueven cuando los usas."
+    },
+    "necesita": [
+      {
+        "sistema": "body",
+        "por_que": "Bisagras, chapas y burletes hacen que las piezas abran, cierren y sellen."
+      },
+      {
+        "sistema": "electrical",
+        "por_que": "Alzavidrios, espejos y desempañador funcionan con corriente."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "body",
+        "como": "Comparte las bisagras, chapas, plumillas y el techo corredizo."
+      },
+      {
+        "sistema": "lighting",
+        "como": "Sostiene los focos, intermitentes y luces de freno."
+      },
+      {
+        "sistema": "electrical",
+        "como": "Recibe corriente para alzavidrios, espejos y desempañador."
+      },
+      {
+        "sistema": "electronics",
+        "como": "El computador de carrocería traba puertas y portalón."
+      },
+      {
+        "sistema": "cooling",
+        "como": "Las parrillas dejan entrar el aire que enfría el radiador."
+      },
+      {
+        "sistema": "fuel",
+        "como": "La tapa de combustible cubre la boca del estanque."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "La carrocería exterior es todo lo que ves por fuera. Una jaula de acero soldada (pilares, techo, zócalos y tapabarros traseros) aguanta el peso y protege en un choque; encima van piezas apernadas que se abren o se cambian solas: capó, tapabarros delanteros, puertas, portalón y parachoques de plástico. Los vidrios cierran la cabina: el parabrisas y la luneta van pegados, los de las puertas suben y bajan.",
+    "pasos": [
+      {
+        "titulo": "La parrilla deja entrar aire",
+        "texto": "Al avanzar, el aire entra por la parrilla y la rejilla inferior y atraviesa el condensador y el radiador.",
+        "part_ids": [
+          "exterior.grille",
+          "exterior.lower_grille",
+          "hvac.condenser",
+          "cooling.radiator"
+        ],
+        "flujo": "aire"
+      },
+      {
+        "titulo": "Los parachoques reciben los golpes chicos",
+        "texto": "Adelante y atrás, cubiertas de plástico sobre vigas de acero absorben topones de estacionamiento y sostienen neblineros, luces y patentes.",
+        "part_ids": [
+          "exterior.front_bumper",
+          "exterior.fog_bezel_left",
+          "exterior.rear_bumper",
+          "lighting.rear_bumper_lamp_left"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "El capó y los tapabarros cubren el frente",
+        "texto": "El capó tapa el motor; los tapabarros cubren las ruedas delanteras y los pasaruedas atajan el barro. La rejilla del parabrisas deja entrar aire a la cabina.",
+        "part_ids": [
+          "exterior.hood",
+          "body.hood",
+          "exterior.fender_front_left",
+          "exterior.wheel_arch_liners",
+          "exterior.cowl_panel"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "Pilares, techo y zócalos forman la jaula",
+        "texto": "Los pilares A, B y C suben desde los zócalos y sostienen el techo. Es la parte que protege a los ocupantes en un choque o vuelco.",
+        "part_ids": [
+          "exterior.sill_left",
+          "exterior.pillar_a_left",
+          "exterior.pillar_b_left",
+          "exterior.pillar_c_left",
+          "exterior.roof"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "Las puertas abren y sellan",
+        "texto": "Cada puerta cuelga de bisagras; la manilla suelta la chapa y el cierre centralizado las traba todas a la vez. Los burletes dejan afuera el agua y el ruido.",
+        "part_ids": [
+          "exterior.handle_front_left",
+          "exterior.door_front_left",
+          "exterior.door_rear_left",
+          "body.doors_locks_hinges",
+          "electronics.bcm"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "Los vidrios dejan ver",
+        "texto": "El parabrisas laminado y la luneta van pegados; los vidrios de las puertas suben y bajan con el alzavidrios eléctrico, y atrás hay un vidrio fijo.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "exterior.window_front_left",
+          "exterior.window_rear_left",
+          "exterior.quarter_glass_left",
+          "exterior.windshield"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "Los espejos muestran lo de atrás",
+        "texto": "Desde el control de la puerta, la corriente llega a los motorcitos de los espejos, que se ajustan, se pliegan y se desempañan; en el borde llevan el intermitente.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "exterior.mirror_left",
+          "exterior.mirror_right",
+          "lighting.side_repeater_left"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "El portalón cierra la cola",
+        "texto": "Se abre hacia arriba con la manilla de la moldura cromada. Lleva la luneta con desempañador, el limpialuneta y, arriba, el alerón con la tercera luz de freno.",
+        "part_ids": [
+          "exterior.tailgate_garnish",
+          "exterior.tailgate",
+          "exterior.rear_window",
+          "body.wiper_rear",
+          "exterior.spoiler",
+          "lighting.high_mount_stop_lamp"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "La tapa de combustible da acceso al estanque",
+        "texto": "La palanca del piso suelta la tapa del tapabarro trasero izquierdo; debajo está la tapa del tubo de llenado.",
+        "part_ids": [
+          "exterior.quarter_panel_left",
+          "exterior.fuel_door",
+          "fuel.filler_neck_cap",
+          "fuel.tank"
+        ],
+        "flujo": "combustible"
+      }
+    ]
+  },
+  "piezas": {
+    "exterior.hood": {
+      "funcion": "Tapa el motor y los depósitos, y da forma al frente del auto.",
+      "como_funciona": "Gira sobre dos bisagras junto al parabrisas. Adelante, una chapa lo traba; se suelta con la palanca bajo el tablero y un pestillo de seguridad evita que se abra solo. Abierto, se sostiene con una varilla.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "body.hood",
+          "relacion": "montada_en",
+          "nota": "Las bisagras, la chapa y la varilla son las del capó."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "conecta_con",
+          "nota": "Su borde delantero cierra contra el parachoques."
+        },
+        {
+          "id": "exterior.fender_front_left",
+          "relacion": "conecta_con",
+          "nota": "Los costados del capó cierran contra los tapabarros."
+        },
+        {
+          "id": "exterior.cowl_panel",
+          "relacion": "conecta_con",
+          "nota": "Atrás queda junto a la rejilla del parabrisas."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "protege",
+          "nota": "Cubre el motor."
+        }
+      ],
+      "sintomas_falla": [
+        "El capó no cierra o queda saltado",
+        "Vibra o suena al pasar baches",
+        "Óxido en el borde delantero"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la chapa y las bisagras del capó",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No cerrar el capó apretándolo con las manos: se abolla."
+          ],
+          "pasos_resumen": [
+            "Abrir el capó y limpiar la chapa delantera y el pestillo de seguridad.",
+            "Aplicar grasa en spray en la chapa, el pestillo y las dos bisagras.",
+            "Cerrar dejándolo caer desde unos 30 cm y comprobar que queda trabado."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la tapa grande de adelante que cubre el motor.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la palanca bajo el tablero, al lado del conductor, y el pestillo de adelante."
+        },
+        "necesita": [
+          {
+            "id": "body.hood",
+            "por_que": "Sus bisagras y chapa lo sostienen y lo traban."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El capó se ve saltado",
+            "Vibra o golpea en marcha"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente y ciérralo bien; si no traba, no manejes."
+        }
+      }
+    },
+    "exterior.cowl_panel": {
+      "funcion": "Tapa el hueco entre capó y parabrisas y deja pasar aire limpio a la ventilación.",
+      "como_funciona": "Tiene ranuras por donde entra el aire que va a la ventilación del habitáculo; el agua que cae se escurre por canales hacia los costados. Por ella asoman los ejes del limpiaparabrisas.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "hvac.cabin_filter",
+          "relacion": "alimenta",
+          "nota": "El aire que entra por aquí pasa al filtro de polen."
+        },
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "protege",
+          "nota": "Tapa el motor y el varillaje del limpiaparabrisas."
+        },
+        {
+          "id": "exterior.windshield",
+          "relacion": "conecta_con",
+          "nota": "Va pegada al borde inferior del parabrisas."
+        },
+        {
+          "id": "exterior.hood",
+          "relacion": "conecta_con",
+          "nota": "Queda justo detrás del capó."
+        }
+      ],
+      "sintomas_falla": [
+        "Hojas acumuladas en las ranuras",
+        "Agua en el piso del copiloto",
+        "Olor a humedad al prender la ventilación"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar hojas y basura de la rejilla",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Guantes",
+            "Aspiradora o escobilla"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir el capó para ver la rejilla completa.",
+            "Sacar hojas y basura de las ranuras y de los canales de los costados.",
+            "Echar un poco de agua y ver que escurre hacia abajo sin empozarse."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la rejilla plástica negra al pie del parabrisas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre está ahí; por ella entra el aire cuando prendes la ventilación."
+        },
+        "necesita": [
+          {
+            "id": "exterior.windshield",
+            "por_que": "Se apoya contra el borde del parabrisas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Hojas tapando las ranuras",
+            "Agua en el piso del auto"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Limpia las hojas de la rejilla y de sus canales."
+        }
+      }
+    },
+    "exterior.front_bumper": {
+      "funcion": "Recibe los golpes chicos de adelante y le da forma al frente.",
+      "como_funciona": "Es una cubierta de plástico flexible apernada y enganchada con clips al frente y a los tapabarros. Detrás tiene una viga de acero y espuma que absorben el golpe. Sostiene la parrilla inferior y los marcos de los neblineros.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "exterior.lower_grille",
+          "relacion": "sostiene",
+          "nota": "La rejilla inferior va montada en él."
+        },
+        {
+          "id": "exterior.fog_bezel_left",
+          "relacion": "sostiene",
+          "nota": "Los marcos de los neblineros van en sus esquinas."
+        },
+        {
+          "id": "lighting.fog_lamp_front_left",
+          "relacion": "sostiene",
+          "nota": "Los neblineros van empotrados en el parachoques."
+        },
+        {
+          "id": "cooling.radiator",
+          "relacion": "protege",
+          "nota": "Protege el radiador de golpes chicos."
+        },
+        {
+          "id": "exterior.fender_front_left",
+          "relacion": "conecta_con",
+          "nota": "Se une a cada tapabarro detrás de los focos."
+        }
+      ],
+      "sintomas_falla": [
+        "Parachoques descolgado en una esquina",
+        "Grietas o raspones bajos",
+        "Ruido de plástico suelto a alta velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar fijaciones y clips",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Mirar las uniones con el tapabarro y por debajo: no deben quedar bordes sueltos ni separados.",
+            "Si un clip se cortó, cambiarlo por uno nuevo del mismo tipo."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la cubierta de plástico del frente que recibe los golpes chicos.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre, con el auto andando o estacionado."
+        },
+        "necesita": [
+          {
+            "id": "exterior.fender_front_left",
+            "por_que": "Se afirma en los tapabarros con clips y pernos."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Esquina del parachoques suelta",
+            "Ruido de plástico en carretera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si cuelga, afírmalo con amarras plásticas y llévalo a revisar."
+        }
+      }
+    },
+    "exterior.grille": {
+      "funcion": "Deja pasar aire hacia el radiador y lleva el logo de Kia.",
+      "como_funciona": "Es una rejilla de plástico con aberturas: el viento de la marcha entra por ella y por la rejilla inferior y atraviesa el condensador del aire acondicionado y el radiador, que así se enfrían.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "cooling.radiator",
+          "relacion": "alimenta",
+          "nota": "El aire que entra por aquí enfría el radiador."
+        },
+        {
+          "id": "hvac.condenser",
+          "relacion": "alimenta",
+          "nota": "También enfría el condensador del aire acondicionado."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "montada_en",
+          "nota": "Va fijada al frente, sobre el parachoques."
+        },
+        {
+          "id": "exterior.hood",
+          "relacion": "conecta_con",
+          "nota": "Queda justo bajo el borde del capó."
+        }
+      ],
+      "sintomas_falla": [
+        "Bichos u hojas tapando la rejilla",
+        "Rejilla rota tras un golpe"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar la parrilla",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Escobilla suave",
+            "Manguera"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar hidrolavadora de cerca: dobla las aletas del radiador."
+          ],
+          "pasos_resumen": [
+            "Sacar bichos y hojas con agua a baja presión y una escobilla suave.",
+            "Mirar a través de la rejilla que el radiador no esté tapado."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la rejilla de adelante, entre los focos, por donde entra aire al motor.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Deja pasar más aire mientras más rápido andas."
+        },
+        "necesita": [
+          {
+            "id": "exterior.front_bumper",
+            "por_que": "Va montada en el frente del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Bichos u hojas tapándola",
+            "Temperatura más alta en verano"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Límpiala con agua y escobilla suave."
+        }
+      }
+    },
+    "exterior.lower_grille": {
+      "funcion": "Deja entrar la mayor parte del aire que enfría el radiador.",
+      "como_funciona": "Es una malla de plástico encajada en el parachoques. El aire que pasa por ella llega directo al condensador y al radiador; la malla frena piedras y basura grandes.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "montada_en",
+          "nota": "Va encajada en el parachoques."
+        },
+        {
+          "id": "cooling.radiator",
+          "relacion": "alimenta",
+          "nota": "El aire que pasa llega al radiador."
+        },
+        {
+          "id": "hvac.condenser",
+          "relacion": "alimenta",
+          "nota": "Y al condensador del aire acondicionado."
+        }
+      ],
+      "sintomas_falla": [
+        "Malla rota por una piedra",
+        "Basura atrapada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar la rejilla inferior",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Escobilla suave",
+            "Manguera"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Sacar hojas y basura atrapadas en la malla.",
+            "Revisar que no esté rota ni suelta."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la rejilla grande de abajo, en el parachoques, donde va la patente.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabaja con el aire que entra al avanzar."
+        },
+        "necesita": [
+          {
+            "id": "exterior.front_bumper",
+            "por_que": "Va encajada en el parachoques."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Malla rota o suelta"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revísala y cámbiala si se soltó."
+        }
+      }
+    },
+    "exterior.fog_bezel_left": {
+      "funcion": "Sostiene y enmarca el neblinero en el parachoques.",
+      "como_funciona": "Es un marco plástico encajado a presión en el parachoques; el neblinero se atornilla por detrás y asoma por el hueco del marco.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "lighting.fog_lamp_front_left",
+          "relacion": "sostiene",
+          "nota": "Enmarca el neblinero."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "montada_en",
+          "nota": "Va encajado en el parachoques."
+        }
+      ],
+      "sintomas_falla": [
+        "Marco suelto o quebrado tras un roce"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el marco negro alrededor del neblinero izquierdo.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "No se mueve: solo enmarca la luz."
+        },
+        "necesita": [
+          {
+            "id": "exterior.front_bumper",
+            "por_que": "Va encajado en el parachoques."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Marco suelto o quebrado"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cámbialo cuando puedas; no afecta la conducción."
+        }
+      }
+    },
+    "exterior.fender_front_left": {
+      "funcion": "Cubre la rueda delantera por fuera y cierra el costado del vano del motor.",
+      "como_funciona": "Es un panel apernado a la carrocería, así que se cambia sin cortar. Por dentro lo protege el pasaruedas plástico, que ataja el barro y las piedras que tira la rueda.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "protege",
+          "nota": "Cubre la rueda por arriba."
+        },
+        {
+          "id": "exterior.wheel_arch_liners",
+          "relacion": "sostiene",
+          "nota": "El pasaruedas va atornillado por dentro."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "conecta_con",
+          "nota": "Por delante se une al parachoques."
+        },
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "conecta_con",
+          "nota": "Atrás queda la puerta delantera."
+        },
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "conecta_con",
+          "nota": "El foco se mete en su borde delantero."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya en el costado",
+        "Óxido en el borde del arco de la rueda",
+        "Roce de la rueda al girar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la lata del costado izquierdo que cubre la rueda de adelante.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre; no tiene partes móviles."
+        },
+        "necesita": [
+          {
+            "id": "exterior.wheel_arch_liners",
+            "por_que": "Por dentro lo protege del barro el pasaruedas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya",
+            "Óxido en el arco"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura pronto para que no se oxide."
+        }
+      }
+    },
+    "exterior.pillar_a_left": {
+      "funcion": "Sostiene el techo por delante y protege la cabina en un vuelco.",
+      "como_funciona": "Es parte de la estructura soldada de la carrocería: un perfil de acero reforzado por dentro. Al pilar A se apoya el parabrisas y en él se cierra la puerta delantera.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo por delante."
+        },
+        {
+          "id": "exterior.windshield",
+          "relacion": "sostiene",
+          "nota": "El parabrisas va pegado a su borde."
+        },
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "conecta_con",
+          "nota": "La puerta cierra contra él."
+        }
+      ],
+      "sintomas_falla": [
+        "Silbido de viento en el borde del parabrisas",
+        "Filtración en el rincón del parabrisas"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la columna delgada a cada lado del parabrisas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.roof",
+            "por_que": "Une el techo con el frente del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Silbido de viento en la esquina",
+            "Agua en el rincón del parabrisas"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa la goma y el sellado del parabrisas en el taller."
+        }
+      }
+    },
+    "exterior.door_front_left": {
+      "funcion": "Deja subir y bajar al conductor y cierra el costado del habitáculo.",
+      "como_funciona": "Gira sobre dos bisagras en el pilar A y un retén la mantiene abierta. Por dentro lleva el alzavidrios, la chapa con su motorcito del cierre centralizado y una barra de acero contra choques laterales. Abajo tiene orificios de drenaje para que salga el agua que entra por el vidrio.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+        },
+        {
+          "id": "exterior.window_front_left",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio bajable."
+        },
+        {
+          "id": "exterior.mirror_left",
+          "relacion": "sostiene",
+          "nota": "El espejo va en su esquina delantera."
+        },
+        {
+          "id": "exterior.handle_front_left",
+          "relacion": "sostiene",
+          "nota": "Lleva la manilla exterior."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado la traba y destraba."
+        }
+      ],
+      "sintomas_falla": [
+        "Cuesta cerrar o queda mal ajustada",
+        "Chirrido de bisagras",
+        "Agua en el piso",
+        "No traba con el control"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar bisagras y retén",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta del todo y limpiar las bisagras y el retén.",
+            "Aplicar grasa en spray y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar los drenajes de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Alambre delgado o limpiapipas",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No agrandar los orificios ni rayar la pintura del borde."
+          ],
+          "pasos_resumen": [
+            "Ubicar los orificios en el borde inferior de la puerta.",
+            "Pasar un alambre delgado para destaparlos y ver que salga el agua."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la puerta izquierda de adelante, la del conductor.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la manilla o la llave y traba con el cierre centralizado."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Sin bisagras y chapa no abre ni cierra."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de carrocería maneja el cierre centralizado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Puerta que cuesta cerrar",
+            "Agua en el piso",
+            "No traba con el control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si no queda bien cerrada, no manejes; lubrica bisagras y chapa."
+        }
+      }
+    },
+    "exterior.window_front_left": {
+      "funcion": "Deja ver hacia el costado y se baja para ventilar.",
+      "como_funciona": "Corre por canales de goma dentro del marco de la puerta; un motor con un mecanismo de cables o tijera (alzavidrios) lo sube y lo baja al apretar el botón. Es templado: si se rompe, se hace pedacitos que no cortan tanto.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la puerta delantera."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "El alzavidrios toma corriente de un fusible."
+        },
+        {
+          "id": "exterior.mirror_left",
+          "relacion": "conecta_con",
+          "nota": "Por este vidrio miras el espejo."
+        }
+      ],
+      "sintomas_falla": [
+        "Sube lento o se detiene",
+        "Ruido al subir o bajar",
+        "Filtra agua o silba el viento"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar canales y gomas del vidrio",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Protector de silicona para gomas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Bajar el vidrio y limpiar las gomas del marco con un paño húmedo.",
+            "Aplicar protector de silicona en las gomas para que el vidrio corra suave."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio de la puerta",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz de la puerta y ajustar el alzavidrios; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman el tapiz, sueltan el vidrio del alzavidrios y montan uno nuevo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio que sube y baja en la puerta de adelante.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Sube y baja con el botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_left",
+            "por_que": "Va montado dentro de la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "El alzavidrios necesita su fusible."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Sube lento o se traba",
+            "Entra agua o silba"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo y llévalo a revisar el alzavidrios."
+        }
+      }
+    },
+    "exterior.door_rear_left": {
+      "funcion": "Deja subir y bajar a los pasajeros de atrás.",
+      "como_funciona": "Gira sobre bisagras en el pilar B. Tiene seguro para niños en el canto, que impide abrirla desde adentro. El vidrio bajable baja solo en parte porque el arco de la rueda le quita espacio; atrás lleva un vidrio fijo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+        },
+        {
+          "id": "exterior.window_rear_left",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio bajable."
+        },
+        {
+          "id": "exterior.quarter_glass_left",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio fijo de atrás."
+        },
+        {
+          "id": "exterior.handle_rear_left",
+          "relacion": "sostiene",
+          "nota": "Lleva la manilla exterior."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado la traba y destraba."
+        }
+      ],
+      "sintomas_falla": [
+        "No abre desde adentro (seguro de niños puesto)",
+        "Chirrido de bisagras",
+        "Agua en el piso de atrás"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar bisagras y retén",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta del todo y limpiar las bisagras y el retén.",
+            "Aplicar grasa en spray y abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar los drenajes de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Alambre delgado o limpiapipas",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Ubicar los orificios en el borde inferior de la puerta.",
+            "Destaparlos con un alambre delgado."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la puerta izquierda de atrás, para los pasajeros.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la manilla; el cierre centralizado la traba con las demás."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Sin bisagras y chapa no abre ni cierra."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de carrocería maneja el cierre centralizado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No abre desde adentro",
+            "Agua en el piso de atrás"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el seguro de niños en el canto de la puerta."
+        }
+      }
+    },
+    "exterior.window_rear_left": {
+      "funcion": "Deja ver y ventilar a los pasajeros de atrás.",
+      "como_funciona": "Funciona igual que el delantero: corre por canales de goma y lo mueve un alzavidrios eléctrico. No baja entero porque la puerta es corta abajo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la puerta trasera."
+        },
+        {
+          "id": "exterior.quarter_glass_left",
+          "relacion": "conecta_con",
+          "nota": "Atrás lo separa un parante del vidrio fijo."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "El alzavidrios toma corriente de un fusible."
+        }
+      ],
+      "sintomas_falla": [
+        "Sube lento o se detiene",
+        "Ruido al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar canales y gomas del vidrio",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Protector de silicona para gomas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Bajar el vidrio y limpiar las gomas.",
+            "Aplicar protector de silicona en las gomas."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio de la puerta",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz de la puerta y ajustar el alzavidrios; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman el tapiz y montan un vidrio nuevo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio que sube y baja en la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Sube y baja con su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_left",
+            "por_que": "Va montado dentro de la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "El alzavidrios necesita su fusible."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Sube lento o se traba"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo y llévalo a revisar."
+        }
+      }
+    },
+    "exterior.quarter_glass_left": {
+      "funcion": "Completa la ventana de atrás donde el vidrio bajable no alcanza.",
+      "como_funciona": "Va fijo en el marco de la puerta con una goma. El parante que lo separa del vidrio bajable sirve de guía a ese vidrio.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va en el marco de la puerta trasera."
+        },
+        {
+          "id": "exterior.window_rear_left",
+          "relacion": "conecta_con",
+          "nota": "Está justo detrás del vidrio bajable."
+        }
+      ],
+      "sintomas_falla": [
+        "Filtración por la goma",
+        "Vidrio trizado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio fijo",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz, el parante y la goma de la puerta.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman la puerta y cambian el vidrio con su goma."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio chico que no baja, al fondo de la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre fijo; no se abre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_left",
+            "por_que": "Va montado en el marco de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Agua por la goma",
+            "Vidrio trizado"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Llévalo a un taller de vidrios cuando puedas."
+        }
+      }
+    },
+    "exterior.pillar_b_left": {
+      "funcion": "Sostiene el techo al medio y recibe las bisagras de la puerta trasera.",
+      "como_funciona": "Es un perfil de acero reforzado, soldado al zócalo y al techo, clave en un choque lateral. Por dentro lleva el anclaje alto del cinturón delantero; por fuera lo tapa una moldura negra.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo al medio."
+        },
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "sostiene",
+          "nota": "La puerta trasera cuelga de él."
+        },
+        {
+          "id": "body.seat_belts",
+          "relacion": "sostiene",
+          "nota": "Ancla el cinturón delantero."
+        },
+        {
+          "id": "exterior.sill_left",
+          "relacion": "conecta_con",
+          "nota": "Abajo nace del zócalo."
+        }
+      ],
+      "sintomas_falla": [
+        "Moldura negra rayada o despegada"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la columna del medio, entre las dos puertas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.sill_left",
+            "por_que": "Se apoya en el zócalo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Moldura despegada"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Pega o cambia la moldura cuando puedas."
+        }
+      }
+    },
+    "exterior.pillar_c_left": {
+      "funcion": "Sostiene el techo por detrás y forma el marco del portalón.",
+      "como_funciona": "Es parte del costado de acero soldado de la carrocería, de una pieza con el tapabarro trasero. Por dentro lleva el anclaje del cinturón de atrás y el borde del maletero.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo por detrás."
+        },
+        {
+          "id": "exterior.tailgate",
+          "relacion": "conecta_con",
+          "nota": "El portalón cierra contra su borde."
+        },
+        {
+          "id": "exterior.quarter_panel_left",
+          "relacion": "conecta_con",
+          "nota": "Abajo sigue el tapabarro trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la parte ancha de la carrocería detrás de la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.quarter_panel_left",
+            "por_que": "Es una sola pieza de acero con el tapabarro trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura si se raya."
+        }
+      }
+    },
+    "exterior.sill_left": {
+      "funcion": "Une los dos ejes por el costado y le da rigidez al auto.",
+      "como_funciona": "Es una viga hueca de acero soldada al piso; en ella nacen los pilares A, B y C. Los puntos de apoyo de la gata están bajo el zócalo, marcados con muescas.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.pillar_b_left",
+          "relacion": "sostiene",
+          "nota": "El pilar B nace del zócalo."
+        },
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "conecta_con",
+          "nota": "Las puertas cierran sobre él."
+        },
+        {
+          "id": "wheels.jack_tools",
+          "relacion": "conecta_con",
+          "nota": "La gata se apoya en sus muescas."
+        }
+      ],
+      "sintomas_falla": [
+        "Óxido en la parte baja",
+        "Abollado por apoyar mal la gata"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar los bajos y revisar óxido",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Manguera",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Lavar bajo los zócalos para sacar barro y sal.",
+            "Revisar burbujas de óxido o raspones y retocarlos."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la viga baja bajo las puertas, donde se apoya la gata.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.pillar_b_left",
+            "por_que": "Junto con los pilares forma la jaula del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Óxido abajo",
+            "Abollado por la gata"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Lava los bajos y retoca el óxido temprano."
+        }
+      }
+    },
+    "exterior.quarter_panel_left": {
+      "funcion": "Cubre la rueda trasera y cierra el costado de atrás.",
+      "como_funciona": "A diferencia del delantero, va soldado a la carrocería: repararlo exige trabajo de desabolladura, no se desatornilla. Lleva la tapa de combustible y, por dentro, el tubo de llenado del estanque.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "wheels.rear_left.wheel_tire",
+          "relacion": "protege",
+          "nota": "Cubre la rueda trasera."
+        },
+        {
+          "id": "exterior.pillar_c_left",
+          "relacion": "conecta_con",
+          "nota": "Arriba sigue el pilar C."
+        },
+        {
+          "id": "exterior.rear_bumper",
+          "relacion": "conecta_con",
+          "nota": "Atrás se une al parachoques."
+        },
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "sostiene",
+          "nota": "El foco trasero va en su esquina."
+        },
+        {
+          "id": "exterior.fuel_door",
+          "relacion": "sostiene",
+          "nota": "Lleva la tapa de combustible."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya",
+        "Óxido en el borde del arco"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la lata del costado izquierdo que cubre la rueda de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre; no tiene partes móviles."
+        },
+        "necesita": [
+          {
+            "id": "exterior.pillar_c_left",
+            "por_que": "Es una sola pieza con el pilar C."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya",
+            "Óxido en el arco"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura pronto para que no se oxide."
+        }
+      }
+    },
+    "exterior.mirror_left": {
+      "funcion": "Deja ver lo que viene atrás y al costado.",
+      "como_funciona": "La carcasa va apernada a la puerta. Dentro, dos motorcitos mueven el vidrio con el control de la puerta del conductor, otro lo pliega y una resistencia lo desempaña. En el borde lleva el intermitente lateral.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va apernado a la puerta delantera."
+        },
+        {
+          "id": "lighting.side_repeater_left",
+          "relacion": "sostiene",
+          "nota": "Lleva el intermitente lateral."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Sus motores toman corriente de un fusible."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado puede plegarlo."
+        }
+      ],
+      "sintomas_falla": [
+        "No se mueve con el control",
+        "Vidrio suelto o trizado",
+        "Carcasa rayada por un roce"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio del espejo",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Espátula plástica",
+            "Guantes"
+          ],
+          "insumos": [
+            "Vidrio de repuesto con base"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Usar guantes: el vidrio roto corta."
+          ],
+          "pasos_resumen": [
+            "Inclinar el vidrio hacia adentro con el control para que asome el borde exterior.",
+            "Soltar con cuidado el vidrio de su base a presión con la espátula.",
+            "Desconectar los cables de la calefacción si los tiene y montar el nuevo apretando al centro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el espejo de afuera del lado izquierdo.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se ajusta y se pliega con el control, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_left",
+            "por_que": "Va apernado a la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Sus motores necesitan corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No se mueve con el control",
+            "Vidrio suelto o trizado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible."
+        }
+      }
+    },
+    "exterior.handle_front_left": {
+      "funcion": "Abre la puerta desde afuera.",
+      "como_funciona": "Al tirarla, una varilla dentro de la puerta suelta la chapa. Si el cierre centralizado está trabado, la manilla se mueve pero la puerta no abre. La del conductor tiene el cilindro donde entra la llave.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va en la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "acciona",
+          "nota": "Mueve la chapa de la puerta."
+        }
+      ],
+      "sintomas_falla": [
+        "La manilla queda suelta o no vuelve",
+        "Tiras y la puerta no abre"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la manilla y la chapa",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante para chapas o grafito"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Aplicar un poco de lubricante en el mecanismo detrás de la manilla y en la chapa.",
+            "Abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la manilla cromada de afuera para abrir la puerta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la tiras."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Mueve la chapa de la puerta."
+          },
+          {
+            "id": "exterior.door_front_left",
+            "por_que": "Va montada en la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no abre desde afuera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Abre desde adentro y lleva la chapa a revisar."
+        }
+      }
+    },
+    "exterior.handle_rear_left": {
+      "funcion": "Abre la puerta desde afuera.",
+      "como_funciona": "Al tirarla, una varilla dentro de la puerta suelta la chapa. Si el cierre centralizado está trabado, la manilla se mueve pero la puerta no abre.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va en la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "acciona",
+          "nota": "Mueve la chapa de la puerta."
+        }
+      ],
+      "sintomas_falla": [
+        "La manilla queda suelta o no vuelve",
+        "Tiras y la puerta no abre"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la manilla y la chapa",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante para chapas o grafito"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Aplicar un poco de lubricante en el mecanismo detrás de la manilla y en la chapa.",
+            "Abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la manilla cromada de afuera para abrir la puerta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la tiras."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Mueve la chapa de la puerta."
+          },
+          {
+            "id": "exterior.door_rear_left",
+            "por_que": "Va montada en la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no abre desde afuera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Abre desde adentro y lleva la chapa a revisar."
+        }
+      }
+    },
+    "exterior.fog_bezel_right": {
+      "funcion": "Sostiene y enmarca el neblinero en el parachoques.",
+      "como_funciona": "Es un marco plástico encajado a presión en el parachoques; el neblinero se atornilla por detrás y asoma por el hueco del marco.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "lighting.fog_lamp_front_right",
+          "relacion": "sostiene",
+          "nota": "Enmarca el neblinero."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "montada_en",
+          "nota": "Va encajado en el parachoques."
+        }
+      ],
+      "sintomas_falla": [
+        "Marco suelto o quebrado tras un roce"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el marco negro alrededor del neblinero derecho.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "No se mueve: solo enmarca la luz."
+        },
+        "necesita": [
+          {
+            "id": "exterior.front_bumper",
+            "por_que": "Va encajado en el parachoques."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Marco suelto o quebrado"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Cámbialo cuando puedas; no afecta la conducción."
+        }
+      }
+    },
+    "exterior.fender_front_right": {
+      "funcion": "Cubre la rueda delantera por fuera y cierra el costado del vano del motor.",
+      "como_funciona": "Es un panel apernado a la carrocería, así que se cambia sin cortar. Por dentro lo protege el pasaruedas plástico, que ataja el barro y las piedras que tira la rueda.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "wheels.front_right.wheel_tire",
+          "relacion": "protege",
+          "nota": "Cubre la rueda por arriba."
+        },
+        {
+          "id": "exterior.wheel_arch_liners",
+          "relacion": "sostiene",
+          "nota": "El pasaruedas va atornillado por dentro."
+        },
+        {
+          "id": "exterior.front_bumper",
+          "relacion": "conecta_con",
+          "nota": "Por delante se une al parachoques."
+        },
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "conecta_con",
+          "nota": "Atrás queda la puerta delantera."
+        },
+        {
+          "id": "lighting.headlamp_right",
+          "relacion": "conecta_con",
+          "nota": "El foco se mete en su borde delantero."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya en el costado",
+        "Óxido en el borde del arco de la rueda",
+        "Roce de la rueda al girar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la lata del costado derecho que cubre la rueda de adelante.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre; no tiene partes móviles."
+        },
+        "necesita": [
+          {
+            "id": "exterior.wheel_arch_liners",
+            "por_que": "Por dentro lo protege del barro el pasaruedas."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya",
+            "Óxido en el arco"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura pronto para que no se oxide."
+        }
+      }
+    },
+    "exterior.pillar_a_right": {
+      "funcion": "Sostiene el techo por delante y protege la cabina en un vuelco.",
+      "como_funciona": "Es parte de la estructura soldada de la carrocería: un perfil de acero reforzado por dentro. Al pilar A se apoya el parabrisas y en él se cierra la puerta delantera.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo por delante."
+        },
+        {
+          "id": "exterior.windshield",
+          "relacion": "sostiene",
+          "nota": "El parabrisas va pegado a su borde."
+        },
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "conecta_con",
+          "nota": "La puerta cierra contra él."
+        }
+      ],
+      "sintomas_falla": [
+        "Silbido de viento en el borde del parabrisas",
+        "Filtración en el rincón del parabrisas"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la columna delgada a cada lado del parabrisas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.roof",
+            "por_que": "Une el techo con el frente del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Silbido de viento en la esquina",
+            "Agua en el rincón del parabrisas"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa la goma y el sellado del parabrisas en el taller."
+        }
+      }
+    },
+    "exterior.door_front_right": {
+      "funcion": "Deja subir y bajar al copiloto y cierra el costado del habitáculo.",
+      "como_funciona": "Gira sobre dos bisagras en el pilar A y un retén la mantiene abierta. Por dentro lleva el alzavidrios, la chapa con su motorcito del cierre centralizado y una barra de acero contra choques laterales. Abajo tiene orificios de drenaje para que salga el agua que entra por el vidrio.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+        },
+        {
+          "id": "exterior.window_front_right",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio bajable."
+        },
+        {
+          "id": "exterior.mirror_right",
+          "relacion": "sostiene",
+          "nota": "El espejo va en su esquina delantera."
+        },
+        {
+          "id": "exterior.handle_front_right",
+          "relacion": "sostiene",
+          "nota": "Lleva la manilla exterior."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado la traba y destraba."
+        }
+      ],
+      "sintomas_falla": [
+        "Cuesta cerrar o queda mal ajustada",
+        "Chirrido de bisagras",
+        "Agua en el piso",
+        "No traba con el control"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar bisagras y retén",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta del todo y limpiar las bisagras y el retén.",
+            "Aplicar grasa en spray y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar los drenajes de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Alambre delgado o limpiapipas",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No agrandar los orificios ni rayar la pintura del borde."
+          ],
+          "pasos_resumen": [
+            "Ubicar los orificios en el borde inferior de la puerta.",
+            "Pasar un alambre delgado para destaparlos y ver que salga el agua."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la puerta derecha de adelante, la del copiloto.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la manilla o la llave y traba con el cierre centralizado."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Sin bisagras y chapa no abre ni cierra."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de carrocería maneja el cierre centralizado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Puerta que cuesta cerrar",
+            "Agua en el piso",
+            "No traba con el control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si no queda bien cerrada, no manejes; lubrica bisagras y chapa."
+        }
+      }
+    },
+    "exterior.window_front_right": {
+      "funcion": "Deja ver hacia el costado y se baja para ventilar.",
+      "como_funciona": "Corre por canales de goma dentro del marco de la puerta; un motor con un mecanismo de cables o tijera (alzavidrios) lo sube y lo baja al apretar el botón. Es templado: si se rompe, se hace pedacitos que no cortan tanto.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la puerta delantera."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "El alzavidrios toma corriente de un fusible."
+        },
+        {
+          "id": "exterior.mirror_right",
+          "relacion": "conecta_con",
+          "nota": "Por este vidrio miras el espejo."
+        }
+      ],
+      "sintomas_falla": [
+        "Sube lento o se detiene",
+        "Ruido al subir o bajar",
+        "Filtra agua o silba el viento"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar canales y gomas del vidrio",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Protector de silicona para gomas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Bajar el vidrio y limpiar las gomas del marco con un paño húmedo.",
+            "Aplicar protector de silicona en las gomas para que el vidrio corra suave."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio de la puerta",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz de la puerta y ajustar el alzavidrios; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman el tapiz, sueltan el vidrio del alzavidrios y montan uno nuevo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio que sube y baja en la puerta de adelante.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Sube y baja con el botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_right",
+            "por_que": "Va montado dentro de la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "El alzavidrios necesita su fusible."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Sube lento o se traba",
+            "Entra agua o silba"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo y llévalo a revisar el alzavidrios."
+        }
+      }
+    },
+    "exterior.door_rear_right": {
+      "funcion": "Deja subir y bajar a los pasajeros de atrás.",
+      "como_funciona": "Gira sobre bisagras en el pilar B. Tiene seguro para niños en el canto, que impide abrirla desde adentro. El vidrio bajable baja solo en parte porque el arco de la rueda le quita espacio; atrás lleva un vidrio fijo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+        },
+        {
+          "id": "exterior.window_rear_right",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio bajable."
+        },
+        {
+          "id": "exterior.quarter_glass_right",
+          "relacion": "sostiene",
+          "nota": "Lleva el vidrio fijo de atrás."
+        },
+        {
+          "id": "exterior.handle_rear_right",
+          "relacion": "sostiene",
+          "nota": "Lleva la manilla exterior."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado la traba y destraba."
+        }
+      ],
+      "sintomas_falla": [
+        "No abre desde adentro (seguro de niños puesto)",
+        "Chirrido de bisagras",
+        "Agua en el piso de atrás"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar bisagras y retén",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta del todo y limpiar las bisagras y el retén.",
+            "Aplicar grasa en spray y abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar los drenajes de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Alambre delgado o limpiapipas",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Ubicar los orificios en el borde inferior de la puerta.",
+            "Destaparlos con un alambre delgado."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la puerta derecha de atrás, para los pasajeros.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la manilla; el cierre centralizado la traba con las demás."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Sin bisagras y chapa no abre ni cierra."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El computador de carrocería maneja el cierre centralizado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No abre desde adentro",
+            "Agua en el piso de atrás"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el seguro de niños en el canto de la puerta."
+        }
+      }
+    },
+    "exterior.window_rear_right": {
+      "funcion": "Deja ver y ventilar a los pasajeros de atrás.",
+      "como_funciona": "Funciona igual que el delantero: corre por canales de goma y lo mueve un alzavidrios eléctrico. No baja entero porque la puerta es corta abajo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va dentro de la puerta trasera."
+        },
+        {
+          "id": "exterior.quarter_glass_right",
+          "relacion": "conecta_con",
+          "nota": "Atrás lo separa un parante del vidrio fijo."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "El alzavidrios toma corriente de un fusible."
+        }
+      ],
+      "sintomas_falla": [
+        "Sube lento o se detiene",
+        "Ruido al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar canales y gomas del vidrio",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Protector de silicona para gomas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Bajar el vidrio y limpiar las gomas.",
+            "Aplicar protector de silicona en las gomas."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio de la puerta",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz de la puerta y ajustar el alzavidrios; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman el tapiz y montan un vidrio nuevo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio que sube y baja en la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Sube y baja con su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_right",
+            "por_que": "Va montado dentro de la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "El alzavidrios necesita su fusible."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Sube lento o se traba"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo y llévalo a revisar."
+        }
+      }
+    },
+    "exterior.quarter_glass_right": {
+      "funcion": "Completa la ventana de atrás donde el vidrio bajable no alcanza.",
+      "como_funciona": "Va fijo en el marco de la puerta con una goma. El parante que lo separa del vidrio bajable sirve de guía a ese vidrio.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va en el marco de la puerta trasera."
+        },
+        {
+          "id": "exterior.window_rear_right",
+          "relacion": "conecta_con",
+          "nota": "Está justo detrás del vidrio bajable."
+        }
+      ],
+      "sintomas_falla": [
+        "Filtración por la goma",
+        "Vidrio trizado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio fijo",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que desarmar el tapiz, el parante y la goma de la puerta.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller desarman la puerta y cambian el vidrio con su goma."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio chico que no baja, al fondo de la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre fijo; no se abre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_right",
+            "por_que": "Va montado en el marco de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Agua por la goma",
+            "Vidrio trizado"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Llévalo a un taller de vidrios cuando puedas."
+        }
+      }
+    },
+    "exterior.pillar_b_right": {
+      "funcion": "Sostiene el techo al medio y recibe las bisagras de la puerta trasera.",
+      "como_funciona": "Es un perfil de acero reforzado, soldado al zócalo y al techo, clave en un choque lateral. Por dentro lleva el anclaje alto del cinturón delantero; por fuera lo tapa una moldura negra.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo al medio."
+        },
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "sostiene",
+          "nota": "La puerta trasera cuelga de él."
+        },
+        {
+          "id": "body.seat_belts",
+          "relacion": "sostiene",
+          "nota": "Ancla el cinturón delantero."
+        },
+        {
+          "id": "exterior.sill_right",
+          "relacion": "conecta_con",
+          "nota": "Abajo nace del zócalo."
+        }
+      ],
+      "sintomas_falla": [
+        "Moldura negra rayada o despegada"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la columna del medio, entre las dos puertas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.sill_right",
+            "por_que": "Se apoya en el zócalo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Moldura despegada"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Pega o cambia la moldura cuando puedas."
+        }
+      }
+    },
+    "exterior.pillar_c_right": {
+      "funcion": "Sostiene el techo por detrás y forma el marco del portalón.",
+      "como_funciona": "Es parte del costado de acero soldado de la carrocería, de una pieza con el tapabarro trasero. Por dentro lleva el anclaje del cinturón de atrás y el borde del maletero.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "sostiene",
+          "nota": "Sostiene el techo por detrás."
+        },
+        {
+          "id": "exterior.tailgate",
+          "relacion": "conecta_con",
+          "nota": "El portalón cierra contra su borde."
+        },
+        {
+          "id": "exterior.quarter_panel_right",
+          "relacion": "conecta_con",
+          "nota": "Abajo sigue el tapabarro trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la parte ancha de la carrocería detrás de la puerta de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.quarter_panel_right",
+            "por_que": "Es una sola pieza de acero con el tapabarro trasero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura si se raya."
+        }
+      }
+    },
+    "exterior.sill_right": {
+      "funcion": "Une los dos ejes por el costado y le da rigidez al auto.",
+      "como_funciona": "Es una viga hueca de acero soldada al piso; en ella nacen los pilares A, B y C. Los puntos de apoyo de la gata están bajo el zócalo, marcados con muescas.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.pillar_b_right",
+          "relacion": "sostiene",
+          "nota": "El pilar B nace del zócalo."
+        },
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "conecta_con",
+          "nota": "Las puertas cierran sobre él."
+        },
+        {
+          "id": "wheels.jack_tools",
+          "relacion": "conecta_con",
+          "nota": "La gata se apoya en sus muescas."
+        }
+      ],
+      "sintomas_falla": [
+        "Óxido en la parte baja",
+        "Abollado por apoyar mal la gata"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar los bajos y revisar óxido",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Manguera",
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Lavar bajo los zócalos para sacar barro y sal.",
+            "Revisar burbujas de óxido o raspones y retocarlos."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la viga baja bajo las puertas, donde se apoya la gata.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: trabaja siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.pillar_b_right",
+            "por_que": "Junto con los pilares forma la jaula del auto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Óxido abajo",
+            "Abollado por la gata"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Lava los bajos y retoca el óxido temprano."
+        }
+      }
+    },
+    "exterior.quarter_panel_right": {
+      "funcion": "Cubre la rueda trasera y cierra el costado de atrás.",
+      "como_funciona": "A diferencia del delantero, va soldado a la carrocería: repararlo exige trabajo de desabolladura, no se desatornilla. Por dentro forma la pared del maletero.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "wheels.rear_right.wheel_tire",
+          "relacion": "protege",
+          "nota": "Cubre la rueda trasera."
+        },
+        {
+          "id": "exterior.pillar_c_right",
+          "relacion": "conecta_con",
+          "nota": "Arriba sigue el pilar C."
+        },
+        {
+          "id": "exterior.rear_bumper",
+          "relacion": "conecta_con",
+          "nota": "Atrás se une al parachoques."
+        },
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "sostiene",
+          "nota": "El foco trasero va en su esquina."
+        }
+      ],
+      "sintomas_falla": [
+        "Abolladura o raya",
+        "Óxido en el borde del arco"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la lata del costado derecho que cubre la rueda de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre; no tiene partes móviles."
+        },
+        "necesita": [
+          {
+            "id": "exterior.pillar_c_right",
+            "por_que": "Es una sola pieza con el pilar C."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Abolladura o raya",
+            "Óxido en el arco"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Retoca la pintura pronto para que no se oxide."
+        }
+      }
+    },
+    "exterior.mirror_right": {
+      "funcion": "Deja ver lo que viene atrás y al costado.",
+      "como_funciona": "La carcasa va apernada a la puerta. Dentro, dos motorcitos mueven el vidrio con el control de la puerta del conductor, otro lo pliega y una resistencia lo desempaña. En el borde lleva el intermitente lateral.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va apernado a la puerta delantera."
+        },
+        {
+          "id": "lighting.side_repeater_right",
+          "relacion": "sostiene",
+          "nota": "Lleva el intermitente lateral."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Sus motores toman corriente de un fusible."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "El cierre centralizado puede plegarlo."
+        }
+      ],
+      "sintomas_falla": [
+        "No se mueve con el control",
+        "Vidrio suelto o trizado",
+        "Carcasa rayada por un roce"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar el vidrio del espejo",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Espátula plástica",
+            "Guantes"
+          ],
+          "insumos": [
+            "Vidrio de repuesto con base"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Usar guantes: el vidrio roto corta."
+          ],
+          "pasos_resumen": [
+            "Inclinar el vidrio hacia adentro con el control para que asome el borde exterior.",
+            "Soltar con cuidado el vidrio de su base a presión con la espátula.",
+            "Desconectar los cables de la calefacción si los tiene y montar el nuevo apretando al centro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el espejo de afuera del lado derecho.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se ajusta y se pliega con el control, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_right",
+            "por_que": "Va apernado a la puerta."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Sus motores necesitan corriente."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No se mueve con el control",
+            "Vidrio suelto o trizado"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible."
+        }
+      }
+    },
+    "exterior.handle_front_right": {
+      "funcion": "Abre la puerta desde afuera.",
+      "como_funciona": "Al tirarla, una varilla dentro de la puerta suelta la chapa. Si el cierre centralizado está trabado, la manilla se mueve pero la puerta no abre.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va en la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "acciona",
+          "nota": "Mueve la chapa de la puerta."
+        }
+      ],
+      "sintomas_falla": [
+        "La manilla queda suelta o no vuelve",
+        "Tiras y la puerta no abre"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la manilla y la chapa",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante para chapas o grafito"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Aplicar un poco de lubricante en el mecanismo detrás de la manilla y en la chapa.",
+            "Abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la manilla cromada de afuera para abrir la puerta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la tiras."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Mueve la chapa de la puerta."
+          },
+          {
+            "id": "exterior.door_front_right",
+            "por_que": "Va montada en la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no abre desde afuera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Abre desde adentro y lleva la chapa a revisar."
+        }
+      }
+    },
+    "exterior.handle_rear_right": {
+      "funcion": "Abre la puerta desde afuera.",
+      "como_funciona": "Al tirarla, una varilla dentro de la puerta suelta la chapa. Si el cierre centralizado está trabado, la manilla se mueve pero la puerta no abre.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va en la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "acciona",
+          "nota": "Mueve la chapa de la puerta."
+        }
+      ],
+      "sintomas_falla": [
+        "La manilla queda suelta o no vuelve",
+        "Tiras y la puerta no abre"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la manilla y la chapa",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante para chapas o grafito"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Aplicar un poco de lubricante en el mecanismo detrás de la manilla y en la chapa.",
+            "Abrir y cerrar varias veces."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la manilla cromada de afuera para abrir la puerta.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la tiras."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Mueve la chapa de la puerta."
+          },
+          {
+            "id": "exterior.door_rear_right",
+            "por_que": "Va montada en la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no abre desde afuera"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Abre desde adentro y lleva la chapa a revisar."
+        }
+      }
+    },
+    "exterior.roof": {
+      "funcion": "Cierra la cabina por arriba y une los pilares de ambos lados.",
+      "como_funciona": "Es un panel soldado a los rieles del techo, que van de pilar a pilar. En el TA tiene el hueco del techo corredizo y, atrás, la antena de varilla.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "body.sunroof",
+          "relacion": "sostiene",
+          "nota": "Lleva el techo corredizo."
+        },
+        {
+          "id": "electronics.roof_antenna",
+          "relacion": "sostiene",
+          "nota": "La antena va atrás al centro."
+        },
+        {
+          "id": "exterior.pillar_a_left",
+          "relacion": "montada_en",
+          "nota": "Se apoya en los pilares A, B y C."
+        },
+        {
+          "id": "exterior.spoiler",
+          "relacion": "conecta_con",
+          "nota": "Atrás termina en el alerón."
+        }
+      ],
+      "sintomas_falla": [
+        "Óxido alrededor del techo corredizo",
+        "Agua dentro por los drenajes tapados del techo corredizo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la lata de arriba del auto, donde va el techo corredizo.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Es estructura: protege siempre."
+        },
+        "necesita": [
+          {
+            "id": "exterior.pillar_a_left",
+            "por_que": "Lo sostienen los pilares."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Agua dentro del auto",
+            "Óxido en el techo"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Limpia los drenajes del techo corredizo."
+        }
+      }
+    },
+    "exterior.windshield": {
+      "funcion": "Deja ver hacia adelante y frena el viento, el agua y las piedras.",
+      "como_funciona": "Va pegado con un adhesivo fuerte al marco de la carrocería y ayuda a que el techo resista. Al ser laminado, si una piedra lo pica, se triza pero no se desarma.",
+      "zona": "exterior_delantero",
+      "relacionadas": [
+        {
+          "id": "body.wiper_front_left",
+          "relacion": "conecta_con",
+          "nota": "Las plumillas lo limpian."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "recibe_de",
+          "nota": "Recibe el líquido lavaparabrisas."
+        },
+        {
+          "id": "exterior.pillar_a_left",
+          "relacion": "montada_en",
+          "nota": "Va pegado entre los pilares A."
+        },
+        {
+          "id": "hvac.heater_evaporator_unit",
+          "relacion": "recibe_de",
+          "nota": "La ventilación lo desempaña por dentro."
+        }
+      ],
+      "sintomas_falla": [
+        "Picadura o trizadura",
+        "Rayas en arco por plumillas gastadas",
+        "Filtración de agua en una esquina"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar el parabrisas por dentro y por fuera",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Limpiavidrios"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Limpiar por fuera y pasar el paño por el borde donde apoyan las plumillas.",
+            "Limpiar por dentro, que se empaña menos sin grasa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Reparar una picadura o cambiar el parabrisas",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Va pegado con adhesivo de uretano: requiere herramientas de corte, imprimante y tiempo de secado para quedar seguro y sin filtraciones.",
+          "precauciones": [
+            "Reparar las picaduras pronto: con cambios de temperatura crecen."
+          ],
+          "pasos_resumen": [
+            "Una picadura chica se rellena con resina; una trizadura larga obliga a cambiar el parabrisas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio grande de adelante.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre; se limpia con las plumillas cuando las prendes."
+        },
+        "necesita": [
+          {
+            "id": "body.wiper_front_left",
+            "por_que": "Con lluvia, sin plumillas no se ve."
+          },
+          {
+            "id": "body.washer_reservoir",
+            "por_que": "El líquido lo limpia."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Picadura o trizadura",
+            "Agua en una esquina"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Repara la picadura pronto; si la trizadura tapa la vista, no manejes."
+        }
+      }
+    },
+    "exterior.rear_window": {
+      "funcion": "Deja ver hacia atrás por el espejo interior.",
+      "como_funciona": "Va pegado al portalón. Las líneas finas que tiene son resistencias: al apretar el botón del desempañador se calientan y sacan el vaho o la escarcha.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "exterior.tailgate",
+          "relacion": "montada_en",
+          "nota": "Va pegada al portalón."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "conecta_con",
+          "nota": "El limpialuneta la limpia."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "El desempañador toma corriente de un fusible."
+        }
+      ],
+      "sintomas_falla": [
+        "El desempañador no saca el vaho",
+        "Una línea del desempañador cortada"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar la luneta sin dañar el desempañador",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Limpiavidrios"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No raspar por dentro: se cortan las líneas del desempañador."
+          ],
+          "pasos_resumen": [
+            "Limpiar por dentro pasando el paño a lo largo de las líneas, no atravesadas."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar la luneta",
+          "dificultad": "taller",
+          "tiempo_min": 120,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Va pegado con adhesivo de uretano: requiere herramientas de corte, imprimante y tiempo de secado para quedar seguro y sin filtraciones.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller la cortan, limpian el marco y pegan una nueva."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el vidrio de atrás, en el portalón.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre; el desempañador funciona al apretar su botón con el motor andando."
+        },
+        "necesita": [
+          {
+            "id": "exterior.tailgate",
+            "por_que": "Va pegada al portalón."
+          },
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "El desempañador necesita su fusible."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No se desempaña",
+            "Líneas cortadas"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el fusible y las líneas del desempañador."
+        }
+      }
+    },
+    "exterior.tailgate": {
+      "funcion": "Da acceso al maletero y cierra la cola del auto.",
+      "como_funciona": "Cuelga de dos bisagras en el borde trasero del techo y dos amortiguadores a gas lo sostienen abierto. Se abre con la manilla de la moldura cromada; abajo traba con una chapa del cierre centralizado.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "montada_en",
+          "nota": "Bisagras, chapa y burlete son de este grupo."
+        },
+        {
+          "id": "exterior.rear_window",
+          "relacion": "sostiene",
+          "nota": "Lleva la luneta."
+        },
+        {
+          "id": "exterior.tailgate_garnish",
+          "relacion": "sostiene",
+          "nota": "Lleva la moldura con la manilla."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "sostiene",
+          "nota": "Lleva el limpialuneta."
+        },
+        {
+          "id": "exterior.spoiler",
+          "relacion": "sostiene",
+          "nota": "El alerón va en su borde superior."
+        }
+      ],
+      "sintomas_falla": [
+        "No se queda arriba (amortiguadores cansados)",
+        "No abre con la manilla",
+        "Agua en el maletero"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar amortiguadores y lubricar bisagras del portalón",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Si no se sostiene, no trabajar bajo el portalón sin afirmarlo."
+          ],
+          "pasos_resumen": [
+            "Abrir el portalón y ver que se sostiene solo arriba.",
+            "Aplicar grasa en las bisagras y en la chapa de abajo.",
+            "Limpiar el burlete y revisar que no esté cortado."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la puerta de atrás que se abre hacia arriba para el maletero.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la manilla de la moldura cuando el auto está destrabado."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Sus bisagras y chapa lo sostienen."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "El cierre centralizado lo traba."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No se queda abierto",
+            "No abre con la manilla"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Afírmalo con un palo al abrirlo y cambia los amortiguadores."
+        }
+      }
+    },
+    "exterior.tailgate_garnish": {
+      "funcion": "Lleva el logo y la manilla para abrir el portalón.",
+      "como_funciona": "Bajo la moldura hay un botón o palanca que, con el auto destrabado, suelta la chapa del portalón.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "exterior.tailgate",
+          "relacion": "montada_en",
+          "nota": "Va en el centro del portalón."
+        },
+        {
+          "id": "lighting.license_plate_lamps",
+          "relacion": "conecta_con",
+          "nota": "Queda sobre la patente y su luz."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "acciona",
+          "nota": "Su manilla suelta la chapa del portalón."
+        }
+      ],
+      "sintomas_falla": [
+        "Tiras y el portalón no abre"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la pieza cromada con el logo, donde está la manilla del portalón.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona cuando la tiras con el auto destrabado."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "El cierre centralizado debe estar destrabado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El portalón no abre"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Destraba con el control y prueba de nuevo; si no, revisa la chapa."
+        }
+      }
+    },
+    "exterior.spoiler": {
+      "funcion": "Ordena el aire que sale del techo y lleva la tercera luz de freno.",
+      "como_funciona": "Va apernado y pegado al borde superior del portalón. Ayuda a que el aire se despegue limpio del techo, lo que ensucia menos la luneta.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "exterior.tailgate",
+          "relacion": "montada_en",
+          "nota": "Va en el borde de arriba del portalón."
+        },
+        {
+          "id": "lighting.high_mount_stop_lamp",
+          "relacion": "sostiene",
+          "nota": "Bajo él va la tercera luz de freno."
+        },
+        {
+          "id": "exterior.roof",
+          "relacion": "conecta_con",
+          "nota": "Continúa la línea del techo."
+        }
+      ],
+      "sintomas_falla": [
+        "Alerón suelto o que vibra"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la aleta sobre el vidrio de atrás, con la tercera luz de freno.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja siempre con el viento de la marcha."
+        },
+        "necesita": [
+          {
+            "id": "exterior.tailgate",
+            "por_que": "Va montado en el portalón."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Alerón suelto o que vibra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a apretar o pegar antes de un viaje."
+        }
+      }
+    },
+    "exterior.rear_bumper": {
+      "funcion": "Recibe los golpes chicos de atrás y lleva la patente.",
+      "como_funciona": "Es una cubierta de plástico enganchada con clips a los tapabarros traseros y apernada a una viga de acero. Abajo lleva un faldón negro que tapa el silenciador.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "lighting.rear_bumper_lamp_left",
+          "relacion": "sostiene",
+          "nota": "Las luces del parachoques van en sus esquinas."
+        },
+        {
+          "id": "lighting.license_plate_lamps",
+          "relacion": "sostiene",
+          "nota": "Lleva la patente y su luz."
+        },
+        {
+          "id": "exhaust.muffler",
+          "relacion": "protege",
+          "nota": "El faldón tapa el silenciador."
+        },
+        {
+          "id": "exterior.quarter_panel_left",
+          "relacion": "conecta_con",
+          "nota": "Se une a cada tapabarro trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Esquina suelta",
+        "Raspones en la parte baja"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar fijaciones y clips",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Linterna"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Mirar las uniones con el tapabarro y por debajo: no deben quedar bordes sueltos ni separados.",
+            "Si un clip se cortó, cambiarlo por uno nuevo del mismo tipo."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Lavar y revisar la pintura",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Balde",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Shampoo para autos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar detergente de loza: reseca la pintura y las gomas."
+          ],
+          "pasos_resumen": [
+            "Lavar con agua y shampoo, de arriba hacia abajo.",
+            "Revisar rayas, picaduras y burbujas de óxido; retocar las picaduras antes de que se oxiden."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la cubierta de plástico de atrás donde va la patente.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protege siempre, con el auto andando o estacionado."
+        },
+        "necesita": [
+          {
+            "id": "exterior.quarter_panel_left",
+            "por_que": "Se afirma en los tapabarros traseros."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Esquina suelta",
+            "Ruido de plástico"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si cuelga, afírmalo y llévalo a revisar."
+        }
+      }
+    },
+    "exterior.fuel_door": {
+      "funcion": "Cubre la boca de llenado del estanque.",
+      "como_funciona": "Un resorte la abre cuando tiras la palanca del piso, junto al asiento del conductor. Se cierra empujándola hasta que traba.",
+      "zona": "exterior_trasero",
+      "relacionadas": [
+        {
+          "id": "fuel.filler_neck_cap",
+          "relacion": "protege",
+          "nota": "Cubre la tapa y la boca del tubo de llenado."
+        },
+        {
+          "id": "exterior.quarter_panel_left",
+          "relacion": "montada_en",
+          "nota": "Va en el tapabarro trasero izquierdo."
+        }
+      ],
+      "sintomas_falla": [
+        "No abre con la palanca",
+        "Queda abierta y no traba"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la bisagra de la tapa de combustible",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Grasa en spray"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la tapa y limpiar la bisagra y el pestillo.",
+            "Aplicar un poco de grasa en spray y cerrar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la tapita redonda del lado izquierdo donde se carga bencina.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Se abre con la palanca del piso, al lado del asiento del conductor."
+        },
+        "necesita": [
+          {
+            "id": "fuel.filler_neck_cap",
+            "por_que": "Debajo está la tapa del estanque."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No abre con la palanca"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Pide que alguien tire la palanca mientras empujas la tapa."
+        }
+      }
+    },
+    "exterior.wheel_arch_liners": {
+      "funcion": "Atajan el barro, el agua y las piedras que tira la rueda.",
+      "como_funciona": "Son conchas de plástico atornilladas con clips dentro de cada arco. Protegen el vano del motor y las latas de la corrosión y bajan el ruido de piedras.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "exterior.fender_front_left",
+          "relacion": "protege",
+          "nota": "Protegen los tapabarros por dentro."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "Rodean cada rueda."
+        },
+        {
+          "id": "exterior.quarter_panel_left",
+          "relacion": "protege",
+          "nota": "También protegen los tapabarros traseros."
+        }
+      ],
+      "sintomas_falla": [
+        "Roce o golpeteo al doblar",
+        "Plástico suelto colgando"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar y lavar los pasaruedas",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Linterna",
+            "Manguera"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Con las ruedas giradas, mirar que el plástico esté entero y con todos sus clips.",
+            "Lavar el barro acumulado, sobre todo en invierno."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Son los plásticos dentro de los arcos de las ruedas.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Trabajan cuando la rueda gira y tira barro."
+        },
+        "necesita": [
+          {
+            "id": "exterior.fender_front_left",
+            "por_que": "Van atornillados a los tapabarros."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Roce al doblar",
+            "Plástico colgando"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Afírmalo con clips o amarras antes de que la rueda lo rompa."
+        }
+      }
+    }
+  }
+}

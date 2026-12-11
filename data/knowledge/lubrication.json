@@ -1,0 +1,682 @@
+{
+  "sistema": "lubrication",
+  "simple": {
+    "que_es": "Es el sistema que mantiene el motor bañado en aceite para que sus piezas no se gasten.",
+    "como_funciona": "El aceite se guarda en el cárter, abajo del motor. Una bomba que mueve el cigüeñal lo chupa por un colador, lo empuja por el filtro y lo reparte por conductos al cigüeñal, las bielas y los árboles de levas. Después escurre de vuelta al cárter y el ciclo se repite.",
+    "cuando_funciona": {
+      "estado": "motor_en_marcha",
+      "texto": "Empieza a mover aceite apenas el motor parte y para cuando lo apagas; por eso la luz roja de aceite se apaga al arrancar."
+    },
+    "necesita": [
+      {
+        "sistema": "engine",
+        "por_que": "La bomba de aceite la mueve el giro del motor."
+      },
+      {
+        "sistema": "electrical",
+        "por_que": "La luz de aviso de aceite necesita corriente para encenderse."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "engine",
+        "como": "Le lleva aceite a todas sus piezas que giran y rozan."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Avisa en el tablero con la luz roja si falta presión."
+      },
+      {
+        "sistema": "electrical",
+        "como": "Su interruptor de presión recibe corriente para la luz de aviso."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "El aceite forma una película entre las piezas metálicas que giran o se deslizan dentro del motor, para que no se toquen ni se gasten; además ayuda a enfriarlas y arrastra la suciedad. Se guarda en el cárter, una bomba movida por el cigüeñal lo empuja por un filtro y luego por conductos internos hasta cada punto, y después vuelve al cárter por gravedad. El motor lleva unos 3,5 L con el filtro.",
+    "pasos": [
+      {
+        "titulo": "El aceite espera en el cárter",
+        "texto": "El aceite que se echa por la tapa de llenado cae sobre los árboles de levas, escurre por dentro del motor y se junta en el cárter, la bandeja de abajo. Con el motor detenido ahí están unos 3 de los 3,5 L.",
+        "part_ids": [
+          "engine.oil_filler_cap",
+          "engine.camshafts",
+          "lubrication.oil_level",
+          "lubrication.oil_pan"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "El colador y la bomba lo aspiran",
+        "texto": "La bomba, en la tapa de distribución y movida directamente por el cigüeñal, chupa el aceite desde el fondo del cárter por un tubo que termina en un colador.",
+        "part_ids": [
+          "lubrication.oil_level",
+          "lubrication.oil_pickup",
+          "lubrication.oil_pump"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "El filtro lo limpia",
+        "texto": "La bomba lo empuja por un conducto del bloque hasta el filtro, que retiene metal, hollín y suciedad.",
+        "part_ids": [
+          "lubrication.oil_pump",
+          "lubrication.oil_galleries",
+          "lubrication.oil_filter"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "La galería principal lo reparte",
+        "texto": "Ya limpio, entra a la galería principal que corre a lo largo del bloque. Ahí un interruptor vigila la presión y enciende la luz roja del tablero si cae demasiado.",
+        "part_ids": [
+          "lubrication.oil_filter",
+          "lubrication.oil_galleries",
+          "lubrication.oil_pressure_switch",
+          "electronics.instrument_cluster"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "Lubrica el cigüeñal y las bielas",
+        "texto": "De la galería sale a los 5 apoyos del cigüeñal y, por conductos perforados dentro del cigüeñal, llega a los metales de las bielas. Lo que salpica lubrica los pistones y las camisas.",
+        "part_ids": [
+          "lubrication.oil_galleries",
+          "engine.crankshaft",
+          "engine.connecting_rods",
+          "engine.pistons",
+          "engine.cylinder_liners"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "Sube a la culata",
+        "texto": "Un conducto sube a la culata y alimenta los apoyos de los árboles de levas, las levas y los taqués, las válvulas del CVVT y la cadena de distribución.",
+        "part_ids": [
+          "lubrication.oil_galleries",
+          "engine.camshafts",
+          "engine.valves",
+          "engine.cvvt_oil_control_valves",
+          "engine.timing_chain"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "Vuelve al cárter",
+        "texto": "Desde la culata el aceite baja por pasajes de retorno en los extremos y, desde el cigüeñal, gotea directo al cárter. El ciclo se repite varias veces por minuto.",
+        "part_ids": [
+          "lubrication.oil_galleries",
+          "lubrication.oil_pan",
+          "lubrication.oil_level"
+        ],
+        "flujo": "aceite"
+      },
+      {
+        "titulo": "Control y cambio",
+        "texto": "La varilla permite ver si el nivel está bien. Con el uso el aceite se ensucia y pierde propiedades, por eso se vacía por el tapón de drenaje y se cambia junto con el filtro según la pauta.",
+        "part_ids": [
+          "engine.oil_dipstick",
+          "lubrication.oil_level",
+          "lubrication.drain_plug"
+        ],
+        "flujo": null
+      }
+    ]
+  },
+  "piezas": {
+    "lubrication.oil_filter": {
+      "funcion": "Limpia el aceite de partículas y suciedad antes de que llegue a las piezas del motor.",
+      "como_funciona": "Es un tarro de metal que se atornilla al bloque, con un papel filtrante por dentro. Va en la cara delantera del bloque, abajo, cerca del extremo derecho, y se cambia desde debajo del auto. Tiene una válvula interna que evita que se vacíe con el motor apagado.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "recibe_de",
+          "nota": "La bomba le empuja el aceite."
+        },
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Se atornilla en la cara delantera del bloque."
+        },
+        {
+          "id": "lubrication.oil_pressure_switch",
+          "relacion": "alimenta",
+          "nota": "El aceite filtrado llega al conducto donde está el interruptor."
+        },
+        {
+          "id": "hvac.compressor",
+          "relacion": "conecta_con",
+          "nota": "Queda cerca del compresor del aire acondicionado, por el lado de adentro."
+        }
+      ],
+      "sintomas_falla": [
+        "Goteo de aceite en la junta del filtro (mal apretado o junta doble)",
+        "Luz de aceite encendida si el filtro está tapado",
+        "Ruido de levas o cadena al arrancar en frío"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aceite_motor_filtro",
+          "nombre": "Cambio del filtro de aceite",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Llave de filtro de aceite tipo copa o de banda",
+            "Gata",
+            "Caballetes o rampas",
+            "Bandeja para recibir aceite",
+            "Guantes de nitrilo"
+          ],
+          "insumos": [
+            "Filtro de aceite nuevo para el motor G4LA (comparar con el viejo)"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca meterse bajo el auto sostenido solo por la gata: usar caballetes o rampas y calzar las ruedas.",
+            "El aceite caliente quema: hacerlo con el motor tibio, no recién apagado.",
+            "Verificar que la junta del filtro viejo no quede pegada al bloque: dos juntas provocan una fuga grande.",
+            "El manual de taller JA publicado en kpicanto indica 11,8–15,7 N·m para el filtro, sin aclarar el motor; en la práctica se aprieta a mano."
+          ],
+          "pasos_resumen": [
+            "Con el aceite ya drenado, poner la bandeja bajo el filtro.",
+            "Soltar el filtro con la llave y terminar de sacarlo a mano.",
+            "Limpiar la base y untar la junta del filtro nuevo con aceite limpio.",
+            "Atornillarlo a mano hasta que la junta toque y darle unos 3/4 de vuelta más, sin llave.",
+            "Tras llenar el aceite, arrancar y revisar que no gotee."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_engine_oil-408.html; intervalo: manual del propietario TA (15.000 km o 12 meses; 7.500 km o 6 meses en uso severo; OM-TA 7-8 y 7-19), igual que la pauta Kia Chile del JA"
+        }
+      ],
+      "simple": {
+        "que_es": "Tarro con papel por dentro que limpia el aceite antes de que llegue a las piezas del motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Filtra todo el aceite que la bomba empuja mientras el motor anda."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "La bomba le empuja el aceite."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Goteo de aceite bajo el motor",
+            "Luz roja de aceite encendida",
+            "Ruido metálico al partir en frío"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor, revisa el nivel con la varilla y no lo hagas andar si falta aceite o gotea mucho."
+        }
+      }
+    },
+    "lubrication.oil_pan": {
+      "funcion": "Es el depósito de aceite del motor, en su parte más baja.",
+      "como_funciona": "Es una bandeja apernada bajo el bloque con un sello entre ambos. El aceite cae a ella por gravedad y la bomba lo aspira desde el fondo. Como va abajo, también ayuda a enfriar el aceite con el aire que pasa bajo el auto.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Va apernado bajo el bloque."
+        },
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "alimenta",
+          "nota": "La bomba toma el aceite desde aquí."
+        },
+        {
+          "id": "lubrication.drain_plug",
+          "relacion": "sostiene",
+          "nota": "El tapón de drenaje va en su parte baja."
+        },
+        {
+          "id": "engine.oil_dipstick",
+          "relacion": "conecta_con",
+          "nota": "La varilla llega hasta aquí para medir el nivel."
+        }
+      ],
+      "sintomas_falla": [
+        "Manchas de aceite en el piso donde se estaciona",
+        "Abolladura o rotura por golpe contra un lomo de toro o piedra",
+        "Luz de aceite encendida tras un golpe por debajo (detenerse de inmediato)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión de fugas y golpes en el cárter",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Linterna",
+            "Cartón para poner bajo el auto"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Mirar desde afuera, sin meterse bajo el auto si no está sobre caballetes."
+          ],
+          "pasos_resumen": [
+            "Dejar un cartón bajo el motor durante la noche.",
+            "Si aparecen gotas oscuras, revisar con la linterna el cárter, el tapón y el filtro.",
+            "Si hay fuga o golpe, llevarlo a revisar."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Bandeja bajo el motor donde se junta y guarda el aceite.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Guarda el aceite siempre, aunque el auto esté apagado; con el motor andando la bomba lo aspira de ahí."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "Va apernada bajo el motor."
+          },
+          {
+            "id": "lubrication.drain_plug",
+            "por_que": "El tapón debe estar puesto para que no se vacíe."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Manchas de aceite donde estacionas",
+            "Golpe fuerte por debajo del auto",
+            "Luz roja de aceite encendida"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Tras un golpe por debajo, detente, mira si gotea aceite y revisa el nivel con la varilla antes de seguir."
+        }
+      }
+    },
+    "lubrication.drain_plug": {
+      "funcion": "Es el tapón por donde se vacía el aceite usado del cárter.",
+      "como_funciona": "Es un perno con una golilla de sello que se atornilla en la parte baja del cárter. Al sacarlo, el aceite sale por gravedad. La golilla se aplasta al apretar y por eso se cambia en cada cambio de aceite.",
+      "zona": "bajo_el_auto",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "montada_en",
+          "nota": "Va roscado en el cárter."
+        },
+        {
+          "id": "lubrication.oil_filter",
+          "relacion": "conecta_con",
+          "nota": "Se trabaja junto con el filtro en cada cambio."
+        },
+        {
+          "id": "engine.oil_filler_cap",
+          "relacion": "conecta_con",
+          "nota": "Se drena por el tapón y se rellena por la tapa de arriba."
+        }
+      ],
+      "sintomas_falla": [
+        "Goteo en el tapón (golilla vieja o tapón suelto)",
+        "Rosca dañada en el cárter por apretar de más"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "aceite_motor_filtro",
+          "nombre": "Drenaje del aceite usado",
+          "dificultad": "intermedia",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Llave o dado para el tapón de drenaje",
+            "Llave de torque",
+            "Gata",
+            "Caballetes o rampas",
+            "Bandeja de drenaje de al menos 5 L",
+            "Guantes de nitrilo"
+          ],
+          "insumos": [
+            "Golilla nueva del tapón de drenaje"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca meterse bajo el auto sostenido solo por la gata.",
+            "El aceite tibio puede quemar: soltar las últimas vueltas a mano y apartar la mano rápido.",
+            "El cárter y su rosca son delicados: no apretar de más. El manual de taller JA publicado en kpicanto indica 34,3–44,1 N·m, pero no aclara para qué motor; confirmarlo antes de usarlo.",
+            "El aceite usado se lleva a un punto de reciclaje; nunca al desagüe."
+          ],
+          "pasos_resumen": [
+            "Calentar el motor unos minutos para que el aceite corra mejor y apagarlo.",
+            "Subir el auto en plano sobre caballetes o rampas.",
+            "Sacar la tapa de llenado de arriba para que drene más rápido.",
+            "Soltar el tapón con la bandeja abajo y dejar escurrir unos minutos.",
+            "Poner golilla nueva y apretar el tapón con la llave de torque."
+          ],
+          "fuente": "https://www.kpicanto.com/kia_picanto_ja_engine_oil-408.html"
+        }
+      ],
+      "simple": {
+        "que_es": "Tapón en la parte baja del motor por donde se vacía el aceite usado.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Está siempre cerrado; solo se saca al cambiar el aceite."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pan",
+            "por_que": "Va atornillado en la bandeja de aceite."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Gotas de aceite bajo el motor",
+            "Mancha que crece donde estacionas"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa el nivel de aceite y pide apretar el tapón o cambiar su golilla."
+        }
+      }
+    },
+    "lubrication.oil_pump": {
+      "funcion": "Empuja el aceite a presión por todo el motor.",
+      "como_funciona": "Va integrada a la tapa de distribución, en el extremo derecho del motor, y la mueve directamente el cigüeñal, así que bombea más mientras más revoluciones tiene el motor. Tiene una válvula de alivio que limita la presión máxima.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "accionada_por",
+          "nota": "La mueve el cigüeñal."
+        },
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "recibe_de",
+          "nota": "Aspira el aceite desde el cárter."
+        },
+        {
+          "id": "lubrication.oil_filter",
+          "relacion": "alimenta",
+          "nota": "Empuja el aceite a través del filtro."
+        },
+        {
+          "id": "engine.timing_chain",
+          "relacion": "conecta_con",
+          "nota": "Comparten la tapa de distribución."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz roja de aceite encendida con el motor andando y el nivel correcto",
+        "Ruido de levas o cadena que no se va al calentarse"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Bomba que empuja el aceite a presión por todo el motor.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "La mueve el motor, así que funciona desde que parte; mientras más revoluciones, más empuja."
+        },
+        "necesita": [
+          {
+            "id": "engine.block",
+            "por_que": "La mueve directamente el cigüeñal."
+          },
+          {
+            "id": "lubrication.oil_pan",
+            "por_que": "Aspira el aceite guardado en la bandeja."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz roja de aceite encendida andando",
+            "Ruido metálico que no se va"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente y apaga el motor de inmediato; si el nivel de aceite está bien, llévalo en grúa al taller."
+        }
+      }
+    },
+    "lubrication.oil_pressure_switch": {
+      "funcion": "Enciende la luz roja de aceite en el tablero cuando la presión de aceite es demasiado baja.",
+      "como_funciona": "Es un interruptor atornillado al bloque, conectado al conducto principal de aceite. Con presión suficiente se abre y la luz se apaga; sin presión se cierra y la luz se enciende. Es normal que la luz se encienda al poner contacto y se apague al arrancar.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "engine.block",
+          "relacion": "montada_en",
+          "nota": "Va atornillado al bloque."
+        },
+        {
+          "id": "lubrication.oil_filter",
+          "relacion": "recibe_de",
+          "nota": "Mide la presión del aceite ya filtrado."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "controla",
+          "nota": "Enciende el testigo de aceite."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de aceite encendida con el motor andando: detener el motor de inmediato y revisar el nivel",
+        "Luz que parpadea en curvas o frenadas (nivel bajo)",
+        "Aceite goteando por el interruptor"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Sensor que enciende la luz roja de aceite en el tablero cuando falta presión.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Desde que pones la llave en ON la luz se prende, y debe apagarse apenas parte el motor."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "Mide la presión que genera la bomba."
+          },
+          {
+            "id": "electronics.instrument_cluster",
+            "por_que": "La luz que enciende está en el tablero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de aceite encendida con motor andando",
+            "La luz no prende al poner contacto",
+            "Goteo de aceite en el sensor"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor y revisa el nivel de aceite; aunque esté bien, no lo uses hasta que el taller confirme que hay presión."
+        }
+      }
+    },
+    "lubrication.oil_pickup": {
+      "funcion": "Lleva el aceite desde el fondo del cárter hasta la bomba, colándolo primero.",
+      "como_funciona": "Es un tubo que baja hasta casi tocar el fondo del cárter y termina en una rejilla que retiene trozos grandes. Su boca queda siempre bajo el nivel de aceite para que la bomba no aspire aire, incluso en curvas o frenadas.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_level",
+          "relacion": "recibe_de",
+          "nota": "Aspira el aceite del cárter."
+        },
+        {
+          "id": "lubrication.oil_pump",
+          "relacion": "alimenta",
+          "nota": "Le entrega el aceite a la bomba."
+        },
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "montada_en",
+          "nota": "Queda dentro del cárter."
+        }
+      ],
+      "sintomas_falla": [
+        "Luz de aceite que parpadea en curvas (nivel bajo)",
+        "Colador tapado por barro de aceite viejo"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Tubo con colador por donde la bomba chupa el aceite del fondo del cárter.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Trabaja desde que el motor parte, cuando la bomba empieza a aspirar."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_level",
+            "por_que": "Su boca tiene que quedar bajo el aceite."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz de aceite parpadea en curvas",
+            "Ruido de levas al partir"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente, mide el aceite y completa; si sigue, llévalo al taller."
+        }
+      }
+    },
+    "lubrication.oil_galleries": {
+      "funcion": "Reparten el aceite limpio por dentro del motor y lo devuelven al cárter.",
+      "como_funciona": "Del filtro el aceite pasa a la galería principal, que corre a lo largo del bloque. De ahí sale a los 5 apoyos del cigüeñal y, por conductos perforados en el cigüeñal, a las bielas. Un conducto sube a la culata y alimenta los apoyos de los árboles de levas y el CVVT. Luego el aceite escurre por pasajes de retorno y por las paredes de vuelta al cárter.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_filter",
+          "relacion": "recibe_de",
+          "nota": "Reciben el aceite ya filtrado."
+        },
+        {
+          "id": "engine.crankshaft",
+          "relacion": "alimenta",
+          "nota": "Lubrican los apoyos del cigüeñal y las bielas."
+        },
+        {
+          "id": "engine.camshafts",
+          "relacion": "alimenta",
+          "nota": "Lubrican los árboles de levas en la culata."
+        },
+        {
+          "id": "engine.cvvt_oil_control_valves",
+          "relacion": "alimenta",
+          "nota": "Le dan aceite a presión al CVVT."
+        },
+        {
+          "id": "lubrication.oil_pressure_switch",
+          "relacion": "conecta_con",
+          "nota": "El interruptor mide la presión en la galería."
+        },
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "alimenta",
+          "nota": "Los retornos devuelven el aceite al cárter."
+        }
+      ],
+      "sintomas_falla": [
+        "Conductos tapados por barro si no se cambia el aceite",
+        "Baja presión y luz de aceite"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Conductos dentro del motor que llevan el aceite a cada pieza que gira.",
+        "cuando_funciona": {
+          "estado": "motor_en_marcha",
+          "texto": "Se llenan de aceite a presión desde que el motor parte."
+        },
+        "necesita": [
+          {
+            "id": "lubrication.oil_pump",
+            "por_que": "La bomba empuja el aceite por ellas."
+          },
+          {
+            "id": "lubrication.oil_filter",
+            "por_que": "El aceite entra ya filtrado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz roja de aceite encendida",
+            "Ruido metálico en el motor"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Apaga el motor; cambia el aceite a tiempo para que no se tapen."
+        }
+      }
+    },
+    "lubrication.oil_level": {
+      "funcion": "Es la reserva de aceite del motor: el aceite juntado en el cárter que la bomba vuelve a mandar al circuito.",
+      "como_funciona": "Con el motor detenido casi todo el aceite baja al cárter; el resto queda en el filtro y en los conductos. El motor lleva unos 3,5 L con filtro. Con el motor andando el nivel baja un poco porque parte del aceite está circulando. Se mide con la varilla con el motor apagado y en plano.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lubrication.oil_pan",
+          "relacion": "montada_en",
+          "nota": "Se junta en el cárter."
+        },
+        {
+          "id": "lubrication.oil_pickup",
+          "relacion": "alimenta",
+          "nota": "El chupador lo aspira."
+        },
+        {
+          "id": "engine.oil_dipstick",
+          "relacion": "conecta_con",
+          "nota": "La varilla mide su altura."
+        },
+        {
+          "id": "engine.oil_filler_cap",
+          "relacion": "recibe_de",
+          "nota": "Se completa por la tapa de llenado."
+        }
+      ],
+      "sintomas_falla": [
+        "Nivel bajo la marca L: el motor queda sin lubricar",
+        "Nivel sobre la marca F: el aceite hace espuma"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar el nivel de aceite",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño limpio"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con el auto en plano y el motor apagado unos minutos.",
+            "No completar sobre la marca F."
+          ],
+          "pasos_resumen": [
+            "Sacar la varilla y limpiarla.",
+            "Meterla hasta el fondo y sacarla de nuevo.",
+            "El aceite debe quedar entre las marcas L y F; si falta, completar por la tapa de llenado de a poco."
+          ],
+          "fuente": "manual del propietario TA, cap. 8 (OM-TA 8-5 y 8-6)"
+        }
+      ],
+      "simple": {
+        "que_es": "El aceite que se junta en la bandeja de abajo del motor y que la bomba vuelve a hacer circular.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Siempre está en el cárter; circula solo con el motor en marcha."
+        },
+        "necesita": [
+          {
+            "id": "engine.oil_filler_cap",
+            "por_que": "Se echa por la tapa de llenado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luz roja de aceite encendida",
+            "Ruido metálico en el motor"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Mide con la varilla y completa con el aceite indicado antes de seguir."
+        }
+      }
+    }
+  }
+}

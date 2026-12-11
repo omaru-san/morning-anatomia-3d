@@ -1,0 +1,1024 @@
+{
+  "sistema": "wheels",
+  "simple": {
+    "que_es": "Las ruedas son llanta más neumático: sostienen el auto y son lo único que toca el suelo.",
+    "como_funciona": "El motor hace girar las dos delanteras, que además doblan; las traseras giran libres. El aire del neumático sostiene el peso y la goma da el agarre para acelerar, frenar y doblar.",
+    "cuando_funciona": {
+      "estado": "en_movimiento",
+      "texto": "Trabajan apenas el auto rueda; detenido, igual sostienen su peso."
+    },
+    "necesita": [
+      {
+        "sistema": "axles",
+        "por_que": "Los palieres y rodamientos las hacen girar."
+      },
+      {
+        "sistema": "transmission",
+        "por_que": "La caja les manda la fuerza del motor a las delanteras."
+      }
+    ],
+    "conecta_con": [
+      {
+        "sistema": "axles",
+        "como": "Reciben de los palieres la fuerza del motor."
+      },
+      {
+        "sistema": "brakes",
+        "como": "Los frenos las detienen."
+      },
+      {
+        "sistema": "steering",
+        "como": "La dirección orienta las delanteras."
+      },
+      {
+        "sistema": "suspension_front",
+        "como": "La suspensión las mantiene pegadas al suelo adelante."
+      },
+      {
+        "sistema": "suspension_rear",
+        "como": "El eje trasero las sostiene atrás."
+      },
+      {
+        "sistema": "electronics",
+        "como": "Un sensor en cada rueda mide su velocidad para el ABS."
+      }
+    ]
+  },
+  "como_funciona": {
+    "resumen": "Las ruedas sostienen el auto y son su único contacto con el suelo: agarre, frenado y comodidad dependen de los neumáticos y de su presión. Es tracción delantera: el motor empuja solo las ruedas delanteras, que además doblan; las traseras giran libres. Bajo el piso del maletero van la rueda de repuesto (o un kit) y la gata.",
+    "pasos": [
+      {
+        "titulo": "La fuerza del motor llega a las ruedas delanteras",
+        "texto": "Del motor la fuerza pasa por el embrague y la caja, sale por los palieres y hace girar la maza y la rueda. A la derecha ocurre lo mismo con el otro palier.",
+        "part_ids": [
+          "engine.block",
+          "transmission.clutch",
+          "transmission.gearbox",
+          "axles.left_driveshaft",
+          "axles.front_left.wheel_hub_bearing",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El volante orienta las ruedas delanteras",
+        "texto": "La cremallera empuja los terminales de dirección, que giran el portamaza y con él la rueda.",
+        "part_ids": [
+          "steering.wheel",
+          "steering.rack",
+          "steering.left.tie_rod_end",
+          "suspension_front.left.strut",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "El aire sostiene el peso",
+        "texto": "El aire a presión dentro del neumático es lo que realmente carga el auto. Con poca presión el neumático se deforma, se calienta, gasta más bencina y agarra peor.",
+        "part_ids": [
+          "wheels.front_left.wheel_tire",
+          "wheels.front_right.wheel_tire",
+          "wheels.rear_left.wheel_tire",
+          "wheels.rear_right.wheel_tire"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "Las traseras giran libres",
+        "texto": "Atrás, cada rueda va en una maza montada en el eje de torsión, con su resorte y amortiguador, sin recibir fuerza del motor.",
+        "part_ids": [
+          "wheels.rear_left.wheel_tire",
+          "axles.rear_left.wheel_hub_bearing",
+          "suspension_rear.torsion_beam",
+          "suspension_rear.left.coil_spring",
+          "suspension_rear.left.shock_absorber"
+        ],
+        "flujo": null
+      },
+      {
+        "titulo": "El freno detiene la rueda",
+        "texto": "Por dentro de la llanta, el cáliper aprieta las pastillas contra el disco, que va apernado junto con la rueda a la maza.",
+        "part_ids": [
+          "brakes.front_left.caliper",
+          "brakes.front_left.pads",
+          "brakes.front_left.disc",
+          "wheels.front_left.wheel_tire"
+        ],
+        "flujo": "fuerza"
+      },
+      {
+        "titulo": "Cada rueda informa su velocidad",
+        "texto": "Un sensor junto a cada maza cuenta las vueltas de la rueda y se lo informa al ABS para evitar que se bloquee.",
+        "part_ids": [
+          "wheels.front_left.wheel_tire",
+          "electronics.wheel_speed_sensor_front_left",
+          "brakes.abs_module"
+        ],
+        "flujo": "senal"
+      },
+      {
+        "titulo": "Repuesto y gata para una emergencia",
+        "texto": "Si se pincha un neumático, la gata levanta esa esquina del auto y la rueda de repuesto ocupa su lugar hasta llegar a una vulcanización.",
+        "part_ids": [
+          "wheels.jack_tools",
+          "wheels.spare",
+          "wheels.rear_right.wheel_tire"
+        ],
+        "flujo": null
+      }
+    ]
+  },
+  "piezas": {
+    "wheels.front_left.wheel_tire": {
+      "funcion": "Rueda delantera izquierda: sostiene el auto y es su contacto con el suelo.",
+      "como_funciona": "Es una de las dos ruedas motrices: el palier la hace girar con la fuerza del motor y la dirección la orienta. La llanta va apernada a la maza y el neumático, inflado con aire a presión, es lo único que toca el suelo; por eso de él dependen el agarre al frenar, al doblar y con lluvia. La medida exacta está grabada en su costado.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.left_driveshaft",
+          "relacion": "accionada_por",
+          "nota": "El palier le transmite la fuerza del motor."
+        },
+        {
+          "id": "axles.front_left.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "La rueda va apernada a la maza con tuercas."
+        },
+        {
+          "id": "brakes.front_left.disc",
+          "relacion": "conecta_con",
+          "nota": "El freno va por dentro de la llanta y frena la rueda."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_front_left",
+          "relacion": "mide",
+          "nota": "El sensor ABS mide la velocidad de giro de esta rueda."
+        },
+        {
+          "id": "steering.left.tie_rod_end",
+          "relacion": "controlada_por",
+          "nota": "El terminal de dirección la hace girar al mover el volante."
+        }
+      ],
+      "sintomas_falla": [
+        "Desgaste más rápido que las traseras (normal en tracción delantera)",
+        "El auto se tira hacia un lado (presión dispareja o alineación)",
+        "Vibración en el volante a cierta velocidad (falta de balanceo)",
+        "Desgaste en un solo borde (alineación)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "neumaticos_inspeccion",
+          "nombre": "Inspección de presión y desgaste de neumáticos",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Medidor de presión de neumáticos",
+            "Compresor o bomba de aire"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Medir con los neumáticos fríos (antes de andar o tras pocos kilómetros).",
+            "La presión correcta para su auto está en la etiqueta del pilar de la puerta del conductor; el manual del TA indica 2,3 bar (33 psi, 230 kPa) adelante y atrás con carga normal, y 2,5 bar (36 psi, 250 kPa) con carga máxima."
+          ],
+          "pasos_resumen": [
+            "Medir la presión de las cuatro ruedas y de la de repuesto, y corregirla según la etiqueta.",
+            "Mirar los testigos de desgaste (pequeños resaltes dentro de las ranuras): si la banda llega a ellos, cambiar el neumático.",
+            "Buscar cortes, globos en el costado, clavos y desgaste disparejo; un borde más gastado que el otro sugiere alineación."
+          ],
+          "fuente": "manual del propietario; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        },
+        {
+          "task_id": "rotacion_neumaticos",
+          "nombre": "Rotación de neumáticos",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Gata hidráulica",
+            "Dos caballetes",
+            "Llave de ruedas",
+            "Llave de torque"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No trabajar bajo el auto apoyado solo en la gata; usar caballetes en puntos firmes.",
+            "Si los neumáticos son direccionales (flecha en el costado), solo se cambian de adelante hacia atrás del mismo lado.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Aflojar las tuercas con el auto en el suelo.",
+            "Levantar un lado completo y apoyarlo en caballetes.",
+            "Intercambiar la rueda delantera con la trasera del mismo lado (salvo que el taller indique otro patrón).",
+            "Apretar en cruz, bajar, repetir en el otro lado y dar el apriete final con llave de torque.",
+            "Ajustar la presión: en este auto adelante y atrás llevan la misma (33 psi con carga normal)."
+          ],
+          "fuente": "manual del propietario TA (rotación cada 12.000 km, OM-TA 7-46; torque y presión, 8-3); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de neumáticos y balanceo",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Desmontadora de neumáticos",
+            "Balanceadora"
+          ],
+          "insumos": [
+            "Neumáticos nuevos",
+            "Contrapesos de balanceo",
+            "Válvulas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Montar el neumático en la llanta y balancearlo requiere máquinas de vulcanización.",
+          "precauciones": [
+            "Comprar la misma medida que dice el costado del neumático actual o la etiqueta de la puerta; en este auto es 165/60R14 75H, en llanta de aleación 5.0J×14.",
+            "Si los nuevos van en un solo eje, se ponen atrás o adelante según indique el taller, pero siempre en pareja."
+          ],
+          "pasos_resumen": [
+            "Llevar el auto a una vulcanización o servicio de neumáticos.",
+            "Desmontar, montar y balancear cada rueda.",
+            "Aprovechar de revisar alineación si había desgaste disparejo."
+          ],
+          "fuente": "conocimiento general; research/fidelidad.md"
+        }
+      ],
+      "simple": {
+        "que_es": "La rueda delantera izquierda: llanta más neumático inflado, lo único que toca el suelo.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cuando el auto avanza; esta rueda además empuja y dobla."
+        },
+        "necesita": [
+          {
+            "id": "axles.left_driveshaft",
+            "por_que": "El palier le trae la fuerza del motor."
+          },
+          {
+            "id": "axles.front_left.wheel_hub_bearing",
+            "por_que": "El rodamiento de la maza es el que la deja girar suave."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto se tira hacia un lado",
+            "Volante que vibra a cierta velocidad",
+            "Golpeteo o ruido que sube con la velocidad"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente en un lugar seguro, mira el neumático y si está bajo o dañado pon el repuesto."
+        }
+      }
+    },
+    "wheels.front_right.wheel_tire": {
+      "funcion": "Rueda delantera derecha: sostiene el auto y es su contacto con el suelo.",
+      "como_funciona": "Es una de las dos ruedas motrices: el palier la hace girar con la fuerza del motor y la dirección la orienta. La llanta va apernada a la maza y el neumático, inflado con aire a presión, es lo único que toca el suelo; por eso de él dependen el agarre al frenar, al doblar y con lluvia. La medida exacta está grabada en su costado.",
+      "zona": "rueda_delantera",
+      "relacionadas": [
+        {
+          "id": "axles.right_driveshaft",
+          "relacion": "accionada_por",
+          "nota": "El palier le transmite la fuerza del motor."
+        },
+        {
+          "id": "axles.front_right.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "La rueda va apernada a la maza con tuercas."
+        },
+        {
+          "id": "brakes.front_right.disc",
+          "relacion": "conecta_con",
+          "nota": "El freno va por dentro de la llanta y frena la rueda."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_front_right",
+          "relacion": "mide",
+          "nota": "El sensor ABS mide la velocidad de giro de esta rueda."
+        },
+        {
+          "id": "steering.right.tie_rod_end",
+          "relacion": "controlada_por",
+          "nota": "El terminal de dirección la hace girar al mover el volante."
+        }
+      ],
+      "sintomas_falla": [
+        "Desgaste más rápido que las traseras (normal en tracción delantera)",
+        "El auto se tira hacia un lado (presión dispareja o alineación)",
+        "Vibración en el volante a cierta velocidad (falta de balanceo)",
+        "Desgaste en un solo borde (alineación)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "neumaticos_inspeccion",
+          "nombre": "Inspección de presión y desgaste de neumáticos",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Medidor de presión de neumáticos",
+            "Compresor o bomba de aire"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Medir con los neumáticos fríos (antes de andar o tras pocos kilómetros).",
+            "La presión correcta para su auto está en la etiqueta del pilar de la puerta del conductor; el manual del TA indica 2,3 bar (33 psi, 230 kPa) adelante y atrás con carga normal, y 2,5 bar (36 psi, 250 kPa) con carga máxima."
+          ],
+          "pasos_resumen": [
+            "Medir la presión de las cuatro ruedas y de la de repuesto, y corregirla según la etiqueta.",
+            "Mirar los testigos de desgaste (pequeños resaltes dentro de las ranuras): si la banda llega a ellos, cambiar el neumático.",
+            "Buscar cortes, globos en el costado, clavos y desgaste disparejo; un borde más gastado que el otro sugiere alineación."
+          ],
+          "fuente": "manual del propietario; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        },
+        {
+          "task_id": "rotacion_neumaticos",
+          "nombre": "Rotación de neumáticos",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Gata hidráulica",
+            "Dos caballetes",
+            "Llave de ruedas",
+            "Llave de torque"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No trabajar bajo el auto apoyado solo en la gata; usar caballetes en puntos firmes.",
+            "Si los neumáticos son direccionales (flecha en el costado), solo se cambian de adelante hacia atrás del mismo lado.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Aflojar las tuercas con el auto en el suelo.",
+            "Levantar un lado completo y apoyarlo en caballetes.",
+            "Intercambiar la rueda delantera con la trasera del mismo lado (salvo que el taller indique otro patrón).",
+            "Apretar en cruz, bajar, repetir en el otro lado y dar el apriete final con llave de torque.",
+            "Ajustar la presión: en este auto adelante y atrás llevan la misma (33 psi con carga normal)."
+          ],
+          "fuente": "manual del propietario TA (rotación cada 12.000 km, OM-TA 7-46; torque y presión, 8-3); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de neumáticos y balanceo",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Desmontadora de neumáticos",
+            "Balanceadora"
+          ],
+          "insumos": [
+            "Neumáticos nuevos",
+            "Contrapesos de balanceo",
+            "Válvulas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Montar el neumático en la llanta y balancearlo requiere máquinas de vulcanización.",
+          "precauciones": [
+            "Comprar la misma medida que dice el costado del neumático actual o la etiqueta de la puerta; en este auto es 165/60R14 75H, en llanta de aleación 5.0J×14.",
+            "Si los nuevos van en un solo eje, se ponen atrás o adelante según indique el taller, pero siempre en pareja."
+          ],
+          "pasos_resumen": [
+            "Llevar el auto a una vulcanización o servicio de neumáticos.",
+            "Desmontar, montar y balancear cada rueda.",
+            "Aprovechar de revisar alineación si había desgaste disparejo."
+          ],
+          "fuente": "conocimiento general; research/fidelidad.md"
+        }
+      ],
+      "simple": {
+        "que_es": "La rueda delantera derecha: llanta más neumático inflado, lo único que toca el suelo.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira cuando el auto avanza; esta rueda además empuja y dobla."
+        },
+        "necesita": [
+          {
+            "id": "axles.right_driveshaft",
+            "por_que": "El palier le trae la fuerza del motor."
+          },
+          {
+            "id": "axles.front_right.wheel_hub_bearing",
+            "por_que": "El rodamiento de la maza es el que la deja girar suave."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El auto se tira hacia un lado",
+            "Volante que vibra a cierta velocidad",
+            "Golpeteo o ruido que sube con la velocidad"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente en un lugar seguro, mira el neumático y si está bajo o dañado pon el repuesto."
+        }
+      }
+    },
+    "wheels.rear_left.wheel_tire": {
+      "funcion": "Rueda trasera izquierda: sostiene el auto y es su contacto con el suelo.",
+      "como_funciona": "Las ruedas traseras no reciben fuerza del motor: giran libres y sostienen la parte trasera del auto. La llanta de aleación 5.0J×14 va apernada a la maza del eje trasero con 4 tuercas; el neumático es 165/60R14 75H, igual que adelante, y lleva la misma presión (33 psi). Entre los rayos se ve el tambor del freno trasero.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "axles.rear_left.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "La rueda va apernada a la maza con tuercas."
+        },
+        {
+          "id": "brakes.rear_left.drum",
+          "relacion": "conecta_con",
+          "nota": "El tambor del freno trasero va por dentro de la llanta, entre la llanta y la maza."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_rear_left",
+          "relacion": "mide",
+          "nota": "El sensor ABS mide la velocidad de giro de esta rueda."
+        },
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "La maza trasera va en el extremo del eje trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Pérdida lenta de presión",
+        "Vibración en el asiento a cierta velocidad (falta de balanceo)",
+        "Desgaste en manchas o en un borde",
+        "Ruido de zumbido que cambia con la velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "neumaticos_inspeccion",
+          "nombre": "Inspección de presión y desgaste de neumáticos",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Medidor de presión de neumáticos",
+            "Compresor o bomba de aire"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Medir con los neumáticos fríos (antes de andar o tras pocos kilómetros).",
+            "La presión correcta para su auto está en la etiqueta del pilar de la puerta del conductor; el manual del TA indica 2,3 bar (33 psi, 230 kPa) adelante y atrás con carga normal, y 2,5 bar (36 psi, 250 kPa) con carga máxima."
+          ],
+          "pasos_resumen": [
+            "Medir la presión de las cuatro ruedas y de la de repuesto, y corregirla según la etiqueta.",
+            "Mirar los testigos de desgaste (pequeños resaltes dentro de las ranuras): si la banda llega a ellos, cambiar el neumático.",
+            "Buscar cortes, globos en el costado, clavos y desgaste disparejo; un borde más gastado que el otro sugiere alineación."
+          ],
+          "fuente": "manual del propietario; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        },
+        {
+          "task_id": "rotacion_neumaticos",
+          "nombre": "Rotación de neumáticos",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Gata hidráulica",
+            "Dos caballetes",
+            "Llave de ruedas",
+            "Llave de torque"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No trabajar bajo el auto apoyado solo en la gata; usar caballetes en puntos firmes.",
+            "Si los neumáticos son direccionales (flecha en el costado), solo se cambian de adelante hacia atrás del mismo lado.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Aflojar las tuercas con el auto en el suelo.",
+            "Levantar un lado completo y apoyarlo en caballetes.",
+            "Intercambiar la rueda delantera con la trasera del mismo lado (salvo que el taller indique otro patrón).",
+            "Apretar en cruz, bajar, repetir en el otro lado y dar el apriete final con llave de torque.",
+            "Ajustar la presión: en este auto adelante y atrás llevan la misma (33 psi con carga normal)."
+          ],
+          "fuente": "manual del propietario TA (rotación cada 12.000 km, OM-TA 7-46; torque y presión, 8-3); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de neumáticos y balanceo",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Desmontadora de neumáticos",
+            "Balanceadora"
+          ],
+          "insumos": [
+            "Neumáticos nuevos",
+            "Contrapesos de balanceo",
+            "Válvulas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Montar el neumático en la llanta y balancearlo requiere máquinas de vulcanización.",
+          "precauciones": [
+            "Comprar la misma medida que dice el costado del neumático actual o la etiqueta de la puerta; en este auto es 165/60R14 75H, en llanta de aleación 5.0J×14.",
+            "Si los nuevos van en un solo eje, se ponen atrás o adelante según indique el taller, pero siempre en pareja."
+          ],
+          "pasos_resumen": [
+            "Llevar el auto a una vulcanización o servicio de neumáticos.",
+            "Desmontar, montar y balancear cada rueda.",
+            "Aprovechar de revisar alineación si había desgaste disparejo."
+          ],
+          "fuente": "conocimiento general; research/fidelidad.md"
+        }
+      ],
+      "simple": {
+        "que_es": "La rueda trasera izquierda: llanta más neumático inflado, lo único que toca el suelo.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira libre cuando el auto avanza; no recibe fuerza del motor."
+        },
+        "necesita": [
+          {
+            "id": "axles.rear_left.wheel_hub_bearing",
+            "por_que": "El rodamiento de la maza es el que la deja girar suave."
+          },
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va colgada del eje trasero, que la sostiene."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Asiento que vibra a cierta velocidad",
+            "Zumbido que cambia con la velocidad",
+            "El auto se siente inestable atrás"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente en un lugar seguro, mira el neumático y si está bajo o dañado pon el repuesto."
+        }
+      }
+    },
+    "wheels.rear_right.wheel_tire": {
+      "funcion": "Rueda trasera derecha: sostiene el auto y es su contacto con el suelo.",
+      "como_funciona": "Las ruedas traseras no reciben fuerza del motor: giran libres y sostienen la parte trasera del auto. La llanta de aleación 5.0J×14 va apernada a la maza del eje trasero con 4 tuercas; el neumático es 165/60R14 75H, igual que adelante, y lleva la misma presión (33 psi). Entre los rayos se ve el tambor del freno trasero.",
+      "zona": "rueda_trasera",
+      "relacionadas": [
+        {
+          "id": "axles.rear_right.wheel_hub_bearing",
+          "relacion": "montada_en",
+          "nota": "La rueda va apernada a la maza con tuercas."
+        },
+        {
+          "id": "brakes.rear_right.drum",
+          "relacion": "conecta_con",
+          "nota": "El tambor del freno trasero va por dentro de la llanta, entre la llanta y la maza."
+        },
+        {
+          "id": "electronics.wheel_speed_sensor_rear_right",
+          "relacion": "mide",
+          "nota": "El sensor ABS mide la velocidad de giro de esta rueda."
+        },
+        {
+          "id": "suspension_rear.torsion_beam",
+          "relacion": "montada_en",
+          "nota": "La maza trasera va en el extremo del eje trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Pérdida lenta de presión",
+        "Vibración en el asiento a cierta velocidad (falta de balanceo)",
+        "Desgaste en manchas o en un borde",
+        "Ruido de zumbido que cambia con la velocidad"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "neumaticos_inspeccion",
+          "nombre": "Inspección de presión y desgaste de neumáticos",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Medidor de presión de neumáticos",
+            "Compresor o bomba de aire"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Medir con los neumáticos fríos (antes de andar o tras pocos kilómetros).",
+            "La presión correcta para su auto está en la etiqueta del pilar de la puerta del conductor; el manual del TA indica 2,3 bar (33 psi, 230 kPa) adelante y atrás con carga normal, y 2,5 bar (36 psi, 250 kPa) con carga máxima."
+          ],
+          "pasos_resumen": [
+            "Medir la presión de las cuatro ruedas y de la de repuesto, y corregirla según la etiqueta.",
+            "Mirar los testigos de desgaste (pequeños resaltes dentro de las ranuras): si la banda llega a ellos, cambiar el neumático.",
+            "Buscar cortes, globos en el costado, clavos y desgaste disparejo; un borde más gastado que el otro sugiere alineación."
+          ],
+          "fuente": "manual del propietario; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html"
+        },
+        {
+          "task_id": "rotacion_neumaticos",
+          "nombre": "Rotación de neumáticos",
+          "dificultad": "intermedia",
+          "tiempo_min": 45,
+          "herramientas": [
+            "Gata hidráulica",
+            "Dos caballetes",
+            "Llave de ruedas",
+            "Llave de torque"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No trabajar bajo el auto apoyado solo en la gata; usar caballetes en puntos firmes.",
+            "Si los neumáticos son direccionales (flecha en el costado), solo se cambian de adelante hacia atrás del mismo lado.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Aflojar las tuercas con el auto en el suelo.",
+            "Levantar un lado completo y apoyarlo en caballetes.",
+            "Intercambiar la rueda delantera con la trasera del mismo lado (salvo que el taller indique otro patrón).",
+            "Apretar en cruz, bajar, repetir en el otro lado y dar el apriete final con llave de torque.",
+            "Ajustar la presión: en este auto adelante y atrás llevan la misma (33 psi con carga normal)."
+          ],
+          "fuente": "manual del propietario TA (rotación cada 12.000 km, OM-TA 7-46; torque y presión, 8-3); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de neumáticos y balanceo",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Desmontadora de neumáticos",
+            "Balanceadora"
+          ],
+          "insumos": [
+            "Neumáticos nuevos",
+            "Contrapesos de balanceo",
+            "Válvulas nuevas"
+          ],
+          "requiere_taller": true,
+          "motivo_taller": "Montar el neumático en la llanta y balancearlo requiere máquinas de vulcanización.",
+          "precauciones": [
+            "Comprar la misma medida que dice el costado del neumático actual o la etiqueta de la puerta; en este auto es 165/60R14 75H, en llanta de aleación 5.0J×14.",
+            "Si los nuevos van en un solo eje, se ponen atrás o adelante según indique el taller, pero siempre en pareja."
+          ],
+          "pasos_resumen": [
+            "Llevar el auto a una vulcanización o servicio de neumáticos.",
+            "Desmontar, montar y balancear cada rueda.",
+            "Aprovechar de revisar alineación si había desgaste disparejo."
+          ],
+          "fuente": "conocimiento general; research/fidelidad.md"
+        }
+      ],
+      "simple": {
+        "que_es": "La rueda trasera derecha: llanta más neumático inflado, lo único que toca el suelo.",
+        "cuando_funciona": {
+          "estado": "en_movimiento",
+          "texto": "Gira libre cuando el auto avanza; no recibe fuerza del motor."
+        },
+        "necesita": [
+          {
+            "id": "axles.rear_right.wheel_hub_bearing",
+            "por_que": "El rodamiento de la maza es el que la deja girar suave."
+          },
+          {
+            "id": "suspension_rear.torsion_beam",
+            "por_que": "Va colgada del eje trasero, que la sostiene."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Asiento que vibra a cierta velocidad",
+            "Zumbido que cambia con la velocidad",
+            "El auto se siente inestable atrás"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Detente en un lugar seguro, mira el neumático y si está bajo o dañado pon el repuesto."
+        }
+      }
+    },
+    "wheels.spare": {
+      "funcion": "Reemplaza a una rueda pinchada para poder seguir hasta una vulcanización.",
+      "como_funciona": "Va bajo la tapa del piso del maletero, sujeta con un perno mariposa central. Según la versión puede ser una rueda temporal más angosta, que lleva más presión y tiene velocidad máxima limitada, o una rueda normal; algunas versiones traen en cambio un kit de reparación con sellante y compresor. Hay que revisar cuál trae este auto antes de necesitarla.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "wheels.jack_tools",
+          "relacion": "conecta_con",
+          "nota": "La gata y la llave van guardadas junto a ella."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "Reemplaza temporalmente a cualquiera de las cuatro ruedas."
+        },
+        {
+          "id": "wheels.rear_left.wheel_tire",
+          "relacion": "conecta_con",
+          "nota": "Puede ir en cualquier posición."
+        }
+      ],
+      "sintomas_falla": [
+        "Repuesto desinflado justo cuando se necesita",
+        "Goma agrietada por los años aunque no se haya usado"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "rueda_repuesto",
+          "nombre": "Presión y estado de la rueda de repuesto",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Medidor de presión de neumáticos",
+            "Compresor o bomba de aire"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Si es temporal, su presión es mucho mayor que la de las otras ruedas y viene impresa en su costado (el manual del TA indica 4,2 bar, 60 psi, para la T105/70D14, con máximo 80 km/h)."
+          ],
+          "pasos_resumen": [
+            "Levantar la tapa del piso del maletero y soltar el perno mariposa.",
+            "Medir y corregir la presión según lo impreso en el neumático o en el manual.",
+            "Revisar que la goma no esté agrietada ni reseca, y volver a fijarla."
+          ],
+          "fuente": "manual del propietario; https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00563.html"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Rueda de repuesto (o kit inflador) bajo el piso del maletero, para salir de un pinchazo.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Solo se usa cuando tienes que cambiar una rueda pinchada."
+        },
+        "necesita": [
+          {
+            "id": "wheels.jack_tools",
+            "por_que": "Sin gata ni llave no la puedes montar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Repuesto desinflado justo cuando lo necesitas",
+            "Goma agrietada por los años"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Infla el repuesto cada vez que cargues aire a las otras ruedas."
+        }
+      }
+    },
+    "wheels.jack_tools": {
+      "funcion": "Herramientas del auto para cambiar una rueda: gata, llave de ruedas y gancho de remolque.",
+      "como_funciona": "La gata es de tijera: al girar su manivela, un tornillo la abre y levanta un lado del auto desde un punto de levante reforzado de la carrocería. La llave de ruedas suelta y aprieta las tuercas. El gancho de remolque se atornilla en un agujero con tapa del parachoques si hay que remolcar el auto.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "wheels.spare",
+          "relacion": "conecta_con",
+          "nota": "Van guardadas junto a la rueda de repuesto."
+        },
+        {
+          "id": "wheels.front_left.wheel_tire",
+          "relacion": "acciona",
+          "nota": "Sirven para sacar y poner cualquiera de las ruedas."
+        },
+        {
+          "id": "wheels.rear_right.wheel_tire",
+          "relacion": "acciona",
+          "nota": "Igual con las traseras."
+        }
+      ],
+      "sintomas_falla": [
+        "Gata dura u oxidada que cuesta girar",
+        "Faltan herramientas (revisarlo al comprar un auto usado)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que estén completas y la gata funcione",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar la gata del auto para trabajar bajo él: es solo para cambiar ruedas."
+          ],
+          "pasos_resumen": [
+            "Comprobar que estén la gata, la llave de ruedas y el gancho de remolque.",
+            "Abrir y cerrar la gata una vez para ver que no esté trabada; si está dura, una gota de aceite en el tornillo.",
+            "Si las tuercas tienen perno antirrobo, confirmar que la llave especial esté en el auto."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambiar una rueda pinchada con la gata del auto",
+          "dificultad": "basica",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Gata del auto",
+            "Llave de ruedas del auto",
+            "Triángulos de emergencia",
+            "Guantes"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Nunca ponerse debajo del auto apoyado solo en la gata.",
+            "Usar solo los puntos de levante del borde inferior de la carrocería, bajo las puertas; en otro lugar la gata puede hundir la lata o resbalar.",
+            "Si la rueda de repuesto es temporal (más angosta), respetar la velocidad máxima indicada en ella o en el manual y reparar la rueda original cuanto antes.",
+            "El manual del TA indica apretar las tuercas a 9–11 kgf·m (88–107 N·m)."
+          ],
+          "pasos_resumen": [
+            "Detenerse en terreno plano y firme, lejos del tránsito; luces de emergencia, freno de mano, primera marcha y triángulos.",
+            "Sacar la rueda de repuesto y la gata de bajo el piso del maletero (se sueltan con un perno mariposa).",
+            "Si la llanta lleva tapa, retirarla; con la rueda aún en el suelo, aflojar las tuercas media vuelta.",
+            "Poner la gata en el punto de levante más cercano a la rueda y subir hasta que el neumático quede apenas en el aire.",
+            "Sacar las tuercas y la rueda, montar el repuesto y apretar las tuercas a mano en cruz.",
+            "Bajar el auto, apretar firme en cruz y guardar la rueda pinchada y las herramientas.",
+            "Revisar la presión del repuesto y hacer controlar el apriete en una vulcanización."
+          ],
+          "fuente": "https://ownersmanual.kia.com/full_webhelp/JA/2024/en_GB/topics/t00562.html; https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter9_4_2.html; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La gata, la llave de ruedas y el gancho de remolque que vienen con el auto.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Solo se usan al cambiar una rueda o si hay que remolcar el auto."
+        },
+        "necesita": [
+          {
+            "id": "wheels.spare",
+            "por_que": "Sirven para montar el repuesto, que debe estar inflado."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Gata dura u oxidada",
+            "Falta la llave de ruedas"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa que estén completas y que la gata gire suave antes de un viaje."
+        }
+      }
+    }
+  }
+}
