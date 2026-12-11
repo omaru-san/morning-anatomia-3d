@@ -38,7 +38,7 @@ function cuando(t) {
   const filas = [];
   filas.push(fila('Cada cuánto', cadaCuanto(t.intervalo_km, t.intervalo_meses), ORIGEN[t.origen_intervalo] || null));
   filas.push(t.ultimo
-    ? fila('Última vez', formato.fecha(t.ultimo.fecha), t.ultimo.odometro_km != null ? 'a los ' + formato.km(t.ultimo.odometro_km) : null)
+    ? fila('Última vez', formato.fecha(t.ultimo.fecha), [t.ultimo.odometro_km != null ? 'a los ' + formato.km(t.ultimo.odometro_km) : null, t.ultimo.por_tarea ? 'se dio por hecha con el cambio' : null].filter(Boolean).join(' · ') || null)
     : fila('Última vez', 'No hay registro'));
   const toca = [];
   if (t.vence_km != null) toca.push('a los ' + formato.km(t.vence_km));
