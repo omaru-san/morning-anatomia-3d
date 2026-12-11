@@ -1,6 +1,6 @@
 import { nucleo } from './nucleo.js';
 import { h, icono, formato, VID, cargando, errorCaja, campo, marcarError, entradaKm, soloDigitos, avisarCambio,
-  elegirArchivo, MAX_ARCHIVO, tamanoArchivo, enlace, plural, fr } from './vehiculo-comun.js';
+  elegirArchivo, MAX_ARCHIVO, tamanoArchivo, enlace, urlSegura, plural, fr } from './vehiculo-comun.js';
 
 const ESTADO_DOC = {
   vigente: { txt: 'Vigente', clase: 'al_dia' },
@@ -110,23 +110,43 @@ function dlDoc(doc) {
     ['Emitido', doc.fecha_emision ? formato.fecha(doc.fecha_emision) : null],
     ['Vence', vence],
     ['Monto', doc.monto != null ? formato.pesos(doc.monto) : null],
-    ['Archivo', doc.archivo ? `${doc.archivo.nombre} · ${tamanoArchivo(doc.archivo.bytes)}` : null],
+    ...Object.entries(doc.datos || {}),
     ['Notas', doc.notas],
   ].filter(([, t]) => t);
   return h('dl', 'veh-dl compacta', filas.map(([k, t]) => h('div', 'veh-dl-fila', h('dt', null, k), h('dd', null, t))));
 }
 
+const CARAS = [['archivo', 'Frente'], ['reverso', 'Reverso']];
+
+function caraDoc(doc, cara, nombre, progreso, refrescar) {
+  const a = doc[cara];
+  if (!a) {
+    return h('div', 'veh-cara vacia',
+      h('button', { class: 'veh-cara-mas', on: { click: () => cambiarArchivo(doc, cara, progreso, refrescar) } }, icono('mas'), 'Agregar ' + nombre.toLowerCase()));
+  }
+  const href = urlSegura(a.url);
+  const ficha = () => h('span', 'veh-cara-pdf', (a.tipo === 'application/pdf' ? 'PDF' : 'Archivo') + ' · ' + tamanoArchivo(a.bytes));
+  let vista;
+  if (/^image\//.test(a.tipo || '')) {
+    vista = h('img', { src: `${href}?v=${encodeURIComponent(doc.actualizado_en || '')}`, alt: `${nombre} del documento`, loading: 'lazy', decoding: 'async' });
+    vista.addEventListener('error', () => vista.replaceWith(ficha()), { once: true });
+  } else vista = ficha();
+  return h('figure', 'veh-cara',
+    h('a', { class: 'veh-cara-ver', href, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `Ver ${nombre.toLowerCase()} en grande` }, vista),
+    h('figcaption', null, h('strong', null, nombre),
+      h('button', { class: 'veh-mini', on: { click: () => cambiarArchivo(doc, cara, progreso, refrescar) } }, 'Reemplazar'),
+      h('button', { class: 'veh-mini', on: { click: () => quitarArchivo(doc, cara, nombre, refrescar) } }, 'Quitar')));
+}
+
 function bloqueDoc(doc, tipo, refrescar) {
   const progreso = h('progress', { class: 'veh-progreso', max: 1, hidden: true, 'aria-label': 'Subiendo archivo' });
-  const acciones = h('div', 'veh-acciones');
-  if (doc.archivo) acciones.append(enlace(doc.archivo.url, 'Ver archivo', 'btn primario'));
-  acciones.append(
-    h('button', { class: 'btn secundario', on: { click: () => cambiarArchivo(doc, progreso, refrescar) } }, doc.archivo ? 'Reemplazar archivo' : 'Adjuntar archivo'),
+  const acciones = h('div', 'veh-acciones',
     h('button', { class: 'btn secundario', on: { click: () => abrirFormDoc({ tipo, doc, alGuardar: refrescar }) } }, icono('editar'), 'Editar datos'),
     h('button', { class: 'btn peligro', on: { click: () => borrarDoc(doc, tipo, refrescar) } }, 'Borrar'));
   return h('div', 'veh-doc', pastillaDoc(estadoDeDoc(doc, tipo)),
     doc.vigencia && doc.vigencia.texto ? h('p', 'veh-doc-frase', fr(doc.vigencia.texto)) : null,
-    dlDoc(doc), progreso, acciones);
+    h('div', 'veh-caras', CARAS.map(([cara, nombre]) => caraDoc(doc, cara, nombre, progreso, refrescar))),
+    progreso, dlDoc(doc), acciones);
 }
 
 function elegirOrigen() {
@@ -151,7 +171,22 @@ function validarArchivo(f) {
   return null;
 }
 
-async function cambiarArchivo(doc, progreso, refrescar) {
+async function quitarArchivo(doc, cara, nombre, refrescar) {
+  const ok = await nucleo.confirmar({
+    titulo: `¿Quitar el ${nombre.toLowerCase()}?`,
+    mensaje: 'Se borra el archivo; los datos del documento quedan.',
+    aceptar: 'Quitar',
+    peligro: true,
+  });
+  if (!ok) return;
+  try {
+    await nucleo.api('DELETE', `${VID}/documentos/${doc.id}/${cara}`);
+    avisarCambio('documentos', { documento_id: doc.id });
+    refrescar();
+  } catch (e) { nucleo.toast(e.message, { tipo: 'error' }); }
+}
+
+async function cambiarArchivo(doc, cara, progreso, refrescar) {
   const archivo = await elegirOrigen();
   if (!archivo) return;
   const malo = validarArchivo(archivo);
@@ -159,7 +194,7 @@ async function cambiarArchivo(doc, progreso, refrescar) {
   progreso.hidden = false;
   progreso.value = 0;
   try {
-    await nucleo.subir(`${VID}/documentos/${doc.id}/archivo`, { archivo }, { metodo: 'PUT', alProgreso: (f) => { progreso.value = f; } });
+    await nucleo.subir(`${VID}/documentos/${doc.id}/${cara}`, { archivo }, { metodo: 'PUT', alProgreso: (f) => { progreso.value = f; } });
     nucleo.toast('Archivo guardado', { tipo: 'ok' });
     avisarCambio('documentos', { documento_id: doc.id });
     refrescar();
@@ -172,7 +207,7 @@ async function cambiarArchivo(doc, progreso, refrescar) {
 async function borrarDoc(doc, tipo, refrescar) {
   const ok = await nucleo.confirmar({
     titulo: '¿Borrar este documento?',
-    mensaje: `Se borra ${doc.titulo || tipo.nombre}${doc.archivo ? ' y su archivo' : ''}. No se puede deshacer.`,
+    mensaje: `Se borra ${doc.titulo || tipo.nombre}${doc.archivo || doc.reverso ? ' y sus archivos' : ''}. No se puede deshacer.`,
     aceptar: 'Borrar',
     peligro: true,
   });
@@ -327,38 +362,57 @@ export async function abrirFormDoc({ tipo, doc = null, alGuardar, sugerido = nul
     campoVence.insertBefore(pista, campoVence.querySelector('.veh-campo-error'));
   }
 
-  let archivo = null;
-  const progreso = h('progress', { class: 'veh-progreso', max: 1, value: 0, hidden: true, 'aria-label': 'Subiendo archivo' });
-  const archivoInfo = h('p', { class: 'veh-archivo', hidden: true });
+  const archivos = { archivo: null, reverso: null };
+  const progreso = h('progress', { class: 'veh-progreso', max: 1, value: 0, hidden: true, 'aria-label': 'Subiendo archivos' });
   const errorArchivo = h('p', { class: 'veh-campo-error', hidden: true, role: 'alert' });
-  const ponerArchivo = (f) => {
-    archivo = f;
-    errorArchivo.hidden = true;
-    archivoInfo.replaceChildren();
-    archivoInfo.hidden = !f;
-    if (f) archivoInfo.append(h('span', null, `${f.name || 'Foto'} · ${tamanoArchivo(f.size)}`),
-      h('button', { class: 'veh-mini', on: { click: () => ponerArchivo(null) } }, 'Quitar'));
-  };
-  const tomar = async (camara) => {
-    const f = await elegirArchivo({ camara });
-    if (!f) return;
-    const malo = validarArchivo(f);
-    if (malo) { errorArchivo.textContent = malo; errorArchivo.hidden = false; return; }
-    ponerArchivo(f);
+  const ranura = (cara, nombre) => {
+    const info = h('p', { class: 'veh-archivo', hidden: true });
+    const poner = (f) => {
+      archivos[cara] = f;
+      errorArchivo.hidden = true;
+      info.replaceChildren();
+      info.hidden = !f;
+      if (f) info.append(h('span', null, `${f.name || 'Foto'} · ${tamanoArchivo(f.size)}`),
+        h('button', { class: 'veh-mini', on: { click: () => poner(null) } }, 'Quitar'));
+    };
+    const tomar = async (camara) => {
+      const f = await elegirArchivo({ camara });
+      if (!f) return;
+      const malo = validarArchivo(f);
+      if (malo) { errorArchivo.textContent = malo; errorArchivo.hidden = false; return; }
+      poner(f);
+    };
+    return h('div', 'veh-ranura', h('strong', null, nombre),
+      h('div', 'veh-acciones dos',
+        h('button', { class: 'btn secundario', 'aria-label': `Tomar foto del ${nombre.toLowerCase()}`, on: { click: () => tomar(true) } }, icono('foto'), 'Tomar foto'),
+        h('button', { class: 'btn secundario', 'aria-label': `Elegir archivo del ${nombre.toLowerCase()}`, on: { click: () => tomar(false) } }, icono('vehiculo'), 'Elegir archivo')),
+      info);
   };
   const bloqueArchivo = doc ? null : h('fieldset', 'veh-fs',
-    h('legend', null, 'Archivo: PDF o foto (opcional)'),
-    h('div', 'veh-acciones dos',
-      h('button', { class: 'btn secundario', on: { click: () => tomar(true) } }, icono('foto'), 'Tomar foto'),
-      h('button', { class: 'btn secundario', on: { click: () => tomar(false) } }, icono('vehiculo'), 'Elegir archivo')),
-    archivoInfo, errorArchivo, progreso);
+    h('legend', null, 'Fotos o PDF, por ambos lados (opcional)'),
+    CARAS.map(([cara, nombre]) => ranura(cara, nombre)), errorArchivo, progreso);
 
-  const mas = h('details', { class: 'veh-mas', open: Boolean(doc && (doc.titulo || doc.emisor || doc.numero || doc.monto != null || doc.notas)) },
+  const datosTxt = h('textarea', { class: 'veh-entrada', name: 'datos', rows: 4, autocomplete: 'off', spellcheck: false },
+    Object.entries((doc && doc.datos) || {}).map(([k, v]) => `${k}: ${v}`).join('\n'));
+  const leerDatos = () => {
+    const salida = {};
+    for (const linea of datosTxt.value.split('\n')) {
+      const i = linea.indexOf(':');
+      if (i < 1) continue;
+      const k = linea.slice(0, i).trim();
+      const v = linea.slice(i + 1).trim();
+      if (k && v) salida[k] = v;
+    }
+    return salida;
+  };
+
+  const mas = h('details', { class: 'veh-mas', open: Boolean(doc && (doc.titulo || doc.emisor || doc.numero || doc.monto != null || doc.notas || Object.keys(doc.datos || {}).length)) },
     h('summary', null, 'Más datos (opcional)'),
     campo({ etiqueta: 'Título', control: titulo, id: 'vdf-titulo', ayuda: 'Por ejemplo «Permiso 2027».' }),
     campo({ etiqueta: 'Emisor', control: emisor, id: 'vdf-emisor', ayuda: 'Quién lo emitió: municipalidad, aseguradora, planta…' }),
     campo({ etiqueta: 'Número', control: numero, id: 'vdf-numero' }),
     campo({ etiqueta: 'Monto pagado ($)', control: monto, id: 'vdf-monto' }),
+    campo({ etiqueta: 'Otros datos del documento', control: datosTxt, id: 'vdf-datos', ayuda: 'Uno por línea, como «Color: Blanco».' }),
     campo({ etiqueta: 'Notas', control: notas, id: 'vdf-notas' }));
 
   const form = h('form', { class: 'veh-form', novalidate: true }, campoEmision, campoVence, bloqueArchivo, mas);
@@ -399,15 +453,21 @@ export async function abrirFormDoc({ tipo, doc = null, alGuardar, sugerido = nul
         if ((doc[k] ?? null) === v) continue;
         cambios[k] = v == null && ['titulo', 'emisor', 'numero', 'notas'].includes(k) ? '' : v;
       }
+      const leidos = leerDatos();
+      if (JSON.stringify(leidos) !== JSON.stringify(doc.datos || {})) cambios.datos = leidos;
       if (!Object.keys(cambios).length) return true;
       await nucleo.api('PATCH', `${VID}/documentos/${doc.id}`, cambios);
       nucleo.toast('Documento guardado', { tipo: 'ok' });
     } else {
       const datos = { tipo: tipo.id };
       for (const [k, v] of Object.entries(valores)) if (v != null) datos[k] = v;
-      if (archivo) { datos.archivo = archivo; progreso.hidden = false; progreso.value = 0; }
+      const leidos = leerDatos();
+      if (Object.keys(leidos).length) datos.datos = JSON.stringify(leidos);
+      const conArchivo = Boolean(archivos.archivo || archivos.reverso);
+      for (const [cara] of CARAS) if (archivos[cara]) datos[cara] = archivos[cara];
+      if (conArchivo) { progreso.hidden = false; progreso.value = 0; }
       try {
-        await nucleo.subir(`${VID}/documentos`, datos, { alProgreso: archivo ? (f) => { progreso.value = f; } : null });
+        await nucleo.subir(`${VID}/documentos`, datos, { alProgreso: conArchivo ? (f) => { progreso.value = f; } : null });
       } catch (e) { progreso.hidden = true; throw e; }
       nucleo.toast(tipo.nombre + ' guardado', { tipo: 'ok' });
     }
