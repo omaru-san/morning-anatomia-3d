@@ -89,6 +89,8 @@ El 3D no se destruye al salir de «Auto»: se pausa el dibujo y se reanuda al vo
 
 Consulta `GET api/v1/salud` con un tiempo máximo de 2,5 s y guarda el resultado (las llamadas siguientes reutilizan la misma promesa). `backend({ forzar: true })` vuelve a consultar. Agrega a `<html>` la clase `con-servidor` o `sin-servidor` y emite `servidor:estado` si cambió. `nucleo.servidor` devuelve el último resultado (`disponible` es `null` mientras no se sabe).
 
+La primera versión que responde el servidor queda como la versión cargada. Al volver a la pestaña (y cada cinco minutos con la app a la vista) se consulta de nuevo: si la versión cambió y no hay un modal abierto, la página se recarga sola, una sola vez por versión.
+
 Para probar el modo «solo anatomía» con servidor: `?sinservidor` en la URL o `localStorage['auto.sinServidor'] = '1'`.
 
 ```js

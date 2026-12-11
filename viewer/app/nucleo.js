@@ -40,6 +40,7 @@ let actual = null;
 let montada = null;
 let saludPromesa = null;
 let servidor = { disponible: null, version: null };
+let versionCargada = null;
 let capaEstado = new Map();
 let capaPromesa = null;
 const pila = [];
@@ -113,6 +114,16 @@ async function leerCuerpo(r) {
 }
 const forzadoSinServidor = () => new URLSearchParams(location.search).has('sinservidor') || localStorage.getItem('auto.sinServidor') === '1';
 
+async function recargarSiHayVersionNueva() {
+  if (!versionCargada || document.hidden) return;
+  const r = await backend({ forzar: true });
+  if (!r.version || r.version === versionCargada) return;
+  if (hayModales()) return;
+  if (sessionStorage.getItem('auto.recargadaPara') === r.version) return;
+  sessionStorage.setItem('auto.recargadaPara', r.version);
+  location.reload();
+}
+
 function backend(opciones = {}) {
   if (saludPromesa && !opciones.forzar) return saludPromesa;
   saludPromesa = (async () => {
@@ -129,6 +140,7 @@ function backend(opciones = {}) {
     }
     const cambio = r.disponible !== servidor.disponible;
     servidor = r;
+    if (r.version && !versionCargada) versionCargada = r.version;
     document.documentElement.classList.toggle('con-servidor', r.disponible);
     document.documentElement.classList.toggle('sin-servidor', !r.disponible);
     pintarNav();
@@ -638,6 +650,9 @@ async function iniciar() {
     if (!visor) return;
     if (document.hidden) visor.pausar(); else if (actual === 'auto') visor.reanudar();
   });
+  document.addEventListener('visibilitychange', recargarSiHayVersionNueva);
+  addEventListener('pageshow', (e) => { if (e.persisted) recargarSiHayVersionNueva(); });
+  setInterval(recargarSiHayVersionNueva, 5 * 60 * 1000);
   if (history.state && history.state.capa) history.replaceState({ ...history.state, capa: 0 }, '');
   const { destino } = leerRuta();
   const pide = destino && destino !== 'auto';
