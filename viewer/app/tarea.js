@@ -132,7 +132,7 @@ function historial(t) {
   if (t.historial && t.historial.length) {
     out.push(h('ul', 'tr-hist', t.historial.map((r) => h('li', null,
       h('button', { class: 'tr-reg', on: { click: () => nucleo.ir('historial', { id: r.servicio_id }) } },
-        h('span', null, formato.fecha(r.fecha)), h('small', null, r.odometro_km != null ? formato.km(r.odometro_km) : ''))))));
+        h('span', null, formato.fecha(r.fecha)), h('small', null, [r.odometro_km != null ? formato.km(r.odometro_km) : null, r.por_tarea ? 'con el cambio o ajuste' : null].filter(Boolean).join(' · ')))))));
   }
   return out;
 }
@@ -179,7 +179,7 @@ function abrir({ tarea_id } = {}) {
       ['que', 'Qué se hace', queSeHace(t), t.trabajo ? (t.trabajo.requiere_taller ? 'En taller' : t.trabajo.quien === 'yo' ? 'Lo puedes hacer tú' : 'Tú o el taller') : null],
       ['manual', 'Qué dice el manual', manual(t), (t.fuentes || []).some((f) => f.tipo === 'copia_local') ? 'Con tu copia' : null],
       t.piezas && t.piezas.length ? ['piezas', 'Piezas', piezas(t), String(t.piezas.length)] : null,
-      ['historial', 'Historial', historial(t), t.veces ? (t.veces === 1 ? '1 vez' : t.veces + ' veces') : 'Sin registros'],
+      ['historial', 'Historial', historial(t), ((n) => (n ? (n === 1 ? '1 vez' : n + ' veces') : 'Sin registros'))(Math.max(t.veces || 0, (t.historial || []).length))],
     ].filter(Boolean).map(([id, tit, cont, res]) => {
       const d = bloque(tit, cont, { abierto: abiertos.has(id), resumen: res });
       d.dataset.id = id;

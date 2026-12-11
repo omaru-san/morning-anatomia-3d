@@ -40,6 +40,10 @@ export function abrirServicio(id, previo) {
     const trabajos = h('ul', 'a-lista his-trabajos', (s.items || []).map((it) => h('li', null, it.tarea_id
       ? h('button', { class: 'his-trabajo', on: { click: () => nucleo.emitir('tarea:abrir', { tarea_id: it.tarea_id }) } }, icono('llave'), h('span', null, it.nombre))
       : h('span', 'his-trabajo libre', icono('llave'), h('span', null, it.descripcion || it.nombre)))));
+    const incluye = (s.incluye || []).length
+      ? h('ul', 'a-lista his-trabajos', s.incluye.map((it) => h('li', null,
+        h('button', { class: 'his-trabajo', on: { click: () => nucleo.emitir('tarea:abrir', { tarea_id: it.tarea_id }) } }, icono('llave'), h('span', null, it.nombre)))))
+      : null;
     const datos = h('dl', 'a-datos',
       s.lugar ? dato('Lugar', s.lugar) : null,
       s.costo != null ? dato('Costo', formato.pesos(s.costo)) : null,
@@ -54,7 +58,7 @@ export function abrirServicio(id, previo) {
         }, h('img', { src: urlApi(f.miniatura_url || f.url), alt: '', loading: 'lazy', width: 120, height: 120 })))))
         : null,
       h('button', { class: 'a-enlace', on: { click: () => nucleo.emitir('fotos:agregar', { servicio_id: s.id }) } }, icono('foto'), 'Agregar foto'));
-    m.cuerpo.replaceChildren(h('h2', 'a-sub', 'Trabajos'), trabajos, datos.children.length ? datos : null, bloqueFotos);
+    m.cuerpo.replaceChildren(...[h('h2', 'a-sub', 'Trabajos'), trabajos, incluye ? h('h2', 'a-sub', 'Con esto también queda hecho') : null, incluye, datos.children.length ? datos : null, bloqueFotos].filter(Boolean));
     m.pie.replaceChildren(
       h('button', { class: 'btn peligro', on: { click: borrar } }, 'Borrar'),
       h('button', { class: 'btn primario', on: { click: editar } }, icono('editar'), 'Editar'));
