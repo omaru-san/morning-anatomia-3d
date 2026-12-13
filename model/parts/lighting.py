@@ -470,16 +470,34 @@ def _plate_lamps():
     return part("lighting.license_plate_lamps", parts, layout.info("lighting.license_plate_lamps")["nombre_es"])
 
 
+def _roof_frame(x0, x1, off):
+    a, b = (Vector(tuple(q)) for q in body.top_points([(x0, CY), (x1, CY)], offset=off))
+    tan = (b - a).normalized()
+    nrm = Vector((0, 1, 0)).cross(tan)
+    if nrm.z > 0:
+        nrm = -nrm
+    return (a + b) / 2, tan, nrm
+
+
 def _interior():
+    from parts.interior import pad
     parts = []
-    sx = [x for x, _, _ in body.SUNROOF]
-    mx = min(sx) - 0.10
-    zr = float(body.top_points([(mx, CY)])[0][2]) - layout.INTERIOR["headliner"]["lamp_drop"]
-    parts.append(box("map_housing", (mx, CY, zr - 0.010), (0.075, 0.17, 0.026), "plastic_grey", 0.008))
+    H = layout.INTERIOR["headliner"]
+    K = H["console"]
+    x0, x1 = K["x"]
+    hw, dep = K["half_width"], K["depth"]
+    O, tan, nrm = _roof_frame(x0, x1, -(H["drop"] + H["thickness"]))
+    EY = Vector((0, 1, 0))
+    c = O + nrm * (dep / 2 + 0.001)
+    parts.append(pad("overhead_console", c, EY, tan, nrm, 2 * hw, x1 - x0, dep, 0.015, "plastic_grey", 3))
+    zb = O + nrm * (dep + 0.001)
     for s in (-1, 1):
-        parts.append(box("map_lens", (mx - 0.005, CY + s * 0.045, zr - 0.024), (0.045, 0.05, 0.004), _lens_clear(), 0.0015))
-        parts += _place_all(_bulb("W10W"), (mx, CY + s * 0.045, zr - 0.004), (0, 0, -1))
-        parts.append(box("map_switch", (mx + 0.025, CY + s * 0.012, zr - 0.024), (0.014, 0.010, 0.006), "plastic_black", 0.001))
+        q = zb + EY * (s * 0.068) - tan * 0.008
+        parts.append(pad("map_lens", q + nrm * 0.002, EY, tan, nrm, 0.062, 0.052, 0.004, 0.006, _lens_clear()))
+        parts += _place_all(_bulb("W10W"), tuple(q - nrm * 0.003), tuple(-nrm), tuple(tan))
+    parts.append(box("door_switch", tuple(zb - tan * 0.036 + nrm * 0.003), (0.012, 0.032, 0.006), "plastic_black", 0.002))
+    lv = zb + tan * 0.018 + nrm * 0.006
+    parts.append(pad("sunroof_switch", lv, EY, tan, nrm, 0.022, 0.034, 0.012, 0.005, "plastic_black"))
     cx, cz = layout.REAR_AXLE_X + 0.115, 0.86
     cyy = float(body.side_points([(cx, cz)], True)[0][1]) + 0.085
     parts.append(box("cargo_housing", (cx, cyy, cz), (0.07, 0.018, 0.03), "plastic_grey", 0.004))
@@ -489,19 +507,16 @@ def _interior():
 
 
 def _dome():
+    from parts.interior import pad
     parts = []
     H = layout.INTERIOR["headliner"]
     dx = max(x for x, _, _ in body.SUNROOF) + 0.11
-    zd = float(body.top_points([(dx, CY)])[0][2]) - (H["drop"] + H["thickness"] + 0.002)
-    for name, prof, m in (("dome_base", [(0.0001, 0.0), (0.075, 0.0), (0.072, -0.012), (0.0001, -0.014)], "plastic_grey"),
-                          ("dome_lens", [(0.0001, -0.014), (0.060, -0.012), (0.058, -0.022), (0.0001, -0.026)], _lens_clear())):
-        o = lathe(name, prof, m, 32)
-        for v in o.data.vertices:
-            x, y, z = v.co
-            v.co = (dx + x, CY + z * 0.6, zd + y)
-        parts.append(o)
-    parts += _place_all(_bulb("festoon"), (dx, CY, zd - 0.009), (0, 0, -1), (1, 0, 0))
-    parts.append(box("dome_switch", (dx + 0.066, CY, zd - 0.014), (0.012, 0.018, 0.006), "plastic_black", 0.002))
+    O, tan, nrm = _roof_frame(dx - 0.04, dx + 0.04, -(H["drop"] + H["thickness"] + 0.002))
+    EY = Vector((0, 1, 0))
+    parts.append(pad("dome_base", O + nrm * 0.006, EY, tan, nrm, 0.15, 0.08, 0.012, 0.012, "plastic_grey", 3))
+    parts.append(pad("dome_lens", O + nrm * 0.014, EY, tan, nrm, 0.12, 0.06, 0.006, 0.01, _lens_clear(), 3))
+    parts += _place_all(_bulb("festoon"), tuple(O + nrm * 0.006), (0, 0, -1), (0, 1, 0))
+    parts.append(box("dome_switch", tuple(O + nrm * 0.013 + EY * 0.068), (0.018, 0.010, 0.006), "plastic_black", 0.002))
     info = layout.parts("lighting").get("lighting.dome_lamp", {})
     return part("lighting.dome_lamp", parts, info.get("nombre_es"))
 
@@ -512,7 +527,7 @@ def build():
         objs += [_headlamp(left), _turn_front(left), _fog(left), _side_repeater(left), _tail(left),
                  _rear_bumper_lamp(left)]
     objs += [_hmsl(), _plate_lamps(), _interior(), _dome()]
-    ids = set(layout.parts("lighting"))
+    ids = set(layout.parts("lighting")) - set(layout.CONTROLS["ids"])
     names = {o.name for o in objs}
     missing = ids - names
     if missing:

@@ -2297,35 +2297,17 @@
         "nombre_es": "Tapa del borne positivo",
         "que_es": "Capuchón rojo que evita cortocircuitos."
       },
-      "busbar": {
-        "nombre_es": "Pletina de cobre",
-        "que_es": "Une el borne positivo con el fusible principal."
+      "ams_holder": {
+        "nombre_es": "Portafusible del borne",
+        "que_es": "Base negra en la tapa roja donde va el fusible AMS."
       },
-      "multifuse": {
-        "nombre_es": "Fusible principal",
-        "que_es": "Bloque de fusibles grandes que protege los cables gruesos.",
-        "grupo": "fusible",
-        "cantidad": 1
-      },
-      "multifuse_win": {
-        "nombre_es": "Fusible principal",
-        "que_es": "Bloque de fusibles grandes que protege los cables gruesos.",
-        "grupo": "fusible",
-        "cantidad": 1
-      },
-      "mf_stud": {
-        "nombre_es": "Perno del fusible principal",
-        "que_es": "Borne donde se apernan los cables al fusible principal."
+      "cable_lug": {
+        "nombre_es": "Terminal de cable",
+        "que_es": "Ojal donde se aprietan los cables gruesos al borne positivo."
       }
     },
     "electrical.engine_fuse_box": {
       "housing": {
-        "nombre_es": "Caja de fusibles y relés",
-        "que_es": "Caja del motor que reparte y protege la corriente.",
-        "grupo": "caja",
-        "cantidad": 1
-      },
-      "seam": {
         "nombre_es": "Caja de fusibles y relés",
         "que_es": "Caja del motor que reparte y protege la corriente.",
         "grupo": "caja",
@@ -2338,8 +2320,8 @@
         "cantidad": 1
       },
       "cover": {
-        "nombre_es": "Tapa de la caja",
-        "que_es": "Cierra la caja y la protege del agua."
+        "nombre_es": "Tapa de la caja (abierta)",
+        "que_es": "Cierra la caja contra el agua; aquí se dibuja abierta, colgando."
       },
       "cover_label": {
         "nombre_es": "Etiqueta de fusibles",
@@ -2353,19 +2335,7 @@
         "grupo": "etiqueta",
         "cantidad": 1
       },
-      "arrow": {
-        "nombre_es": "Etiqueta de fusibles",
-        "que_es": "Dibujo que dice qué circuito protege cada fusible.",
-        "grupo": "etiqueta",
-        "cantidad": 1
-      },
       "latch": {
-        "nombre_es": "Traba de la tapa",
-        "que_es": "Mantiene la tapa cerrada; se aprieta para abrir.",
-        "grupo": "traba",
-        "cantidad": 2
-      },
-      "latch_tab": {
         "nombre_es": "Traba de la tapa",
         "que_es": "Mantiene la tapa cerrada; se aprieta para abrir.",
         "grupo": "traba",
@@ -2412,6 +2382,26 @@
       "bracket_bolt": {
         "nombre_es": "Perno del soporte",
         "que_es": "Fija el soporte a la carrocería."
+      },
+      "cover_hinge": {
+        "nombre_es": "Bisagra de la tapa",
+        "que_es": "Borde por donde la tapa se abre hacia el costado."
+      },
+      "deck": {
+        "nombre_es": "Base de los puestos",
+        "que_es": "Superficie donde se enchufan fusibles y relés."
+      },
+      "rim": {
+        "nombre_es": "Borde de la caja",
+        "que_es": "Pared alta que rodea los fusibles y sostiene la tapa."
+      },
+      "empty_slot": {
+        "nombre_es": "Puesto vacío",
+        "que_es": "Puesto sin fusible ni relé en esta versión del auto."
+      },
+      "puller": {
+        "nombre_es": "Pinza sacafusibles",
+        "que_es": "Herramienta de plástico para sacar los fusibles; va dentro de esta caja."
       }
     },
     "electrical.ground_straps": {
@@ -2505,31 +2495,9 @@
     "electrical.interior_fuse_panel": {
       "housing": {
         "nombre_es": "Caja de fusibles interior",
-        "que_es": "Caja bajo el volante con fusibles de la cabina.",
+        "que_es": "Panel bajo el tablero con los fusibles de la cabina.",
         "grupo": "caja",
         "cantidad": 1
-      },
-      "face": {
-        "nombre_es": "Caja de fusibles interior",
-        "que_es": "Caja bajo el volante con fusibles de la cabina.",
-        "grupo": "caja",
-        "cantidad": 1
-      },
-      "fuse": {
-        "nombre_es": "Fusible",
-        "que_es": "Se corta si pasa demasiada corriente y así protege el circuito."
-      },
-      "relay": {
-        "nombre_es": "Relé",
-        "que_es": "Interruptor que maneja un circuito fuerte con una señal pequeña."
-      },
-      "mem_switch": {
-        "nombre_es": "Interruptor de fusible de memoria",
-        "que_es": "Corta reloj y radio cuando el auto queda guardado mucho tiempo."
-      },
-      "puller": {
-        "nombre_es": "Pinza sacafusibles",
-        "que_es": "Herramienta para sacar los fusibles."
       },
       "tab": {
         "nombre_es": "Oreja de fijación",
@@ -2542,6 +2510,14 @@
       "conn": {
         "nombre_es": "Conector del arnés",
         "que_es": "Enchufe por donde la caja se une al arnés."
+      },
+      "empty_slot": {
+        "nombre_es": "Puesto vacío",
+        "que_es": "Puesto sin fusible en esta versión del auto."
+      },
+      "memory_frame": {
+        "nombre_es": "Marco del fusible de memoria",
+        "que_es": "Marco que rodea el bloque de memoria al centro del panel."
       }
     },
     "electrical.starter_motor": {
@@ -3098,24 +3074,6 @@
       }
     },
     "electronics.immobilizer": {
-      "coil": {
-        "nombre_es": "Antena del inmovilizador",
-        "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-        "grupo": "antena",
-        "cantidad": 1
-      },
-      "coil_wind": {
-        "nombre_es": "Antena del inmovilizador",
-        "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-        "grupo": "antena",
-        "cantidad": 1
-      },
-      "coil_box": {
-        "nombre_es": "Antena del inmovilizador",
-        "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-        "grupo": "antena",
-        "cantidad": 1
-      },
       "module": {
         "nombre_es": "Módulo del inmovilizador",
         "que_es": "Revisa el código de la llave y autoriza al computador a partir.",
@@ -3145,10 +3103,6 @@
         "que_es": "Enchufe que lo une al arnés.",
         "grupo": "conector",
         "cantidad": 1
-      },
-      "coil_wire": {
-        "nombre_es": "Cable de la antena",
-        "que_es": "Une la antena con el módulo."
       }
     },
     "electronics.instrument_cluster": {
@@ -5332,14 +5286,6 @@
         "nombre_es": "Tubo de enfriamiento",
         "que_es": "Lleva aire al motor para enfriarlo."
       },
-      "resistor": {
-        "nombre_es": "Resistencia del ventilador",
-        "que_es": "Baja la corriente para dar las velocidades bajas."
-      },
-      "res_plug": {
-        "nombre_es": "Conector de la resistencia",
-        "que_es": "Enchufe de la resistencia."
-      },
       "vane": {
         "nombre_es": "Paleta de la turbina",
         "que_es": "Cada aspa de la turbina que mueve el aire."
@@ -5703,14 +5649,6 @@
       "clip": {
         "nombre_es": "Clip de cañería",
         "que_es": "Sujeta las cañerías juntas."
-      },
-      "switch": {
-        "nombre_es": "Sensor de presión",
-        "que_es": "Mide la presión del gas para proteger el sistema."
-      },
-      "switch_plug": {
-        "nombre_es": "Conector del sensor",
-        "que_es": "Enchufe del sensor de presión."
       }
     },
     "intake.air_filter": {
@@ -6130,15 +6068,11 @@
       }
     },
     "lighting.interior_lamps": {
-      "map_housing": {
-        "nombre_es": "Luz de lectura",
-        "que_es": "Luz del techo sobre los asientos delanteros.",
-        "grupo": "luz_lectura",
-        "cantidad": 1
-      },
       "map_lens": {
-        "nombre_es": "Mica de la luz de lectura",
-        "que_es": "Cubierta transparente de cada luz de lectura."
+        "nombre_es": "Luz de lectura",
+        "que_es": "Mica de cada luz de lectura; se aprieta para prenderla.",
+        "grupo": "luz_lectura",
+        "cantidad": 2
       },
       "glass": {
         "nombre_es": "Ampolleta",
@@ -6151,10 +6085,6 @@
       "socket": {
         "nombre_es": "Portalámpara",
         "que_es": "Pieza donde encaja la ampolleta."
-      },
-      "map_switch": {
-        "nombre_es": "Botón de la luz de lectura",
-        "que_es": "Prende o apaga cada luz de lectura."
       },
       "capf": {
         "nombre_es": "Punta de la ampolleta tubular",
@@ -6171,6 +6101,20 @@
         "que_es": "Ilumina el maletero al abrir el portalón.",
         "grupo": "luz_maletero",
         "cantidad": 1
+      },
+      "overhead_console": {
+        "nombre_es": "Consola de techo",
+        "que_es": "Caja sobre el parabrisas con las luces de lectura y botones.",
+        "grupo": "consola_techo",
+        "cantidad": 1
+      },
+      "door_switch": {
+        "nombre_es": "Interruptor de puerta",
+        "que_es": "Elige si las luces se prenden al abrir una puerta."
+      },
+      "sunroof_switch": {
+        "nombre_es": "Mando del techo corredizo",
+        "que_es": "Palanca que abre, cierra o inclina el techo corredizo."
       }
     },
     "lighting.license_plate_lamps": {
@@ -6542,14 +6486,6 @@
         "nombre_es": "Tubo de la columna",
         "que_es": "Tubo fijo que guarda el eje de la dirección."
       },
-      "lock_housing": {
-        "nombre_es": "Caja de la chapa de contacto",
-        "que_es": "Guarda la chapa y la traba del volante."
-      },
-      "key_cyl": {
-        "nombre_es": "Chapa de contacto",
-        "que_es": "Donde se mete la llave para dar contacto y partir."
-      },
       "tilt_plate": {
         "nombre_es": "Soporte de altura",
         "que_es": "Sostiene la columna y deja ajustar la altura del volante.",
@@ -6687,30 +6623,6 @@
       "motor_plug": {
         "nombre_es": "Conector del motor",
         "que_es": "Enchufe de potencia del motor."
-      },
-      "ecu": {
-        "nombre_es": "Computador de la dirección",
-        "que_es": "Decide cuánta ayuda dar según la velocidad y la fuerza.",
-        "grupo": "computador",
-        "cantidad": 1
-      },
-      "ecu_cover": {
-        "nombre_es": "Computador de la dirección",
-        "que_es": "Decide cuánta ayuda dar según la velocidad y la fuerza.",
-        "grupo": "computador",
-        "cantidad": 1
-      },
-      "ecu_plug_a": {
-        "nombre_es": "Conector del computador",
-        "que_es": "Enchufe de corriente y señales del computador.",
-        "grupo": "conector",
-        "cantidad": 2
-      },
-      "ecu_plug_b": {
-        "nombre_es": "Conector del computador",
-        "que_es": "Enchufe de corriente y señales del computador.",
-        "grupo": "conector",
-        "cantidad": 2
       }
     },
     "steering.rack": {
@@ -8277,6 +8189,14 @@
       "slide_handle": {
         "nombre_es": "Barra de los rieles",
         "que_es": "Al levantarla, el asiento corre hacia adelante o atrás."
+      },
+      "bolster": {
+        "nombre_es": "Refuerzo lateral",
+        "que_es": "Borde gris claro del cojín y del respaldo que sujeta en curvas."
+      },
+      "seatback_pocket": {
+        "nombre_es": "Bolsillo del respaldo",
+        "que_es": "Bolsillo en la espalda del asiento para guardar cosas."
       }
     },
     "body.seat_rear": {
@@ -8344,19 +8264,35 @@
       },
       "side_vent": {
         "nombre_es": "Rejilla de aire lateral",
-        "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+        "que_es": "Salida de aire rectangular de cada punta; se orienta a mano.",
         "grupo": "rejilla_lateral",
         "cantidad": 2
       },
       "side_vent_knob": {
         "nombre_es": "Rejilla de aire lateral",
-        "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+        "que_es": "Salida de aire rectangular de cada punta; se orienta a mano.",
         "grupo": "rejilla_lateral",
         "cantidad": 2
       },
       "center_vent": {
         "nombre_es": "Rejilla de aire central",
-        "que_es": "Salida de aire a cada lado de la radio."
+        "que_es": "Salida de aire con lamas a cada lado de la radio.",
+        "grupo": "rejilla_central",
+        "cantidad": 2
+      },
+      "hazard_pod": {
+        "nombre_es": "Cápsula del botón de emergencia",
+        "que_es": "Saliente arriba al centro donde va el botón de balizas."
+      },
+      "speaker_grille": {
+        "nombre_es": "Rejilla del parlante",
+        "que_es": "Tapa del parlante en cada esquina de arriba del tablero.",
+        "grupo": "rejilla_parlante",
+        "cantidad": 2
+      },
+      "trim_stripe": {
+        "nombre_es": "Franja decorativa",
+        "que_es": "Franja plateada que separa la parte alta del tablero de la guantera."
       }
     },
     "body.center_console": {
@@ -8366,11 +8302,85 @@
       },
       "shifter_bezel": {
         "nombre_es": "Marco de la palanca",
-        "que_es": "Rodea la palanca de cambios y sujeta su fuelle."
+        "que_es": "Marco plateado alrededor del fuelle de la palanca de cambios."
       },
       "brake_slot_trim": {
         "nombre_es": "Ranura del freno de mano",
         "que_es": "Abertura por donde sube y baja la palanca del freno de mano."
+      },
+      "shift_boot": {
+        "nombre_es": "Fuelle de la palanca",
+        "que_es": "Funda de cuero que tapa la abertura de la palanca de cambios."
+      },
+      "cup_tray": {
+        "nombre_es": "Portavasos",
+        "que_es": "Dos huecos lado a lado delante de la palanca para vasos o latas.",
+        "grupo": "portavasos",
+        "cantidad": 2
+      },
+      "cup_holder": {
+        "nombre_es": "Portavasos",
+        "que_es": "Dos huecos lado a lado delante de la palanca para vasos o latas.",
+        "grupo": "portavasos",
+        "cantidad": 2
+      },
+      "bottle_tray": {
+        "nombre_es": "Portabotellas trasero",
+        "que_es": "Hueco al final de la consola para una botella de los de atrás.",
+        "grupo": "portabotellas",
+        "cantidad": 1
+      },
+      "bottle_holder": {
+        "nombre_es": "Portabotellas trasero",
+        "que_es": "Hueco al final de la consola para una botella de los de atrás.",
+        "grupo": "portabotellas",
+        "cantidad": 1
+      },
+      "socket_panel": {
+        "nombre_es": "Panel de enchufes",
+        "que_es": "Cara delantera de la consola, bajo el aire, con encendedor y tomas.",
+        "grupo": "panel_enchufes",
+        "cantidad": 1
+      },
+      "panel_side": {
+        "nombre_es": "Panel de enchufes",
+        "que_es": "Cara delantera de la consola, bajo el aire, con encendedor y tomas.",
+        "grupo": "panel_enchufes",
+        "cantidad": 1
+      },
+      "outlet_12v": {
+        "nombre_es": "Toma de 12 V",
+        "que_es": "Enchufe con tapa para cargar el teléfono u otros aparatos.",
+        "grupo": "toma_12v",
+        "cantidad": 1
+      },
+      "outlet_cap": {
+        "nombre_es": "Toma de 12 V",
+        "que_es": "Enchufe con tapa para cargar el teléfono u otros aparatos.",
+        "grupo": "toma_12v",
+        "cantidad": 1
+      },
+      "aux_usb_plate": {
+        "nombre_es": "Entrada AUX y USB",
+        "que_es": "Conecta un teléfono o pendrive a la radio original.",
+        "grupo": "aux_usb",
+        "cantidad": 1
+      },
+      "usb_port": {
+        "nombre_es": "Entrada AUX y USB",
+        "que_es": "Conecta un teléfono o pendrive a la radio original.",
+        "grupo": "aux_usb",
+        "cantidad": 1
+      },
+      "aux_port": {
+        "nombre_es": "Entrada AUX y USB",
+        "que_es": "Conecta un teléfono o pendrive a la radio original.",
+        "grupo": "aux_usb",
+        "cantidad": 1
+      },
+      "rear_face": {
+        "nombre_es": "Cara trasera de la consola",
+        "que_es": "Tapa del extremo de la consola, hacia el asiento de atrás."
       }
     },
     "body.glove_box": {
@@ -8406,7 +8416,7 @@
       },
       "window_switch": {
         "nombre_es": "Botón del alzavidrios",
-        "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+        "que_es": "Sube o baja el vidrio eléctrico; con la llave en ON."
       },
       "handle_bezel": {
         "nombre_es": "Marco de la manilla",
@@ -8435,6 +8445,26 @@
         "que_es": "Reproduce el sonido de la radio.",
         "grupo": "parlante",
         "cantidad": 1
+      },
+      "switch_panel": {
+        "nombre_es": "Panel de botones",
+        "que_es": "Saliente inclinado entre la manilla y el apoyabrazos con los botones."
+      },
+      "mirror_switch": {
+        "nombre_es": "Mando de los espejos",
+        "que_es": "Perilla que mueve los espejos exteriores desde el asiento."
+      },
+      "mirror_fold_button": {
+        "nombre_es": "Botón para plegar espejos",
+        "que_es": "Pliega o abre los dos espejos exteriores."
+      },
+      "window_lock_button": {
+        "nombre_es": "Bloqueo de alzavidrios",
+        "que_es": "Bloquea los botones de los vidrios de los pasajeros."
+      },
+      "bottle_holder": {
+        "nombre_es": "Portabotellas de la puerta",
+        "que_es": "Hueco al frente del bolsillo para una botella."
       }
     },
     "body.window_regulator_*": {
@@ -8619,6 +8649,12 @@
         "que_es": "Se baja para tapar el sol de frente o de costado.",
         "grupo": "visera",
         "cantidad": 2
+      },
+      "vanity_mirror": {
+        "nombre_es": "Espejo de la visera",
+        "que_es": "Espejo con tapa en cada visera, para mirarse con la visera baja.",
+        "grupo": "espejo_visera",
+        "cantidad": 2
       }
     },
     "lighting.dome_lamp": {
@@ -8645,6 +8681,412 @@
       "dome_switch": {
         "nombre_es": "Interruptor de la luz",
         "que_es": "Elige entre encendida, apagada o encender con la puerta."
+      }
+    },
+    "electrical.ignition_switch": {
+      "lock_housing": {
+        "nombre_es": "Caja de la chapa",
+        "que_es": "Cuerpo metálico que guarda el cilindro y la traba del volante."
+      },
+      "column_clamp": {
+        "nombre_es": "Abrazadera a la columna",
+        "que_es": "Aro que sujeta la chapa al tubo de la columna.",
+        "grupo": "abrazadera",
+        "cantidad": 1
+      },
+      "clamp_web": {
+        "nombre_es": "Abrazadera a la columna",
+        "que_es": "Aro que sujeta la chapa al tubo de la columna.",
+        "grupo": "abrazadera",
+        "cantidad": 1
+      },
+      "key_cylinder": {
+        "nombre_es": "Cilindro de la llave",
+        "que_es": "Donde entra la llave; solo gira con la llave correcta."
+      },
+      "bezel": {
+        "nombre_es": "Aro de la chapa",
+        "que_es": "Marco metálico alrededor de la ranura de la llave."
+      },
+      "key_slot": {
+        "nombre_es": "Ranura de la llave",
+        "que_es": "Abertura donde se mete la llave."
+      },
+      "electric_switch": {
+        "nombre_es": "Interruptor de encendido",
+        "que_es": "Conecta los circuitos de ACC, ON y partida según la llave."
+      },
+      "connector": {
+        "nombre_es": "Conector de la chapa",
+        "que_es": "Enchufe de los cables del interruptor de encendido."
+      }
+    },
+    "electronics.immobilizer_antenna": {
+      "bobbin": {
+        "nombre_es": "Anillo de la antena",
+        "que_es": "Soporte plástico de la bobina, alrededor del cilindro."
+      },
+      "coil": {
+        "nombre_es": "Bobina de la antena",
+        "que_es": "Enrollado de cobre que lee el chip de la llave."
+      },
+      "connector": {
+        "nombre_es": "Conector de la antena",
+        "que_es": "Enchufe que la une al inmovilizador."
+      },
+      "lead": {
+        "nombre_es": "Cable de la antena",
+        "que_es": "Cable corto hacia el inmovilizador."
+      }
+    },
+    "steering.mdps_ecu": {
+      "ecu_case": {
+        "nombre_es": "Caja del computador",
+        "que_es": "Carcasa de aluminio que protege la electrónica de la dirección."
+      },
+      "ecu_cover": {
+        "nombre_es": "Tapa del computador",
+        "que_es": "Tapa plástica de la caja del computador."
+      },
+      "ecu_plug": {
+        "nombre_es": "Conector del computador",
+        "que_es": "Enchufe de corriente y señales del computador.",
+        "grupo": "conector",
+        "cantidad": 2
+      }
+    },
+    "lighting.light_switch_stalk": {
+      "switch_body": {
+        "nombre_es": "Cuerpo del interruptor",
+        "que_es": "Base de la palanca, montada en la columna."
+      },
+      "lever": {
+        "nombre_es": "Palanca",
+        "que_es": "Hacia arriba o abajo enciende los intermitentes."
+      },
+      "headlamp_ring": {
+        "nombre_es": "Perilla de luces",
+        "que_es": "Se gira para prender luces de posición y focos."
+      },
+      "fog_ring": {
+        "nombre_es": "Perilla de neblineros",
+        "que_es": "Punta giratoria que prende los neblineros."
+      },
+      "index_mark": {
+        "nombre_es": "Marca de posición",
+        "que_es": "Indica la posición elegida en la perilla."
+      }
+    },
+    "body.wiper_switch_stalk": {
+      "switch_body": {
+        "nombre_es": "Cuerpo del interruptor",
+        "que_es": "Base de la palanca, montada en la columna."
+      },
+      "lever": {
+        "nombre_es": "Palanca",
+        "que_es": "Sube o baja para elegir la velocidad del limpiaparabrisas."
+      },
+      "intermittent_ring": {
+        "nombre_es": "Perilla del intermitente",
+        "que_es": "Ajusta la pausa del limpiaparabrisas intermitente."
+      },
+      "rear_wiper_knob": {
+        "nombre_es": "Perilla del limpiaparabrisas trasero",
+        "que_es": "Punta giratoria que maneja el limpiaparabrisas trasero."
+      },
+      "index_mark": {
+        "nombre_es": "Marca de posición",
+        "que_es": "Indica la posición elegida en la perilla."
+      }
+    },
+    "lighting.hazard_switch": {
+      "button": {
+        "nombre_es": "Botón de balizas",
+        "que_es": "Se aprieta para encender o apagar las balizas."
+      },
+      "symbol": {
+        "nombre_es": "Triángulo de balizas",
+        "que_es": "Símbolo blanco que identifica el botón."
+      },
+      "housing": {
+        "nombre_es": "Cuerpo del interruptor",
+        "que_es": "Parte de atrás del botón, dentro del tablero."
+      },
+      "connector": {
+        "nombre_es": "Conector del botón",
+        "que_es": "Enchufe de los cables del botón."
+      }
+    },
+    "lighting.flasher_unit": {
+      "case": {
+        "nombre_es": "Caja de la unidad",
+        "que_es": "Cubo plástico con la electrónica que hace parpadear."
+      },
+      "label": {
+        "nombre_es": "Etiqueta",
+        "que_es": "Rótulo con el número de la pieza."
+      },
+      "socket": {
+        "nombre_es": "Zócalo",
+        "que_es": "Base donde se enchufa la unidad de destellos."
+      },
+      "wire": {
+        "nombre_es": "Cables",
+        "que_es": "Unen la unidad con el botón de balizas."
+      }
+    },
+    "electrical.cigarette_lighter": {
+      "socket": {
+        "nombre_es": "Enchufe del encendedor",
+        "que_es": "Tubo metálico donde entra el encendedor o un cargador."
+      },
+      "knob": {
+        "nombre_es": "Perilla del encendedor",
+        "que_es": "Se aprieta para calentar; salta sola cuando está lista."
+      },
+      "ring": {
+        "nombre_es": "Aro del encendedor",
+        "que_es": "Marco cromado alrededor del enchufe."
+      },
+      "connector": {
+        "nombre_es": "Conector del encendedor",
+        "que_es": "Enchufe de los cables, detrás de la consola."
+      }
+    },
+    "hvac.blower_resistor": {
+      "flange": {
+        "nombre_es": "Placa de montaje",
+        "que_es": "Se aperna a la caja del ventilador."
+      },
+      "body": {
+        "nombre_es": "Cuerpo de la resistencia",
+        "que_es": "Parte que baja la corriente para las velocidades bajas."
+      },
+      "connector": {
+        "nombre_es": "Conector de la resistencia",
+        "que_es": "Enchufe de los cables del ventilador y el mando."
+      },
+      "screw": {
+        "nombre_es": "Tornillo",
+        "que_es": "Fija la resistencia a la caja del ventilador.",
+        "grupo": "tornillo",
+        "cantidad": 2
+      }
+    },
+    "hvac.pressure_switch": {
+      "saddle": {
+        "nombre_es": "Base en la cañería",
+        "que_es": "Unión soldada a la cañería donde se rosca el sensor."
+      },
+      "hex": {
+        "nombre_es": "Hexágono",
+        "que_es": "Donde se pone la llave para sacar o apretar el sensor."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del sensor",
+        "que_es": "Mide la presión del gas del aire acondicionado."
+      },
+      "connector": {
+        "nombre_es": "Conector del sensor",
+        "que_es": "Enchufe de los cables del sensor."
+      }
+    },
+    "electrical.ground_*": {
+      "eye": {
+        "nombre_es": "Terminal de ojo",
+        "que_es": "Argolla del cable que se aprieta contra la lata.",
+        "grupo": "terminal",
+        "cantidad": 1
+      },
+      "tongue": {
+        "nombre_es": "Terminal de ojo",
+        "que_es": "Argolla del cable que se aprieta contra la lata.",
+        "grupo": "terminal",
+        "cantidad": 1
+      },
+      "washer": {
+        "nombre_es": "Golilla",
+        "que_es": "Reparte el apriete del perno sobre el terminal."
+      },
+      "bolt": {
+        "nombre_es": "Perno de masa",
+        "que_es": "Aprieta el terminal contra la carrocería."
+      },
+      "crimp": {
+        "nombre_es": "Prensado del terminal",
+        "que_es": "Unión apretada entre el cable y el terminal."
+      },
+      "cable": {
+        "nombre_es": "Cable de masa",
+        "que_es": "Lleva la corriente de vuelta a la carrocería."
+      }
+    },
+    "fuses.int_relay_*": {
+      "leg": {
+        "nombre_es": "Patas del relé",
+        "que_es": "Contactos que entran al zócalo de la caja."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del relé",
+        "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+      },
+      "top_mark": {
+        "nombre_es": "Marca del relé",
+        "que_es": "Indica la posición correcta para enchufarlo."
+      }
+    },
+    "fuses.relay_*": {
+      "leg": {
+        "nombre_es": "Patas del relé",
+        "que_es": "Contactos que entran al zócalo de la caja."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del relé",
+        "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+      },
+      "top_mark": {
+        "nombre_es": "Marca del relé",
+        "que_es": "Indica la posición correcta para enchufarlo."
+      }
+    },
+    "fuses.int_memory": {
+      "carrier": {
+        "nombre_es": "Bloque de memoria",
+        "que_es": "Pieza blanca que se tira hacia arriba; lleva dos fusibles."
+      },
+      "pull_tab": {
+        "nombre_es": "Lengüeta para tirar",
+        "que_es": "De aquí se toma el bloque para sacarlo."
+      }
+    },
+    "fuses.int_*": {
+      "leg": {
+        "nombre_es": "Patas del fusible",
+        "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del fusible",
+        "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+      },
+      "grip": {
+        "nombre_es": "Cabeza del fusible",
+        "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+      }
+    },
+    "fuses.eng_*": {
+      "leg": {
+        "nombre_es": "Patas del fusible",
+        "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del fusible",
+        "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+      },
+      "grip": {
+        "nombre_es": "Cabeza del fusible",
+        "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+      },
+      "base": {
+        "nombre_es": "Base del cartucho",
+        "que_es": "Parte baja que calza en el puesto de la caja."
+      },
+      "window": {
+        "nombre_es": "Ventana del fusible",
+        "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+      }
+    },
+    "fuses.eng_alt": {
+      "body": {
+        "nombre_es": "Cuerpo del multifusible",
+        "que_es": "Bloque plástico con láminas gruesas que se funden ante un cortocircuito."
+      },
+      "window": {
+        "nombre_es": "Ventana del fusible",
+        "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+      },
+      "amp_band": {
+        "nombre_es": "Marca de amperaje",
+        "que_es": "Franja de color que distingue el amperaje de esta mitad."
+      },
+      "stud": {
+        "nombre_es": "Espárrago del multifusible",
+        "que_es": "Perno fijo de la caja donde se aprieta el multifusible."
+      },
+      "nut": {
+        "nombre_es": "Tuerca del multifusible",
+        "que_es": "Aprieta el multifusible y su cable contra la caja."
+      }
+    },
+    "fuses.eng_mdps": {
+      "body": {
+        "nombre_es": "Cuerpo del multifusible",
+        "que_es": "Bloque plástico con láminas gruesas que se funden ante un cortocircuito."
+      },
+      "window": {
+        "nombre_es": "Ventana del fusible",
+        "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+      },
+      "amp_band": {
+        "nombre_es": "Marca de amperaje",
+        "que_es": "Franja de color que distingue el amperaje de esta mitad."
+      },
+      "stud": {
+        "nombre_es": "Espárrago del multifusible",
+        "que_es": "Perno fijo de la caja donde se aprieta el multifusible."
+      },
+      "nut": {
+        "nombre_es": "Tuerca del multifusible",
+        "que_es": "Aprieta el multifusible y su cable contra la caja."
+      }
+    },
+    "fuses.bat_ams": {
+      "tab": {
+        "nombre_es": "Patas del fusible",
+        "que_es": "Contactos que unen el fusible al borne positivo."
+      },
+      "body": {
+        "nombre_es": "Cuerpo del fusible",
+        "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+      },
+      "window": {
+        "nombre_es": "Ventana del fusible",
+        "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+      }
+    },
+    "body.grab_handles": {
+      "grab_handle": {
+        "nombre_es": "Manilla de techo",
+        "que_es": "Agarradera sobre una puerta de pasajero para sujetarse.",
+        "grupo": "manilla_techo",
+        "cantidad": 3
+      },
+      "grab_handle_base": {
+        "nombre_es": "Manilla de techo",
+        "que_es": "Agarradera sobre una puerta de pasajero para sujetarse.",
+        "grupo": "manilla_techo",
+        "cantidad": 3
+      }
+    },
+    "body.parcel_shelf": {
+      "shelf": {
+        "nombre_es": "Bandeja cubreequipaje",
+        "que_es": "Tapa rígida del maletero, bajo el vidrio de atrás."
+      },
+      "shelf_pivot": {
+        "nombre_es": "Pivote de la bandeja",
+        "que_es": "Apoyo donde gira la bandeja detrás del respaldo.",
+        "grupo": "pivote_bandeja",
+        "cantidad": 2
+      }
+    },
+    "body.cargo_floor": {
+      "floor_board": {
+        "nombre_es": "Tapa del piso del maletero",
+        "que_es": "Piso plano que esconde la rueda de repuesto y las herramientas."
+      },
+      "floor_handle": {
+        "nombre_es": "Tirador del piso",
+        "que_es": "Correa para levantar la tapa del piso del maletero."
       }
     }
   }

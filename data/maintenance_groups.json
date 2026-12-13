@@ -147,7 +147,7 @@
     "engine": "motor", "lubrication": "aceite", "cooling": "refrigeracion", "ignition": "encendido", "intake": "filtro_aire",
     "fuel": "combustible", "exhaust": "escape", "transmission": "embrague_caja", "axles": "palieres",
     "suspension_front": "suspension", "suspension_rear": "suspension", "steering": "direccion", "brakes": "frenos",
-    "wheels": "neumaticos", "electrical": "fusibles", "electronics": "electronica", "lighting": "luces",
+    "wheels": "neumaticos", "electrical": "fusibles", "fuses": "fusibles", "electronics": "electronica", "lighting": "luces",
     "exterior": "puertas", "body": "puertas", "hvac": "clima"
   },
   "rutina": {

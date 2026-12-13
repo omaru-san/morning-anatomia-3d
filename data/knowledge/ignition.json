@@ -51,10 +51,11 @@
       },
       {
         "titulo": "Las bobinas reciben 12 V",
-        "texto": "Con el contacto puesto, la batería alimenta las bobinas a través de sus fusibles en la caja del vano motor. Un condensador en ese circuito filtra la interferencia eléctrica para que no se escuche en la radio.",
+        "texto": "Con el contacto puesto, el computador cierra el relé principal del motor y la corriente llega a las cuatro bobinas por el fusible de las bobinas, de 20 A, en la caja del vano (manual del TA). Un condensador en ese circuito filtra la interferencia eléctrica para que no se escuche en la radio.",
         "part_ids": [
           "electrical.battery",
-          "electrical.engine_fuse_box",
+          "fuses.relay_engine",
+          "fuses.eng_ign_coil",
           "ignition.condenser",
           "ignition.coils"
         ],
@@ -102,7 +103,7 @@
   "piezas": {
     "ignition.coils": {
       "funcion": "Transforman los 12 V de la batería en el alto voltaje que necesita cada bujía para hacer chispa.",
-      "como_funciona": "Hay una bobina por cilindro, montada directamente sobre su bujía en la tapa de válvulas. Por dentro tiene dos enrollados de alambre: al cortar la corriente del primero, el segundo genera miles de volts. La computadora decide cuándo dispara cada una y cada una tiene su propio fusible.",
+      "como_funciona": "Hay una bobina por cilindro, montada directamente sobre su bujía en la tapa de válvulas. Por dentro tiene dos enrollados de alambre: al cortar la corriente del primero, el segundo genera miles de volts. La computadora decide cuándo dispara cada una y las cuatro comparten el fusible de las bobinas, de 20 A, de la caja del vano, detrás del relé principal del motor.",
       "zona": "vano_motor",
       "relacionadas": [
         {
@@ -121,14 +122,19 @@
           "nota": "Van apernadas sobre la tapa de válvulas."
         },
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "recibe_de",
-          "nota": "Cada una se alimenta por su fusible."
-        },
-        {
           "id": "ignition.condenser",
           "relacion": "conecta_con",
           "nota": "Comparten el circuito de alimentación."
+        },
+        {
+          "id": "fuses.eng_ign_coil",
+          "relacion": "recibe_de",
+          "nota": "Las cuatro comparten el fusible de las bobinas, de 20 A, en la caja del vano."
+        },
+        {
+          "id": "fuses.relay_engine",
+          "relacion": "recibe_de",
+          "nota": "Tienen corriente cuando el relé principal del motor está cerrado."
         }
       ],
       "sintomas_falla": [
@@ -176,16 +182,20 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Reciben la corriente por sus fusibles."
+            "id": "fuses.eng_ign_coil",
+            "por_que": "Sin el fusible de las bobinas, de 20 A, no hay chispa."
+          },
+          {
+            "id": "fuses.relay_engine",
+            "por_que": "Su corriente pasa por el relé principal del motor."
           },
           {
             "id": "electronics.ecm",
-            "por_que": "La computadora les dice cuándo disparar."
+            "por_que": "El computador decide cuándo dispara cada una."
           },
           {
             "id": "electronics.sensor_ckp",
-            "por_que": "Sin la señal de posición del cigüeñal no hay chispa."
+            "por_que": "Sin la señal del cigüeñal, el computador no sabe cuándo dar chispa."
           }
         ],
         "si_falla": {
@@ -300,14 +310,14 @@
           "nota": "Filtra la interferencia del circuito de las bobinas."
         },
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "recibe_de",
-          "nota": "Va en la misma línea de alimentación de las bobinas."
-        },
-        {
           "id": "electronics.head_unit",
           "relacion": "protege",
           "nota": "Evita ruidos en la radio."
+        },
+        {
+          "id": "fuses.eng_ign_coil",
+          "relacion": "recibe_de",
+          "nota": "Va en la misma línea que las bobinas, protegida por el fusible de las bobinas, de 20 A."
         }
       ],
       "sintomas_falla": [
@@ -323,8 +333,8 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Va conectado a la misma alimentación de las bobinas."
+            "id": "fuses.eng_ign_coil",
+            "por_que": "Está conectado al fusible de las bobinas, de 20 A."
           }
         ],
         "si_falla": {

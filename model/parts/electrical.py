@@ -4,6 +4,7 @@ import bmesh
 from mathutils import Matrix, Vector
 import layout as LY
 from lib.geo import box, cyl, lathe, tube, curve, part, mat, shift, _to_obj
+from parts import fuses as FU
 
 W = LY.W
 K = {}
@@ -76,10 +77,8 @@ def _materials():
         gloss=_m("gloss_black", (0.012, 0.012, 0.014), 0.1, 0.12),
         ui=_m("ui_tile", (0.05, 0.16, 0.30), 0.0, 0.3),
         sensor_face=_m("sensor_face", (0.55, 0.56, 0.58), 0.3, 0.4),
-        fuse=[_m("f_red", (0.85, 0.10, 0.08), 0, 0.35), _m("f_blue", (0.10, 0.30, 0.85), 0, 0.35),
-              _m("f_yel", (0.95, 0.80, 0.10), 0, 0.35), _m("f_grn", (0.10, 0.65, 0.20), 0, 0.35),
-              _m("f_clear", (0.85, 0.85, 0.85), 0, 0.35), _m("f_tan", (0.70, 0.55, 0.35), 0, 0.35),
-              _m("f_vio", (0.50, 0.20, 0.60), 0, 0.35)],
+        slot=_m("fuse_slot", (0.008, 0.008, 0.01), 0, 0.7),
+        deck=_m("fuse_deck", (0.10, 0.10, 0.11), 0, 0.6),
         warn=[_m("w_amber", (1.0, 0.55, 0.05), 0, 0.3), _m("w_red", (0.9, 0.08, 0.05), 0, 0.3),
               _m("w_green", (0.1, 0.8, 0.25), 0, 0.3), _m("w_blue", (0.1, 0.35, 1.0), 0, 0.3)],
     )
@@ -229,15 +228,14 @@ def _terminals():
         p.append(cyl("pinch", (x, y - 0.017, z + 0.0085), 0.0035, 0.012, "steel", 6, "Y"))
         p.append(_hex((x + d * 0.022, y, z + 0.0135), 0.0055, 0.004))
     p.append(box("pos_cover", (TP.x - 0.006, TP.y, z + 0.019), (0.040, 0.034, 0.022), K["red"], 0.008))
-    mx, my = TP.x, TP.y - 0.05
-    p.append(box("busbar", (mx, (my + TP.y) / 2 + 0.006, z + 0.016), (0.012, TP.y - my - 0.012, 0.003), "copper", 0.0005))
-    p.append(box("multifuse", (mx, my, z + 0.012), (0.028, 0.048, 0.024), "plastic_black", 0.003))
-    p.append(box("multifuse_win", (mx - 0.0145, my, z + 0.012), (0.001, 0.036, 0.012), K["fuse"][4], 0))
-    for yy in (my - 0.012, my + 0.012):
-        p.append(_zc("mf_stud", (mx, yy, z + 0.028), 0.0028, 0.01, "steel", 8))
-        p.append(_hex((mx, yy, z + 0.026), 0.0055, 0.004, "zinc"))
-    EXITS["batt_fb"] = V((mx, my - 0.012, z + 0.031))
-    EXITS["batt_alt"] = V((mx, my + 0.012, z + 0.031))
+    A = LY.FUSES["battery"]["ams"]
+    seat = FU.battery_ams_seat()
+    hl, hw, hh = A["holder"]
+    p.append(box("ams_holder", (seat.x, seat.y, seat.z - hh / 2), (hl, hw, hh), "plastic_black", 0.001))
+    for s in (-1, 1):
+        p.append(box("cable_lug", (TP.x + s * 0.008, TP.y - 0.0205, z + 0.012), (0.009, 0.008, 0.006), "copper", 0.001))
+    EXITS["batt_fb"] = V((TP.x - 0.008, TP.y - 0.026, z + 0.012))
+    EXITS["batt_alt"] = V((TP.x + 0.008, TP.y - 0.026, z + 0.012))
     EXITS["batt_st"] = V((TP.x - 0.03, TP.y, z + 0.0085))
     EXITS["batt_neg"] = V((TN.x + 0.03, TN.y, z + 0.0085))
     return part("electrical.battery_terminals", p, "Bornes de batería (+/-)")
@@ -322,39 +320,67 @@ def _alternator():
     return part("electrical.alternator", p, "Alternador")
 
 
+def _slot(p, c, sx, sy):
+    S = LY.FUSES["slot"]
+    p.append(box("empty_slot", (c[0], c[1], c[2] + S["rim"] / 2), (sx + S["pad"], sy + S["pad"], S["rim"]), K["slot"], 0))
+
+
 def _engine_fuse_box():
     (x0, y0, z0), (x1, y1, z1) = EFB_LO, EFB_HI
+    E = LY.FUSES["engine"]
+    F = LY.FUSES
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     L, Wd = x1 - x0, y1 - y0
-    zc = z1 - 0.045
-    p = [box("housing", (cx, cy, (z0 + zc) / 2), (L - 0.004, Wd - 0.004, zc - z0), "plastic_black", 0.006),
-         box("seam", (cx, cy, zc), (L + 0.002, Wd + 0.002, 0.004), K["relay"], 0.001),
-         box("cover", (cx, cy, (zc + z1) / 2), (L, Wd, z1 - zc), "plastic_black", 0.008),
-         box("cover_label", (cx, cy, z1 + 0.0004), (L - 0.03, Wd - 0.03, 0.001), K["label"], 0)]
+    dz, wt = E["deck_z"], E["wall"]
+    p = [box("housing", (cx, cy, (z0 + dz - 0.002) / 2), (L, Wd, dz - 0.002 - z0), "plastic_black", 0.004),
+         box("deck", (cx, cy, dz - 0.001), (L - 2 * wt, Wd - 2 * wt, 0.002), K["deck"], 0)]
+    rh = z1 - dz + 0.002
+    for sx in (-1, 1):
+        p.append(box("rim", (cx + sx * (L - wt) / 2, cy, dz - 0.002 + rh / 2), (wt, Wd, rh), "plastic_black", 0))
+        p.append(box("rim", (cx, cy + sx * (Wd - wt) / 2, dz - 0.002 + rh / 2), (L - 2 * wt, wt, rh), "plastic_black", 0))
+    for g in E["grids"].values():
+        for fid, _, u, v in FU.grid_cells(g):
+            if fid:
+                continue
+            c = FU.engine_uv(u, v)
+            if g["kind"] == "mini":
+                _slot(p, c, F["mini"]["w"], F["mini"]["t"])
+            elif g["kind"] == "cartridge":
+                _slot(p, c, F["cartridge"]["w"], F["cartridge"]["l"])
+            else:
+                _slot(p, c, F["relay"]["s"], F["relay"]["s"])
+    (pu0, pu1), (pv0, pv1) = E["puller"]["u"], E["puller"]["v"]
+    pc = FU.engine_uv((pu0 + pu1) / 2, (pv0 + pv1) / 2)
+    pl, pw = pu1 - pu0, pv1 - pv0
+    p.append(box("puller", (pc[0], pc[1], dz + 0.002), (pw * 0.55, pl * 0.75, 0.004), "plastic_white", 0.001))
+    for s in (-1, 1):
+        p.append(box("puller", (pc[0] + s * pw * 0.3, pc[1] - pl * 0.38, dz + 0.002), (pw * 0.18, pl * 0.3, 0.004), "plastic_white", 0.0008))
+    C = E["cover"]
+    ct, cg = C["thick"], C["gap"]
+    yc = y0 - cg - ct / 2
+    p.append(box("cover", (cx, yc, z1 - Wd / 2), (L, ct, Wd), "plastic_black", 0.002))
+    p.append(box("cover_label", (cx, yc - ct / 2 - 0.0004, z1 - Wd / 2), (L - 0.03, 0.0008, Wd - 0.03), K["label"], 0))
     for i in range(4):
-        p.append(box("label_line", (cx - 0.02, y0 + 0.024 + 0.012 * i, z1 + 0.0010), (L - 0.07, 0.003, 0.0006), "plastic_black", 0))
-    p.append(_prism("arrow", [(-0.008, -0.003), (0.004, -0.003), (0.004, -0.007), (0.012, 0.0), (0.004, 0.007), (0.004, 0.003), (-0.008, 0.003)],
-                    z1 + 0.0009, z1 + 0.0014, "plastic_black"))
-    p[-1].data.transform(Matrix.Translation((cx + L / 2 - 0.03, cy, 0)))
+        p.append(box("label_line", (cx - 0.01, yc - ct / 2 - 0.0009, z1 - 0.03 - 0.016 * i), (L - 0.06, 0.0005, 0.003), "plastic_black", 0))
+    p.append(cyl("cover_hinge", (cx, y0 - 0.002, z1 - 0.002), 0.0028, L * 0.8, "plastic_black", 10, "X"))
     for dx in (-1, 1):
-        p.append(box("latch", (cx + dx * (L / 2 + 0.003), cy, zc + 0.004), (0.006, 0.022, 0.026), "plastic_black", 0.0015))
-        p.append(box("latch_tab", (cx + dx * (L / 2 + 0.006), cy, zc + 0.018), (0.004, 0.016, 0.006), "plastic_black", 0.001))
+        p.append(box("latch", (cx + dx * (L / 2 + 0.003), cy, z1 - 0.02), (0.006, 0.022, 0.026), "plastic_black", 0.0015))
     for k in range(3):
-        p.append(box("side_rib", (x0 + 0.025 + 0.035 * k, y1 + 0.001, (z0 + zc) / 2), (0.005, 0.003, zc - z0 - 0.02), "plastic_black", 0.001))
-    bpz = z1 - 0.065
-    bpy = cy + 0.012
+        p.append(box("side_rib", (x0 + 0.03 + 0.04 * k, y1 + 0.001, (z0 + dz) / 2), (0.005, 0.003, dz - z0 - 0.03), "plastic_black", 0.001))
+    B = E["bplus"]
+    bpz, bpy = B["z"], cy + B["dy"]
     p.append(box("bplus_boss", (x0 - 0.004, bpy, bpz), (0.010, 0.028, 0.028), "plastic_black", 0.002))
     p.append(cyl("bplus_stud", (x0 - 0.014, bpy, bpz), 0.004, 0.016, "steel", 8, "X"))
     p.append(cyl("bplus_nut", (x0 - 0.012, bpy, bpz), 0.007, 0.005, "zinc", 6, "X"))
     p.append(box("bplus_cap", (x0 - 0.012, bpy, bpz + 0.012), (0.02, 0.026, 0.006), K["red"], 0.002))
     outs = []
-    for dx, w in ((-0.028, 0.040), (0.026, 0.050)):
+    for dx, w in ((-0.03, 0.040), (0.028, 0.050)):
         p.append(box("out_conn", (cx + dx, cy, z0 - 0.011), (0.034, w, 0.022), K["relay"], 0.002))
         p.append(box("out_latch", (cx + dx + 0.018, cy, z0 - 0.008), (0.004, w * 0.5, 0.012), "plastic_grey", 0.001))
         outs.append(V((cx + dx, cy, z0 - 0.024)))
-    p.append(box("bracket", (cx, y0 - 0.0025, (z0 + zc) / 2), (L * 0.7, 0.005, zc - z0), "paint_black", 0.001))
-    for x in (cx - L * 0.28, cx + L * 0.28):
-        p.append(cyl("bracket_bolt", (x, y0 - 0.006, z0 + 0.03), 0.006, 0.005, "steel", 6, "Y"))
+    p.append(box("bracket", (x1 + 0.0025, cy - 0.01, (z0 + dz) / 2), (0.005, Wd * 0.5, (dz - z0) * 0.8), "paint_black", 0.001))
+    for y in (cy - 0.01 - Wd * 0.17, cy - 0.01 + Wd * 0.17):
+        p.append(cyl("bracket_bolt", (x1 + 0.006, y, z0 + 0.03), 0.006, 0.005, "steel", 6, "X"))
     EXITS["efb_bplus"] = V((x0 - 0.024, bpy, bpz))
     EXITS["efb_out"], EXITS["efb_out2"] = outs[1], outs[0]
     return part("electrical.engine_fuse_box", p, "Caja de fusibles y relés del vano motor")
@@ -438,22 +464,29 @@ def _starter():
 
 
 def _interior_fuse_panel():
-    cx, cy, cz = 1.40, 0.16, 0.60
-    p = [box("housing", (cx, cy, cz), (0.05, 0.15, 0.10), "plastic_black", 0.004),
-         box("face", (cx + 0.0255, cy, cz + 0.005), (0.001, 0.14, 0.085), K["relay"], 0)]
-    for r, z in enumerate((0.630, 0.607, 0.584)):
-        for i in range(10):
-            p.append(box("fuse", (cx + 0.029, 0.103 + 0.0115 * i, z), (0.008, 0.004, 0.0105), K["fuse"][(i * 3 + r * 2) % 7], 0))
-    for y in (0.115, 0.142):
-        p.append(box("relay", (cx + 0.035, y, 0.562), (0.02, 0.022, 0.018), K["relay"], 0.002))
-    p.append(box("mem_switch", (cx + 0.03, 0.175, 0.562), (0.01, 0.02, 0.012), "plastic_white", 0.001))
-    p.append(box("puller", (cx + 0.03, 0.205, 0.562), (0.012, 0.008, 0.016), "plastic_white", 0.001))
-    for z in (cz + 0.056, cz - 0.056):
-        p.append(box("tab", (cx, cy, z), (0.012, 0.03, 0.012), "plastic_black", 0.002))
-        p.append(cyl("screw", (cx + 0.007, cy, z), 0.004, 0.004, "steel", 12, "X"))
-    for y in (0.12, 0.16, 0.20):
-        p.append(box("conn", (cx - 0.037, y, cz), (0.024, 0.03, 0.05), "plastic_grey", 0.003))
-    EXITS["ifp"] = Vector((cx - 0.05, 0.16, cz))
+    I = LY.FUSES["interior"]
+    F = LY.FUSES
+    (hx0, hx1), (hy0, hy1), (hz0, hz1) = I["housing"]["x"], I["housing"]["y"], I["housing"]["z"]
+    cx, cy, cz = (hx0 + hx1) / 2, (hy0 + hy1) / 2, (hz0 + hz1) / 2
+    fx = I["face_x"]
+    S = F["slot"]
+    p = [box("housing", (cx, cy, cz), (hx1 - hx0, hy1 - hy0, hz1 - hz0), "plastic_black", 0.003)]
+    for fid, _, y, z in FU.interior_cells():
+        if not fid:
+            p.append(box("empty_slot", (fx + S["rim"] / 2, y, z), (S["rim"], F["mini"]["t"] + S["pad"], F["mini"]["w"] + S["pad"]), K["slot"], 0))
+    M = I["memory"]
+    yc, zc = FU.memory_center()
+    sy, sz = M["size"]
+    fw = 0.0015
+    for dy, dzz, wy, wz in ((0, sz / 2 + fw, sy + 4 * fw, fw), (0, -sz / 2 - fw, sy + 4 * fw, fw),
+                            (sy / 2 + fw, 0, fw, sz + 2 * fw), (-sy / 2 - fw, 0, fw, sz + 2 * fw)):
+        p.append(box("memory_frame", (fx + 0.002, yc + dy, zc + dzz), (0.004, wy, wz), K["relay"], 0))
+    for z in (hz1 + 0.006, hz0 - 0.006):
+        p.append(box("tab", (hx0 + 0.008, I["tab_y"], z), (0.012, 0.03, 0.012), "plastic_black", 0.002))
+        p.append(cyl("screw", (hx0 + 0.015, I["tab_y"], z), 0.004, 0.004, "steel", 12, "X"))
+    for y in I["conn_y"]:
+        p.append(box("conn", (hx0 - 0.012, y, cz), (0.024, 0.03, 0.05), "plastic_grey", 0.003))
+    EXITS["ifp"] = Vector((hx0 - 0.026, I["tab_y"], cz))
     return part("electrical.interior_fuse_panel", p, "Caja de fusibles interior")
 
 
@@ -604,20 +637,20 @@ def _clock_spring():
 
 
 def _immobilizer():
-    ring = [_zl("coil", [(0.0108, 0.049), (0.0185, 0.049), (0.0185, 0.0575), (0.0108, 0.0575)], "plastic_black", 32),
-            _zl("coil_wind", [(0.0186, 0.0505), (0.0198, 0.0505), (0.0198, 0.056), (0.0186, 0.056)], "copper", 32),
-            box("coil_box", (-0.024, 0.0, 0.053), (0.012, 0.014, 0.008), "plastic_black", 0.002)]
-    _xf(ring, Matrix.Translation((0, -0.140, 0)))
-    mod = [box("module", (-0.052, -0.150, 0.012), (0.022, 0.06, 0.04), "plastic_black", 0.003),
-           box("module_label", (-0.0632, -0.150, 0.012), (0.0006, 0.035, 0.024), K["label"], 0)]
+    p = [box("module", (-0.052, -0.150, 0.012), (0.022, 0.06, 0.04), "plastic_black", 0.003),
+         box("module_label", (-0.0632, -0.150, 0.012), (0.0006, 0.035, 0.024), K["label"], 0)]
     pl, ex = _plug_at((-0.052, -0.180, 0.012), (0, -1, 0), (-1, 0, 0), 0.016, 0.012, 0.018)
     m = _wm()
-    p = _xf(ring + mod + pl, m)
-    a = m @ Vector((-0.030, -0.140, 0.053))
-    b = m @ Vector((-0.052, -0.135, 0.032))
-    p.append(_run("coil_wire", [a, a + (b - a) * 0.5 + UP * 0.006, b], 0.0018, "wire_black", 6, 8))
+    p = _xf(p + pl, m)
     EXITS["immo"] = m @ ex
-    return part("electronics.immobilizer", p, "Inmovilizador / módulo Smart Key")
+    return part("electronics.immobilizer", p, "Unidad del inmovilizador")
+
+
+def _ignition_exit():
+    G = LY.CONTROLS["ignition"]
+    cx, _, cz = G["center"]
+    w1 = G["switch_s"][1]
+    return _wp(cx - 0.006, -w1 - 0.026, cz - 0.004), _wp(cx - 0.006, -w1 - 0.050, cz - 0.004)
 
 
 def _airbag_passenger():
@@ -639,7 +672,7 @@ def _airbag_passenger():
 
 
 def _srs():
-    cx, cy, cz = 1.375, 0.797, 0.395
+    cx, cy, cz = LY.SRS_UNIT["center"]
     p = [box("base", (cx, cy, cz - 0.016), (0.13, 0.11, 0.006), "cast_aluminium", 0.002),
          box("housing", (cx, cy, cz + 0.002), (0.115, 0.095, 0.032), "plastic_black", 0.005),
          _prism("arrow", [(-0.025, -0.006), (0.0, -0.006), (0.0, -0.014), (0.02, 0.0), (0.0, 0.014), (0.0, 0.006), (-0.025, 0.006)],
@@ -999,12 +1032,12 @@ def _harness():
     p.append(_lead(E["starter_s"], V((0.45, 0.56, 0.745)), 0.0025, "wire_black",
                    via=[E["starter_s"] + V((-0.01, 0, 0)), V((0.48, 0.50, 0.53)), V((0.452, 0.50, 0.62))]))
     fbx = E["efb_bplus"]
-    bf = [E["batt_fb"], E["batt_fb"] + V((0, 0, 0.01)), V((TP.x, TP.y - 0.10, 0.866)), V((fbx.x - 0.006, fbx.y + 0.02, 0.83)),
-          V((fbx.x - 0.012, fbx.y, fbx.z + 0.02)), fbx]
+    bf = [E["batt_fb"], E["batt_fb"] + V((0, 0, 0.01)), V((TP.x, TP.y - 0.10, 0.866)), V((fbx.x + 0.012, fbx.y + 0.056, 0.845)),
+          V((fbx.x + 0.012, fbx.y + 0.016, 0.78)), V((fbx.x + 0.006, fbx.y, fbx.z + 0.02)), fbx]
     p.append(_run("bplus_fusebox", bf, 0.0075, "wire_red", 4, 8))
     ba = E["batt_alt"]
     ab = [E["alt_bplus"], E["alt_bplus"] + V((-0.008, 0, 0.006)), V((0.443, 1.035, 0.62)), V((0.446, 1.00, 0.716)), V((0.446, 0.80, 0.722)),
-          V((0.446, 0.56, 0.722)), V((0.446, 0.46, 0.75)), V((0.457, 0.40, 0.84)), V((ba.x - 0.012, ba.y + 0.01, ba.z + 0.012)), ba]
+          V((0.446, 0.56, 0.722)), V((0.446, 0.46, 0.75)), V((0.457, 0.40, 0.84)), V((0.452, 0.345, 0.842)), V((ba.x, ba.y - 0.008, ba.z + 0.004)), ba]
     p.append(_run("bplus_alt", ab, 0.005, "wire_red", 4, 8))
 
     fr = [V((0.50, 0.43, 0.75)), V((0.44, 0.42, 0.775)), V((0.33, 0.40, 0.78)), V((0.25, 0.47, 0.75)), V((0.20, 0.53, 0.68)),
@@ -1034,8 +1067,12 @@ def _harness():
     p.append(_lead(V((1.20, 0.75, 0.866)), E["head"], r3, via=[V((1.22, 0.77, 0.89))]))
     im = E["immo"]
     p.append(_lead(V((1.20, 0.50, 0.866)), im, r3, via=[V((1.30, 0.50, 0.80)), V((1.40, 0.50, 0.77)), im - ND * 0.03]))
-    p.append(_lead(V((1.20, 0.55, 0.866)), E["clock_b"], r3, via=[V((1.32, 0.55, 0.80)), V((1.45, 0.53, 0.80)), V((1.60, 0.47, 0.79))]))
-    p.append(_lead(V((1.20, 0.56, 0.866)), E["clock_y"], r3, K["yellow"], via=[V((1.32, 0.565, 0.81)), V((1.45, 0.545, 0.81)), V((1.60, 0.48, 0.80))]))
+    for key, y0, mat_, lx in (("clock_b", 0.55, loom, -0.010), ("clock_y", 0.56, K["yellow"], 0.009)):
+        c = E[key]
+        p.append(_lead(V((1.20, y0, 0.866)), c, r3, mat_,
+                       via=[V((1.32, y0, 0.80)), _wp(lx, -0.24, -0.088), _wp(lx, -0.10, -0.088), c - UP * 0.012]))
+    ig, ig_out = _ignition_exit()
+    p.append(_lead(V((1.20, 0.50, 0.866)), ig, r3, via=[V((1.30, 0.50, 0.80)), ig_out]))
     p.append(_lead(V((1.20, 1.10, 0.864)), E["abag_p"], r3, K["yellow"], via=[V((1.26, 1.32, 0.84))]))
     p.append(_run("srs_branch", [V((1.20, 0.66, 0.866)), V((1.28, 0.655, 0.85)), V((1.345, 0.655, 0.80)), V((1.35, 0.655, 0.52)),
                                  V((1.33, 0.72, 0.43)), V((1.30, 0.79, 0.405)), E["srs"]], 0.006, K["yellow"], 4, 8))

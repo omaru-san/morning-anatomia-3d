@@ -1550,11 +1550,6 @@
           "nota": "Lleva el intermitente lateral."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Sus motores toman corriente de un fusible."
-        },
-        {
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado puede plegarlo."
@@ -1563,6 +1558,16 @@
           "id": "body.rearview_mirror",
           "relacion": "conecta_con",
           "nota": "Se complementa con el espejo retrovisor interior."
+        },
+        {
+          "id": "fuses.int_acc",
+          "relacion": "recibe_de",
+          "nota": "El ajuste y el abatimiento usan el fusible ACC, de 10 A, con la llave en ACC u ON."
+        },
+        {
+          "id": "fuses.int_heated_mirror",
+          "relacion": "recibe_de",
+          "nota": "La calefacción usa el fusible de los espejos calefaccionados, de 10 A, y se prende junto con el desempañador."
         }
       ],
       "sintomas_falla": [
@@ -1608,8 +1613,8 @@
             "por_que": "Va apernado a la puerta."
           },
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Sus motores necesitan corriente."
+            "id": "fuses.int_acc",
+            "por_que": "Se mueve con el fusible ACC, de 10 A, con la llave en ACC u ON."
           }
         ],
         "si_falla": {
@@ -1618,7 +1623,7 @@
             "Vidrio suelto o trizado"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible."
+          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible ACC (10 A) del panel bajo el volante."
         }
       }
     },
@@ -2722,14 +2727,19 @@
           "nota": "Lleva el intermitente lateral."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Sus motores toman corriente de un fusible."
-        },
-        {
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado puede plegarlo."
+        },
+        {
+          "id": "fuses.int_acc",
+          "relacion": "recibe_de",
+          "nota": "El ajuste y el abatimiento usan el fusible ACC, de 10 A, con la llave en ACC u ON."
+        },
+        {
+          "id": "fuses.int_heated_mirror",
+          "relacion": "recibe_de",
+          "nota": "La calefacción usa el fusible de los espejos calefaccionados, de 10 A, y se prende junto con el desempañador."
         }
       ],
       "sintomas_falla": [
@@ -2775,8 +2785,8 @@
             "por_que": "Va apernado a la puerta."
           },
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Sus motores necesitan corriente."
+            "id": "fuses.int_acc",
+            "por_que": "Se mueve con el fusible ACC, de 10 A, con la llave en ACC u ON."
           }
         ],
         "si_falla": {
@@ -2785,7 +2795,7 @@
             "Vidrio suelto o trizado"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible."
+          "que_hacer": "Ajústalo a mano con cuidado y revisa el fusible ACC (10 A) del panel bajo el volante."
         }
       }
     },
@@ -3122,14 +3132,24 @@
           "nota": "El limpialuneta la limpia."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "El desempañador toma corriente de un fusible."
-        },
-        {
           "id": "body.rearview_mirror",
           "relacion": "conecta_con",
           "nota": "Por ella se mira hacia atrás con el espejo retrovisor interior."
+        },
+        {
+          "id": "fuses.eng_rear_defrost",
+          "relacion": "recibe_de",
+          "nota": "Los hilos calefactores se alimentan por el relé del desempañador, con su fusible de 40 A en la caja del vano."
+        },
+        {
+          "id": "fuses.int_ig2_1",
+          "relacion": "recibe_de",
+          "nota": "El temporizador del desempañador usa el fusible IG2 1, de 10 A, con la llave en ON."
+        },
+        {
+          "id": "electrical.ground_rear_right",
+          "relacion": "conecta_con",
+          "nota": "Los hilos probablemente devuelven la corriente por la masa trasera derecha."
         }
       ],
       "sintomas_falla": [
@@ -3186,8 +3206,12 @@
             "por_que": "Va pegada al portalón."
           },
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "El desempañador necesita su fusible."
+            "id": "fuses.eng_rear_defrost",
+            "por_que": "El desempañador funciona con el fusible de 40 A de la caja del vano."
+          },
+          {
+            "id": "hvac.control_panel",
+            "por_que": "Se enciende con el botón del desempañador del panel del aire."
           }
         ],
         "si_falla": {
@@ -3196,7 +3220,7 @@
             "Líneas cortadas"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa el fusible y las líneas del desempañador."
+          "que_hacer": "Revisa el fusible del desempañador (40 A) en la caja del vano y las líneas del vidrio."
         }
       }
     },
@@ -3229,6 +3253,11 @@
           "id": "exterior.spoiler",
           "relacion": "sostiene",
           "nota": "El alerón va en su borde superior."
+        },
+        {
+          "id": "fuses.int_door_lock",
+          "relacion": "recibe_de",
+          "nota": "El cierre del portalón usa el fusible del cierre centralizado, de 20 A."
         }
       ],
       "sintomas_falla": [

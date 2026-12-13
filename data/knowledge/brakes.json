@@ -1781,6 +1781,16 @@
           "id": "electronics.instrument_cluster",
           "relacion": "controla",
           "nota": "Enciende el testigo ABS del tablero si detecta una falla."
+        },
+        {
+          "id": "fuses.eng_abs1",
+          "relacion": "recibe_de",
+          "nota": "La bomba y las válvulas se alimentan del fusible ABS 1, de 40 A, de la caja del vano."
+        },
+        {
+          "id": "fuses.eng_abs2",
+          "relacion": "recibe_de",
+          "nota": "Su segundo circuito usa el fusible ABS 2, de 30 A, de la caja del vano."
         }
       ],
       "sintomas_falla": [
@@ -1797,12 +1807,12 @@
         },
         "necesita": [
           {
-            "id": "brakes.master_cylinder_booster",
-            "por_que": "Recibe la presión de la bomba de freno."
+            "id": "fuses.int_abs",
+            "por_que": "Con la llave en ON lo despierta el fusible del control del ABS, de 10 A, del panel interior."
           },
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su bomba y computador se alimentan desde los fusibles del motor."
+            "id": "brakes.master_cylinder_booster",
+            "por_que": "Recibe la presión de la bomba de freno."
           },
           {
             "id": "electronics.wheel_speed_sensor_front_left",
@@ -2038,9 +2048,9 @@
           "nota": "Su soporte y su eje también sostienen el pedal de embrague."
         },
         {
-          "id": "intake.accelerator_pedal",
-          "relacion": "conecta_con",
-          "nota": "El acelerador va a su derecha, a unos 10 cm."
+          "id": "fuses.int_stop_lamp",
+          "relacion": "recibe_de",
+          "nota": "Las luces de freno se alimentan del fusible de luces de freno, de 15 A, del panel interior."
         }
       ],
       "sintomas_falla": [
@@ -2076,11 +2086,19 @@
         "necesita": [
           {
             "id": "brakes.master_cylinder_booster",
-            "por_que": "El pedal empuja la bomba; sin ella el pedal no frena."
+            "por_que": "Va en el pedal que empuja el cilindro maestro."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "El interruptor necesita corriente para encender las luces de freno."
+            "id": "fuses.int_stop_lamp",
+            "por_que": "Sin el fusible de luces de freno, de 15 A, no se encienden."
+          },
+          {
+            "id": "fuses.int_brake_switch",
+            "por_que": "El aviso de freno al computador y al ABS usa el fusible del interruptor del pedal, de 10 A."
+          },
+          {
+            "id": "fuses.int_ig1_1",
+            "por_que": "Con la llave en ON, ese aviso también pasa por el fusible IG1 1, de 10 A."
           }
         ],
         "si_falla": {
@@ -2089,7 +2107,7 @@
             "Luces de freno que quedan siempre prendidas"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Pide a alguien que mire las luces al frenar y revisa fusible y ampolletas."
+          "que_hacer": "Pide a alguien que mire las luces al frenar y revisa el fusible de luces de freno (15 A) y las ampolletas."
         }
       }
     }

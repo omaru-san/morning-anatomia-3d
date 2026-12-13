@@ -10,7 +10,7 @@ El proyecto tiene tres partes: un modelo procedural hecho con scripts de Blender
 
 ## Qué hace el visor
 
-- **Sistemas y piezas:** 5 familias, 20 sistemas y 270 piezas, cada una con una ficha corta y directa.
+- **Sistemas y piezas:** 5 familias, 21 sistemas y 371 piezas, cada una con una ficha corta y directa.
 - **Conexiones:** al elegir una pieza se tiñen las que necesita y las que la necesitan, con líneas hasta cada una.
 - **Despiece:** separa un sistema en sus piezas, o abre una pieza en sus partes internas con sus nombres.
 - **Motor por dentro:** cigüeñal, pistones, bielas y válvulas se mueven con su cinemática real, paso a paso por los cuatro tiempos.

@@ -1,47 +1,62 @@
 {
   "sistema": "electrical",
   "como_funciona": {
-    "resumen": "El sistema eléctrico de potencia guarda, genera y reparte la electricidad de 12 V del auto. La batería entrega la fuerza para partir el motor; una vez en marcha, el alternador produce la corriente, recarga la batería y alimenta todo lo demás. Las cajas de fusibles reparten esa corriente a cada circuito y la cortan si algo se pone en corto, y los cables de masa cierran el circuito por la carrocería y el motor.",
+    "resumen": "El sistema eléctrico de potencia guarda, genera y reparte la electricidad de 12 V del auto. La batería entrega la fuerza para partir el motor; una vez en marcha, el alternador produce la corriente, recarga la batería y alimenta todo lo demás. La caja de fusibles del vano y el panel interior reparten esa corriente con fusibles, que se cortan si algo hace corto, y relés, que con una señal chica conectan una corriente grande. La chapa de contacto decide qué recibe corriente según la posición de la llave, y la carrocería hace de cable de vuelta.",
     "pasos": [
       {
         "titulo": "La batería guarda la energía",
-        "texto": "Con el motor apagado, toda la electricidad sale de la batería. Del borne positivo pasa a la caja de fusibles del vano, que la reparte a cada circuito con su fusible.",
+        "texto": "Con el motor apagado, toda la electricidad sale de la batería. Del borne positivo, un cable grueso va a la caja de fusibles del vano, donde todo pasa primero por el multifusible ALT de 125 A.",
         "part_ids": [
           "electrical.battery",
           "electrical.battery_terminals",
+          "fuses.eng_alt",
           "electrical.engine_fuse_box"
         ],
         "flujo": "electricidad"
       },
       {
-        "titulo": "Pedir la partida",
-        "texto": "Al girar la llave (o apretar el botón en las versiones con llave inteligente) con el embrague pisado, el interruptor del embrague da el permiso y el relé de partida de la caja de fusibles activa el motor de partida.",
+        "titulo": "La chapa reparte según la llave",
+        "texto": "Dos fusibles de 40 A de la caja del vano, IG1 e IG2, tienen la chapa de contacto siempre con corriente. En ACC y en ON, la chapa la pasa a los fusibles de contacto del panel interior.",
         "part_ids": [
-          "electronics.clutch_switch",
-          "electrical.engine_fuse_box",
-          "electrical.starter_motor"
+          "fuses.eng_ig1",
+          "fuses.eng_ig2",
+          "electrical.ignition_switch",
+          "electrical.interior_fuse_panel"
+        ],
+        "flujo": "electricidad"
+      },
+      {
+        "titulo": "La llave se identifica",
+        "texto": "Al girar a ON, la antena que rodea el cilindro lee el chip de la llave y el inmovilizador le confirma al computador del motor que es la correcta. Los dos se despiertan con el fusible PCU, de 10 A, del panel interior.",
+        "part_ids": [
+          "electrical.ignition_switch",
+          "electronics.immobilizer_antenna",
+          "electronics.immobilizer",
+          "fuses.int_pcu",
+          "electronics.ecm"
         ],
         "flujo": "senal"
       },
       {
+        "titulo": "La llave en START cierra el relé de partida",
+        "texto": "En START, la chapa manda corriente por el fusible de la partida, de 10 A, al relé de partida de la caja del vano, alimentado por el fusible IG2 de 40 A. Lo más probable es que el computador solo deje cerrar el relé si el inmovilizador aprobó la llave.",
+        "part_ids": [
+          "electrical.ignition_switch",
+          "fuses.int_start",
+          "fuses.eng_ig2",
+          "fuses.relay_start",
+          "electrical.starter_motor"
+        ],
+        "flujo": "electricidad"
+      },
+      {
         "titulo": "El motor de partida hace girar el motor",
-        "texto": "Un cable grueso lleva la corriente fuerte directo del borne positivo al motor de partida. Este engrana con el volante del motor y lo hace girar hasta que el motor arranca solo.",
+        "texto": "El relé activa el solenoide, que engrana el piñón y conecta el cable grueso que viene directo del borne positivo (probablemente sin fusible). El motor de partida hace girar el volante del motor hasta que arranca solo.",
         "part_ids": [
           "electrical.battery",
           "electrical.battery_terminals",
           "electrical.starter_motor",
           "engine.block"
-        ],
-        "flujo": "electricidad"
-      },
-      {
-        "titulo": "La corriente vuelve por la masa",
-        "texto": "La electricidad necesita un camino de vuelta: regresa por el metal del motor y de la carrocería, y los cables de masa la llevan al borne negativo. Una masa suelta o sulfatada causa fallas raras en todo el auto.",
-        "part_ids": [
-          "engine.block",
-          "electrical.ground_straps",
-          "electrical.battery_terminals",
-          "electrical.battery"
         ],
         "flujo": "electricidad"
       },
@@ -57,33 +72,38 @@
       },
       {
         "titulo": "El alternador recarga la batería",
-        "texto": "La corriente del alternador pasa por el fusible principal de la caja del vano (125 A según el manual del JA) y llega a la batería para recargarla, mientras alimenta al resto del auto.",
+        "texto": "Con la llave en ON, el fusible IG1 1, de 10 A, despierta al alternador. Su corriente sale por el multifusible ALT de 125 A de la caja del vano y llega a la batería para recargarla, mientras alimenta al resto del auto (fusibles según el manual del TA).",
         "part_ids": [
+          "fuses.int_ig1_1",
           "electrical.alternator",
+          "fuses.eng_alt",
           "electrical.engine_fuse_box",
-          "electrical.battery_terminals",
           "electrical.battery"
         ],
         "flujo": "electricidad"
       },
       {
         "titulo": "Los fusibles reparten la corriente",
-        "texto": "Desde la caja del vano la corriente sigue a la caja de fusibles interior, que alimenta los módulos y accesorios de la cabina. Cada fusible se corta si su circuito consume de más, para que no se quemen los cables.",
+        "texto": "Desde la caja del vano, dos fusibles de 50 A (B+1 y B+2) alimentan el panel interior, que reparte a los módulos y accesorios de la cabina en 45 fusibles chicos. Cada fusible se corta si su circuito consume de más, para que no se quemen los cables.",
         "part_ids": [
           "electrical.engine_fuse_box",
+          "fuses.eng_b1",
+          "fuses.eng_b2",
           "electrical.interior_fuse_panel",
           "electronics.bcm"
         ],
         "flujo": "electricidad"
       },
       {
-        "titulo": "Un ejemplo: la bocina",
-        "texto": "Al apretar el centro del volante, la señal pasa por la cinta espiral y activa el relé de la bocina en la caja del vano, que deja pasar la corriente a la bocina.",
+        "titulo": "La corriente vuelve por la masa",
+        "texto": "Cada consumo devuelve su corriente por un cable negro apernado a la lata, en puntos de masa repartidos por el auto (ubicaciones típicas, por confirmar). La carrocería y los cables de masa la llevan al borne negativo; una masa suelta u oxidada causa fallas raras.",
         "part_ids": [
-          "steering.wheel",
-          "electronics.clock_spring",
-          "electrical.engine_fuse_box",
-          "electrical.horn"
+          "electrical.ground_front_left",
+          "electrical.ground_dash_left",
+          "electrical.ground_rear_left",
+          "electrical.ground_straps",
+          "electrical.battery_terminals",
+          "electrical.battery"
         ],
         "flujo": "electricidad"
       }
@@ -275,7 +295,7 @@
         }
       ],
       "simple": {
-        "que_es": "Es la caja que guarda electricidad para hacer partir el auto y mantener la alarma y la radio con el auto apagado.",
+        "que_es": "Es la caja que guarda electricidad para hacer partir el auto y mantener el reloj y la radio con el auto apagado.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Siempre tiene carga, aunque el auto esté apagado; trabaja más fuerte al girar la llave para partir."
@@ -299,18 +319,23 @@
     },
     "electrical.battery_terminals": {
       "funcion": "Unen los cables del auto con los polos de la batería: el positivo lleva la corriente al auto y el negativo la devuelve por la masa.",
-      "como_funciona": "Son abrazaderas que se aprietan con una tuerca sobre los polos de plomo. El positivo lleva un multifusible que protege los cables gruesos que salen de la batería. Si el contacto se sulfata (polvo blanco o verdoso) o queda suelto, pasa menos corriente aunque la batería esté buena.",
+      "como_funciona": "Son abrazaderas que se aprietan con una tuerca sobre los polos de plomo. El positivo, adelante y con tapa roja, manda la corriente a la caja de fusibles del vano y al motor de partida; según el manual del TA, sobre su tapa puede ir un fusible AMS de 10 A del sistema que regula la carga del alternador (está por confirmar si el auto chileno lo trae). El multifusible de 125 A y 80 A no va aquí, sino apernado dentro de la caja del vano. Si el contacto se sulfata (polvo blanco o verdoso) o queda suelto, pasa menos corriente aunque la batería esté buena.",
       "zona": "vano_motor",
       "relacionadas": [
+        {
+          "id": "electrical.engine_fuse_box",
+          "relacion": "alimenta",
+          "nota": "Del positivo sale el cable a la caja del vano, donde la corriente pasa primero por el multifusible."
+        },
+        {
+          "id": "fuses.bat_ams",
+          "relacion": "sostiene",
+          "nota": "La tapa del positivo puede llevar un fusible AMS de 10 A para la gestión del alternador (por confirmar en el auto chileno)."
+        },
         {
           "id": "electrical.battery",
           "relacion": "montada_en",
           "nota": "Van sobre los polos de la batería."
-        },
-        {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "alimenta",
-          "nota": "El positivo alimenta la caja de fusibles del vano."
         },
         {
           "id": "electrical.starter_motor",
@@ -407,7 +432,7 @@
     },
     "electrical.alternator": {
       "funcion": "Produce la electricidad del auto con el motor en marcha y recarga la batería.",
-      "como_funciona": "La correa de accesorios hace girar su rotor dentro de unas bobinas, lo que genera corriente. Un regulador interno mantiene el voltaje dentro de un rango seguro para la batería y los módulos. En el JA va en la cara delantera del motor, extremo derecho, arriba y bajo el múltiple de admisión; su salida pasa por el fusible principal de 125 A (según el manual del JA).",
+      "como_funciona": "La correa de accesorios hace girar su rotor dentro de unas bobinas, lo que genera corriente. Un regulador interno mantiene el voltaje dentro de un rango seguro para la batería y los módulos. Con la llave en ON lo despierta el fusible IG1 1, de 10 A, del panel interior, y su corriente sale por un cable grueso al multifusible ALT de 125 A de la caja del vano (los dos fusibles salen del manual del TA). Va en la cara delantera del motor, extremo derecho, bajo el múltiple de admisión. Lo más probable es que sea de 70 A, porque el auto no trae parada y partida automática; se confirma en su etiqueta.",
       "zona": "vano_motor",
       "relacionadas": [
         {
@@ -421,11 +446,6 @@
           "nota": "Recarga la batería."
         },
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "alimenta",
-          "nota": "Su corriente pasa por el fusible principal de la caja del vano."
-        },
-        {
           "id": "engine.block",
           "relacion": "montada_en",
           "nota": "Va apernado al motor, en el extremo de la distribución."
@@ -434,6 +454,16 @@
           "id": "intake.intake_manifold",
           "relacion": "conecta_con",
           "nota": "En el JA queda justo bajo el múltiple de admisión, lo que dificulta el acceso."
+        },
+        {
+          "id": "fuses.eng_alt",
+          "relacion": "alimenta",
+          "nota": "Su corriente de carga entra al auto por el multifusible ALT de 125 A, en la caja del vano."
+        },
+        {
+          "id": "fuses.int_ig1_1",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, el fusible IG1 1 de 10 A del panel interior le da la corriente que lo despierta para empezar a cargar."
         }
       ],
       "sintomas_falla": [
@@ -509,6 +539,10 @@
           {
             "id": "electrical.battery",
             "por_que": "Necesita un poco de corriente de la batería para empezar a cargar."
+          },
+          {
+            "id": "fuses.int_ig1_1",
+            "por_que": "Sin la corriente de su fusible IG1 1, de 10 A, no empieza a cargar."
           }
         ],
         "si_falla": {
@@ -524,23 +558,28 @@
     },
     "electrical.starter_motor": {
       "funcion": "Hace girar el motor para que parta.",
-      "como_funciona": "Es un motor eléctrico pequeño y muy fuerte. Al dar partida, su solenoide empuja un piñón que engrana con la corona del volante del motor y lo hace girar; cuando el motor arranca, el piñón se retira. En el JA va en la cara delantera del motor, en la campana de la caja, bajo el múltiple de admisión (confianza media).",
+      "como_funciona": "Es un motor eléctrico pequeño y muy fuerte. Al girar la llave a START, la orden pasa por el fusible de la partida (10 A, panel interior) y cierra el relé de partida de la caja del vano, alimentado por el fusible IG2 de 40 A; el relé activa el solenoide, que empuja un piñón contra la corona del volante del motor y conecta el cable grueso de la batería. Cuando el motor arranca y sueltas la llave, el piñón se retira. Lo más probable es que el computador del motor solo deje cerrar el relé si el inmovilizador aprobó la llave. Va apernado a la campana de la caja, en la cara delantera del motor.",
       "zona": "vano_motor",
       "relacionadas": [
+        {
+          "id": "fuses.relay_start",
+          "relacion": "controlada_por",
+          "nota": "El relé de partida, en la caja del vano, alimenta su solenoide mientras la llave está en START."
+        },
+        {
+          "id": "fuses.eng_ig2",
+          "relacion": "recibe_de",
+          "nota": "El fusible IG2, de 40 A, de la caja del vano alimenta el relé de partida que lo activa."
+        },
+        {
+          "id": "electrical.ignition_switch",
+          "relacion": "controlada_por",
+          "nota": "Al girar la llave hasta START, la chapa de contacto da la orden de partida."
+        },
         {
           "id": "electrical.battery",
           "relacion": "recibe_de",
           "nota": "Recibe la corriente fuerte directo de la batería."
-        },
-        {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "controlada_por",
-          "nota": "El relé de partida de la caja del vano lo activa."
-        },
-        {
-          "id": "electronics.clutch_switch",
-          "relacion": "controlada_por",
-          "nota": "Sin el embrague pisado no recibe la orden de partir."
         },
         {
           "id": "transmission.gearbox",
@@ -588,7 +627,7 @@
         "que_es": "Es el motor eléctrico chico que hace girar el motor del auto para que parta.",
         "cuando_funciona": {
           "estado": "arranque",
-          "texto": "Solo trabaja los segundos en que giras la llave hasta el fondo con el embrague pisado."
+          "texto": "Solo trabaja los segundos en que giras la llave hasta START; el manual pide hacerlo con el embrague pisado y en neutro."
         },
         "necesita": [
           {
@@ -596,12 +635,12 @@
             "por_que": "Le da la corriente fuerte que necesita para girar."
           },
           {
-            "id": "electronics.clutch_switch",
-            "por_que": "Si el embrague no está pisado a fondo, no le llega la orden."
+            "id": "fuses.relay_start",
+            "por_que": "Su relé de partida, en la caja del vano, le da la orden."
           },
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su relé de partida está en esa caja."
+            "id": "fuses.int_start",
+            "por_que": "La orden de la llave en START pasa por el fusible de la partida, de 10 A, del panel interior."
           },
           {
             "id": "electrical.ground_straps",
@@ -615,44 +654,44 @@
             "Sigue sonando después de que el motor partió"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Si ya está andando, ve al taller sin apagarlo; si no parte, revisa primero la batería y los bornes."
+          "que_hacer": "Si ya está andando, ve al taller sin apagarlo; si no parte, revisa la batería, los bornes y el fusible de la partida (10 A) del panel interior."
         }
       }
     },
     "electrical.engine_fuse_box": {
-      "funcion": "Reparte la corriente de la batería a los circuitos grandes del auto y los protege con fusibles y relés.",
-      "como_funciona": "Tiene el multifusible y el fusible principal (125 A según el manual del JA) y fusibles más chicos para cada circuito, además de relés: interruptores eléctricos que con una señal débil conectan una corriente fuerte (partida, ventilador, bomba de combustible, luces, bocina, aire acondicionado). Si un circuito hace corto, su fusible se corta y protege los cables. En el JA va adelante a la izquierda, por fuera de la batería, entre ella y el guardabarros; el mapa de fusibles viene impreso en la tapa.",
+      "funcion": "Reparte la corriente de la batería a los circuitos grandes del auto y los protege con fusibles; en su placa interna van los relés de partida, motor, bomba de bencina, ventiladores, aire y luces.",
+      "como_funciona": "Va junto a la batería, contra el tapabarro izquierdo, y el mapa viene en la tapa. Según el manual del TA tiene un multifusible apernado (125 A del alternador y 80 A de la dirección eléctrica), fusibles de cartucho de 30 a 50 A (los dos que alimentan el panel interior, los de la chapa de contacto, el ABS, el electroventilador, el ventilador del habitáculo, el desempañador y el relé principal del motor) y minifusibles de 10 a 20 A (bomba de bencina, inyectores, bobinas, luces, bocina, aire). Los relés no se ven: van en una placa de circuito bajo una cubierta. Este auto tiene faro de reflector, así que no lleva la caja auxiliar de los autos con proyector. Dentro de la tapa está la pinza sacafusibles.",
       "zona": "vano_motor",
       "relacionadas": [
         {
           "id": "electrical.battery_terminals",
           "relacion": "recibe_de",
-          "nota": "Se alimenta del borne positivo."
+          "nota": "Se alimenta del borne positivo por un cable grueso."
+        },
+        {
+          "id": "fuses.eng_alt",
+          "relacion": "sostiene",
+          "nota": "Lleva apernado el multifusible: su parte ALT, de 125 A, recibe la carga del alternador y alimenta toda la caja."
+        },
+        {
+          "id": "fuses.eng_mdps",
+          "relacion": "sostiene",
+          "nota": "La otra parte del multifusible, de 80 A, alimenta la dirección eléctrica."
+        },
+        {
+          "id": "fuses.eng_b1",
+          "relacion": "sostiene",
+          "nota": "El fusible B+1, de 50 A, manda corriente al panel de fusibles interior."
+        },
+        {
+          "id": "fuses.eng_b2",
+          "relacion": "sostiene",
+          "nota": "El fusible B+2, de 50 A, alimenta otro grupo de fusibles del panel interior y el relé de alzavidrios."
         },
         {
           "id": "electrical.interior_fuse_panel",
           "relacion": "alimenta",
-          "nota": "Le pasa la corriente a la caja de fusibles de la cabina."
-        },
-        {
-          "id": "electrical.starter_motor",
-          "relacion": "controla",
-          "nota": "El relé de partida activa el motor de partida."
-        },
-        {
-          "id": "cooling.fan",
-          "relacion": "alimenta",
-          "nota": "El relé del electroventilador está aquí."
-        },
-        {
-          "id": "fuel.pump_module",
-          "relacion": "alimenta",
-          "nota": "El relé de la bomba de combustible está aquí."
-        },
-        {
-          "id": "electrical.horn",
-          "relacion": "alimenta",
-          "nota": "El relé de la bocina está aquí."
+          "nota": "Le pasa la corriente al panel de fusibles de la cabina."
         }
       ],
       "sintomas_falla": [
@@ -669,21 +708,21 @@
           "tiempo_min": 10,
           "herramientas": [
             "Linterna",
-            "Pinza saca fusibles o alicate de punta"
+            "Pinza sacafusibles (viene dentro de esta caja)"
           ],
           "insumos": [],
           "requiere_taller": false,
           "motivo_taller": null,
           "precauciones": [
-            "Con el contacto apagado. No tocar el fusible principal ni el multifusible: van apernados y su cambio es de taller."
+            "Con el contacto apagado. No tocar el multifusible (125 A y 80 A): va apernado dentro de la caja y su cambio es de taller."
           ],
           "pasos_resumen": [
-            "Abrir la tapa (adelante a la izquierda del vano, junto a la batería) apretando sus pestañas.",
+            "Abrir la tapa (adelante a la izquierda del vano, entre la batería y el tapabarro) apretando sus pestañas.",
             "Revisar que no haya humedad, suciedad ni plástico derretido.",
             "Mirar los fusibles por arriba o sacarlos de uno en uno: el filamento interior debe estar entero.",
             "Comprobar que haya fusibles de repuesto; si faltan, comprar del mismo tipo y amperaje."
           ],
-          "fuente": "manual del propietario; conocimiento general"
+          "fuente": "manual del propietario TA (cap. 7); conocimiento general"
         },
         {
           "task_id": null,
@@ -691,7 +730,7 @@
           "dificultad": "basica",
           "tiempo_min": 10,
           "herramientas": [
-            "Pinza saca fusibles o alicate de punta",
+            "Pinza sacafusibles (viene dentro de esta caja)",
             "Linterna"
           ],
           "insumos": [
@@ -710,11 +749,11 @@
             "Poner uno nuevo del mismo amperaje (el número y el color coinciden).",
             "Dar contacto y probar el sistema."
           ],
-          "fuente": "manual del propietario; conocimiento general"
+          "fuente": "manual del propietario TA (cap. 7); conocimiento general"
         }
       ],
       "simple": {
-        "que_es": "Es la caja del motor con fusibles y relés que reparte la corriente a los circuitos grandes y los protege.",
+        "que_es": "Es la caja junto a la batería con los fusibles grandes y los relés que reparten la corriente a todo el auto.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Siempre tiene corriente; cada circuito se activa cuando lo usas o cuando el motor lo pide."
@@ -723,6 +762,10 @@
           {
             "id": "electrical.battery",
             "por_que": "Toda su corriente viene de la batería y el alternador."
+          },
+          {
+            "id": "fuses.eng_alt",
+            "por_que": "Todo lo que entra a la caja pasa por el multifusible ALT, de 125 A."
           }
         ],
         "si_falla": {
@@ -737,34 +780,34 @@
       }
     },
     "electrical.interior_fuse_panel": {
-      "funcion": "Protege con fusibles los circuitos de la cabina: radio, tablero, encendedor o toma de 12 V, alzavidrios, módulos y luces interiores.",
-      "como_funciona": "Recibe corriente desde la caja del vano y la reparte en circuitos más pequeños, cada uno con su fusible. Va en la parte baja del tablero, a la izquierda de la columna, detrás de una tapa; el mapa de fusibles viene en la tapa. Según el inventario trae además un fusible de memoria, que alimenta reloj y memorias con el auto apagado.",
+      "funcion": "Protege con fusibles los circuitos de la cabina: radio, tablero, encendedor, alzavidrios, cierre centralizado, luces, intermitentes, limpiaparabrisas y módulos.",
+      "como_funciona": "Va en la parte baja del tablero, a la izquierda de la columna, tras una tapa con el mapa. Según el manual del TA tiene 45 puestos de minifusibles en una grilla de 11 por 5; unos tienen corriente siempre (memoria, balizas, luces de freno, cierre) y otros solo con la llave en ACC u ON. Al centro va el fusible de memoria, un bloque que se tira hacia arriba para guardar el auto mucho tiempo: corta el reloj, la radio, el aviso sonoro y las luces interiores. En el mismo panel van el relé de luces de posición y el de alzavidrios. La pinza sacafusibles no está aquí, sino en la caja del vano.",
       "zona": "habitaculo",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
+          "id": "fuses.eng_b1",
           "relacion": "recibe_de",
-          "nota": "Se alimenta desde la caja de fusibles del vano."
+          "nota": "Recibe la corriente permanente por el fusible B+1, de 50 A, de la caja del vano."
+        },
+        {
+          "id": "fuses.eng_b2",
+          "relacion": "recibe_de",
+          "nota": "Y por el fusible B+2, de 50 A, que también alimenta el relé de alzavidrios."
+        },
+        {
+          "id": "fuses.eng_ig1",
+          "relacion": "recibe_de",
+          "nota": "Los fusibles de contacto vienen de la chapa, alimentada por el fusible IG1 de 40 A."
+        },
+        {
+          "id": "fuses.int_memory",
+          "relacion": "sostiene",
+          "nota": "Al centro lleva el fusible de memoria, un bloque extraíble con los fusibles ROOM 1 y AUDIO."
         },
         {
           "id": "electronics.bcm",
           "relacion": "alimenta",
           "nota": "El módulo de carrocería va al lado y se alimenta de aquí."
-        },
-        {
-          "id": "electronics.head_unit",
-          "relacion": "alimenta",
-          "nota": "La radio tiene su fusible aquí."
-        },
-        {
-          "id": "electronics.instrument_cluster",
-          "relacion": "alimenta",
-          "nota": "El tablero de instrumentos se alimenta de aquí."
-        },
-        {
-          "id": "electronics.obd2_port",
-          "relacion": "conecta_con",
-          "nota": "El conector de diagnóstico queda cerca, bajo el tablero."
         },
         {
           "id": "body.dashboard",
@@ -798,7 +841,7 @@
             "Ubicar con el mapa de la tapa los fusibles del sistema que interesa.",
             "Revisar el filamento de cada uno y que haya repuestos."
           ],
-          "fuente": "manual del propietario; conocimiento general"
+          "fuente": "manual del propietario TA (cap. 7); conocimiento general"
         },
         {
           "task_id": null,
@@ -823,19 +866,27 @@
             "Buscar el fusible en el mapa de la tapa, sacarlo y revisarlo a contraluz.",
             "Poner uno nuevo del mismo amperaje y probar."
           ],
-          "fuente": "manual del propietario; conocimiento general"
+          "fuente": "manual del propietario TA (cap. 7); conocimiento general"
         }
       ],
       "simple": {
-        "que_es": "Es la caja de fusibles bajo el volante que protege la radio, el tablero, los alzavidrios y las luces interiores.",
+        "que_es": "Es la caja de fusibles bajo el volante que protege la radio, el tablero, los alzavidrios, el cierre y las luces.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Algunos fusibles tienen corriente siempre (reloj, memorias) y la mayoría solo con la llave en ON."
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Recibe la corriente desde la caja de fusibles del motor."
+            "id": "fuses.eng_b1",
+            "por_que": "Su corriente llega por el fusible B+1, de 50 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.eng_b2",
+            "por_que": "Otro grupo de fusibles se alimenta por el B+2, de 50 A."
+          },
+          {
+            "id": "fuses.eng_ig1",
+            "por_que": "Los fusibles que funcionan con la llave en ON dependen del IG1, de 40 A."
           }
         ],
         "si_falla": {
@@ -873,6 +924,16 @@
           "id": "electrical.starter_motor",
           "relacion": "conecta_con",
           "nota": "El motor de partida devuelve su corriente por la masa del motor."
+        },
+        {
+          "id": "electrical.ground_front_left",
+          "relacion": "conecta_con",
+          "nota": "Las masas de la carrocería, como la del vano izquierda, devuelven su corriente por estos cables."
+        },
+        {
+          "id": "electrical.ground_dash_left",
+          "relacion": "conecta_con",
+          "nota": "Lo mismo las masas del tablero y del resto de la cabina."
         }
       ],
       "sintomas_falla": [
@@ -933,13 +994,18 @@
     },
     "electrical.horn": {
       "funcion": "Emite el sonido de advertencia al apretar el centro del volante.",
-      "como_funciona": "Es una membrana metálica que un electroimán hace vibrar muy rápido. El botón del volante no lleva toda la corriente: solo activa un relé en la caja de fusibles del vano, que alimenta la bocina. Va detrás del parachoques delantero (ubicación exacta no confirmada).",
+      "como_funciona": "Es una membrana metálica que un electroimán hace vibrar muy rápido. El botón del volante no lleva toda la corriente: al apretarlo, por la cinta espiral le da masa al relé de la bocina de la caja del vano, y el relé deja pasar la corriente del fusible de la bocina, de 10 A. Si el auto trae alarma (por confirmar), un segundo relé usa el mismo fusible. Va detrás del parachoques delantero (ubicación exacta no confirmada).",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
+          "id": "fuses.eng_horn",
           "relacion": "recibe_de",
-          "nota": "Su fusible y su relé están en la caja del vano."
+          "nota": "Su fusible es el de la bocina, de 10 A, en la caja del vano."
+        },
+        {
+          "id": "fuses.relay_horn",
+          "relacion": "controlada_por",
+          "nota": "El relé de la bocina le pasa la corriente fuerte mientras aprietas el volante."
         },
         {
           "id": "steering.wheel",
@@ -952,9 +1018,14 @@
           "nota": "La señal del botón pasa por la cinta espiral del volante."
         },
         {
-          "id": "electrical.ground_straps",
+          "id": "fuses.relay_alarm_horn",
+          "relacion": "controlada_por",
+          "nota": "Si el auto trae alarma (por confirmar), su relé también la hace sonar."
+        },
+        {
+          "id": "electrical.ground_front_left",
           "relacion": "conecta_con",
-          "nota": "Devuelve la corriente por la masa de la carrocería."
+          "nota": "Probablemente devuelve la corriente por la masa del vano izquierda, junto a su soporte."
         }
       ],
       "sintomas_falla": [
@@ -997,8 +1068,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su fusible y su relé están en la caja del motor."
+            "id": "fuses.eng_horn",
+            "por_que": "Sin su fusible de 10 A, en la caja del vano, no suena."
+          },
+          {
+            "id": "fuses.relay_horn",
+            "por_que": "Su relé es el que le da la corriente fuerte."
           },
           {
             "id": "electronics.clock_spring",
@@ -1012,7 +1087,868 @@
             "Suena sola y no para"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Revisa su fusible y relé; si suena sola, saca el fusible de la bocina y llévalo al taller."
+          "que_hacer": "Revisa el fusible de la bocina (10 A) en la caja del vano; si suena sola, saca ese fusible y llévalo al taller."
+        }
+      }
+    },
+    "electrical.ground_front_left": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de el frente izquierdo: el foco, el neblinero y el intermitente izquierdos, y la bocina, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa detrás del foco delantero izquierdo, sobre el tapabarro. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lighting.headlamp_left",
+          "relacion": "conecta_con",
+          "nota": "El foco izquierdo probablemente vuelve a la batería por aquí."
+        },
+        {
+          "id": "lighting.fog_lamp_front_left",
+          "relacion": "conecta_con",
+          "nota": "El neblinero izquierdo, probablemente."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "conecta_con",
+          "nota": "El intermitente delantero izquierdo, probablemente."
+        },
+        {
+          "id": "electrical.horn",
+          "relacion": "conecta_con",
+          "nota": "La bocina, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de el frente izquierdo; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_front_right": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de el frente derecho: el foco, el neblinero y el intermitente derechos, y la bomba del lavaparabrisas, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa detrás del foco delantero derecho, sobre el tapabarro. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {
+          "id": "lighting.headlamp_right",
+          "relacion": "conecta_con",
+          "nota": "El foco derecho probablemente vuelve a la batería por aquí."
+        },
+        {
+          "id": "lighting.fog_lamp_front_right",
+          "relacion": "conecta_con",
+          "nota": "El neblinero derecho, probablemente."
+        },
+        {
+          "id": "lighting.turn_signal_front_right",
+          "relacion": "conecta_con",
+          "nota": "El intermitente delantero derecho, probablemente."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "conecta_con",
+          "nota": "La bomba del lavaparabrisas, en el depósito, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de el frente derecho; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_dash_left": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de los mandos y módulos del lado del conductor: el tablero de instrumentos, el módulo de carrocería y las palancas del volante, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el costado izquierdo bajo el tablero, delante de la bisagra de la puerta del conductor. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "conecta_con",
+          "nota": "El tablero de instrumentos probablemente cierra su circuito aquí."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "conecta_con",
+          "nota": "El módulo de carrocería, probablemente."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "conecta_con",
+          "nota": "La palanca de luces, probablemente."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "relacion": "conecta_con",
+          "nota": "La palanca del limpiaparabrisas, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno bajo el tablero, lado del conductor, donde se aprietan los cables negativos del tablero y los mandos; ubicación por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_dash_right": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de el centro y el lado del copiloto del tablero: la radio, el panel del aire y el ventilador de la calefacción, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el costado derecho bajo el tablero, delante de la bisagra de la puerta del copiloto. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.head_unit",
+          "relacion": "conecta_con",
+          "nota": "La radio probablemente cierra su circuito aquí."
+        },
+        {
+          "id": "hvac.control_panel",
+          "relacion": "conecta_con",
+          "nota": "El panel del aire, probablemente."
+        },
+        {
+          "id": "hvac.blower_motor",
+          "relacion": "conecta_con",
+          "nota": "El ventilador de la calefacción, probablemente."
+        },
+        {
+          "id": "hvac.blower_resistor",
+          "relacion": "conecta_con",
+          "nota": "La resistencia del ventilador, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno bajo el tablero, lado del copiloto, donde se aprietan los cables negativos de la radio y el aire; ubicación por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_floor_left": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de las dos puertas izquierdas: sus alzavidrios y los motores de sus chapas, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el zócalo izquierdo, al pie del pilar central, bajo la tapa del zócalo. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.window_regulator_front_left",
+          "relacion": "conecta_con",
+          "nota": "El alzavidrios del conductor probablemente vuelve por aquí."
+        },
+        {
+          "id": "body.window_regulator_rear_left",
+          "relacion": "conecta_con",
+          "nota": "El alzavidrios trasero izquierdo, probablemente."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "conecta_con",
+          "nota": "El motor de la chapa del conductor, probablemente."
+        },
+        {
+          "id": "body.door_latch_rear_left",
+          "relacion": "conecta_con",
+          "nota": "El motor de la chapa trasera izquierda, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de las dos puertas izquierdas; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_floor_right": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de las dos puertas derechas: sus alzavidrios y los motores de sus chapas, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el zócalo derecho, al pie del pilar central, bajo la tapa del zócalo. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.window_regulator_front_right",
+          "relacion": "conecta_con",
+          "nota": "El alzavidrios del copiloto probablemente vuelve por aquí."
+        },
+        {
+          "id": "body.window_regulator_rear_right",
+          "relacion": "conecta_con",
+          "nota": "El alzavidrios trasero derecho, probablemente."
+        },
+        {
+          "id": "body.door_latch_front_right",
+          "relacion": "conecta_con",
+          "nota": "El motor de la chapa del copiloto, probablemente."
+        },
+        {
+          "id": "body.door_latch_rear_right",
+          "relacion": "conecta_con",
+          "nota": "El motor de la chapa trasera derecha, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de las dos puertas derechas; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_rear_left": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de el lado izquierdo de atrás: el foco trasero, la lámpara del parachoques, la luz de patente y el limpiaparabrisas trasero, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el costado izquierdo del maletero, por delante del foco trasero. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "lighting.tail_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "El foco trasero izquierdo probablemente vuelve por aquí."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_left",
+          "relacion": "conecta_con",
+          "nota": "La lámpara izquierda del parachoques, probablemente."
+        },
+        {
+          "id": "lighting.license_plate_lamps",
+          "relacion": "conecta_con",
+          "nota": "Las luces de patente, probablemente."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "conecta_con",
+          "nota": "El motor del limpiaparabrisas trasero, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de el lado izquierdo de atrás; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ground_rear_right": {
+      "funcion": "Es un perno en la carrocería donde se aprietan los cables negativos de el lado derecho de atrás: el foco trasero, la lámpara del parachoques, la tercera luz de freno y el desempañador, para que su corriente vuelva a la batería por la lata.",
+      "como_funciona": "Todo circuito necesita un camino de vuelta. En vez de llevar un cable hasta la batería, cada consumo termina en un terminal de ojo apernado a la lata, y la carrocería de acero lleva la corriente hasta los cables de masa del negativo. Ubicación típica, por confirmar en el auto: la lista de masas del TA no está publicada y lo habitual en Hyundai y Kia es una masa en el costado derecho del maletero, por delante del foco trasero. Qué piezas vuelven por aquí también es lo probable, no un dato.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "lighting.tail_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "El foco trasero derecho probablemente vuelve por aquí."
+        },
+        {
+          "id": "lighting.rear_bumper_lamp_right",
+          "relacion": "conecta_con",
+          "nota": "La lámpara derecha del parachoques, probablemente."
+        },
+        {
+          "id": "lighting.high_mount_stop_lamp",
+          "relacion": "conecta_con",
+          "nota": "La tercera luz de freno, probablemente."
+        },
+        {
+          "id": "exterior.rear_window",
+          "relacion": "conecta_con",
+          "nota": "Los hilos del desempañador de la luneta, probablemente."
+        },
+        {
+          "id": "electrical.ground_straps",
+          "relacion": "conecta_con",
+          "nota": "Desde la lata, la corriente vuelve al negativo de la batería por los cables de masa."
+        }
+      ],
+      "sintomas_falla": [
+        "Una luz alumbra débil o parpadea",
+        "Al prender una luz, otra se enciende a medias",
+        "Fallas que aparecen con lluvia o al pasar baches"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisión y limpieza de un punto de masa",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Linterna",
+            "Juego de dados con chicharra",
+            "Escobilla de alambre o lija fina"
+          ],
+          "insumos": [
+            "Protector anticorrosión para contactos eléctricos"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Desconectar el negativo de la batería antes de soltar una masa.",
+            "La ubicación de esta masa no está confirmada: buscar el terminal siguiendo el cable negro de la pieza que falla."
+          ],
+          "pasos_resumen": [
+            "Seguir el cable negro de la pieza que falla hasta el perno donde se aprieta a la lata.",
+            "Revisar que no haya óxido, pintura bajo el terminal ni perno suelto.",
+            "Si hay óxido, soltar el perno, limpiar terminal y lata hasta el metal, apretar y proteger."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es un perno en la lata donde se aprietan los cables negativos de el lado derecho de atrás; su ubicación está por confirmar.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Trabaja cada vez que funciona algo conectado a ella, con o sin llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ground_straps",
+            "por_que": "La corriente sigue por los cables de masa hasta el negativo de la batería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Luces débiles o que parpadean",
+            "Una luz prende a medias con otra"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Llévalo a un eléctrico automotriz: limpiar y apretar la masa suele resolverlo."
+        }
+      }
+    },
+    "electrical.ignition_switch": {
+      "funcion": "Es el interruptor que mueve la llave: según la posición (LOCK, ACC, ON o START) da corriente a los distintos circuitos y da la orden de partida.",
+      "como_funciona": "Tiene corriente siempre, aunque la llave esté sacada, por dos fusibles de 40 A de la caja del vano: IG1 e IG2. En ACC alimenta la radio, el encendedor y los espejos; en ON, casi todo el resto (computador del motor, tablero, intermitentes, alzavidrios, ventilador); en START manda la orden por el fusible de la partida, de 10 A, al relé de partida. En LOCK traba el volante. Alrededor de su cilindro va la antena del inmovilizador, que lee el chip de la llave. Va en el lado derecho de la columna, bajo el volante (manual del TA).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "fuses.eng_ig1",
+          "relacion": "recibe_de",
+          "nota": "Su circuito 1 se alimenta del fusible IG1, de 40 A, de la caja del vano."
+        },
+        {
+          "id": "fuses.eng_ig2",
+          "relacion": "recibe_de",
+          "nota": "Su circuito 2 viene del fusible IG2, de 40 A, que también alimenta el relé de partida."
+        },
+        {
+          "id": "fuses.relay_start",
+          "relacion": "controla",
+          "nota": "En START cierra el relé de partida, a través del fusible de la partida de 10 A."
+        },
+        {
+          "id": "fuses.int_start",
+          "relacion": "alimenta",
+          "nota": "En START le da corriente al fusible de la partida, de 10 A, del panel interior."
+        },
+        {
+          "id": "electronics.immobilizer_antenna",
+          "relacion": "sostiene",
+          "nota": "La antena del inmovilizador rodea su cilindro."
+        },
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "Va abrazada al lado derecho de la columna de dirección."
+        }
+      ],
+      "sintomas_falla": [
+        "La llave cuesta girar o se traba",
+        "El auto se apaga solo al pasar un bache o al tocar el llavero",
+        "El tablero no enciende en ON, con la batería buena",
+        "No hace nada en START aunque el tablero enciende"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Destrabar el volante para girar la llave",
+          "dificultad": "basica",
+          "tiempo_min": 1,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No forzar la llave: se puede doblar o romper dentro del cilindro."
+          ],
+          "pasos_resumen": [
+            "Mover el volante suavemente a la derecha y a la izquierda.",
+            "Al mismo tiempo, girar la llave hacia ACC."
+          ],
+          "fuente": "manual del propietario TA (cap. 5); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la chapa donde metes la llave: según cuánto la giras, prende la radio, el auto o lo hace partir.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Tiene corriente siempre; reparte según la posición en que dejes la llave."
+        },
+        "necesita": [
+          {
+            "id": "fuses.eng_ig1",
+            "por_que": "Su primer circuito viene del fusible IG1, de 40 A, del vano."
+          },
+          {
+            "id": "fuses.eng_ig2",
+            "por_que": "El segundo circuito y la partida dependen del fusible IG2, de 40 A."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La llave no gira o se traba",
+            "El auto se apaga solo andando",
+            "No parte aunque el tablero encienda"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la llave no gira, mueve el volante mientras la giras; si el auto se apaga solo, llévalo al taller."
+        }
+      }
+    },
+    "electrical.cigarette_lighter": {
+      "funcion": "Calienta una resistencia para encender cigarrillos; su enchufe también sirve para cargadores de 12 V.",
+      "como_funciona": "Al apretar la perilla, la corriente pasa por un espiral que se pone al rojo; cuando llega a la temperatura, un resorte lo suelta y salta solo. Recibe corriente con la llave en ACC u ON por el fusible del encendedor, de 15 A, del panel interior, y vuelve a masa por su vaso metálico. Va en la cara frontal de la consola, bajo el panel del aire (manual del TA; equipamiento confirmado por la ficha chilena). Si el auto trae además una toma de 12 V (por confirmar), va al lado y tiene su propio fusible de 15 A.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "fuses.int_cigar",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el del encendedor, de 15 A, en el panel interior."
+        },
+        {
+          "id": "electrical.ignition_switch",
+          "relacion": "recibe_de",
+          "nota": "Solo tiene corriente con la llave en ACC u ON."
+        },
+        {
+          "id": "body.center_console",
+          "relacion": "montada_en",
+          "nota": "Va en la cara frontal de la consola, bajo el panel del aire."
+        },
+        {
+          "id": "fuses.int_power_outlet",
+          "relacion": "conecta_con",
+          "nota": "La toma de 12 V, si el auto la trae, va al lado y usa otro fusible de 15 A."
+        }
+      ],
+      "sintomas_falla": [
+        "No calienta",
+        "El cargador enchufado no funciona",
+        "Se corta su fusible al enchufar algo"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambiar el fusible del encendedor",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Pinza sacafusibles (viene en la caja del vano)",
+            "Linterna"
+          ],
+          "insumos": [
+            "Minifusible de 15 A"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No enchufar aparatos de más de 10 A ni un fusible de más amperaje.",
+            "Revisar que no haya una moneda o un objeto metálico dentro del vaso."
+          ],
+          "pasos_resumen": [
+            "Apagar el contacto.",
+            "Abrir la tapa del panel bajo el volante y buscar en el mapa el fusible del encendedor (15 A).",
+            "Sacarlo, mirarlo a contraluz y cambiarlo si está cortado."
+          ],
+          "fuente": "manual del propietario TA (cap. 7); conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el encendedor de la consola; su enchufe también sirve para cargar el celular con un adaptador.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Tiene corriente con la llave en ACC u ON; calienta cuando lo aprietas."
+        },
+        "necesita": [
+          {
+            "id": "fuses.int_cigar",
+            "por_que": "Su fusible es el del encendedor, de 15 A, en el panel bajo el volante."
+          },
+          {
+            "id": "electrical.ignition_switch",
+            "por_que": "Solo funciona con la llave en ACC u ON."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No calienta o no carga el celular",
+            "Se corta el fusible al enchufar algo"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Revisa el fusible del encendedor (15 A) en el panel bajo el volante."
         }
       }
     }

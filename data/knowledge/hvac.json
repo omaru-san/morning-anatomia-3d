@@ -45,8 +45,8 @@
     "pasos": [
       {
         "titulo": "Se pide el aire acondicionado",
-        "texto": "Al apretar el botón A/C, el panel de control le avisa al computador del motor, que conecta el embrague magnético del compresor si las condiciones lo permiten.",
-        "part_ids": ["hvac.control_panel", "electronics.ecm", "hvac.compressor"],
+        "texto": "Al apretar el botón A/C con el ventilador encendido, el panel (fusible A/CON de 10 A) hace el pedido. Lo habitual en Kia es que pase por el sensor de presión del gas y llegue al computador del motor, que cierra el relé del aire de la caja del vano (fusible de 10 A) y conecta el embrague magnético del compresor.",
+        "part_ids": ["fuses.int_ac", "hvac.control_panel", "hvac.pressure_switch", "electronics.ecm", "fuses.relay_ac", "fuses.eng_ac", "hvac.compressor"],
         "flujo": "senal"
       },
       {
@@ -74,6 +74,12 @@
         "flujo": "refrigerante_ac"
       },
       {
+        "titulo": "El ventilador recibe corriente",
+        "texto": "Con la llave en ON, el fusible del ventilador (10 A, panel interior) cierra el relé del ventilador de la caja del vano, que le pasa la corriente del fusible de 40 A. La corriente sale del motor por la resistencia hacia la perilla: en las velocidades bajas atraviesa más tramos de la resistencia y el motor gira lento.",
+        "part_ids": ["fuses.int_blower", "fuses.relay_blower", "fuses.eng_blower", "hvac.blower_motor", "hvac.blower_resistor", "hvac.control_panel"],
+        "flujo": "electricidad"
+      },
+      {
         "titulo": "El ventilador empuja el aire filtrado",
         "texto": "El blower toma aire de afuera (o del habitáculo, en recirculación), lo pasa por el filtro de polen y lo empuja a través del evaporador y del núcleo calefactor hacia las salidas del tablero.",
         "part_ids": ["hvac.cabin_filter", "hvac.blower_motor", "hvac.heater_evaporator_unit"],
@@ -96,14 +102,15 @@
   "piezas": {
     "hvac.compressor": {
       "funcion": "Es el corazón del aire acondicionado: comprime el gas refrigerante y lo hace circular.",
-      "como_funciona": "Lo mueve la correa de accesorios a través de una polea con embrague magnético: cuando se pide A/C, el embrague se conecta y el compresor gira junto con la polea. Comprime el gas, que sale caliente y a alta presión hacia el condensador. Se lubrica con un aceite especial (PAG) que viaja mezclado con el refrigerante.",
+      "como_funciona": "Lo mueve la correa de accesorios a través de una polea con embrague magnético: cuando se pide A/C, el computador del motor cierra el relé del aire de la caja del vano (fusible de 10 A), el embrague se conecta y el compresor gira junto con la polea. Antes, el sensor de presión del gas tiene que dar el visto bueno (lo más probable, según lo habitual en Kia). Comprime el gas, que sale caliente y a alta presión hacia el condensador. Se lubrica con un aceite especial (PAG) que viaja mezclado con el refrigerante.",
       "zona": "vano_motor",
       "relacionadas": [
         {"id": "engine.drive_belt", "relacion": "accionada_por", "nota": "La correa de accesorios lo hace girar."},
         {"id": "electronics.ecm", "relacion": "controlada_por", "nota": "El computador conecta o desconecta su embrague."},
         {"id": "hvac.refrigerant_lines", "relacion": "alimenta", "nota": "Manda el gas comprimido por la cañería de alta presión."},
-        {"id": "hvac.condenser", "relacion": "alimenta", "nota": "El gas caliente va al condensador para enfriarse."},
-        {"id": "engine.block", "relacion": "montada_en", "nota": "Va apernado a la cara delantera del motor, abajo a la derecha."}
+        {"id": "engine.block", "relacion": "montada_en", "nota": "Va apernado a la cara delantera del motor, abajo a la derecha."},
+        {"id": "fuses.relay_ac", "relacion": "controlada_por", "nota": "El relé del aire, en la caja del vano, alimenta su embrague magnético cuando el computador lo cierra."},
+        {"id": "hvac.pressure_switch", "relacion": "controlada_por", "nota": "El sensor de presión corta el pedido del compresor si el gas está muy bajo o muy alto."}
       ],
       "sintomas_falla": [
         "El aire sale a temperatura ambiente con el A/C encendido",
@@ -156,8 +163,8 @@
             "por_que": "El computador conecta su embrague."
           },
           {
-            "id": "hvac.refrigerant_lines",
-            "por_que": "Necesita el circuito cargado con gas."
+            "id": "fuses.eng_ac",
+            "por_que": "Su relé se alimenta del fusible del compresor, de 10 A, en la caja del vano."
           }
         ],
         "si_falla": {
@@ -241,7 +248,8 @@
       "relacionadas": [
         {"id": "hvac.compressor", "relacion": "conecta_con", "nota": "Salen del compresor y vuelven a él."},
         {"id": "hvac.condenser", "relacion": "conecta_con", "nota": "Llevan el gas al condensador y sacan el líquido."},
-        {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Llevan el refrigerante al evaporador a través del cortafuego."}
+        {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Llevan el refrigerante al evaporador a través del cortafuego."},
+        {"id": "hvac.pressure_switch", "relacion": "sostiene", "nota": "En la cañería de alta presión va atornillado el sensor de presión del gas."}
       ],
       "sintomas_falla": [
         "El A/C enfría cada vez menos con las semanas (fuga lenta)",
@@ -295,14 +303,15 @@
     },
     "hvac.blower_motor": {
       "funcion": "Es el ventilador que empuja el aire hacia el habitáculo por las salidas del tablero.",
-      "como_funciona": "Es un motor eléctrico con una turbina, bajo el tablero al lado del copiloto, detrás de la guantera. Toma aire de afuera o del habitáculo, lo pasa por el filtro de polen y lo empuja a la caja de climatización. Las velocidades se logran con una resistencia que baja la corriente que le llega.",
+      "como_funciona": "Es un motor eléctrico con una turbina, bajo el tablero al lado del copiloto, detrás de la guantera. Toma aire de afuera o del habitáculo, lo pasa por el filtro de polen y lo empuja a la caja de climatización. Recibe la corriente fuerte por el relé del ventilador de la caja del vano, con su fusible de 40 A; el mando y la resistencia usan el fusible del ventilador de 10 A del panel interior, con la llave en ON. Las velocidades las da la resistencia del ventilador, una pieza aparte que baja la corriente que le llega.",
       "zona": "habitaculo",
       "relacionadas": [
         {"id": "hvac.cabin_filter", "relacion": "recibe_de", "nota": "Recibe el aire ya filtrado."},
         {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Empuja el aire a través del evaporador y del núcleo calefactor."},
         {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "La perilla del panel elige su velocidad."},
-        {"id": "electrical.interior_fuse_panel", "relacion": "recibe_de", "nota": "Se alimenta a través de un fusible."},
-        {"id": "body.glove_box", "relacion": "conecta_con", "nota": "Queda justo detrás de la guantera."}
+        {"id": "fuses.relay_blower", "relacion": "controlada_por", "nota": "El relé del ventilador, en la caja del vano, le da la corriente fuerte con la llave en ON."},
+        {"id": "fuses.eng_blower", "relacion": "recibe_de", "nota": "Su fusible de potencia es el del ventilador del habitáculo, de 40 A, en la caja del vano."},
+        {"id": "hvac.blower_resistor", "relacion": "conecta_con", "nota": "Su corriente pasa por la resistencia, que da las velocidades bajas."}
       ],
       "sintomas_falla": [
         "No sale aire por ninguna velocidad",
@@ -319,8 +328,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su fusible le da la corriente."
+            "id": "fuses.int_blower",
+            "por_que": "Con la llave en ON, el fusible del mando del ventilador, de 10 A, cierra su relé."
+          },
+          {
+            "id": "fuses.relay_blower",
+            "por_que": "Su relé le da la corriente fuerte."
           },
           {
             "id": "hvac.control_panel",
@@ -334,7 +347,7 @@
             "Zumbido bajo la guantera"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Revisa su fusible; mientras no funcione no podrás desempañar, así que evita manejar con lluvia o frío."
+          "que_hacer": "Revisa el fusible del ventilador de 10 A (bajo el volante) y el de 40 A (caja del vano); mientras no funcione no podrás desempañar, así que evita manejar con lluvia o frío."
         }
       }
     },
@@ -408,7 +421,8 @@
         {"id": "hvac.refrigerant_lines", "relacion": "recibe_de", "nota": "El evaporador recibe el refrigerante del A/C."},
         {"id": "cooling.hoses", "relacion": "recibe_de", "nota": "El núcleo calefactor recibe refrigerante caliente del motor."},
         {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "Sus compuertas se mueven desde el panel."},
-        {"id": "body.dashboard", "relacion": "alimenta", "nota": "Manda el aire a las rejillas del tablero."}
+        {"id": "body.dashboard", "relacion": "alimenta", "nota": "Manda el aire a las rejillas del tablero."},
+        {"id": "hvac.blower_resistor", "relacion": "sostiene", "nota": "La resistencia del ventilador va atornillada en su caja, dentro del flujo de aire (ubicación típica)."}
       ],
       "sintomas_falla": [
         "Charco de agua en el piso del copiloto (drenaje tapado o núcleo con fuga)",
@@ -456,7 +470,9 @@
         {"id": "hvac.blower_motor", "relacion": "controla", "nota": "Elige la velocidad del ventilador."},
         {"id": "hvac.heater_evaporator_unit", "relacion": "controla", "nota": "Mueve las compuertas de temperatura y salidas."},
         {"id": "electronics.ecm", "relacion": "conecta_con", "nota": "Le pide al computador del motor que conecte el compresor."},
-        {"id": "body.dashboard", "relacion": "montada_en", "nota": "Va al centro del tablero, bajo la radio."}
+        {"id": "body.dashboard", "relacion": "montada_en", "nota": "Va al centro del tablero, bajo la radio."},
+        {"id": "fuses.int_ac", "relacion": "recibe_de", "nota": "Su fusible principal es el del panel del aire (A/CON), de 10 A, con la llave en ON."},
+        {"id": "hvac.blower_resistor", "relacion": "controla", "nota": "La perilla del ventilador elige por qué tramo de la resistencia pasa la corriente."}
       ],
       "sintomas_falla": [
         "La luz del botón A/C no enciende o el A/C no se activa",
@@ -472,8 +488,20 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su fusible le da la corriente a los botones y luces."
+            "id": "fuses.int_ig2_2",
+            "por_que": "Con la llave en ON se alimenta también del fusible IG2 2, de 10 A."
+          },
+          {
+            "id": "fuses.int_cluster",
+            "por_que": "El manual lo lista en el fusible del tablero (CLUSTER), de 10 A."
+          },
+          {
+            "id": "fuses.int_room1",
+            "por_que": "El fusible de memoria ROOM 1, de 10 A, le da su corriente permanente."
+          },
+          {
+            "id": "fuses.int_airbag",
+            "por_que": "El manual lo lista también en el fusible de los airbags, de 10 A."
           }
         ],
         "si_falla": {
@@ -483,7 +511,114 @@
             "El aire no sale por donde eliges"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa el fusible del A/C; si una perilla gira suelta, se cortó su cable y hay que cambiarlo."
+          "que_hacer": "Revisa el fusible del panel del aire (A/CON, 10 A) bajo el volante; si una perilla gira suelta, se cortó su cable y hay que cambiarlo."
+        }
+      }
+    },
+    "hvac.blower_resistor": {
+      "funcion": "Baja la corriente del ventilador de la calefacción para dar las velocidades lentas.",
+      "como_funciona": "Es una placa con varios tramos de resistencia por donde pasa la corriente que sale del motor del ventilador antes de llegar a la perilla. En las velocidades bajas la corriente atraviesa más tramos y el motor gira lento; en la máxima, la perilla da masa directo, sin resistencia. Se calienta al trabajar, por eso va dentro del flujo de aire. Que existe lo confirma el manual del TA (el fusible del ventilador nombra la resistencia); el número de velocidades y su ubicación son lo habitual en Kia: ubicación típica, por confirmar en el auto, en la caja del ventilador bajo el tablero del lado del copiloto.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {"id": "hvac.blower_motor", "relacion": "conecta_con", "nota": "La corriente del motor del ventilador pasa por ella hacia la perilla."},
+        {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "La perilla del ventilador elige por qué tramo pasa la corriente."},
+        {"id": "hvac.heater_evaporator_unit", "relacion": "montada_en", "nota": "Va atornillada en la caja del ventilador, dentro del flujo de aire."},
+        {"id": "fuses.int_blower", "relacion": "recibe_de", "nota": "El fusible del ventilador, de 10 A, protege el mando y la resistencia."},
+        {"id": "electrical.ground_dash_right", "relacion": "conecta_con", "nota": "Por la perilla, la corriente probablemente vuelve a la masa del tablero derecha."}
+      ],
+      "sintomas_falla": [
+        "El ventilador solo funciona en la velocidad máxima",
+        "Algunas velocidades no funcionan",
+        "Olor a quemado por las salidas de aire"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Cambio de la resistencia del ventilador",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": ["Linterna", "Destornillador cruz"],
+          "insumos": ["Resistencia del ventilador para Morning TA con aire manual"],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Con la llave sacada y la resistencia fría: se calienta al usarla.",
+            "Si la nueva se vuelve a quemar, el motor del ventilador puede estar frenado y consumiendo de más."
+          ],
+          "pasos_resumen": [
+            "Bajar la guantera y ubicar la resistencia en la caja del ventilador, junto al motor.",
+            "Soltar su conector y sus dos tornillos.",
+            "Poner la nueva, conectar y probar todas las velocidades."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es la pieza que hace girar más lento el ventilador de la calefacción en las velocidades bajas.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja cuando el ventilador está encendido en una velocidad que no es la máxima."
+        },
+        "necesita": [
+          {
+            "id": "hvac.blower_motor",
+            "por_que": "Solo trabaja cuando el ventilador está encendido: la corriente del motor pasa por ella."
+          },
+          {
+            "id": "hvac.control_panel",
+            "por_que": "La perilla elige qué tramo usar."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El ventilador solo anda al máximo",
+            "Alguna velocidad no funciona"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Usa la velocidad máxima mientras tanto y cambia la resistencia, que está tras la guantera."
+        }
+      }
+    },
+    "hvac.pressure_switch": {
+      "funcion": "Mide la presión del gas del aire acondicionado y corta el compresor si está muy baja o muy alta, para protegerlo.",
+      "como_funciona": "Es un interruptor doble atornillado a la cañería de alta presión. Si falta gas (presión muy baja) o la presión sube demasiado, abre el circuito y el compresor no se conecta. Que existe lo dice el manual del TA (\"Dual Pressure Switch\", alimentado por el fusible IG2 1 de 10 A con la llave en ON). Lo habitual en Kia es que el pedido de A/C pase por él antes de llegar al computador del motor, y que ese dato también sirva para prender el electroventilador. Ubicación típica, por confirmar en el auto: en la cañería de alta, cerca del condensador, al frente derecho del vano.",
+      "zona": "vano_motor",
+      "relacionadas": [
+        {"id": "hvac.refrigerant_lines", "relacion": "montada_en", "nota": "Va atornillado en la cañería de alta presión."},
+        {"id": "hvac.compressor", "relacion": "controla", "nota": "Si la presión no está bien, impide que se conecte el compresor."},
+        {"id": "electronics.ecm", "relacion": "alimenta", "nota": "Lo más probable es que el pedido de A/C pase por él antes de llegar al computador del motor."},
+        {"id": "cooling.fan", "relacion": "conecta_con", "nota": "Según el manual, la presión del gas es uno de los datos que deciden cuándo prender el electroventilador."},
+        {"id": "fuses.int_ig2_1", "relacion": "recibe_de", "nota": "Se alimenta con la llave en ON por el fusible IG2 1, de 10 A, del panel interior."}
+      ],
+      "sintomas_falla": [
+        "El A/C no enfría y no se oye el clic del compresor",
+        "El compresor se conecta y desconecta a cada rato",
+        "El A/C se corta en días muy calurosos o en taco"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es un sensor en la cañería del aire acondicionado que apaga el compresor si falta gas o hay demasiada presión.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Vigila la presión del gas cada vez que pides el A/C con el motor andando."
+        },
+        "necesita": [
+          {
+            "id": "fuses.int_ig2_1",
+            "por_que": "Funciona con la llave en ON, por el fusible IG2 1, de 10 A."
+          },
+          {
+            "id": "hvac.refrigerant_lines",
+            "por_que": "Mide la presión del gas que circula por la cañería."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El A/C no enfría",
+            "El compresor se prende y apaga seguido"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Usa solo ventilación y lleva el auto a un taller de aire acondicionado: casi siempre es falta de gas."
         }
       }
     }

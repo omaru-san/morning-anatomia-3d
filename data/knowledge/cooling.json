@@ -75,8 +75,8 @@
       },
       {
         "titulo": "El computador enciende el ventilador",
-        "texto": "El sensor de temperatura del refrigerante le informa al ECM qué tan caliente está el motor. Si hace falta, el ECM enciende el electroventilador a través de su relé.",
-        "part_ids": ["electronics.sensor_ect", "electronics.ecm", "cooling.fan"],
+        "texto": "El sensor de temperatura del refrigerante le informa al computador del motor qué tan caliente está el motor. Si hace falta, o si la presión del aire acondicionado sube, el computador cierra el relé del electroventilador y la corriente llega por su fusible de 40 A en la caja del vano.",
+        "part_ids": ["electronics.sensor_ect", "hvac.pressure_switch", "electronics.ecm", "fuses.relay_cooling_fan", "fuses.eng_cooling_fan", "cooling.fan"],
         "flujo": "senal"
       },
       {
@@ -247,13 +247,14 @@
     },
     "cooling.fan": {
       "funcion": "Tira aire a través del radiador cuando el viento de la marcha no basta, por ejemplo en taco o detenido.",
-      "como_funciona": "Es un ventilador eléctrico montado detrás del radiador, con su propio relé y fusible. El ECM lo enciende según la temperatura del refrigerante; con el aire acondicionado encendido también suele funcionar para enfriar el condensador. Puede seguir girando un rato después de apagar el motor, y eso es normal.",
+      "como_funciona": "Es un ventilador eléctrico de una velocidad (lo más probable) montado detrás del radiador. Recibe corriente por el relé del electroventilador de la caja del vano, con su fusible de 40 A (manual del TA). Según el manual lo deciden la temperatura del refrigerante, la presión del gas del aire acondicionado y la velocidad del auto; lo más probable es que el computador del motor sea el que cierra el relé. Puede seguir girando un rato después de apagar el motor, y eso es normal.",
       "zona": "vano_motor",
       "relacionadas": [
         {"id": "cooling.radiator", "relacion": "montada_en", "nota": "Va en la cara trasera del radiador."},
         {"id": "electronics.ecm", "relacion": "controlada_por", "nota": "El ECM lo enciende a través de su relé."},
         {"id": "electronics.sensor_ect", "relacion": "conecta_con", "nota": "La temperatura que mide este sensor decide cuándo se enciende."},
-        {"id": "electrical.engine_fuse_box", "relacion": "recibe_de", "nota": "Su fusible y relé están en la caja de fusibles del vano."},
+        {"id": "fuses.eng_cooling_fan", "relacion": "recibe_de", "nota": "Su fusible es el del electroventilador, de 40 A, en la caja del vano."},
+        {"id": "fuses.relay_cooling_fan", "relacion": "controlada_por", "nota": "El relé del electroventilador, en la caja del vano, le da la corriente cuando el computador lo pide."},
         {"id": "hvac.condenser", "relacion": "conecta_con", "nota": "También mueve el aire que enfría el condensador del A/C."}
       ],
       "sintomas_falla": [
@@ -291,8 +292,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Ahí están su fusible y su relé."
+            "id": "fuses.eng_cooling_fan",
+            "por_que": "Sin su fusible de 40 A, en la caja del vano, no gira."
+          },
+          {
+            "id": "fuses.relay_cooling_fan",
+            "por_que": "Su relé es el que le da la corriente."
           },
           {
             "id": "electronics.ecm",
@@ -310,7 +315,7 @@
             "Nunca se oye el ventilador"
           ],
           "puedo_seguir": "no",
-          "que_hacer": "Si la aguja sube en taco, detente y apaga; revisa su fusible y llévalo al taller."
+          "que_hacer": "Si la aguja sube en taco, detente y apaga; revisa el fusible del electroventilador (40 A) en la caja del vano y llévalo al taller."
         }
       }
     },

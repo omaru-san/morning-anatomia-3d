@@ -1,7 +1,7 @@
 {
   "sistema": "electronics",
   "como_funciona": {
-    "resumen": "La electrónica es el cerebro y los sentidos del auto. Los sensores miden lo que pasa (giro del motor, aire, temperatura, oxígeno en el escape, velocidad de las ruedas) y los módulos deciden: el computador del motor (ECM) maneja inyección y chispa, el módulo ABS los frenos, la unidad SRS los airbags y el módulo de carrocería (BCM) luces, cierre y limpiaparabrisas. Todos comparten información por el arnés, y por el conector OBD-II un escáner puede leer sus fallas.",
+    "resumen": "La electrónica es el cerebro y los sentidos del auto. Los sensores miden lo que pasa (giro del motor, aire, temperatura, oxígeno en el escape, velocidad de las ruedas) y los módulos deciden: el computador del motor maneja inyección y chispa, el módulo ABS los frenos, la unidad SRS los airbags, el computador de la dirección la asistencia y el módulo de carrocería el cierre y las luces de cabina. Cada uno tiene sus fusibles en el panel interior o en la caja del vano. Lo más probable es que varios compartan datos por una red, y por el conector OBD-II un escáner puede leer sus fallas.",
     "pasos": [
       {
         "titulo": "Los sensores miden el giro del motor",
@@ -28,11 +28,15 @@
         "flujo": "senal"
       },
       {
-        "titulo": "La llave autoriza y el ECM ordena",
-        "texto": "Si el inmovilizador reconoce la llave, el computador del motor calcula y ordena cuánto abrir cada inyector y cuándo hacer saltar la chispa en cada bobina.",
+        "titulo": "La llave autoriza y el computador ordena",
+        "texto": "Al girar a ON, la antena de la chapa lee el chip de la llave y el inmovilizador le da el permiso al computador del motor, que se despierta con el fusible PCU, de 10 A, y cierra el relé principal. Con eso calcula cuánto abrir cada inyector y cuándo hacer saltar la chispa en cada bobina.",
         "part_ids": [
+          "electrical.ignition_switch",
+          "electronics.immobilizer_antenna",
           "electronics.immobilizer",
+          "fuses.int_pcu",
           "electronics.ecm",
+          "fuses.relay_engine",
           "fuel.rail_injectors",
           "ignition.coils"
         ],
@@ -63,30 +67,35 @@
         "flujo": "senal"
       },
       {
-        "titulo": "Reversa: luces de retroceso",
-        "texto": "Al poner marcha atrás, el interruptor de la caja enciende las luces de retroceso, que van en las lámparas del parachoques trasero. El Morning TA EX Sport no trae sensores ni cámara de retroceso.",
+        "titulo": "Los computadores conversan por una red",
+        "texto": "Lo habitual en Hyundai y Kia de la época, no confirmado para el TA, es que el computador del motor, el ABS, la dirección eléctrica y el tablero compartan datos por una red de dos cables (CAN), con el conector de diagnóstico en la punta; el inmovilizador habla con el computador por una línea propia. El conector recibe corriente del fusible de luces de freno, de 15 A.",
         "part_ids": [
-          "electronics.backup_lamp_switch",
-          "lighting.rear_bumper_lamp_left",
-          "lighting.rear_bumper_lamp_right"
+          "electronics.ecm",
+          "brakes.abs_module",
+          "steering.mdps_ecu",
+          "electronics.instrument_cluster",
+          "electronics.obd2_port",
+          "fuses.int_stop_lamp"
         ],
         "flujo": "senal"
       },
       {
         "titulo": "El módulo de carrocería maneja la cabina",
-        "texto": "Alimentado desde la caja de fusibles interior, el BCM recibe las órdenes de botones y palancas y maneja el cierre centralizado y el limpiaparabrisas, entre otros.",
+        "texto": "Alimentado por el fusible de memoria ROOM 1 y otros del panel interior, el módulo de carrocería (BCM o, en versiones simples, TACM) recibe el control remoto y los botones y maneja el cierre centralizado, el relé de luces de posición y las luces interiores. Probablemente lleva adentro el receptor del control remoto.",
         "part_ids": [
-          "electrical.interior_fuse_panel",
+          "fuses.int_room1",
           "electronics.bcm",
-          "body.doors_locks_hinges",
-          "body.wiper_motor_linkage"
+          "fuses.int_door_lock",
+          "body.door_latch_front_left",
+          "fuses.int_relay_tail"
         ],
         "flujo": "senal"
       },
       {
         "titulo": "En un choque: airbag del conductor",
-        "texto": "La unidad SRS detecta la desaceleración de un choque frontal fuerte y manda la señal, a través de la cinta espiral del volante, para inflar el airbag del conductor.",
+        "texto": "La unidad SRS, alimentada por el fusible de los airbags (10 A), detecta la desaceleración de un choque frontal fuerte y manda la señal, a través de la cinta espiral del volante, para inflar el airbag del conductor.",
         "part_ids": [
+          "fuses.int_airbag",
           "electronics.srs_control_unit",
           "electronics.clock_spring",
           "electronics.airbag_driver"
@@ -147,38 +156,38 @@
   "piezas": {
     "electronics.ecm": {
       "funcion": "Es el computador del motor: decide cuánta bencina inyectar, cuándo hacer saltar la chispa y cuánto abrir el acelerador.",
-      "como_funciona": "Lee decenas de veces por segundo los sensores (giro del cigüeñal y de los árboles de levas, presión y temperatura del aire, temperatura del motor, posición del acelerador, oxígeno en el escape, detonación) y con eso manda a los inyectores, las bobinas, el cuerpo de aceleración y las válvulas del CVVT. Si detecta una falla guarda un código y enciende la luz de 'check'. Va en el vano, detrás de la torre del amortiguador izquierdo, junto al cortafuego y bajo la rejilla del torpedo (posición del JA, sin figura del TA).",
+      "como_funciona": "Lee decenas de veces por segundo los sensores (giro del cigüeñal y de los árboles de levas, presión y temperatura del aire, temperatura del motor, posición del acelerador, oxígeno en el escape, detonación) y con eso manda a los inyectores, las bobinas, el cuerpo de aceleración y las válvulas del CVVT. Con la llave en ON lo despierta el fusible PCU (10 A, panel interior) y él cierra el relé principal de la caja del vano, protegido por el fusible E1 de 30 A; de ese relé salen los fusibles de inyectores (15 A), bobinas (20 A) y sensores S1 (10 A). Además recibe avisos por los fusibles de la partida, del ventilador del habitáculo y de los espejos calefaccionados. Si detecta una falla guarda un código y enciende la luz de 'check'. Lo más probable es que vaya detrás de la torre del amortiguador izquierdo, junto al cortafuego (sin figura del TA).",
       "zona": "vano_motor",
       "relacionadas": [
         {
+          "id": "fuses.relay_engine",
+          "relacion": "recibe_de",
+          "nota": "El relé principal, que el computador cierra al despertar, le da la corriente de trabajo a él, a los inyectores y a las bobinas."
+        },
+        {
+          "id": "fuses.int_pcu",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON lo despierta el fusible PCU, de 10 A, del panel interior, el mismo del inmovilizador."
+        },
+        {
           "id": "electronics.sensor_ckp",
           "relacion": "recibe_de",
-          "nota": "La señal de giro del cigüeñal es la más importante: sin ella el motor no parte."
+          "nota": "Sin la señal de giro del cigüeñal no inyecta ni da chispa."
+        },
+        {
+          "id": "electronics.immobilizer",
+          "relacion": "recibe_de",
+          "nota": "El inmovilizador le confirma si la llave es la correcta."
         },
         {
           "id": "fuel.rail_injectors",
           "relacion": "controla",
-          "nota": "Decide cuánto tiempo abre cada inyector."
+          "nota": "Abre cada inyector el tiempo justo."
         },
         {
           "id": "ignition.coils",
           "relacion": "controla",
           "nota": "Decide cuándo salta la chispa en cada cilindro."
-        },
-        {
-          "id": "intake.throttle_body",
-          "relacion": "controla",
-          "nota": "Mueve la mariposa del acelerador electrónico."
-        },
-        {
-          "id": "electronics.immobilizer",
-          "relacion": "recibe_de",
-          "nota": "Solo deja partir si el inmovilizador reconoce la llave."
-        },
-        {
-          "id": "electronics.obd2_port",
-          "relacion": "conecta_con",
-          "nota": "Por el conector OBD-II un escáner lee sus códigos."
         }
       ],
       "sintomas_falla": [
@@ -217,8 +226,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Recibe su corriente por fusibles y un relé del motor."
+            "id": "fuses.eng_e1",
+            "por_que": "El relé principal que lo alimenta se protege con el fusible E1, de 30 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.eng_ams",
+            "por_que": "El fusible AMS, de 10 A, del vano probablemente le da la corriente permanente que guarda su memoria."
           },
           {
             "id": "electronics.sensor_ckp",
@@ -227,10 +240,6 @@
           {
             "id": "electronics.immobilizer",
             "por_que": "Solo deja partir si la llave tiene el chip correcto."
-          },
-          {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables recibe a los sensores y manda a los inyectores."
           }
         ],
         "si_falla": {
@@ -245,44 +254,44 @@
       }
     },
     "electronics.bcm": {
-      "funcion": "Controla las funciones de carrocería: luces, cierre centralizado, alarma, limpiaparabrisas, luz interior y avisos sonoros.",
-      "como_funciona": "Recibe las órdenes de los interruptores (palancas de luces y limpiaparabrisas, botones de puertas, control remoto) y activa los relés o motores que corresponden; también aplica lógicas como apagar la luz interior después de un rato o avisar si quedan las luces encendidas. Según el manual de taller del JA va separado de la caja de fusibles interior, detrás del panel bajo del tablero, junto a la columna; las versiones más simples llevan en su lugar un módulo más básico (SLU).",
+      "funcion": "Controla funciones de carrocería: cierre centralizado y control remoto, apagado automático de las luces de posición y de las luces interiores, destellos al cerrar y abrir, y avisos sonoros.",
+      "como_funciona": "El manual del TA lo nombra «BCM/TACM»: según la versión es un módulo completo (BCM) o uno más simple de tiempos y alarma (TACM), y no está confirmado cuál trae este auto. Recibe órdenes del control remoto, la llave, los botones y las palancas, y maneja los relés del cierre, de las luces de posición y de las luces interiores. Lo habitual en Kia de la época es que el receptor del control remoto vaya dentro de él. No es la unidad de destellos (es pieza aparte), no enciende los faros, que van por relés en el vano, y la alarma no figura en la ficha chilena. Se alimenta de varios fusibles del panel interior (ROOM 1, ACC, CLUSTER, IG1 2 e IG2 2). Lo más probable es que vaya detrás del panel bajo del tablero, lado conductor, junto al panel de fusibles (sin fuente del TA).",
       "zona": "habitaculo",
       "relacionadas": [
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_room1",
           "relacion": "recibe_de",
-          "nota": "Se alimenta de la caja de fusibles interior."
+          "nota": "Su corriente permanente viene del fusible de memoria ROOM 1, de 10 A, del panel interior."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "fuses.int_relay_tail",
           "relacion": "controla",
-          "nota": "Maneja el cierre centralizado del portalón."
-        },
-        {
-          "id": "body.wiper_motor_linkage",
-          "relacion": "controla",
-          "nota": "Maneja los tiempos del limpiaparabrisas."
-        },
-        {
-          "id": "lighting.interior_lamps",
-          "relacion": "controla",
-          "nota": "Prende y apaga la luz interior al abrir las puertas."
-        },
-        {
-          "id": "lighting.headlamp_left",
-          "relacion": "controla",
-          "nota": "Recibe la orden de la palanca de luces y activa los focos."
+          "nota": "Probablemente es el módulo el que cierra el relé de luces de posición: por eso las apaga solo al sacar la llave y abrir la puerta."
         },
         {
           "id": "body.door_latch_front_left",
           "relacion": "controla",
           "nota": "Ordena a los motores de las chapas poner y sacar el seguro de las puertas."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "controla",
+          "nota": "Maneja los tiempos de las luces interiores al abrir y cerrar."
+        },
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "controla",
+          "nota": "Probablemente cuenta los tiempos del limpiaparabrisas intermitente (supuesto)."
+        },
+        {
+          "id": "lighting.flasher_unit",
+          "relacion": "conecta_con",
+          "nota": "Usa el circuito de balizas para los destellos al cerrar y abrir, pero no es la unidad de destellos: esa es una pieza aparte."
         }
       ],
       "sintomas_falla": [
-        "Varias funciones de carrocería fallan a la vez (cierre, luces, limpiaparabrisas)",
-        "La alarma se dispara sola o el control remoto deja de funcionar",
+        "Varias funciones de carrocería fallan a la vez (cierre, luces de posición, luz interior)",
+        "El control remoto deja de abrir y cerrar aunque tenga pila nueva",
         "La luz interior no se apaga y descarga la batería"
       ],
       "mantenciones": [
@@ -298,7 +307,7 @@
           "requiere_taller": true,
           "motivo_taller": "Un módulo nuevo hay que configurarlo con escáner según el equipamiento del auto y volver a emparejar los controles remotos.",
           "precauciones": [
-            "Primero revisar los fusibles de la caja interior: una falla de varias funciones a la vez suele ser un fusible."
+            "Primero revisar los fusibles del panel interior (ROOM 1, ACC, CLUSTER, IG1 2 e IG2 2): una falla de varias funciones a la vez suele ser un fusible."
           ],
           "pasos_resumen": [
             "Revisar fusibles y batería.",
@@ -308,29 +317,37 @@
         }
       ],
       "simple": {
-        "que_es": "Es el módulo que maneja la carrocería: luces, cierre central, alarma, limpiaparabrisas y avisos sonoros.",
+        "que_es": "Es el módulo que maneja la carrocería: cierre central y control remoto, apagado de luces y avisos sonoros.",
         "cuando_funciona": {
           "estado": "siempre",
-          "texto": "Está despierto aunque el auto esté apagado, para el cierre central, la alarma y la luz interior."
+          "texto": "Está despierto aunque el auto esté apagado, para el control remoto, el cierre central y la luz interior."
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por esa caja de fusibles."
+            "id": "fuses.int_acc",
+            "por_que": "Con la llave en ACC le llega la señal del fusible ACC, de 10 A."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por ahí le llegan los botones y salen sus órdenes."
+            "id": "fuses.int_ig1_2",
+            "por_que": "Con la llave en ON se alimenta del fusible IG1 2, de 10 A."
+          },
+          {
+            "id": "fuses.int_cluster",
+            "por_que": "También recibe del fusible del tablero (CLUSTER), de 10 A."
+          },
+          {
+            "id": "fuses.int_ig2_2",
+            "por_que": "Y del fusible IG2 2, de 10 A, del panel interior."
           }
         ],
         "si_falla": {
           "notaras": [
-            "Fallan juntas luces, cierre y limpiaparabrisas",
-            "La alarma suena sola",
+            "Fallan juntos el cierre y las luces",
+            "El control remoto no abre",
             "Luz interior que no se apaga"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Revisa los fusibles de la caja interior y lleva el auto a un taller eléctrico pronto."
+          "que_hacer": "Revisa los fusibles ROOM 1, ACC y CLUSTER del panel bajo el volante y lleva el auto a un taller eléctrico pronto."
         }
       }
     },
@@ -439,6 +456,11 @@
           "id": "electronics.sensor_ckp",
           "relacion": "conecta_con",
           "nota": "El computador compara ambas señales."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor, en la caja del vano."
         }
       ],
       "sintomas_falla": [
@@ -487,6 +509,10 @@
           {
             "id": "engine.timing_chain",
             "por_que": "La cadena hace girar el eje de levas que él lee."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
           }
         ],
         "si_falla": {
@@ -524,6 +550,11 @@
           "id": "electronics.sensor_cmp_intake",
           "relacion": "conecta_con",
           "nota": "Es su par del lado de admisión."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor, en la caja del vano."
         }
       ],
       "sintomas_falla": [
@@ -572,6 +603,10 @@
           {
             "id": "engine.timing_chain",
             "por_que": "La cadena hace girar el eje de levas que él lee."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
           }
         ],
         "si_falla": {
@@ -960,6 +995,11 @@
           "id": "exhaust.catalytic_converter",
           "relacion": "protege",
           "nota": "Una mezcla bien ajustada evita dañar el catalizador."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Su calefactor se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
         }
       ],
       "sintomas_falla": [
@@ -1010,6 +1050,10 @@
           {
             "id": "electronics.ecm",
             "por_que": "El computador alimenta su calefactor y lee su señal."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
           }
         ],
         "si_falla": {
@@ -1047,6 +1091,11 @@
           "id": "electronics.sensor_o2_upstream",
           "relacion": "conecta_con",
           "nota": "El computador compara ambas sondas."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Su calefactor se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
         }
       ],
       "sintomas_falla": [
@@ -1096,6 +1145,10 @@
           {
             "id": "electronics.ecm",
             "por_que": "El computador alimenta su calefactor y lee su señal."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
           }
         ],
         "si_falla": {
@@ -1134,9 +1187,14 @@
           "nota": "Mueve el velocímetro."
         },
         {
-          "id": "steering.mdps_motor",
+          "id": "steering.mdps_ecu",
           "relacion": "alimenta",
-          "nota": "La dirección asistida ajusta su ayuda según la velocidad."
+          "nota": "Le pasa la velocidad al computador de la dirección, que ayuda menos a medida que el auto va más rápido."
+        },
+        {
+          "id": "fuses.int_tcu",
+          "relacion": "recibe_de",
+          "nota": "Según el manual se alimenta del fusible TCU, de 15 A, del panel interior (por confirmar en la caja manual)."
         }
       ],
       "sintomas_falla": [
@@ -1183,8 +1241,8 @@
             "por_que": "Lee el giro de un engranaje de la caja."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables llega su señal al tablero y al computador."
+            "id": "fuses.int_tcu",
+            "por_que": "Según el manual, su corriente viene del fusible TCU, de 15 A (por confirmar en la caja manual)."
           }
         ],
         "si_falla": {
@@ -1199,8 +1257,8 @@
       }
     },
     "electronics.clutch_switch": {
-      "funcion": "Avisa cuando el pedal de embrague está pisado; sin él pisado el auto no da partida.",
-      "como_funciona": "Es un interruptor roscado en el soporte de la pedalera, detrás del brazo del pedal de embrague y bajo su eje: con el pedal suelto, el brazo aprieta su émbolo. Al pisar el embrague a fondo el émbolo sale y cierra el circuito de partida, para que el auto no salte hacia adelante si se dejó una marcha puesta.",
+      "funcion": "Avisa cuando el pedal de embrague está pisado. El manual pide pisarlo para dar partida, pero no está confirmado que este interruptor bloquee la partida en el TA.",
+      "como_funciona": "Es un interruptor roscado en el soporte de la pedalera, detrás del brazo del pedal de embrague y bajo su eje: con el pedal suelto, el brazo aprieta su émbolo. Al pisar el embrague a fondo el émbolo sale y cambia el contacto. En muchos autos esa señal impide partir con una marcha puesta y le avisa al computador del motor que estás embragando; en el TA ninguna fuente lo confirma. Se puede probar: en neutro y con el freno de mano puesto, girar a START sin pisar el embrague; si el motor de partida no gira, el bloqueo existe.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1214,32 +1272,27 @@
           "nota": "Va atornillado al soporte común de la pedalera."
         },
         {
-          "id": "electrical.starter_motor",
-          "relacion": "controla",
-          "nota": "Da el permiso para que el motor de partida funcione."
-        },
-        {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "conecta_con",
-          "nota": "Su señal llega al relé de partida."
-        },
-        {
           "id": "electronics.ecm",
           "relacion": "alimenta",
           "nota": "En muchos autos el computador del motor también usa esta señal; no confirmado para este auto."
+        },
+        {
+          "id": "fuses.relay_start",
+          "relacion": "conecta_con",
+          "nota": "Si el auto trae bloqueo de partida (por confirmar), su señal cortaría la orden al relé de partida."
         }
       ],
       "sintomas_falla": [
-        "El auto no da partida aunque el embrague está pisado a fondo",
+        "Si el auto trae bloqueo: no da partida aunque el embrague está pisado a fondo",
         "A veces parte y a veces no, según cuánto se pise el pedal",
         "Interruptor desajustado o con el tope de goma perdido"
       ],
       "mantenciones": [],
       "simple": {
-        "que_es": "Es el interruptor del pedal de embrague: sin el embrague pisado a fondo, el auto no da partida.",
+        "que_es": "Es el interruptor del pedal de embrague: avisa cuándo lo pisas. En muchos autos impide partir sin pisarlo; en este, por confirmar.",
         "cuando_funciona": {
-          "estado": "arranque",
-          "texto": "Se usa al dar partida, para exigir el embrague pisado; además avisa al computador cada vez que embragas."
+          "estado": "al_embragar",
+          "texto": "Cambia de estado cada vez que pisas el embrague a fondo, también al dar partida."
         },
         "necesita": [
           {
@@ -1247,12 +1300,8 @@
             "por_que": "El brazo del pedal es el que lo acciona."
           },
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Por ahí pasa la corriente del circuito de partida."
-          },
-          {
             "id": "electronics.main_wiring_harness",
-            "por_que": "Lo une con el relé de partida y el computador."
+            "por_que": "Lo une con el computador y, si existe el bloqueo, con el relé de partida."
           }
         ],
         "si_falla": {
@@ -1284,6 +1333,16 @@
           "id": "lighting.rear_bumper_lamp_right",
           "relacion": "controla",
           "nota": "Enciende la luz de retroceso del parachoques trasero."
+        },
+        {
+          "id": "fuses.int_backup_lamp",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, se alimenta del fusible del interruptor de marcha atrás, de 10 A, del panel interior."
+        },
+        {
+          "id": "fuses.eng_backup_lamp",
+          "relacion": "recibe_de",
+          "nota": "El fusible de luces de marcha atrás, de 10 A, de la caja del vano protege el circuito de las ampolletas."
         }
       ],
       "sintomas_falla": [
@@ -1303,8 +1362,8 @@
             "por_que": "Al poner reversa, la caja empuja el interruptor."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables manda la corriente a las luces de retroceso."
+            "id": "fuses.int_backup_lamp",
+            "por_que": "Su corriente viene del fusible del interruptor de marcha atrás, de 10 A."
           }
         ],
         "si_falla": {
@@ -1313,7 +1372,7 @@
             "Luz de retroceso siempre encendida"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa primero la ampolleta W16W y su fusible; si están buenos, cambia el interruptor."
+          "que_hacer": "Revisa primero la ampolleta W16W y los fusibles de marcha atrás (10 A, uno en cada caja); si están buenos, cambia el interruptor."
         }
       }
     },
@@ -1655,7 +1714,7 @@
     },
     "electronics.srs_control_unit": {
       "funcion": "Decide en un choque si hay que inflar los airbags y los dispara.",
-      "como_funciona": "Tiene sensores de aceleración que miden la desaceleración brusca de un choque. Si el golpe frontal supera cierto umbral, manda la corriente que enciende la carga de cada airbag en milésimas de segundo. También revisa el sistema cada vez que se da contacto y enciende el testigo si encuentra una falla. Va bajo la consola central, sobre el túnel.",
+      "como_funciona": "Tiene sensores de aceleración que miden la desaceleración brusca de un choque. Si el golpe frontal supera cierto umbral, manda la corriente que enciende la carga de cada airbag en milésimas de segundo. También revisa el sistema cada vez que se da contacto y enciende el testigo si encuentra una falla. Va bajo la consola central, sobre el túnel, justo delante de la palanca de cambios (confirmado por el manual del TA y la hoja de rescate de Kia). Se alimenta con la llave en ON por el fusible de los airbags, de 10 A; el testigo del tablero tiene otro fusible propio.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1682,6 +1741,11 @@
           "id": "body.seat_belts",
           "relacion": "controla",
           "nota": "En muchos autos también dispara los pretensores de cinturón; no confirmado para este auto."
+        },
+        {
+          "id": "fuses.int_airbag",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de los airbags, de 10 A, en el panel interior (con la llave en ON)."
         }
       ],
       "sintomas_falla": [
@@ -1737,8 +1801,8 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por un fusible de la caja interior."
+            "id": "fuses.int_airbag",
+            "por_que": "Recibe su corriente por el fusible de los airbags, de 10 A, del panel interior."
           },
           {
             "id": "electronics.main_wiring_harness",
@@ -1784,6 +1848,11 @@
           "id": "body.seat_front_left",
           "relacion": "conecta_con",
           "nota": "Protege a quien va en el asiento del conductor."
+        },
+        {
+          "id": "fuses.int_airbag",
+          "relacion": "recibe_de",
+          "nota": "La unidad de airbags que lo dispara se alimenta del fusible de los airbags, de 10 A, del panel interior."
         }
       ],
       "sintomas_falla": [
@@ -1886,6 +1955,11 @@
           "id": "body.seat_front_right",
           "relacion": "conecta_con",
           "nota": "Protege a quien va en el asiento del copiloto."
+        },
+        {
+          "id": "fuses.int_airbag",
+          "relacion": "recibe_de",
+          "nota": "La unidad de airbags que lo dispara se alimenta del fusible de los airbags, de 10 A, del panel interior."
         }
       ],
       "sintomas_falla": [
@@ -2066,11 +2140,6 @@
           "nota": "Muestra el testigo del airbag."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Se alimenta de la caja de fusibles interior."
-        },
-        {
           "id": "electronics.sensor_ect",
           "relacion": "recibe_de",
           "nota": "Muestra la temperatura del motor."
@@ -2079,6 +2148,11 @@
           "id": "body.dashboard",
           "relacion": "montada_en",
           "nota": "Va encajado en el tablero, bajo la visera."
+        },
+        {
+          "id": "fuses.int_cluster",
+          "relacion": "recibe_de",
+          "nota": "Su fusible principal es el del tablero (CLUSTER), de 10 A, con la llave en ON."
         }
       ],
       "sintomas_falla": [
@@ -2115,16 +2189,20 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por la caja de fusibles interior."
+            "id": "fuses.int_cluster",
+            "por_que": "Funciona con el fusible del tablero, de 10 A, con la llave en ON."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables le llegan los datos de sensores y computadores."
+            "id": "fuses.int_room1",
+            "por_que": "El fusible de memoria ROOM 1, de 10 A, le guarda el reloj y el cuentakilómetros parcial."
           },
           {
-            "id": "body.dashboard",
-            "por_que": "El tablero lo sostiene frente al conductor y le da sombra con su visera."
+            "id": "fuses.int_airbag_ind",
+            "por_que": "El testigo del airbag tiene su propio fusible, de 10 A."
+          },
+          {
+            "id": "fuses.int_tail_lh",
+            "por_que": "Su iluminación de noche usa el fusible de luces de posición izquierdas, de 10 A."
           }
         ],
         "si_falla": {
@@ -2134,13 +2212,13 @@
             "Testigos que no prenden al dar contacto"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Sin tablero no ves la temperatura ni los avisos: revisa su fusible y llévalo pronto al taller."
+          "que_hacer": "Sin tablero no ves la temperatura ni los avisos: revisa el fusible del tablero (CLUSTER, 10 A) y llévalo pronto al taller."
         }
       }
     },
     "electronics.obd2_port": {
       "funcion": "Es el enchufe estándar donde se conecta un escáner para leer las fallas del auto.",
-      "como_funciona": "Es un conector de 16 pines obligatorio en los autos modernos. Da acceso a la red de módulos del auto y a los códigos de falla del computador del motor. Va bajo el tablero, lado conductor, a la izquierda de la columna (confianza media).",
+      "como_funciona": "Es un conector de 16 patas obligatorio en los autos modernos. Recibe corriente permanente del fusible de luces de freno, de 15 A (manual del TA). Lo habitual en Hyundai y Kia de la época es que el computador del motor, el ABS, la dirección eléctrica y el tablero conversen por una red de datos (CAN) que llega a las patas 6 y 14, y que otros módulos usen una línea aparte (pata 7); no está confirmado para el TA. Un escáner común lee solo el computador del motor; el ABS, los airbags, el inmovilizador y la dirección piden un escáner de la marca. Va bajo el tablero, a la izquierda de la columna, cerca del panel de fusibles.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -2162,10 +2240,15 @@
           "id": "electronics.main_wiring_harness",
           "relacion": "montada_en",
           "nota": "Está en un ramal del arnés del tablero."
+        },
+        {
+          "id": "fuses.int_stop_lamp",
+          "relacion": "recibe_de",
+          "nota": "Su corriente permanente viene del fusible de luces de freno, de 15 A, del panel interior (el manual lo nombra junto al conector de diagnóstico)."
         }
       ],
       "sintomas_falla": [
-        "El escáner no enciende al conectarlo (revisar el fusible del conector o del encendedor)",
+        "El escáner no enciende al conectarlo (revisar el fusible de luces de freno, de 15 A)",
         "El escáner no logra comunicarse con el auto"
       ],
       "mantenciones": [
@@ -2202,11 +2285,11 @@
         "necesita": [
           {
             "id": "electronics.main_wiring_harness",
-            "por_que": "Lo une con todos los computadores del auto."
+            "por_que": "Lo une con los computadores del auto."
           },
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe corriente por un fusible de la caja interior."
+            "id": "fuses.int_stop_lamp",
+            "por_que": "Recibe corriente por el fusible de luces de freno, de 15 A."
           }
         ],
         "si_falla": {
@@ -2215,13 +2298,13 @@
             "El escáner no conecta con el auto"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa el fusible del encendedor o del conector en la caja interior."
+          "que_hacer": "Revisa el fusible de luces de freno (15 A) del panel bajo el volante: alimenta el conector."
         }
       }
     },
     "electronics.immobilizer": {
-      "funcion": "Impide que el motor parta con una llave que no es del auto.",
-      "como_funciona": "La llave tiene un chip (transponder) que una antena alrededor del cilindro de encendido lee al dar contacto. Si el código coincide, el computador del motor permite inyectar y dar chispa. El Morning TA parte con llave; no tiene Smart Key.",
+      "funcion": "Es la unidad que impide que el motor parta con una llave que no es del auto.",
+      "como_funciona": "La llave tiene un chip sin pila (transpondedor). Al girarla a ON, la antena que rodea el cilindro de la chapa lo lee y esta unidad compara el código; si coincide, le da el permiso al computador del motor para inyectar, dar chispa y, probablemente, cerrar el relé de partida. Se alimenta por el fusible PCU, de 10 A. En el TA es una cajita aparte del computador (existe como repuesto) y lo más probable es que vaya detrás del tablero junto a la columna. El testigo de la llave se enciende en ON y se apaga al partir; si parpadea, hay falla. Este auto parte con llave: no tiene llave inteligente.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -2243,6 +2326,16 @@
           "id": "electronics.instrument_cluster",
           "relacion": "alimenta",
           "nota": "Enciende el testigo de la llave si no la reconoce."
+        },
+        {
+          "id": "fuses.int_pcu",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta con la llave en ON por el fusible PCU, de 10 A, del panel interior, el mismo del computador del motor."
+        },
+        {
+          "id": "electronics.immobilizer_antenna",
+          "relacion": "recibe_de",
+          "nota": "La antena del anillo de la chapa le pasa el código que lee en la llave."
         }
       ],
       "sintomas_falla": [
@@ -2299,19 +2392,23 @@
         }
       ],
       "simple": {
-        "que_es": "Es el sistema que lee el chip de la llave y no deja partir el motor con una llave ajena.",
+        "que_es": "Es la unidad que revisa el chip de la llave y no deja partir el motor con una llave ajena.",
         "cuando_funciona": {
           "estado": "contacto",
           "texto": "Lee el chip de la llave apenas la giras a ON, antes de dar partida."
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por la caja de fusibles interior."
+            "id": "fuses.int_pcu",
+            "por_que": "Recibe su corriente por el fusible PCU, de 10 A, del panel interior."
+          },
+          {
+            "id": "electronics.immobilizer_antenna",
+            "por_que": "Sin la antena de la chapa no puede leer la llave."
           },
           {
             "id": "electronics.ecm",
-            "por_que": "El computador del motor compara el código y autoriza la partida."
+            "por_que": "El computador del motor recibe su permiso y autoriza la partida."
           }
         ],
         "si_falla": {
@@ -2331,19 +2428,19 @@
       "zona": "habitaculo",
       "relacionadas": [
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_audio",
           "relacion": "recibe_de",
-          "nota": "Su fusible está en la caja interior."
+          "nota": "Su fusible es el de la radio (AUDIO), de 20 A, con corriente siempre: guarda emisoras y reloj."
+        },
+        {
+          "id": "fuses.int_acc",
+          "relacion": "recibe_de",
+          "nota": "La señal de encendido le llega por el fusible ACC, de 10 A, con la llave en ACC u ON."
         },
         {
           "id": "electronics.clock_spring",
           "relacion": "conecta_con",
           "nota": "Los mandos de radio del volante llegan por la cinta espiral."
-        },
-        {
-          "id": "electronics.main_wiring_harness",
-          "relacion": "conecta_con",
-          "nota": "Se conecta a parlantes y antena por el arnés del tablero."
         },
         {
           "id": "electronics.roof_antenna",
@@ -2362,7 +2459,7 @@
         }
       ],
       "sintomas_falla": [
-        "No enciende (revisar primero su fusible)",
+        "No enciende (revisar primero el fusible de la radio, de 20 A, y el ACC, de 10 A)",
         "Pierde las radios y la hora cada vez que se apaga el auto",
         "Bluetooth que no conecta o se corta"
       ],
@@ -2375,16 +2472,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por la caja de fusibles interior."
+            "id": "fuses.int_audio",
+            "por_que": "Su alimentación principal es el fusible de la radio, de 20 A."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "La conecta con los parlantes y la corriente del auto."
+            "id": "fuses.int_acc",
+            "por_que": "Se enciende con la señal del fusible ACC, de 10 A, con la llave en ACC u ON."
           },
           {
             "id": "body.dashboard",
-            "por_que": "Va encajada en el tablero."
+            "por_que": "Va montada en el centro del tablero."
           }
         ],
         "si_falla": {
@@ -2394,7 +2491,7 @@
             "Bluetooth que se corta"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa primero su fusible; si no es eso, llévala a un instalador de radios."
+          "que_hacer": "Revisa primero el fusible de la radio (20 A) del panel bajo el volante; si no es eso, llévala a un instalador de radios."
         }
       }
     },
@@ -2537,6 +2634,55 @@
           ],
           "puedo_seguir": "si",
           "que_hacer": "Aprieta o cambia la varilla; si entra agua por la base, cambia el sello pronto."
+        }
+      }
+    },
+    "electronics.immobilizer_antenna": {
+      "funcion": "Lee el chip de la llave al girarla y le pasa el código al inmovilizador.",
+      "como_funciona": "Es un anillo con una bobina de cobre que rodea el cilindro de la chapa de contacto. Al girar la llave a ON, la bobina crea un campo magnético que despierta el chip de la llave (no tiene pila) y recibe su respuesta, que manda a la unidad del inmovilizador. Que el chip se lea al girar la llave lo dice el manual del TA; que la antena sea un anillo en el cilindro es lo habitual en Kia (ubicación media, por confirmar en el auto). Por eso el manual pide no colgar llaveros metálicos ni otras llaves con chip junto a la llave.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electrical.ignition_switch",
+          "relacion": "montada_en",
+          "nota": "Rodea el cilindro de la chapa de contacto."
+        },
+        {
+          "id": "electronics.immobilizer",
+          "relacion": "alimenta",
+          "nota": "Le pasa a la unidad del inmovilizador el código leído en la llave."
+        },
+        {
+          "id": "steering.column",
+          "relacion": "conecta_con",
+          "nota": "Queda en el lado derecho de la columna, bajo el volante."
+        }
+      ],
+      "sintomas_falla": [
+        "El motor de partida gira pero el motor no parte",
+        "Testigo de la llave parpadeando en el tablero",
+        "Parte solo al sacar los otros llaveros del manojo"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es un anillo alrededor de la chapa que lee el chip de la llave para dejar partir el motor.",
+        "cuando_funciona": {
+          "estado": "contacto",
+          "texto": "Lee la llave apenas la giras a ON, antes de dar partida."
+        },
+        "necesita": [
+          {
+            "id": "electronics.immobilizer",
+            "por_que": "La unidad del inmovilizador la alimenta y revisa lo que ella lee."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El motor gira pero no parte",
+            "Luz de la llave parpadeando"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Saca los otros llaveros y prueba con la otra llave; si tampoco parte, al taller con escáner de la marca."
         }
       }
     }

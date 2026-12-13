@@ -5,51 +5,63 @@
     "pasos": [
       {
         "titulo": "Pides luz con la palanca",
-        "texto": "La palanca de luces de la columna envía la orden al módulo de carrocería, que activa los relés de luces en la caja de fusibles del vano.",
+        "texto": "Con la llave en ON, la palanca de luces de la columna cierra los relés de luz baja o alta en la caja del vano. Lo más probable es que la orden de los faros no pase por el módulo de carrocería; las luces de posición, en cambio, sí.",
         "part_ids": [
-          "steering.column",
-          "electronics.bcm",
-          "electrical.engine_fuse_box"
+          "electrical.ignition_switch",
+          "lighting.light_switch_stalk",
+          "fuses.relay_head_lo",
+          "fuses.relay_head_hi"
         ],
         "flujo": "senal"
       },
       {
         "titulo": "Los focos delanteros alumbran el camino",
-        "texto": "Desde la batería, la corriente pasa por los fusibles y relés del vano a los focos delanteros: luz baja, alta y posición. Una sola ampolleta H4 hace la baja y la alta.",
+        "texto": "El relé de luz baja (fusible de 20 A) o el de alta (otro de 20 A) pasa la corriente a un fusible de 10 A por lado y de ahí a los focos. Una sola ampolleta H4 hace la baja y la alta.",
         "part_ids": [
           "electrical.battery",
-          "electrical.engine_fuse_box",
+          "fuses.eng_head_lo",
+          "fuses.relay_head_lo",
+          "fuses.eng_head_lh",
           "lighting.headlamp_left",
+          "fuses.eng_head_rh",
           "lighting.headlamp_right"
         ],
         "flujo": "electricidad"
       },
       {
         "titulo": "Posición atrás y patente",
-        "texto": "Con las luces de posición encendidas, se prenden también las luces traseras de posición y las de la patente.",
+        "texto": "Con la palanca en posición, el módulo de carrocería cierra el relé de luces de posición del panel interior, que alimenta los fusibles de posición izquierdas y derechas, de 10 A. Se prenden las posiciones de los focos, las traseras, las de la patente y la iluminación del tablero.",
         "part_ids": [
+          "lighting.light_switch_stalk",
           "electronics.bcm",
+          "fuses.int_relay_tail",
+          "fuses.int_tail_lh",
           "lighting.tail_lamp_left",
-          "lighting.tail_lamp_right",
-          "lighting.license_plate_lamps"
+          "lighting.license_plate_lamps",
+          "fuses.int_tail_rh",
+          "lighting.tail_lamp_right"
         ],
         "flujo": "electricidad"
       },
       {
         "titulo": "Neblineros",
-        "texto": "Con las luces encendidas, el interruptor de neblineros activa su relé en la caja del vano y se encienden los dos neblineros del parachoques.",
+        "texto": "Con la llave en ON y las luces de posición encendidas, el anillo de la palanca cierra el relé de neblineros, alimentado por su fusible de 15 A del panel interior, y se encienden los dos neblineros del parachoques.",
         "part_ids": [
-          "electrical.engine_fuse_box",
+          "lighting.light_switch_stalk",
+          "fuses.int_front_fog",
           "lighting.fog_lamp_front_left",
           "lighting.fog_lamp_front_right"
         ],
         "flujo": "electricidad"
       },
       {
-        "titulo": "Intermitente izquierdo",
-        "texto": "Al bajar la palanca, el circuito de destellos hace parpadear a la vez el intermitente delantero, el repetidor del espejo y el intermitente trasero del lado izquierdo.",
+        "titulo": "Intermitentes",
+        "texto": "Con la llave en ON, la corriente del fusible de los intermitentes (10 A) pasa por el botón de balizas a la unidad de destellos, que la corta y conecta. La palanca la manda al lado elegido: parpadean a la vez el intermitente delantero, el del espejo y el trasero.",
         "part_ids": [
-          "electronics.bcm",
+          "fuses.int_turn_signal",
+          "lighting.hazard_switch",
+          "lighting.flasher_unit",
+          "lighting.light_switch_stalk",
           "lighting.turn_signal_front_left",
           "lighting.side_repeater_left",
           "lighting.tail_lamp_left"
@@ -57,20 +69,24 @@
         "flujo": "electricidad"
       },
       {
-        "titulo": "Intermitente derecho",
-        "texto": "Al subir la palanca parpadean los tres intermitentes del lado derecho. Con las balizas, parpadean ambos lados juntos.",
+        "titulo": "Balizas",
+        "texto": "El botón de balizas tiene corriente siempre por su fusible de 15 A. Al apretarlo, manda esa corriente a la unidad de destellos y conecta los dos lados: parpadean los seis intermitentes, aunque no haya llave.",
         "part_ids": [
-          "electronics.bcm",
+          "fuses.int_hazard",
+          "lighting.hazard_switch",
+          "lighting.flasher_unit",
+          "lighting.turn_signal_front_left",
           "lighting.turn_signal_front_right",
-          "lighting.side_repeater_right",
+          "lighting.tail_lamp_left",
           "lighting.tail_lamp_right"
         ],
         "flujo": "electricidad"
       },
       {
         "titulo": "Luces de freno",
-        "texto": "Al pisar el pedal, su interruptor enciende las dos luces de freno y la tercera luz de freno, aunque las luces del auto estén apagadas.",
+        "texto": "Al pisar el pedal, su interruptor deja pasar la corriente del fusible de luces de freno, de 15 A, a las dos luces de freno y a la tercera, aunque las luces del auto estén apagadas.",
         "part_ids": [
+          "fuses.int_stop_lamp",
           "brakes.pedal_stop_switch",
           "lighting.tail_lamp_left",
           "lighting.tail_lamp_right",
@@ -80,9 +96,11 @@
       },
       {
         "titulo": "Luces de retroceso",
-        "texto": "Al poner reversa, el interruptor de la caja enciende las luces de retroceso, que en el TA van en la parte transparente de las lámparas del parachoques trasero.",
+        "texto": "Con la llave en ON y la reversa puesta, el interruptor de la caja (fusible de 10 A del panel interior) enciende las luces de retroceso, protegidas por el fusible de marcha atrás de la caja del vano. En el TA van en la parte transparente de las lámparas del parachoques trasero.",
         "part_ids": [
+          "fuses.int_backup_lamp",
           "electronics.backup_lamp_switch",
+          "fuses.eng_backup_lamp",
           "lighting.rear_bumper_lamp_left",
           "lighting.rear_bumper_lamp_right"
         ],
@@ -90,8 +108,10 @@
       },
       {
         "titulo": "Luces interiores",
-        "texto": "Al abrir una puerta, su chapa avisa al módulo de carrocería, que enciende la luz de techo y la apaga sola después de un rato.",
+        "texto": "Las luces interiores tienen corriente siempre por los fusibles ROOM 1 y ROOM 2, de 10 A. Al abrir una puerta, su chapa avisa al módulo de carrocería, que enciende la luz de techo y la apaga sola después de un rato.",
         "part_ids": [
+          "fuses.int_room1",
+          "fuses.int_room2",
           "body.door_latch_front_left",
           "electronics.bcm",
           "lighting.dome_lamp",
@@ -144,33 +164,38 @@
   "piezas": {
     "lighting.headlamp_left": {
       "funcion": "Ilumina el camino de noche con luz baja y alta, y lleva además la luz de posición y el intermitente delantero del lado izquierdo.",
-      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). La palanca de luces pide el encendido y relés en la caja del vano entregan la corriente.",
+      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). Con la llave en ON, la palanca de luces cierra los relés de luz baja y alta de la caja del vano (fusibles de 20 A), y de ahí la corriente pasa por un fusible de 10 A por lado; lo más probable es que la orden no pase por el módulo de carrocería. La luz de posición va por el relé de luces de posición del panel interior.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "recibe_de",
-          "nota": "Sus fusibles y relés están en la caja del vano."
+          "id": "fuses.relay_head_lo",
+          "relacion": "controlada_por",
+          "nota": "El relé de luz baja, en la caja del vano, le da la corriente de la luz baja."
         },
         {
-          "id": "electronics.bcm",
+          "id": "fuses.relay_head_hi",
           "relacion": "controlada_por",
-          "nota": "El módulo de carrocería recibe la orden de la palanca de luces."
+          "nota": "El relé de luz alta le da la corriente de la luz alta."
+        },
+        {
+          "id": "fuses.eng_head_lh",
+          "relacion": "recibe_de",
+          "nota": "Su fusible propio es el del foco izquierdo, de 10 A, en la caja del vano (probablemente de la luz baja)."
+        },
+        {
+          "id": "fuses.int_head_lh",
+          "relacion": "recibe_de",
+          "nota": "Tiene otro fusible de 10 A en el panel interior (H/LP LH), probablemente de la luz alta; el manual no dice cuál es cuál."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "controlada_por",
+          "nota": "La palanca de luces cierra los relés: la perilla enciende la baja y empujarla pasa a la alta."
         },
         {
           "id": "lighting.turn_signal_front_left",
           "relacion": "sostiene",
           "nota": "El intermitente delantero va integrado al mismo foco."
-        },
-        {
-          "id": "lighting.fog_lamp_front_left",
-          "relacion": "conecta_con",
-          "nota": "El neblinero del mismo lado va más abajo, en el parachoques."
-        },
-        {
-          "id": "lighting.headlamp_right",
-          "relacion": "conecta_con",
-          "nota": "Se cambian las ampolletas de a par para que alumbren igual."
         }
       ],
       "sintomas_falla": [
@@ -258,16 +283,24 @@
         "que_es": "Es el foco delantero izquierdo: alumbra el camino de noche con luz baja y alta.",
         "cuando_funciona": {
           "estado": "a_demanda",
-          "texto": "Se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
+          "texto": "Con la llave en ON, se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Sus fusibles y relés de luz baja y alta están ahí."
+            "id": "fuses.relay_head_lo",
+            "por_que": "Sin el relé de luz baja no enciende la baja."
           },
           {
-            "id": "electronics.bcm",
-            "por_que": "Recibe la orden de la palanca de luces."
+            "id": "fuses.eng_head_lo",
+            "por_que": "El relé de luz baja se alimenta del fusible de luz baja, de 20 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.eng_head_hi",
+            "por_que": "La luz alta depende del fusible de luz alta, de 20 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.int_tail_lh",
+            "por_que": "La luz de posición del foco usa el fusible de luces de posición izquierdas, de 10 A."
           }
         ],
         "si_falla": {
@@ -283,33 +316,38 @@
     },
     "lighting.headlamp_right": {
       "funcion": "Ilumina el camino de noche con luz baja y alta, y lleva además la luz de posición y el intermitente delantero del lado derecho.",
-      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). La palanca de luces pide el encendido y relés en la caja del vano entregan la corriente.",
+      "como_funciona": "Es un conjunto grande en forma de gota que sube por la aleta, con reflector y mica de policarbonato. Según el manual del TA, el faro de reflector usa una sola ampolleta halógena H4 de dos filamentos para la luz baja (55 W) y la alta (60 W); la luz de posición es una W5W. Este auto tiene el faro de reflector con ampolleta H4 (confirmado por el dueño). Con la llave en ON, la palanca de luces cierra los relés de luz baja y alta de la caja del vano (fusibles de 20 A), y de ahí la corriente pasa por un fusible de 10 A por lado; lo más probable es que la orden no pase por el módulo de carrocería. La luz de posición va por el relé de luces de posición del panel interior.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "recibe_de",
-          "nota": "Sus fusibles y relés están en la caja del vano."
+          "id": "fuses.relay_head_lo",
+          "relacion": "controlada_por",
+          "nota": "El relé de luz baja, en la caja del vano, le da la corriente de la luz baja."
         },
         {
-          "id": "electronics.bcm",
+          "id": "fuses.relay_head_hi",
           "relacion": "controlada_por",
-          "nota": "El módulo de carrocería recibe la orden de la palanca de luces."
+          "nota": "El relé de luz alta le da la corriente de la luz alta."
+        },
+        {
+          "id": "fuses.eng_head_rh",
+          "relacion": "recibe_de",
+          "nota": "Su fusible propio es el del foco derecho, de 10 A, en la caja del vano (probablemente de la luz baja)."
+        },
+        {
+          "id": "fuses.int_head_rh",
+          "relacion": "recibe_de",
+          "nota": "Tiene otro fusible de 10 A en el panel interior (H/LP RH), probablemente de la luz alta; el manual no dice cuál es cuál."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "controlada_por",
+          "nota": "La palanca de luces cierra los relés: la perilla enciende la baja y empujarla pasa a la alta."
         },
         {
           "id": "lighting.turn_signal_front_right",
           "relacion": "sostiene",
           "nota": "El intermitente delantero va integrado al mismo foco."
-        },
-        {
-          "id": "lighting.fog_lamp_front_right",
-          "relacion": "conecta_con",
-          "nota": "El neblinero del mismo lado va más abajo, en el parachoques."
-        },
-        {
-          "id": "lighting.headlamp_left",
-          "relacion": "conecta_con",
-          "nota": "Se cambian las ampolletas de a par para que alumbren igual."
         }
       ],
       "sintomas_falla": [
@@ -397,16 +435,24 @@
         "que_es": "Es el foco delantero derecho: alumbra el camino de noche con luz baja y alta.",
         "cuando_funciona": {
           "estado": "a_demanda",
-          "texto": "Se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
+          "texto": "Con la llave en ON, se enciende cuando giras la palanca de luces; la alta, al empujar la palanca."
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Sus fusibles y relés de luz baja y alta están ahí."
+            "id": "fuses.relay_head_lo",
+            "por_que": "Sin el relé de luz baja no enciende la baja."
           },
           {
-            "id": "electronics.bcm",
-            "por_que": "Recibe la orden de la palanca de luces."
+            "id": "fuses.eng_head_lo",
+            "por_que": "El relé de luz baja se alimenta del fusible de luz baja, de 20 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.eng_head_hi",
+            "por_que": "La luz alta depende del fusible de luz alta, de 20 A, de la caja del vano."
+          },
+          {
+            "id": "fuses.int_tail_rh",
+            "por_que": "La luz de posición del foco usa el fusible de luces de posición derechas, de 10 A."
           }
         ],
         "si_falla": {
@@ -422,13 +468,13 @@
     },
     "lighting.fog_lamp_front_left": {
       "funcion": "Da una luz baja y ancha para ver el borde del camino con neblina o lluvia fuerte (lado izquierdo).",
-      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con su interruptor solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport.",
+      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con el anillo de la palanca de luces, con la llave en ON y solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport. La corriente llega por el fusible de neblineros, de 15 A, del panel interior y su relé; lo más probable es que el relé tome corriente del circuito de posición.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
+          "id": "fuses.int_front_fog",
           "relacion": "recibe_de",
-          "nota": "Su fusible y relé están en la caja del vano."
+          "nota": "Su fusible es el de los neblineros delanteros, de 15 A, en el panel interior; pasa por el relé de neblineros."
         },
         {
           "id": "lighting.headlamp_left",
@@ -441,9 +487,14 @@
           "nota": "Funcionan en par."
         },
         {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "Su interruptor está en la palanca de luces."
+          "nota": "El anillo de la palanca de luces los enciende, con las luces de posición encendidas."
+        },
+        {
+          "id": "electrical.ground_front_left",
+          "relacion": "conecta_con",
+          "nota": "Probablemente devuelve la corriente por la masa del vano izquierda."
         }
       ],
       "sintomas_falla": [
@@ -507,8 +558,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su fusible y relé están en la caja del motor."
+            "id": "fuses.int_front_fog",
+            "por_que": "Su fusible es el de los neblineros, de 15 A, en el panel bajo el volante."
+          },
+          {
+            "id": "lighting.light_switch_stalk",
+            "por_que": "Se encienden con el anillo de la palanca de luces."
           },
           {
             "id": "lighting.headlamp_left",
@@ -527,13 +582,13 @@
     },
     "lighting.fog_lamp_front_right": {
       "funcion": "Da una luz baja y ancha para ver el borde del camino con neblina o lluvia fuerte (lado derecho).",
-      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con su interruptor solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport.",
+      "como_funciona": "Es un foco redondo con aro cromado, dentro de un marco vertical negro en la esquina del parachoques, más abajo que el foco principal para alumbrar bajo la niebla sin reflejarse en ella. Según el manual del TA usa una ampolleta GE881 (H27W/1) de 27 W o 51 W. Se enciende con el anillo de la palanca de luces, con la llave en ON y solo cuando están encendidas las luces de posición o bajas. Los neblineros vienen de serie en el TA Sport. La corriente llega por el fusible de neblineros, de 15 A, del panel interior y su relé; lo más probable es que el relé tome corriente del circuito de posición.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
-          "id": "electrical.engine_fuse_box",
+          "id": "fuses.int_front_fog",
           "relacion": "recibe_de",
-          "nota": "Su fusible y relé están en la caja del vano."
+          "nota": "Su fusible es el de los neblineros delanteros, de 15 A, en el panel interior; pasa por el relé de neblineros."
         },
         {
           "id": "lighting.headlamp_right",
@@ -546,9 +601,14 @@
           "nota": "Funcionan en par."
         },
         {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "Su interruptor está en la palanca de luces."
+          "nota": "El anillo de la palanca de luces los enciende, con las luces de posición encendidas."
+        },
+        {
+          "id": "electrical.ground_front_right",
+          "relacion": "conecta_con",
+          "nota": "Probablemente devuelve la corriente por la masa del vano derecha."
         }
       ],
       "sintomas_falla": [
@@ -612,8 +672,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su fusible y relé están en la caja del motor."
+            "id": "fuses.int_front_fog",
+            "por_que": "Su fusible es el de los neblineros, de 15 A, en el panel bajo el volante."
+          },
+          {
+            "id": "lighting.light_switch_stalk",
+            "por_que": "Se encienden con el anillo de la palanca de luces."
           },
           {
             "id": "lighting.headlamp_right",
@@ -632,7 +696,7 @@
     },
     "lighting.turn_signal_front_left": {
       "funcion": "Avisa con destellos ámbar que el auto va a doblar o cambiar de pista hacia el lado izquierdo; también parpadea con las balizas.",
-      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, un circuito de destellos lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
+      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, la unidad de destellos (una pieza aparte del módulo de carrocería) lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
@@ -641,19 +705,29 @@
           "nota": "Va dentro del conjunto del foco delantero."
         },
         {
-          "id": "lighting.side_repeater_left",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el repetidor del espejo."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "La unidad de destellos le manda la corriente intermitente."
         },
         {
-          "id": "lighting.tail_lamp_left",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el intermitente trasero."
-        },
-        {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "El destello lo genera un relé o el módulo de carrocería según versión (no confirmado)."
+          "nota": "Moviendo la palanca de luces hacia arriba o abajo se elige el lado."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, su corriente viene del fusible de los intermitentes, de 10 A, del panel interior."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Para las balizas usa el fusible de las balizas, de 15 A, que tiene corriente siempre."
+        },
+        {
+          "id": "electrical.ground_front_left",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelve a la batería por la masa del vano izquierda."
         }
       ],
       "sintomas_falla": [
@@ -715,12 +789,16 @@
         },
         "necesita": [
           {
-            "id": "electronics.bcm",
-            "por_que": "Es el que lo hace parpadear."
+            "id": "lighting.flasher_unit",
+            "por_que": "Sin la unidad de destellos no parpadea."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables le llega la corriente."
+            "id": "fuses.int_turn_signal",
+            "por_que": "Los intermitentes usan el fusible de 10 A del panel interior, con la llave en ON."
+          },
+          {
+            "id": "lighting.light_switch_stalk",
+            "por_que": "La palanca elige el lado."
           }
         ],
         "si_falla": {
@@ -736,7 +814,7 @@
     },
     "lighting.turn_signal_front_right": {
       "funcion": "Avisa con destellos ámbar que el auto va a doblar o cambiar de pista hacia el lado derecho; también parpadea con las balizas.",
-      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, un circuito de destellos lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
+      "como_funciona": "Va dentro del foco delantero, en su extremo interior junto a la parrilla, con un reflector propio. Según el manual del TA usa una ampolleta PY21W (ámbar). Al mover la palanca, la unidad de destellos (una pieza aparte del módulo de carrocería) lo hace parpadear junto con el intermitente LED del espejo y el intermitente trasero del mismo lado. Si una ampolleta se quema, los demás del lado suelen parpadear más rápido como aviso.",
       "zona": "exterior_delantero",
       "relacionadas": [
         {
@@ -745,19 +823,29 @@
           "nota": "Va dentro del conjunto del foco delantero."
         },
         {
-          "id": "lighting.side_repeater_right",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el repetidor del espejo."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "La unidad de destellos le manda la corriente intermitente."
         },
         {
-          "id": "lighting.tail_lamp_right",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el intermitente trasero."
-        },
-        {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "El destello lo genera un relé o el módulo de carrocería según versión (no confirmado)."
+          "nota": "Moviendo la palanca de luces hacia arriba o abajo se elige el lado."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, su corriente viene del fusible de los intermitentes, de 10 A, del panel interior."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Para las balizas usa el fusible de las balizas, de 15 A, que tiene corriente siempre."
+        },
+        {
+          "id": "electrical.ground_front_right",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelve a la batería por la masa del vano derecha."
         }
       ],
       "sintomas_falla": [
@@ -819,12 +907,16 @@
         },
         "necesita": [
           {
-            "id": "electronics.bcm",
-            "por_que": "Es el que lo hace parpadear."
+            "id": "lighting.flasher_unit",
+            "por_que": "Sin la unidad de destellos no parpadea."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables le llega la corriente."
+            "id": "fuses.int_turn_signal",
+            "por_que": "Los intermitentes usan el fusible de 10 A del panel interior, con la llave en ON."
+          },
+          {
+            "id": "lighting.light_switch_stalk",
+            "por_que": "La palanca elige el lado."
           }
         ],
         "si_falla": {
@@ -854,14 +946,24 @@
           "nota": "Parpadea junto con el intermitente delantero."
         },
         {
-          "id": "lighting.tail_lamp_left",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el intermitente trasero."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "La unidad de destellos le manda la corriente intermitente."
         },
         {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "Recibe la señal de destello."
+          "nota": "Parpadea cuando la palanca elige su lado."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, su corriente viene del fusible de los intermitentes, de 10 A."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Con las balizas, del fusible de las balizas, de 15 A."
         }
       ],
       "sintomas_falla": [
@@ -902,8 +1004,12 @@
         },
         "necesita": [
           {
-            "id": "electronics.bcm",
-            "por_que": "Es el que lo hace parpadear."
+            "id": "lighting.flasher_unit",
+            "por_que": "Sin la unidad de destellos no parpadea."
+          },
+          {
+            "id": "fuses.int_turn_signal",
+            "por_que": "Su corriente viene del fusible de los intermitentes, de 10 A."
           },
           {
             "id": "electronics.main_wiring_harness",
@@ -936,14 +1042,24 @@
           "nota": "Parpadea junto con el intermitente delantero."
         },
         {
-          "id": "lighting.tail_lamp_right",
-          "relacion": "conecta_con",
-          "nota": "Parpadea junto con el intermitente trasero."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "La unidad de destellos le manda la corriente intermitente."
         },
         {
-          "id": "electronics.bcm",
+          "id": "lighting.light_switch_stalk",
           "relacion": "controlada_por",
-          "nota": "Recibe la señal de destello."
+          "nota": "Parpadea cuando la palanca elige su lado."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, su corriente viene del fusible de los intermitentes, de 10 A."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Con las balizas, del fusible de las balizas, de 15 A."
         }
       ],
       "sintomas_falla": [
@@ -984,8 +1100,12 @@
         },
         "necesita": [
           {
-            "id": "electronics.bcm",
-            "por_que": "Es el que lo hace parpadear."
+            "id": "lighting.flasher_unit",
+            "por_que": "Sin la unidad de destellos no parpadea."
+          },
+          {
+            "id": "fuses.int_turn_signal",
+            "por_que": "Su corriente viene del fusible de los intermitentes, de 10 A."
           },
           {
             "id": "electronics.main_wiring_harness",
@@ -1013,24 +1133,29 @@
           "nota": "El interruptor del pedal de freno enciende la luz de freno."
         },
         {
-          "id": "lighting.tail_lamp_right",
-          "relacion": "conecta_con",
-          "nota": "Funcionan en par."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "El intermitente recibe la corriente intermitente de la unidad de destellos."
         },
         {
-          "id": "lighting.high_mount_stop_lamp",
-          "relacion": "conecta_con",
-          "nota": "Se encienden junto con la tercera luz de freno."
+          "id": "fuses.int_stop_lamp",
+          "relacion": "recibe_de",
+          "nota": "La luz de freno usa el fusible de luces de freno, de 15 A, del panel interior."
         },
         {
-          "id": "lighting.turn_signal_front_left",
-          "relacion": "conecta_con",
-          "nota": "Su intermitente parpadea junto con el delantero."
+          "id": "fuses.int_tail_lh",
+          "relacion": "recibe_de",
+          "nota": "La luz de posición usa el fusible de luces de posición izquierdas, de 10 A."
         },
         {
-          "id": "lighting.rear_bumper_lamp_left",
+          "id": "fuses.int_relay_tail",
+          "relacion": "controlada_por",
+          "nota": "El relé de luces de posición del panel interior enciende su luz de posición."
+        },
+        {
+          "id": "electrical.ground_rear_left",
           "relacion": "conecta_con",
-          "nota": "La luz de retroceso de ese lado va más abajo, en el parachoques."
+          "nota": "Probablemente vuelve a la batería por la masa trasera izquierda."
         }
       ],
       "sintomas_falla": [
@@ -1098,12 +1223,16 @@
             "por_que": "Enciende la luz de freno al pisar el pedal."
           },
           {
-            "id": "electronics.bcm",
-            "por_que": "Enciende la posición y hace parpadear el intermitente."
+            "id": "lighting.flasher_unit",
+            "por_que": "Hace parpadear el intermitente."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Los cables llegan por el portalón hasta el foco."
+            "id": "fuses.int_turn_signal",
+            "por_que": "El intermitente usa el fusible de los intermitentes, de 10 A."
+          },
+          {
+            "id": "fuses.int_hazard",
+            "por_que": "Con las balizas usa el fusible de las balizas, de 15 A."
           }
         ],
         "si_falla": {
@@ -1128,24 +1257,29 @@
           "nota": "El interruptor del pedal de freno enciende la luz de freno."
         },
         {
-          "id": "lighting.tail_lamp_left",
-          "relacion": "conecta_con",
-          "nota": "Funcionan en par."
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "El intermitente recibe la corriente intermitente de la unidad de destellos."
         },
         {
-          "id": "lighting.high_mount_stop_lamp",
-          "relacion": "conecta_con",
-          "nota": "Se encienden junto con la tercera luz de freno."
+          "id": "fuses.int_stop_lamp",
+          "relacion": "recibe_de",
+          "nota": "La luz de freno usa el fusible de luces de freno, de 15 A, del panel interior."
         },
         {
-          "id": "lighting.turn_signal_front_right",
-          "relacion": "conecta_con",
-          "nota": "Su intermitente parpadea junto con el delantero."
+          "id": "fuses.int_tail_rh",
+          "relacion": "recibe_de",
+          "nota": "La luz de posición usa el fusible de luces de posición derechas, de 10 A."
         },
         {
-          "id": "lighting.rear_bumper_lamp_right",
+          "id": "fuses.int_relay_tail",
+          "relacion": "controlada_por",
+          "nota": "El relé de luces de posición del panel interior enciende su luz de posición."
+        },
+        {
+          "id": "electrical.ground_rear_right",
           "relacion": "conecta_con",
-          "nota": "La luz de retroceso de ese lado va más abajo, en el parachoques."
+          "nota": "Probablemente vuelve a la batería por la masa trasera derecha."
         }
       ],
       "sintomas_falla": [
@@ -1213,12 +1347,16 @@
             "por_que": "Enciende la luz de freno al pisar el pedal."
           },
           {
-            "id": "electronics.bcm",
-            "por_que": "Enciende la posición y hace parpadear el intermitente."
+            "id": "lighting.flasher_unit",
+            "por_que": "Hace parpadear el intermitente."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Los cables llegan por el portalón hasta el foco."
+            "id": "fuses.int_turn_signal",
+            "por_que": "El intermitente usa el fusible de los intermitentes, de 10 A."
+          },
+          {
+            "id": "fuses.int_hazard",
+            "por_que": "Con las balizas usa el fusible de las balizas, de 15 A."
           }
         ],
         "si_falla": {
@@ -1253,9 +1391,14 @@
           "nota": "Se enciende junto con la luz de freno derecha."
         },
         {
-          "id": "electronics.main_wiring_harness",
+          "id": "fuses.int_stop_lamp",
           "relacion": "recibe_de",
-          "nota": "Su cable pasa por el ramal del portalón."
+          "nota": "Su fusible es el de luces de freno, de 15 A, en el panel interior."
+        },
+        {
+          "id": "electrical.ground_rear_right",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelve a la batería por la masa trasera derecha."
         }
       ],
       "sintomas_falla": [
@@ -1317,11 +1460,11 @@
         "necesita": [
           {
             "id": "brakes.pedal_stop_switch",
-            "por_que": "El interruptor del pedal la enciende."
+            "por_que": "Se enciende cuando el interruptor del pedal detecta que frenas."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Los cables suben por el portalón hasta ella."
+            "id": "fuses.int_stop_lamp",
+            "por_que": "Su fusible es el de luces de freno, de 15 A."
           }
         ],
         "si_falla": {
@@ -1345,19 +1488,29 @@
           "nota": "Se encienden junto con las luces de posición."
         },
         {
-          "id": "lighting.tail_lamp_right",
-          "relacion": "conecta_con",
-          "nota": "Se encienden junto con las luces de posición."
-        },
-        {
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "Se encienden con la palanca de luces."
         },
         {
-          "id": "electronics.main_wiring_harness",
+          "id": "fuses.int_tail_lh",
           "relacion": "recibe_de",
-          "nota": "Su cable pasa por el ramal del parachoques trasero."
+          "nota": "Se alimentan del fusible de luces de posición izquierdas, de 10 A."
+        },
+        {
+          "id": "fuses.int_tail_rh",
+          "relacion": "recibe_de",
+          "nota": "El manual también las lista en el fusible de posición derechas, de 10 A."
+        },
+        {
+          "id": "fuses.int_relay_tail",
+          "relacion": "controlada_por",
+          "nota": "El relé de luces de posición del panel interior las enciende."
+        },
+        {
+          "id": "electrical.ground_rear_left",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelven a la batería por la masa trasera izquierda."
         }
       ],
       "sintomas_falla": [
@@ -1417,12 +1570,12 @@
         },
         "necesita": [
           {
-            "id": "electronics.bcm",
-            "por_que": "Las enciende junto con las luces de posición."
+            "id": "fuses.int_relay_tail",
+            "por_que": "Se encienden por el relé de luces de posición."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables les llega la corriente."
+            "id": "electronics.bcm",
+            "por_que": "El módulo de carrocería maneja ese relé junto con las luces de posición."
           }
         ],
         "si_falla": {
@@ -1450,14 +1603,19 @@
           "nota": "El foco trasero del mismo lado lleva freno, posición e intermitente."
         },
         {
-          "id": "lighting.rear_bumper_lamp_right",
-          "relacion": "conecta_con",
-          "nota": "Funcionan en par."
+          "id": "fuses.eng_backup_lamp",
+          "relacion": "recibe_de",
+          "nota": "La luz de retroceso usa el fusible de luces de marcha atrás, de 10 A, de la caja del vano."
         },
         {
-          "id": "electronics.main_wiring_harness",
+          "id": "fuses.int_tail_lh",
           "relacion": "recibe_de",
-          "nota": "Su cable pasa por el ramal del parachoques trasero."
+          "nota": "La parte roja, si es luz de posición (por confirmar), usa el fusible de posición izquierda, de 10 A."
+        },
+        {
+          "id": "electrical.ground_rear_left",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelve a la batería por la masa trasera izquierda."
         }
       ],
       "sintomas_falla": [
@@ -1522,8 +1680,8 @@
             "por_que": "El interruptor de la caja la enciende al poner reversa."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables le llega la corriente."
+            "id": "fuses.eng_backup_lamp",
+            "por_que": "La luz de retroceso depende del fusible de marcha atrás, de 10 A, de la caja del vano."
           }
         ],
         "si_falla": {
@@ -1552,14 +1710,19 @@
           "nota": "El foco trasero del mismo lado lleva freno, posición e intermitente."
         },
         {
-          "id": "lighting.rear_bumper_lamp_left",
-          "relacion": "conecta_con",
-          "nota": "Funcionan en par."
+          "id": "fuses.eng_backup_lamp",
+          "relacion": "recibe_de",
+          "nota": "La luz de retroceso usa el fusible de luces de marcha atrás, de 10 A, de la caja del vano."
         },
         {
-          "id": "electronics.main_wiring_harness",
+          "id": "fuses.int_tail_rh",
           "relacion": "recibe_de",
-          "nota": "Su cable pasa por el ramal del parachoques trasero."
+          "nota": "La parte roja, si es luz de posición (por confirmar), usa el fusible de posición derecha, de 10 A."
+        },
+        {
+          "id": "electrical.ground_rear_right",
+          "relacion": "conecta_con",
+          "nota": "Probablemente vuelve a la batería por la masa trasera derecha."
         }
       ],
       "sintomas_falla": [
@@ -1624,8 +1787,8 @@
             "por_que": "El interruptor de la caja la enciende al poner reversa."
           },
           {
-            "id": "electronics.main_wiring_harness",
-            "por_que": "Por esos cables le llega la corriente."
+            "id": "fuses.eng_backup_lamp",
+            "por_que": "La luz de retroceso depende del fusible de marcha atrás, de 10 A, de la caja del vano."
           }
         ],
         "si_falla": {
@@ -1639,8 +1802,8 @@
       }
     },
     "lighting.interior_lamps": {
-      "funcion": "Iluminan la cabina y el maletero: las luces de lectura de adelante y la luz del maletero.",
-      "como_funciona": "Según el manual del TA, la luz de mapa (delante del sunroof) usa W10W y la del maletero una ampolleta tubular (festoon) de 5 W. Las de lectura se encienden con su botón o al abrir una puerta; la del maletero, al abrir el portalón. El módulo de carrocería las apaga solas después de un rato para no descargar la batería.",
+      "funcion": "Iluminan la cabina y el maletero: las dos luces de lectura de la consola de techo y la luz del maletero.",
+      "como_funciona": "Las luces de lectura van en la consola de techo, entre el parabrisas y el techo corredizo, junto a un interruptor de puerta y la palanca del techo corredizo. Según el manual del TA usan ampolleta W10W y cada una se prende apretando su mica. La del maletero usa una ampolleta tubular (festoon) de 5 W y se enciende al abrir el portalón. El módulo de carrocería las apaga solas después de un rato para no descargar la batería.",
       "zona": "techo",
       "relacionadas": [
         {
@@ -1654,14 +1817,14 @@
           "nota": "El interruptor del portalón enciende la luz del maletero."
         },
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_room1",
           "relacion": "recibe_de",
-          "nota": "Su fusible está en la caja interior."
+          "nota": "Su fusible es el de luces interiores (ROOM 1), de 10 A, parte del fusible de memoria."
         },
         {
-          "id": "electrical.battery",
+          "id": "fuses.int_room2",
           "relacion": "recibe_de",
-          "nota": "Funcionan con el auto apagado, así que una luz que queda encendida descarga la batería."
+          "nota": "El fusible de la luz de techo (ROOM 2), de 10 A, alimenta el relé de luz interior."
         },
         {
           "id": "lighting.dome_lamp",
@@ -1726,15 +1889,15 @@
         }
       ],
       "simple": {
-        "que_es": "Son las luces de lectura de adelante y la luz del maletero.",
+        "que_es": "Son las dos luces de lectura de la consola de techo y la luz del maletero.",
         "cuando_funciona": {
           "estado": "segun_condicion",
           "texto": "Se encienden al abrir una puerta o el portalón, o con su botón, y se apagan solas después de un rato."
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Reciben su corriente por la caja de fusibles interior."
+            "id": "fuses.int_room1",
+            "por_que": "Su fusible es el de luces interiores (ROOM 1), de 10 A, parte del fusible de memoria."
           },
           {
             "id": "electronics.bcm",
@@ -1757,7 +1920,7 @@
     },
     "lighting.dome_lamp": {
       "funcion": "Ilumina la cabina desde el centro del techo.",
-      "como_funciona": "Según el manual del TA, usa una ampolleta tubular (festoon) de 8 W detrás de una mica. Su interruptor tiene tres posiciones: encendida, apagada y puerta. En la posición de puerta se enciende sola al abrir cualquier puerta, y el módulo de carrocería la apaga después de un rato para no descargar la batería.",
+      "como_funciona": "Es un plafón rectangular en el centro del techo, detrás del techo corredizo (posición por confirmar). Según el manual del TA usa una ampolleta tubular (festoon) de 8 W detrás de una mica. Su interruptor tiene tres posiciones: encendida, apagada y puerta. En la posición de puerta se enciende sola al abrir cualquier puerta, y el módulo de carrocería la apaga después de un rato para no descargar la batería.",
       "zona": "techo",
       "relacionadas": [
         {
@@ -1776,9 +1939,9 @@
           "nota": "La chapa de cada puerta avisa cuando su puerta se abre."
         },
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_room2",
           "relacion": "recibe_de",
-          "nota": "Su fusible está en la caja interior."
+          "nota": "Su fusible es el de la luz de techo (ROOM 2), de 10 A, que alimenta el relé de luz interior."
         },
         {
           "id": "lighting.interior_lamps",
@@ -1786,9 +1949,9 @@
           "nota": "Trabaja junto con las luces de lectura y la del maletero."
         },
         {
-          "id": "electrical.battery",
+          "id": "fuses.int_room1",
           "relacion": "recibe_de",
-          "nota": "Funciona con el auto apagado: si queda encendida, descarga la batería."
+          "nota": "El fusible de memoria ROOM 1, de 10 A, alimenta las luces interiores con el auto apagado."
         }
       ],
       "sintomas_falla": [
@@ -1845,8 +2008,8 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Recibe su corriente por la caja de fusibles interior."
+            "id": "fuses.int_room2",
+            "por_que": "Su fusible es el de la luz de techo (ROOM 2), de 10 A, que alimenta el relé de luz interior."
           },
           {
             "id": "electronics.bcm",
@@ -1868,6 +2031,209 @@
           ],
           "puedo_seguir": "si",
           "que_hacer": "Si queda prendida, ponla en apagado para no descargar la batería y revisa qué puerta no cierra bien."
+        }
+      }
+    },
+    "lighting.light_switch_stalk": {
+      "funcion": "Es la palanca a la izquierda del volante que enciende las luces, los neblineros y los intermitentes, y hace el cambio de luces.",
+      "como_funciona": "Girando la punta eliges luces de posición o faros; con la llave en ON, en faros cierra el relé de luz baja de la caja del vano, y empujándola pasa al relé de luz alta; tirándola hacia ti hace destellos aunque las luces estén apagadas. Las luces de posición las enciende el módulo de carrocería con el relé de posición, por eso se apagan solas al sacar la llave y abrir la puerta. El anillo enciende los neblineros, con las posiciones encendidas. Subiéndola o bajándola reparte al lado elegido la corriente intermitente que le manda la unidad de destellos. Que la palanca vaya directo a los relés y no por el módulo es lo más probable, no un dato. Va a la izquierda de la columna (manual del TA).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "Va a la izquierda de la columna, detrás del volante."
+        },
+        {
+          "id": "fuses.relay_head_lo",
+          "relacion": "controla",
+          "nota": "En la posición de faros cierra el relé de luz baja."
+        },
+        {
+          "id": "fuses.relay_head_hi",
+          "relacion": "controla",
+          "nota": "Empujándola, o tirándola para el destello, cierra el relé de luz alta."
+        },
+        {
+          "id": "lighting.flasher_unit",
+          "relacion": "recibe_de",
+          "nota": "Recibe la corriente intermitente de la unidad de destellos y la manda al lado elegido."
+        },
+        {
+          "id": "lighting.hazard_switch",
+          "relacion": "conecta_con",
+          "nota": "Con las balizas apagadas, la corriente de los intermitentes pasa por el botón de balizas antes de llegar a ella."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "controla",
+          "nota": "Bajándola parpadean los intermitentes izquierdos; subiéndola, los derechos."
+        }
+      ],
+      "sintomas_falla": [
+        "Los intermitentes no se cortan solos al enderezar el volante",
+        "Falla la luz alta o el destello, pero la baja funciona",
+        "Las luces se apagan o parpadean al mover la palanca"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la palanca a la izquierda del volante para prender las luces, los neblineros y los intermitentes.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Los faros e intermitentes funcionan con la llave en ON; las luces de posición, aunque no haya llave."
+        },
+        "necesita": [
+          {
+            "id": "electrical.ignition_switch",
+            "por_que": "Los faros y los intermitentes solo funcionan con la llave en ON."
+          },
+          {
+            "id": "lighting.flasher_unit",
+            "por_que": "Para los intermitentes necesita la corriente intermitente de la unidad de destellos."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Alguna luz no prende desde la palanca",
+            "El intermitente no se corta solo"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa primero ampolletas y fusibles; si fallan varias luces desde la palanca, llévala al taller eléctrico."
+        }
+      }
+    },
+    "lighting.hazard_switch": {
+      "funcion": "Es el botón rojo del triángulo que hace parpadear los cuatro intermitentes a la vez, aunque no haya llave puesta.",
+      "como_funciona": "Tiene corriente siempre por el fusible de las balizas, de 15 A. Al apretarlo manda esa corriente a la unidad de destellos y conecta los dos lados a la vez, así que parpadean los seis intermitentes. Con el botón suelto cumple otro papel: según el manual del TA, en los autos fuera de Europa el fusible de los intermitentes (10 A, con la llave en ON) pasa por este botón antes de llegar a la unidad de destellos. Va arriba al centro del tablero, sobre la radio (manual del TA).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de las balizas, de 15 A, que tiene corriente siempre."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "relacion": "recibe_de",
+          "nota": "Con las balizas apagadas, deja pasar la corriente del fusible de los intermitentes, de 10 A."
+        },
+        {
+          "id": "lighting.flasher_unit",
+          "relacion": "controla",
+          "nota": "Le manda la corriente a la unidad de destellos y, al apretarlo, conecta los dos lados."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "conecta_con",
+          "nota": "Con el botón suelto, la corriente de los intermitentes sigue hacia la palanca de luces."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va arriba al centro del tablero, sobre la radio."
+        }
+      ],
+      "sintomas_falla": [
+        "Las balizas no funcionan",
+        "Los intermitentes dejan de funcionar aunque las ampolletas estén buenas",
+        "El botón queda hundido o no se enciende su luz"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el botón rojo del triángulo, en el centro del tablero, que prende las balizas.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Prende las balizas cuando lo aprietas, aunque el auto esté apagado y sin llave."
+        },
+        "necesita": [
+          {
+            "id": "fuses.int_hazard",
+            "por_que": "Su fusible es el de las balizas, de 15 A."
+          },
+          {
+            "id": "lighting.flasher_unit",
+            "por_que": "La unidad de destellos es la que hace parpadear las luces."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Las balizas no prenden",
+            "Tampoco funcionan los intermitentes"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Revisa los fusibles de balizas (15 A) e intermitentes (10 A) bajo el volante y lleva el auto a revisar."
+        }
+      }
+    },
+    "lighting.flasher_unit": {
+      "funcion": "Es el relé electrónico que hace parpadear los intermitentes y las balizas.",
+      "como_funciona": "Recibe una corriente continua y la corta y la conecta más o menos una vez y media por segundo. Con los intermitentes, esa corriente viene del fusible de los intermitentes (10 A) pasando por el botón de balizas, y la unidad la manda a la palanca, que elige el lado; con las balizas, viene del fusible de balizas (15 A) y el botón la manda a los dos lados. Si una ampolleta se quema, mide menos corriente y parpadea más rápido para avisar. Que es una pieza aparte del módulo de carrocería está confirmado por el manual del TA; lo más probable es que el módulo use este circuito para los destellos al cerrar y abrir. Ubicación típica, por confirmar en el auto: detrás del botón de balizas, o enchufada en el panel de fusibles interior.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "lighting.hazard_switch",
+          "relacion": "controlada_por",
+          "nota": "Le llega la corriente a través del botón de balizas, que también elige si destellan los dos lados."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "relacion": "recibe_de",
+          "nota": "Para las balizas usa el fusible de las balizas, de 15 A."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "alimenta",
+          "nota": "Manda la corriente intermitente a la palanca, que la reparte al lado elegido."
+        },
+        {
+          "id": "lighting.turn_signal_front_left",
+          "relacion": "alimenta",
+          "nota": "Hace parpadear los intermitentes izquierdos."
+        },
+        {
+          "id": "lighting.turn_signal_front_right",
+          "relacion": "alimenta",
+          "nota": "Y los derechos, o los dos lados con las balizas."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Lo más probable es que el módulo de carrocería la use para los destellos al cerrar y abrir con el control."
+        }
+      ],
+      "sintomas_falla": [
+        "Los intermitentes quedan prendidos fijos sin parpadear",
+        "No funcionan ni los intermitentes ni las balizas",
+        "Parpadeo muy rápido aunque las ampolletas estén buenas"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es el relé que hace parpadear los intermitentes y las balizas; si una ampolleta se quema, parpadea más rápido.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Trabaja cuando pones el intermitente con la llave en ON, o las balizas en cualquier momento."
+        },
+        "necesita": [
+          {
+            "id": "lighting.hazard_switch",
+            "por_que": "La corriente de los intermitentes pasa primero por el botón de balizas."
+          },
+          {
+            "id": "fuses.int_turn_signal",
+            "por_que": "Con la llave en ON, su corriente viene del fusible de los intermitentes, de 10 A."
+          },
+          {
+            "id": "fuses.int_hazard",
+            "por_que": "Para las balizas usa el fusible de las balizas, de 15 A."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Intermitentes fijos o apagados",
+            "Parpadeo rápido con ampolletas buenas"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si parpadea rápido, revisa las ampolletas; si no parpadea nada, revisa los fusibles de 10 A y 15 A y luego la unidad."
         }
       }
     }

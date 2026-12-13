@@ -54,13 +54,15 @@
       },
       {
         "titulo": "La bomba la aspira y la filtra",
-        "texto": "Al dar contacto, la bomba eléctrica sumergida en el estanque se enciende y aspira bencina. Dentro del mismo módulo, el filtro retiene la suciedad antes de que salga hacia el motor.",
+        "texto": "Al dar contacto, el computador cierra el relé de la bomba de la caja del vano, protegido por el fusible de 15 A, y la bomba sumergida en el estanque aspira bencina (lo habitual es que primero funcione unos segundos para cargar la tubería). Dentro del mismo módulo, el filtro retiene la suciedad.",
         "part_ids": [
-          "fuel.tank",
+          "electronics.ecm",
+          "fuses.eng_fuel_pump",
+          "fuses.relay_fuel_pump",
           "fuel.pump_module",
           "fuel.filter"
         ],
-        "flujo": "combustible"
+        "flujo": "electricidad"
       },
       {
         "titulo": "Viaja bajo el piso hasta el motor",
@@ -74,10 +76,12 @@
       },
       {
         "titulo": "El computador calcula cuánta bencina hace falta",
-        "texto": "El sensor de presión y temperatura del múltiple le informa al ECM cuánto aire está entrando. Con eso el ECM calcula cuánto tiempo debe abrir cada inyector.",
+        "texto": "El sensor de presión y temperatura del múltiple le informa al computador cuánto aire está entrando. Los inyectores tienen corriente por el relé principal y el fusible de inyectores, de 15 A; el computador abre cada uno el tiempo justo.",
         "part_ids": [
           "electronics.sensor_map_iat",
           "electronics.ecm",
+          "fuses.relay_engine",
+          "fuses.eng_injector",
           "fuel.rail_injectors"
         ],
         "flujo": "senal"
@@ -174,7 +178,7 @@
     },
     "fuel.pump_module": {
       "funcion": "Saca la bencina del estanque y la manda a presión hacia el motor; además mide cuánta bencina queda.",
-      "como_funciona": "Es un conjunto que va dentro del estanque: una bomba eléctrica sumergida, el filtro de combustible y el flotador del medidor de nivel. La bomba funciona solo con el contacto dado o el motor en marcha, y se enfría con la misma bencina que la rodea. Se accede a él por una tapa de servicio bajo el cojín del asiento trasero.",
+      "como_funciona": "Es un conjunto que va dentro del estanque: una bomba eléctrica sumergida, el filtro de combustible y el flotador del medidor de nivel. Recibe corriente por el relé de la bomba de bencina de la caja del vano, protegido por el fusible de 15 A (manual del TA). Lo habitual es que el computador la haga funcionar unos segundos al dar contacto para cargar la tubería y que la apague si el motor se detiene; en el TA no hay interruptor de corte por choque. Se enfría con la misma bencina que la rodea y se accede a ella por una tapa bajo el cojín del asiento trasero.",
       "zona": "bajo_el_auto",
       "relacionadas": [
         {
@@ -203,9 +207,9 @@
           "nota": "Su flotador entrega la señal del indicador de bencina."
         },
         {
-          "id": "body.seat_rear",
-          "relacion": "conecta_con",
-          "nota": "Su tapa de servicio está bajo el cojín del asiento trasero."
+          "id": "fuses.relay_fuel_pump",
+          "relacion": "controlada_por",
+          "nota": "El relé de la bomba, en la caja del vano, le da la corriente; lo más probable es que lo cierre el computador."
         }
       ],
       "sintomas_falla": [
@@ -228,12 +232,12 @@
             "por_que": "Tiene que estar sumergida en la bencina del estanque."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "Funciona con la corriente de la batería."
+            "id": "fuses.eng_fuel_pump",
+            "por_que": "Su fusible es el de la bomba de bencina, de 15 A, en la caja del vano."
           },
           {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Su fusible y su relé le dan la corriente."
+            "id": "fuses.relay_fuel_pump",
+            "por_que": "Su relé, en la caja del vano, es el que la enciende."
           },
           {
             "id": "electronics.ecm",
@@ -247,7 +251,7 @@
             "El indicador de bencina marca cualquier cosa"
           ],
           "puedo_seguir": "no",
-          "que_hacer": "Si el motor se corta andando, orilla el auto y pide grúa; antes revisa que tenga bencina."
+          "que_hacer": "Si el motor se corta andando, orilla y pide grúa; antes revisa que tenga bencina y el fusible de la bomba (15 A) del vano."
         }
       }
     },
@@ -511,6 +515,16 @@
           "id": "engine.block",
           "relacion": "alimenta",
           "nota": "Rocían la bencina hacia la entrada de cada cilindro."
+        },
+        {
+          "id": "fuses.eng_injector",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de los inyectores, de 15 A, en la caja del vano."
+        },
+        {
+          "id": "fuses.relay_engine",
+          "relacion": "recibe_de",
+          "nota": "Tienen corriente solo cuando el relé principal del motor está cerrado."
         }
       ],
       "sintomas_falla": [
@@ -538,6 +552,10 @@
           {
             "id": "electronics.sensor_ckp",
             "por_que": "Sin la señal de giro del motor el computador no sabe cuándo inyectar."
+          },
+          {
+            "id": "fuses.eng_e1",
+            "por_que": "El relé principal que los alimenta se protege con el fusible E1, de 30 A."
           }
         ],
         "si_falla": {
@@ -653,6 +671,11 @@
           "id": "electronics.ecm",
           "relacion": "controlada_por",
           "nota": "El ECM decide cuánto abrirla."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Se alimenta del fusible S1, de 10 A, de sensores y válvulas del motor."
         }
       ],
       "sintomas_falla": [
@@ -679,6 +702,10 @@
           {
             "id": "electronics.ecm",
             "por_que": "El computador la abre y la cierra."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Su corriente viene del fusible S1, de 10 A, de la caja del vano."
           }
         ],
         "si_falla": {

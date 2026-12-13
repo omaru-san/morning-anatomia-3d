@@ -1131,7 +1131,7 @@
         {
           "id": "cooling.fan",
           "nombre_es": "Electroventilador",
-          "descripcion": "Ventilador eléctrico con relé propio (fusible 30A).",
+          "descripcion": "Ventilador eléctrico con relé propio en la caja del vano (fusible de 40 A según el manual del TA).",
           "ubicacion": "Cara trasera del radiador.",
           "posicion_aprox": {
             "x": 0.091,
@@ -2071,7 +2071,7 @@
         {
           "id": "steering.mdps_motor",
           "nombre_es": "Motor y módulo MDPS (dirección asistida eléctrica)",
-          "descripcion": "Motor eléctrico con ECU integrada (fusible 80A).",
+          "descripcion": "Motor eléctrico de la dirección asistida; su computador es una pieza aparte (steering.mdps_ecu). Potencia por el fusible de 80 A del multifusible.",
           "ubicacion": "En la columna de dirección, bajo el tablero, lado conductor.",
           "posicion_aprox": {
             "x": 0.38,
@@ -2086,7 +2086,7 @@
             "https://www.kia.com/content/dam/kwcms/cl/es/files/fichas-tecnicas/FichasTecnicas/Ficha-Técnica-Morning-C%20(2).pdf",
             "https://resource.digitaldealer.com.au/pdf/2651556515bb3ff26961c8806871492.pdf"
           ],
-          "nota": "MDPS confirmado; que sea de tipo COLUMNA (C-MDPS) y no de cremallera NO se pudo confirmar con fuente primaria (es lo habitual en este segmento Kia)."
+          "nota": "Dirección eléctrica confirmada para el auto chileno (ficha Kia Chile 2015 y catálogo TA: «MDPS»). Que sea de columna (C-MDPS) y no de cremallera sigue sin fuente primaria, aunque es lo habitual en este segmento Kia."
         },
         {
           "id": "steering.rack",
@@ -2144,6 +2144,26 @@
             "https://www.kia.com/content/dam/kwcms/cl/es/files/garantia-kia/Libreta-Garant%C3%ADa-KIA-3a%C3%B1os.pdf"
           ],
           "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+        },
+        {
+          "id": "steering.mdps_ecu",
+          "nombre_es": "Computador de la dirección eléctrica",
+          "descripcion": "Módulo que decide cuánta ayuda da el motor de la dirección según la fuerza en el volante y la velocidad. Se alimenta por un fusible propio de 80 A desde la batería.",
+          "ubicacion": "En la columna de dirección, bajo el tablero, pegado al motor de asistencia, hacia el cortafuego.",
+          "posicion_aprox": {
+            "x": 0.379,
+            "y": 0.213,
+            "z": 0.478
+          },
+          "forma": "caja de aluminio ~105x85x32 mm con tapa y dos conectores",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (págs. 7-64 a 7-66)"
+          ],
+          "nota": "Que el auto chileno tiene dirección eléctrica está confirmado (CL-2015, TA-PE). La posición junto al motor de asistencia es un supuesto. Ubicación típica, por confirmar en el auto."
         }
       ]
     },
@@ -2650,19 +2670,22 @@
         {
           "id": "electrical.battery_terminals",
           "nombre_es": "Bornes de batería (+/-)",
-          "descripcion": "Terminal positivo con multifusible y negativo a masa.",
-          "ubicacion": "Sobre la batería, en el borde interior: positivo adelante con tapa roja y multifusible, negativo atrás.",
+          "descripcion": "Borne positivo con tapa roja y, sobre la tapa, un fusible AMS de 10 A para la gestión del alternador; borne negativo a masa. El multifusible (alternador 125 A y dirección 80 A) no va aquí: está apernado en la caja del vano.",
+          "ubicacion": "Sobre la batería, en el borde interior: positivo adelante con tapa roja y fusible AMS, negativo atrás.",
           "posicion_aprox": {
             "x": 0.151,
-            "y": 0.215,
+            "y": 0.231,
             "z": 0.564
           },
           "forma": "2 cilindros Ø20x20 mm",
           "mantencion": true,
           "confianza": "alta",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_1.html"
-          ]
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Está por confirmar si el auto chileno trae el fusible AMS en la tapa del borne."
         },
         {
           "id": "electrical.alternator",
@@ -2703,39 +2726,42 @@
         {
           "id": "electrical.engine_fuse_box",
           "nombre_es": "Caja de fusibles y relés del vano motor",
-          "descripcion": "Fusibles principales, multifusible y relés (principal, partida, ventilador, bomba, luces, bocina, A/C).",
-          "ubicacion": "Por fuera de la batería, contra el guardabarros izquierdo, al costado de su mitad trasera.",
+          "descripcion": "Caja principal del vano, tipo foco normal (etiqueta 91950-1Y423): multifusible apernado con alternador 125 A y dirección eléctrica 80 A; 11 puestos de cartucho, 10 en uso (entre ellos electroventilador 40 A, ventilador del habitáculo 40 A, desempañador 40 A y relé principal del motor 30 A); 16 puestos de minifusible y un bloque de relés integrado (partida, principal del motor, bomba de bencina, electroventilador, ventilador del habitáculo, aire, luz alta, luz baja y bocina). Guarda la pinza sacafusibles.",
+          "ubicacion": "Por fuera de la batería, contra el tapabarro izquierdo del vano motor. Este auto tiene faro de reflector, así que no lleva la caja auxiliar de los autos con proyector.",
           "posicion_aprox": {
-            "x": 0.161,
-            "y": 0.086,
-            "z": 0.49
+            "x": 0.16,
+            "y": 0.075,
+            "z": 0.484
           },
-          "forma": "caja ~200x150x100 mm",
+          "forma": "caja ~140x128x150 mm con tapa (dibujada abierta, colgando hacia el tapabarro)",
           "mantencion": true,
           "confianza": "alta",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_1.html",
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html",
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_2.html"
-          ]
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La disposición de la etiqueta se dibuja leída desde adelante del auto (supuesto). Los relés van integrados bajo una cubierta (bloque PCB); su orden en el modelo es supuesto. La tapa se dibuja abierta para que los fusibles se vean y se puedan tocar."
         },
         {
           "id": "electrical.interior_fuse_panel",
           "nombre_es": "Caja de fusibles interior",
-          "descripcion": "Panel de fusibles del tablero con fusible de memoria.",
-          "ubicacion": "Tablero, lado del conductor, tras una tapa junto a la puerta/bajo el volante.",
+          "descripcion": "Panel de 45 minifusibles en una grilla de 11 × 5 puestos (etiqueta 91941-1Y646), con el fusible de memoria al centro (bloque extraíble con ROOM 1 y AUDIO) y, en el mismo panel, los relés de luces de posición y de alzavidrios.",
+          "ubicacion": "Parte baja del tablero, lado del conductor, a la izquierda de la columna de dirección, tras una tapa del tablero.",
           "posicion_aprox": {
             "x": 0.39,
-            "y": 0.1,
-            "z": 0.4
+            "y": 0.105,
+            "z": 0.406
           },
-          "forma": "caja ~150x100x60 mm",
+          "forma": "caja ~138x89x34 mm",
           "mantencion": true,
           "confianza": "alta",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_1.html",
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html"
-          ]
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Los dos relés se dibujan en el borde exterior del panel (supuesto). La pinza sacafusibles no va aquí: está en la caja del vano."
         },
         {
           "id": "electrical.ground_straps",
@@ -2770,6 +2796,1805 @@
             "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html"
           ],
           "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+        },
+        {
+          "id": "electrical.ignition_switch",
+          "nombre_es": "Chapa de contacto",
+          "descripcion": "Cilindro donde se mete la llave y su interruptor eléctrico: da las posiciones LOCK, ACC, ON y START (partida). En LOCK traba el volante.",
+          "ubicacion": "Lado derecho de la columna de dirección, bajo el volante, con la ranura de la llave mirando al conductor.",
+          "posicion_aprox": {
+            "x": 0.426,
+            "y": 0.282,
+            "z": 0.548
+          },
+          "forma": "caja metálica abrazada a la columna, cilindro de llave Ø21 mm e interruptor redondo con conector",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023941612_WX0JA750.pdf (pág. 5-4)",
+            "https://www.winparts.co.uk/sensors-electronics/ignition-lock-door/ignition-locks-switches/c628/ignition-starter-switch/p1989087.html"
+          ],
+          "nota": "Posición en la columna confirmada por el manual del propietario TA (figura de posiciones de la llave). Medidas estimadas. El modelo dibuja un supuesto: el interruptor eléctrico atrás de la caja, por el eje de la llave."
+        },
+        {
+          "id": "electrical.cigarette_lighter",
+          "nombre_es": "Encendedor",
+          "descripcion": "Encendedor de 12 V: se aprieta, se calienta y salta solo. Funciona con la llave en ACC u ON.",
+          "ubicacion": "Cara frontal de la consola, bajo el panel del aire, a la izquierda de la toma de 12 V.",
+          "posicion_aprox": {
+            "x": 0.386,
+            "y": 0.472,
+            "z": 0.393
+          },
+          "forma": "enchufe redondo Ø27 mm, ~60 mm de fondo, con perilla",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-3, ítems 15 y 16)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (págs. 4-112 y 4-115)",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf"
+          ],
+          "nota": "Ubicación confirmada por el manual TA y equipamiento por la ficha chilena; la cota exacta sale de layout.INTERIOR[\"console\"][\"lighter\"]. La toma de 12 V es parte de la consola."
+        },
+        {
+          "id": "electrical.ground_front_left",
+          "nombre_es": "Masa del arnés del vano izquierda",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los focos, la bocina y otros consumos del frente.",
+          "ubicacion": "Lado izquierda: perno en la lata detrás del foco delantero, sobre el tapabarros.",
+          "posicion_aprox": {
+            "x": 0.128,
+            "y": 0.014,
+            "z": 0.429
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_front_right",
+          "nombre_es": "Masa del arnés del vano derecha",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los focos, la bocina y otros consumos del frente.",
+          "ubicacion": "Lado derecha: perno en la lata detrás del foco delantero, sobre el tapabarros.",
+          "posicion_aprox": {
+            "x": 0.128,
+            "y": 0.986,
+            "z": 0.429
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_dash_left",
+          "nombre_es": "Masa del arnés del tablero izquierda",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los mandos, el panel de instrumentos y los módulos del tablero.",
+          "ubicacion": "Lado izquierda: perno en el costado del habitáculo, bajo el tablero, delante de la bisagra de la puerta delantera.",
+          "posicion_aprox": {
+            "x": 0.285,
+            "y": 0.01,
+            "z": 0.35
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_dash_right",
+          "nombre_es": "Masa del arnés del tablero derecha",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los mandos, el panel de instrumentos y los módulos del tablero.",
+          "ubicacion": "Lado derecha: perno en el costado del habitáculo, bajo el tablero, delante de la bisagra de la puerta delantera.",
+          "posicion_aprox": {
+            "x": 0.285,
+            "y": 0.99,
+            "z": 0.35
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_floor_left",
+          "nombre_es": "Masa del piso izquierda",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de las puertas, los asientos y los consumos del piso.",
+          "ubicacion": "Lado izquierda: perno en el zócalo, al pie del pilar central, bajo la tapa del zócalo.",
+          "posicion_aprox": {
+            "x": 0.578,
+            "y": 0.024,
+            "z": 0.195
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_floor_right",
+          "nombre_es": "Masa del piso derecha",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de las puertas, los asientos y los consumos del piso.",
+          "ubicacion": "Lado derecha: perno en el zócalo, al pie del pilar central, bajo la tapa del zócalo.",
+          "posicion_aprox": {
+            "x": 0.578,
+            "y": 0.976,
+            "z": 0.195
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_rear_left",
+          "nombre_es": "Masa trasera izquierda",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los focos traseros, la luz de patente y el limpiaparabrisas trasero.",
+          "ubicacion": "Lado izquierda: perno en el costado del maletero, por delante del foco trasero.",
+          "posicion_aprox": {
+            "x": 0.876,
+            "y": 0.026,
+            "z": 0.631
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "electrical.ground_rear_right",
+          "nombre_es": "Masa trasera derecha",
+          "descripcion": "Terminal de cable apernado a la carrocería: la lata hace de retorno de la corriente. Cierra el circuito de los focos traseros, la luz de patente y el limpiaparabrisas trasero.",
+          "ubicacion": "Lado derecha: perno en el costado del maletero, por delante del foco trasero.",
+          "posicion_aprox": {
+            "x": 0.876,
+            "y": 0.974,
+            "z": 0.631
+          },
+          "forma": "terminal de ojo con perno M6 y un tramo corto de cable",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://portal-diagnostov.com/ground-distribution-hyundai-genesis-4-6-2010-system-wiring-diagrams"
+          ],
+          "nota": "La lista de masas del TA no está publicada; la fuente solo muestra cómo nombra Hyundai/Kia las masas (GE, GM, GF). Ubicación típica, por confirmar en el auto."
+        }
+      ]
+    },
+    {
+      "id": "fuses",
+      "nombre_es": "Fusibles y relés",
+      "piezas": [
+        {
+          "id": "fuses.int_room2",
+          "nombre_es": "Fusible de la luz de techo (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «ROOM2 (ampolleta 2)»). Protege: Relé de la luz de techo.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 1, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.142,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_power_outlet",
+          "nombre_es": "Fusible de la toma de 12 V (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «POWER OUTLET (P/OUTLET)»). Protege: Toma de 12 V.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 2, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.136,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_cigar",
+          "nombre_es": "Fusible del encendedor (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «C/LIGHT (encendedor)»). Protege: Encendedor de cigarrillos.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 3, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.13,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_acc",
+          "nombre_es": "Fusible de accesorios: radio y espejos (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «ACC»). Protege: Accesorios con la llave en ACC: BCM, radio, mando de los espejos.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 4, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.124,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_airbag_ind",
+          "nombre_es": "Fusible del testigo de airbag (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «A/BAG IND»). Protege: Testigo de airbag en el tablero de instrumentos.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 5, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.118,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_airbag",
+          "nombre_es": "Fusible de los airbags (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «A/BAG»). Protege: Unidad de control de airbags y panel del aire acondicionado.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 6, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.112,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_turn_signal",
+          "nombre_es": "Fusible de los intermitentes (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «T/SIG (flechas)»). Protege: Intermitentes: interruptor de las balizas (fuera de Europa) o palanca multifunción (Europa).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 7, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.106,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_ig1_2",
+          "nombre_es": "Fusible de contacto 1-2: aviso del cinturón y BCM (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «IG1 2 (IG1_2)»). Protege: Encendido 1, segundo circuito: BCM, aviso del cinturón, sensores de retroceso y TPMS si los trae.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 8, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.1,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_ac",
+          "nombre_es": "Fusible del panel del aire (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «A/CON»). Protege: Panel de control del aire acondicionado.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 9, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.094,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. No se sabe cuál de los dos copos de nieve de la etiqueta es el A/CON; se asignó al n.º 1 (confianza baja)."
+        },
+        {
+          "id": "fuses.int_rear_wiper",
+          "nombre_es": "Fusible del limpiaparabrisas trasero (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «R/WPR (limpiaparabrisas trasero)»). Protege: Motor del limpiaparabrisas trasero y su palanca.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 10, columna 1 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.088,
+            "z": 0.427
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_rear_fog",
+          "nombre_es": "Fusible del neblinero trasero (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «RR (neblinero trasero, R/FOG)»). Protege: Relé del neblinero trasero.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 1, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.142,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_front_fog",
+          "nombre_es": "Fusible de los neblineros delanteros (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «FRT (neblinero delantero, F/FOG)»). Protege: Relé de los neblineros delanteros.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 2, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.136,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_drl",
+          "nombre_es": "Fusible de la luz diurna (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «DRL (luz diurna)»). Protege: Luces diurnas, a través del BCM.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 3, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.13,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. Depende del tipo de foco."
+        },
+        {
+          "id": "fuses.int_stop_lamp",
+          "nombre_es": "Fusible de luces de freno (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «STOP LAMP»). Protege: Luces de freno: relé, interruptor del pedal y conector de diagnóstico.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 4, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.124,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_cluster",
+          "nombre_es": "Fusible del tablero de instrumentos (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «CLUSTER»). Protege: Tablero de instrumentos, BCM, aviso del cinturón y panel del aire.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 5, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.118,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_ig1_1",
+          "nombre_es": "Fusible de contacto 1-1: alternador y luz de freno (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «IG1 1 (IGN1)»). Protege: Encendido 1: interruptor de luz de freno, alternador (motores G3LA/G4LA) y accesorios con contacto.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 6, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.112,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_abs",
+          "nombre_es": "Fusible del control del ABS (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «ABS»). Protege: Módulo ABS (y ESC y sus sensores en autos que lo traen).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 7, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.106,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_backup_lamp",
+          "nombre_es": "Fusible del interruptor de marcha atrás (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «B/UP LAMP»). Protege: Interruptor de marcha atrás.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 8, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.1,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_pcu",
+          "nombre_es": "Fusible del computador del motor e inmovilizador (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «E (motor con libro; PCU)»). Protege: Inmovilizador y computador del motor.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 9, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.094,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_head_lh",
+          "nombre_es": "Fusible del foco izquierdo (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «LH (foco; H/LP LH)»). Protege: Foco delantero izquierdo (el ícono parece de luz alta).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 10, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.088,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. El ícono de la etiqueta parece de luz alta."
+        },
+        {
+          "id": "fuses.int_ig2_2",
+          "nombre_es": "Fusible de contacto 2-2: BCM y panel del aire (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «IG2 2 (IG2_2)»). Protege: Encendido 2, segundo circuito: BCM y panel del aire.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 11, columna 2 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.082,
+            "z": 0.416
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_hazard",
+          "nombre_es": "Fusible de las balizas (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «Triángulo (HAZARD)»). Protege: Balizas: relé, intermitencia y su interruptor.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 1, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.142,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_sunroof",
+          "nombre_es": "Fusible del techo corredizo (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «Auto con techo (S/ROOF)»). Protege: Motor del techo corredizo.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 3, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.13,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_memory",
+          "nombre_es": "Fusible de memoria (bloque extraíble)",
+          "descripcion": "Bloque que se tira hacia arriba antes de dejar el auto guardado mucho tiempo; lleva los fusibles ROOM 1 y AUDIO. Al sacarlo se apagan la radio, el reloj, el aviso sonoro y las luces interiores.",
+          "ubicacion": "Panel de fusibles interior, al centro: bloque de memoria con marco propio.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.115,
+            "z": 0.401
+          },
+          "forma": "bloque blanco extraíble ~19x29 mm con dos minifusibles",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Que el fusible de memoria sea este bloque es una deducción (confianza media): corta lo mismo que ROOM 1 y AUDIO."
+        },
+        {
+          "id": "fuses.int_room1",
+          "nombre_es": "Fusible de luces interiores y tablero (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «ROOM 1 (ampolleta 1)»). Protege: Luces interiores y del maletero, tablero de instrumentos, BCM, panel del aire, luz de la chapa de encendido.",
+          "ubicacion": "Panel de fusibles interior, al centro: bloque de memoria con marco propio.",
+          "posicion_aprox": {
+            "x": 0.401,
+            "y": 0.118,
+            "z": 0.4
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_audio",
+          "nombre_es": "Fusible de la radio (20 A)",
+          "descripcion": "Minifusible de 20 A (etiqueta «AUDIO»). Protege: Radio (en autos sin partida y parada automática).",
+          "ubicacion": "Panel de fusibles interior, al centro: bloque de memoria con marco propio.",
+          "posicion_aprox": {
+            "x": 0.401,
+            "y": 0.112,
+            "z": 0.4
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, amarillo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_mdps",
+          "nombre_es": "Fusible del control de la dirección eléctrica (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Volante 1 (MDPS)»). Protege: Módulo de la dirección asistida eléctrica (señal; la potencia va por el multifusible de 80 A).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 8, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.1,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_tcu",
+          "nombre_es": "Fusible TCU: sensor de velocidad (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «T (motor con libro; TCU)»). Protege: Sensores de la caja automática y sensor de velocidad.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 9, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.094,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. Caja manual: podría quedar solo el sensor de velocidad."
+        },
+        {
+          "id": "fuses.int_ig2_1",
+          "nombre_es": "Fusible de contacto 2-1: desempañador, techo y alzavidrios (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «IG2 1 (IGN2)»). Protege: Encendido 2: techo corredizo, temporizador del desempañador, presostato del aire, regulación de altura de focos y relé de los alzavidrios.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 10, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.088,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_front_wiper",
+          "nombre_es": "Fusible del limpiaparabrisas delantero (25 A)",
+          "descripcion": "Minifusible de 25 A (etiqueta «Plumilla (F/WPR)»). Protege: Motor del limpiaparabrisas delantero y su palanca.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 11, columna 3 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.082,
+            "z": 0.406
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, transparente",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_door_lock",
+          "nombre_es": "Fusible del cierre centralizado (20 A)",
+          "descripcion": "Minifusible de 20 A (etiqueta «Puerta con llave (DOOR LOCK)»). Protege: Relés del cierre centralizado y de apertura del portalón.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 1, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.142,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, amarillo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_safety_pwdw",
+          "nombre_es": "Fusible del alzavidrios con antiaprisionamiento (25 A)",
+          "descripcion": "Minifusible de 25 A (etiqueta «SAFETY (SAFETY P/WDW)»). Protege: Módulo del alzavidrios del conductor con antiaprisionamiento.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 2, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.136,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, transparente",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_brake_switch",
+          "nombre_es": "Fusible del interruptor del pedal de freno (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «BRAKE SWITCH»). Protege: Interruptor del pedal de freno.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 4, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.124,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_tail_lh",
+          "nombre_es": "Fusible de luces de posición izquierdas (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «LH (luz de posición; TAIL LH)»). Protege: Luces de posición izquierdas, luz de patente, luces del parachoques trasero e iluminación del tablero.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 8, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.1,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_tail_rh",
+          "nombre_es": "Fusible de luces de posición derechas (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «RH (luz de posición; TAIL RH)»). Protege: Luces de posición derechas e iluminación de mandos (el manual repite «LH», parece errata).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 9, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.094,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. La tabla del manual repite componentes «LH»; parece errata."
+        },
+        {
+          "id": "fuses.int_start",
+          "nombre_es": "Fusible de la partida (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «S1 (START)»). Protege: Chapa de encendido, computador del motor y relé de partida.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 10, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.088,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_head_rh",
+          "nombre_es": "Fusible del foco derecho (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «RH (foco; H/LP RH)»). Protege: Foco delantero derecho y testigo en el tablero (el ícono parece de luz alta).",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 11, columna 4 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.082,
+            "z": 0.396
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_pwdw_lh",
+          "nombre_es": "Fusible de los alzavidrios izquierdos (25 A)",
+          "descripcion": "Minifusible de 25 A (etiqueta «LH (alzavidrios; P WDW LH)»). Protege: Alzavidrios del lado izquierdo, botonera principal y botonera del copiloto.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 2, columna 5 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.136,
+            "z": 0.385
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, transparente",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_pwdw_rh",
+          "nombre_es": "Fusible de los alzavidrios derechos (25 A)",
+          "descripcion": "Minifusible de 25 A (etiqueta «RH (alzavidrios; P WDW RH)»). Protege: Alzavidrios del lado derecho y botoneras.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 3, columna 5 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.13,
+            "z": 0.385
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, transparente",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_heated_mirror",
+          "nombre_es": "Fusible de los espejos calefaccionados (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Espejo calefaccionado (HTD MIRR)»). Protege: Calefacción de los espejos exteriores.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 4, columna 5 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.124,
+            "z": 0.385
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_ac_2",
+          "nombre_es": "Fusible del aire n.º 2, sin descripción (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Copo de nieve 2 (sin nombre en la tabla)»). Protege: Aire acondicionado, segundo circuito: la tabla del manual no lo describe.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 10, columna 5 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.088,
+            "z": 0.385
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "baja",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. La tabla del manual no lo describe."
+        },
+        {
+          "id": "fuses.int_blower",
+          "nombre_es": "Fusible del mando del ventilador del habitáculo (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Ventilador (BLOWER)»). Protege: Mando y resistencia del ventilador del habitáculo.",
+          "ubicacion": "Panel de fusibles interior, bajo el tablero a la izquierda de la columna de dirección; fila 11, columna 5 del diagrama del manual.",
+          "posicion_aprox": {
+            "x": 0.399,
+            "y": 0.082,
+            "z": 0.385
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "La orientación física de la grilla no está confirmada: se dibuja el diagrama del manual girado, con la fila 1 junto a la columna de dirección y la columna 1 arriba. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.int_relay_tail",
+          "nombre_es": "Relé de luces de posición",
+          "descripcion": "Relé: enciende las luces de posición y la iluminación de mandos.",
+          "ubicacion": "Panel de fusibles interior (caja de empalmes del tablero); no figura en la tapa.",
+          "posicion_aprox": {
+            "x": 0.401,
+            "y": 0.071,
+            "z": 0.417
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Lugar dentro del panel supuesto: se dibuja en el borde exterior de la grilla."
+        },
+        {
+          "id": "fuses.int_relay_power_window",
+          "nombre_es": "Relé de alzavidrios",
+          "descripcion": "Relé: da corriente a los alzavidrios con el contacto puesto.",
+          "ubicacion": "Panel de fusibles interior (caja de empalmes del tablero); no figura en la tapa.",
+          "posicion_aprox": {
+            "x": 0.401,
+            "y": 0.071,
+            "z": 0.395
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Lugar dentro del panel supuesto: se dibuja en el borde exterior de la grilla."
+        },
+        {
+          "id": "fuses.eng_alt",
+          "nombre_es": "Fusible principal del alternador (125 A)",
+          "descripcion": "Fusible de 125 A dentro del multifusible apernado de la caja (etiqueta «ALT»). Protege: Línea de carga del alternador y alimentación de todo el bloque de fusibles.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (multifusible apernado abajo a la izquierda, mitad superior).",
+          "posicion_aprox": {
+            "x": 0.151,
+            "y": 0.102,
+            "z": 0.54
+          },
+          "forma": "mitad de un multifusible apernado ~36x18x8 mm, con ventana y espárrago",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto."
+        },
+        {
+          "id": "fuses.eng_mdps",
+          "nombre_es": "Fusible de potencia de la dirección eléctrica (80 A)",
+          "descripcion": "Fusible de 80 A dentro del multifusible apernado de la caja (etiqueta «Volante 1 (MDPS)»). Protege: Potencia de la dirección asistida eléctrica.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (multifusible apernado abajo a la izquierda, mitad inferior).",
+          "posicion_aprox": {
+            "x": 0.146,
+            "y": 0.102,
+            "z": 0.54
+          },
+          "forma": "mitad de un multifusible apernado ~36x18x8 mm, con ventana y espárrago",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto."
+        },
+        {
+          "id": "fuses.eng_b1",
+          "nombre_es": "Fusible de alimentación de la cabina n.º 1 (50 A)",
+          "descripcion": "Fusible de cartucho de 50 A (etiqueta «B+1»). Protege: Batería al panel interior: varios fusibles de la cabina y el relé de luces de posición.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 4 derecha).",
+          "posicion_aprox": {
+            "x": 0.157,
+            "y": 0.095,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_b2",
+          "nombre_es": "Fusible de alimentación de la cabina n.º 2 (50 A)",
+          "descripcion": "Fusible de cartucho de 50 A (etiqueta «B+2»). Protege: Batería al panel interior: otro grupo de fusibles de la cabina y el relé de alzavidrios.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 2 derecha).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.095,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_ig1",
+          "nombre_es": "Fusible de la chapa de contacto, circuito 1 (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «IG1»). Protege: Chapa de encendido, circuito 1.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 1 derecha).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.095,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_abs1",
+          "nombre_es": "Fusible del ABS n.º 1 (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «ABS 1»). Protege: Módulo ABS (bomba y válvulas).",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 4 izquierda).",
+          "posicion_aprox": {
+            "x": 0.157,
+            "y": 0.107,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_abs2",
+          "nombre_es": "Fusible del ABS n.º 2 (30 A)",
+          "descripcion": "Fusible de cartucho de 30 A (etiqueta «ABS 2»). Protege: Módulo ABS (segundo circuito).",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 3 izquierda).",
+          "posicion_aprox": {
+            "x": 0.161,
+            "y": 0.107,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, rosado",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG",
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_rear_defrost",
+          "nombre_es": "Fusible del desempañador trasero (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «RR HTD»). Protege: Relé del desempañador de la luneta.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos izquierda, fila 2 izquierda).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.107,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color. Confianza media en lo que protege."
+        },
+        {
+          "id": "fuses.eng_ig2",
+          "nombre_es": "Fusible de la chapa de contacto, circuito 2 (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «IG2»). Protege: Chapa de encendido, circuito 2, y relé de partida.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos central, fila 5 (abajo)).",
+          "posicion_aprox": {
+            "x": 0.153,
+            "y": 0.081,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_e1",
+          "nombre_es": "Fusible del relé principal del motor (30 A)",
+          "descripcion": "Fusible de cartucho de 30 A (etiqueta «E1 (motor con libro)»). Protege: Relé principal del motor y el fusible de inyectores.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos central, fila 4).",
+          "posicion_aprox": {
+            "x": 0.157,
+            "y": 0.081,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, rosado",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_blower",
+          "nombre_es": "Fusible del ventilador del habitáculo (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «Ventilador (aspas)»). Protege: Relé del ventilador del habitáculo.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos central, fila 3).",
+          "posicion_aprox": {
+            "x": 0.161,
+            "y": 0.081,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_cooling_fan",
+          "nombre_es": "Fusible del electroventilador (40 A)",
+          "descripcion": "Fusible de cartucho de 40 A (etiqueta «Radiador con ventilador»). Protege: Relé del electroventilador del radiador.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (columna de cartuchos central, fila 1 (arriba)).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.081,
+            "z": 0.54
+          },
+          "forma": "fusible de cartucho ~17x13x12 mm con ventana, verde",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cartucho; no hay fuente de Kia para el color."
+        },
+        {
+          "id": "fuses.eng_hi_ind",
+          "nombre_es": "Fusible del testigo de luz alta (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «IND (luz alta)»). Protege: Testigo de luz alta en el tablero y relé de luz alta.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, dos minifusibles sueltos a la izquierda, arriba; no existe en el tipo proyector).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.067,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. Solo existe en la caja del tipo foco normal."
+        },
+        {
+          "id": "fuses.eng_fuel_pump",
+          "nombre_es": "Fusible de la bomba de bencina (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «FUEL PUMP 1»). Protege: Relé de la bomba de bencina.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 5, columna 1).",
+          "posicion_aprox": {
+            "x": 0.154,
+            "y": 0.061,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_head_hi",
+          "nombre_es": "Fusible de la luz alta (20 A)",
+          "descripcion": "Minifusible de 20 A (etiqueta «Foco con líneas rectas (luz alta), tipo normal»). Protege: Relé de luz alta.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 4, columna 1).",
+          "posicion_aprox": {
+            "x": 0.158,
+            "y": 0.061,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, amarillo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. Amperaje del tipo foco normal (20 A); con proyector sería 10 A."
+        },
+        {
+          "id": "fuses.eng_head_lo",
+          "nombre_es": "Fusible de la luz baja (20 A)",
+          "descripcion": "Minifusible de 20 A (etiqueta «Foco con líneas inclinadas (luz baja)»). Protege: Relé de luz baja.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 3, columna 1).",
+          "posicion_aprox": {
+            "x": 0.162,
+            "y": 0.061,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, amarillo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_horn",
+          "nombre_es": "Fusible de la bocina (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Bocina»). Protege: Relé de la bocina y relé de la bocina de alarma.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 2, columna 1).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.061,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_ac",
+          "nombre_es": "Fusible del compresor del aire (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «Copo de nieve (A/C)»). Protege: Relé del embrague del compresor del aire.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 1, columna 1).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.061,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_backup_lamp",
+          "nombre_es": "Fusible de luces de marcha atrás (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «B/UP LAMP»). Protege: Luces de marcha atrás, su interruptor, BCM y tablero.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 2, columna 2).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.056,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_ams",
+          "nombre_es": "Fusible AMS del vano: computador y limpia (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «AMS»). Protege: Según la tabla: computador del motor, motor del limpiaparabrisas delantero y palanca multifunción.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 1, columna 2).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.056,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma. La tabla dice computador del motor, limpia delantero y palanca multifunción, lo que no calza con el nombre AMS."
+        },
+        {
+          "id": "fuses.eng_ign_coil",
+          "nombre_es": "Fusible de las bobinas de encendido (20 A)",
+          "descripcion": "Minifusible de 20 A (etiqueta «IGN COIL»). Protege: Bobinas de encendido y condensador antiparásito.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 3, columna 3).",
+          "posicion_aprox": {
+            "x": 0.162,
+            "y": 0.051,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, amarillo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_injector",
+          "nombre_es": "Fusible de los inyectores (15 A)",
+          "descripcion": "Minifusible de 15 A (etiqueta «INJECTOR»). Protege: Inyectores 1 a 4 y computador del motor.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 2, columna 3).",
+          "posicion_aprox": {
+            "x": 0.166,
+            "y": 0.051,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, azul",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_head_lh",
+          "nombre_es": "Fusible del foco izquierdo, luz baja (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «LH (foco, luz baja / proyector izquierdo)»). Protege: Foco delantero izquierdo.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 1, columna 3).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.051,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_head_rh",
+          "nombre_es": "Fusible del foco derecho, luz baja (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «RH (foco, luz baja / proyector derecho)»). Protege: Foco delantero derecho.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 1, columna 4).",
+          "posicion_aprox": {
+            "x": 0.17,
+            "y": 0.045,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "nombre_es": "Fusible de sensores y válvulas del motor (10 A)",
+          "descripcion": "Minifusible de 10 A (etiqueta «S1 (motor con libro)»). Protege: Sensores y válvulas del motor: levas, sondas lambda, purga del cánister, válvulas CVVT y relés del aire, ventilador y partida.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería (caja principal, bloque de minifusibles a la derecha (4 columnas x 5 filas), fila 3, columna 4).",
+          "posicion_aprox": {
+            "x": 0.162,
+            "y": 0.045,
+            "z": 0.539
+          },
+          "forma": "minifusible de cuchilla ~11x4x10 mm, rojo",
+          "mantencion": true,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Disposición según la etiqueta del tipo foco normal (91950-1Y423), leída con la etiqueta hacia adelante del auto. Color según el código común de los fusibles de cuchilla; ninguna fuente de Kia lo confirma."
+        },
+        {
+          "id": "fuses.relay_start",
+          "nombre_es": "Relé de partida",
+          "descripcion": "Relé: activa el motor de partida.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.109,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_engine",
+          "nombre_es": "Relé principal del motor",
+          "descripcion": "Relé: da corriente al computador, inyectores y bobinas con el motor en marcha.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.099,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_fuel_pump",
+          "nombre_es": "Relé de la bomba de bencina",
+          "descripcion": "Relé: hace funcionar la bomba de bencina del estanque.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.088,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_cooling_fan",
+          "nombre_es": "Relé del electroventilador",
+          "descripcion": "Relé: enciende el ventilador del radiador.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.078,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_blower",
+          "nombre_es": "Relé del ventilador del habitáculo",
+          "descripcion": "Relé: da corriente al ventilador de la calefacción y el aire.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.068,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_ac",
+          "nombre_es": "Relé del aire acondicionado",
+          "descripcion": "Relé: conecta el embrague del compresor.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.058,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_head_hi",
+          "nombre_es": "Relé de la luz alta",
+          "descripcion": "Relé: enciende la luz alta.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.174,
+            "y": 0.048,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_head_lo",
+          "nombre_es": "Relé de la luz baja",
+          "descripcion": "Relé: enciende la luz baja.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.178,
+            "y": 0.109,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_horn",
+          "nombre_es": "Relé de la bocina",
+          "descripcion": "Relé: hace sonar la bocina.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.178,
+            "y": 0.099,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto."
+        },
+        {
+          "id": "fuses.relay_alarm_horn",
+          "nombre_es": "Relé de la bocina de alarma",
+          "descripcion": "Relé: hace sonar la bocina cuando se dispara la alarma.",
+          "ubicacion": "Caja de fusibles del vano motor, junto a la batería.",
+          "posicion_aprox": {
+            "x": 0.178,
+            "y": 0.088,
+            "z": 0.542
+          },
+          "forma": "relé cúbico negro ~13x13x17 mm con cuatro patas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. Va en el bloque de relés integrado (PCB) de la caja; su lugar dentro del bloque es supuesto. La SPORT trae apertura remota; no se sabe si trae alarma con bocina propia."
+        },
+        {
+          "id": "fuses.bat_ams",
+          "nombre_es": "Fusible AMS del borne de la batería (10 A)",
+          "descripcion": "Fusible de 10 A en la tapa del borne positivo. Protege: Fusible del borne de la batería para el sistema de gestión del alternador.",
+          "ubicacion": "Sobre la tapa roja del borne positivo de la batería, en el vano motor.",
+          "posicion_aprox": {
+            "x": 0.134,
+            "y": 0.233,
+            "z": 0.579
+          },
+          "forma": "fusible pequeño ~13x6x8 mm sobre un portafusible, rojo",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2017/en_GB/manual/20160304002142650_BBEKLH4G.pdf",
+            "https://ownersmanual.kia.com/full_pdf/TA/2016/en_RG"
+          ],
+          "nota": "Por confirmar si esta versión lo trae. No se sabe si el auto chileno lo trae ni su forma exacta; el manual lo llama «battery fuse terminal»."
         }
       ]
     },
@@ -2799,7 +4624,7 @@
         {
           "id": "electronics.bcm",
           "nombre_es": "BCM (módulo de control de carrocería)",
-          "descripcion": "Controla luces, cierre, alarma, limpiaparabrisas.",
+          "descripcion": "Módulo de carrocería (BCM o, en versiones simples, TACM; no confirmado cuál trae): cierre centralizado, luces de posición, luces interiores y avisos. Probablemente lleva dentro el receptor del control remoto. La unidad de destellos es pieza aparte.",
           "ubicacion": "Detrás del tablero, lado conductor, junto al panel de fusibles interior.",
           "posicion_aprox": {
             "x": 0.38,
@@ -2812,7 +4637,7 @@
           "fuentes": [
             "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html"
           ],
-          "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+          "nota": "El manual TA lo nombra «BCM/TACM» en la tabla de fusibles. Ubicación supuesta (lo habitual en Hyundai/Kia), sin fuente del TA. La alarma no figura en la ficha chilena."
         },
         {
           "id": "electronics.sensor_ckp",
@@ -2993,7 +4818,7 @@
         {
           "id": "electronics.clutch_switch",
           "nombre_es": "Interruptor del pedal de embrague",
-          "descripcion": "Habilita la partida y corta el crucero.",
+          "descripcion": "Interruptor del pedal de embrague. Que bloquee la partida sin embrague no está confirmado en el TA (el manual solo pide pisarlo).",
           "ubicacion": "Soporte de la pedalera, detrás del brazo del pedal de embrague, bajo el eje; el émbolo toca el brazo con el pedal suelto.",
           "posicion_aprox": {
             "x": 0.32,
@@ -3006,7 +4831,7 @@
           "fuentes": [
             "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html"
           ],
-          "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+          "nota": "Ubicación inferida de lo habitual en Hyundai/Kia. La función de bloqueo de partida viene de otra generación: se comprueba girando a START en neutro sin pisar el embrague (research/electrico_motor.md)."
         },
         {
           "id": "electronics.backup_lamp_switch",
@@ -3102,19 +4927,20 @@
           "id": "electronics.srs_control_unit",
           "nombre_es": "Unidad de control de airbags (ACU/SRS)",
           "descripcion": "Módulo con acelerómetros que dispara los airbags.",
-          "ubicacion": "Sobre el túnel central, bajo la consola delante de la palanca.",
+          "ubicacion": "Sobre el túnel central, bajo la consola, justo delante del pie de la palanca de cambios, en el eje del auto.",
           "posicion_aprox": {
-            "x": 0.43,
+            "x": 0.382,
             "y": 0.5,
-            "z": 0.22
+            "z": 0.265
           },
           "forma": "caja ~120x100x40 mm",
           "mantencion": false,
-          "confianza": "baja",
+          "confianza": "alta",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html"
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023602368_XR5C956G.pdf",
+            "https://www.kia.com/content/dam/kwcms/kme/global/en/assets/contents/service/rescue-sheets/rescue-sheet-pdfs/RS_112023.zip"
           ],
-          "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+          "nota": "Ubicación respaldada por el manual del TA (pág. 3-56) y la hoja de rescate; la cota exacta es aproximada (confianza media). En el modelo queda en el eje, con su borde trasero tocando el pie de la palanca."
         },
         {
           "id": "electronics.airbag_driver",
@@ -3207,21 +5033,22 @@
         {
           "id": "electronics.immobilizer",
           "nombre_es": "Inmovilizador",
-          "descripcion": "Antena alrededor del cilindro de encendido y módulo del inmovilizador; el TA se enciende con llave (sin Smart Key).",
-          "ubicacion": "Columna de dirección / tras el tablero lado conductor.",
+          "descripcion": "Unidad del inmovilizador: revisa el código del chip de la llave y autoriza al computador del motor a partir. La antena que lee la llave es una pieza aparte, en la chapa de contacto (electronics.immobilizer_antenna). El TA parte con llave, sin Smart Key.",
+          "ubicacion": "Tras el tablero, lado del conductor, junto a la columna de dirección y sobre la chapa de contacto.",
           "posicion_aprox": {
-            "x": 0.42,
-            "y": 0.3,
-            "z": 0.52
+            "x": 0.423,
+            "y": 0.303,
+            "z": 0.573
           },
-          "forma": "caja ~100x80x30 mm",
+          "forma": "caja ~60x40x22 mm con conector",
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
             "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html",
-            "https://www.kia.com/content/dam/kwcms/cl/es/files/fichas-tecnicas/FichasTecnicas/Ficha-Técnica-Morning-C%20(2).pdf"
+            "https://www.kia.com/content/dam/kwcms/cl/es/files/fichas-tecnicas/FichasTecnicas/Ficha-Técnica-Morning-C%20(2).pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
           ],
-          "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+          "nota": "El lugar exacto de la unidad no está confirmado (confianza baja en la cota); se dejó junto a la columna. La antena sí está en la chapa (manual, pág. 4-4)."
         },
         {
           "id": "electronics.head_unit",
@@ -3273,6 +5100,25 @@
             "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/index.html"
           ],
           "nota": "Posición de la base tomada de la carrocería (body_v2.ANTENNA); recorrido del cable sin fuente."
+        },
+        {
+          "id": "electronics.immobilizer_antenna",
+          "nombre_es": "Antena del inmovilizador",
+          "descripcion": "Anillo con una bobina que rodea el cilindro de la llave. Lee el chip de la llave al girarla y le avisa al inmovilizador si es la llave correcta.",
+          "ubicacion": "Alrededor del cilindro de la chapa de contacto, junto al aro de la ranura de la llave.",
+          "posicion_aprox": {
+            "x": 0.433,
+            "y": 0.307,
+            "z": 0.553
+          },
+          "forma": "anillo Ø37 mm con bobina de cobre y conector chico",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (págs. 4-3 y 4-4)",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf"
+          ],
+          "nota": "El manual TA confirma el transpondedor leído al girar la llave; el anillo en el cilindro es lo habitual en Kia. Ubicación típica, por confirmar en el auto."
         }
       ]
     },
@@ -3337,7 +5183,7 @@
         {
           "id": "hvac.blower_motor",
           "nombre_es": "Ventilador del habitáculo (blower)",
-          "descripcion": "Motor soplador con resistencia.",
+          "descripcion": "Motor soplador del habitáculo; las velocidades las da la resistencia, que es pieza aparte (hvac.blower_resistor). Relé y fusible de 40 A en la caja del vano.",
           "ubicacion": "Bajo el tablero, lado copiloto, tras la guantera.",
           "posicion_aprox": {
             "x": 0.327,
@@ -3405,6 +5251,42 @@
             "https://ownersmanual.kia.com/full_webhelp/JA/2023/en_RG/topics/chapter8_20_3.html",
             "https://www.kia.com/content/dam/kwcms/cl/es/files/fichas-tecnicas/FichasTecnicas/Ficha-Técnica-Morning-C%20(2).pdf"
           ]
+        },
+        {
+          "id": "hvac.blower_resistor",
+          "nombre_es": "Resistencia del ventilador",
+          "descripcion": "Pieza que baja la corriente del ventilador de la calefacción para dar las velocidades bajas. Si falla, suele quedar andando solo la velocidad máxima.",
+          "ubicacion": "En la caja del ventilador, bajo el tablero del lado del copiloto, junto a la salida del caracol.",
+          "posicion_aprox": {
+            "x": 0.318,
+            "y": 0.652,
+            "z": 0.306
+          },
+          "forma": "placa ~46x18 mm con cuerpo y conector",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-59)"
+          ],
+          "nota": "Existencia confirmada (fusible BLOWER: «Blower Resistor»). Ubicación típica, por confirmar en el auto."
+        },
+        {
+          "id": "hvac.pressure_switch",
+          "nombre_es": "Sensor de presión del aire acondicionado",
+          "descripcion": "Interruptor que mide la presión del gas del aire acondicionado: corta el compresor si la presión está muy baja o muy alta, para protegerlo.",
+          "ubicacion": "En la cañería de alta presión (la de líquido), cerca del condensador, al frente derecho del vano.",
+          "posicion_aprox": {
+            "x": 0.08,
+            "y": 0.73,
+            "z": 0.284
+          },
+          "forma": "sensor roscado con hexágono ~21 mm y conector",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-60)"
+          ],
+          "nota": "Existencia confirmada por el manual TA; la ubicación no tiene fuente. Ubicación típica, por confirmar en el auto."
         }
       ]
     },
@@ -3688,24 +5570,26 @@
         {
           "id": "lighting.interior_lamps",
           "nombre_es": "Luces de lectura y del maletero",
-          "descripcion": "Luz de mapa W10W (delante del sunroof) y luz de maletero festoon 5 W.",
-          "ubicacion": "Techo, delante del sunroof; costado izquierdo del maletero.",
+          "descripcion": "Consola de techo delantera con dos luces de lectura W10W (se prenden apretando la mica), interruptor de puerta y mando del techo corredizo; luz de maletero festoon 5 W.",
+          "ubicacion": "Techo, entre el parabrisas y el techo corredizo; costado izquierdo del maletero.",
           "posicion_aprox": {
-            "x": 0.678,
-            "y": 0.309,
-            "z": 0.735
+            "x": 0.476,
+            "y": 0.5,
+            "z": 0.883
           },
-          "forma": "caja 150x60x20 mm",
+          "forma": "consola 230x110x30 mm",
           "mantencion": true,
           "confianza": "media",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)"
-          ]
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+          ],
+          "nota": "La consola de techo, sus luces y el mando del techo corredizo salen del manual del TA (págs. 4-31 y 4-87); las ampolletas, del capítulo 8. Medidas estimadas."
         },
         {
           "id": "lighting.dome_lamp",
           "nombre_es": "Luz de techo",
-          "descripcion": "Plafón central con ampolleta tubular (festoon) de 8 W e interruptor de tres posiciones.",
+          "descripcion": "Plafón rectangular con ampolleta tubular (festoon) de 8 W e interruptor de tres posiciones.",
           "ubicacion": "Centro del techo interior, detrás del techo corredizo.",
           "posicion_aprox": {
             "x": 0.662,
@@ -3716,9 +5600,67 @@
           "mantencion": true,
           "confianza": "media",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)"
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
           ],
-          "nota": "La ampolleta sale del manual del TA; la posición exacta es estimada. Antes estaba dentro de «Luces interiores»."
+          "nota": "La ampolleta sale del manual del TA. La posición detrás del techo corredizo es un supuesto (ninguna fuente la muestra): por confirmar en el auto."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "nombre_es": "Palanca de luces e intermitentes",
+          "descripcion": "Palanca a la izquierda del volante: hacia arriba o abajo enciende los intermitentes, girando la punta prende las luces y el anillo los neblineros; tirando hace cambio de luces.",
+          "ubicacion": "A la izquierda de la columna de dirección, detrás del volante.",
+          "posicion_aprox": {
+            "x": 0.437,
+            "y": 0.208,
+            "z": 0.583
+          },
+          "forma": "palanca ~120 mm con anillos giratorios en la punta",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-3, ítem 4)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+          ],
+          "nota": "Ubicación confirmada por el manual TA. Queda por mirar en el auto si trae segundo anillo de neblinero trasero."
+        },
+        {
+          "id": "lighting.hazard_switch",
+          "nombre_es": "Botón de balizas",
+          "descripcion": "Botón rojo con un triángulo: hace parpadear los cuatro intermitentes a la vez. Funciona aunque no haya llave puesta.",
+          "ubicacion": "Arriba al centro del tablero, sobre la radio, entre las salidas de aire centrales.",
+          "posicion_aprox": {
+            "x": 0.374,
+            "y": 0.5,
+            "z": 0.699
+          },
+          "forma": "botón ~34x16 mm con cuerpo y conector detrás",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-3, ítem 7)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (págs. 7-60 y 7-61)"
+          ],
+          "nota": "Ubicación confirmada por el manual TA; la cota exacta sale de layout.INTERIOR[\"dash\"][\"hazard\"]."
+        },
+        {
+          "id": "lighting.flasher_unit",
+          "nombre_es": "Unidad de destellos",
+          "descripcion": "Relé electrónico que hace parpadear los intermitentes y las balizas. Si una ampolleta se quema, parpadea más rápido para avisar.",
+          "ubicacion": "Dentro del tablero, bajo el botón de balizas y detrás de la radio.",
+          "posicion_aprox": {
+            "x": 0.332,
+            "y": 0.5,
+            "z": 0.629
+          },
+          "forma": "cubo plástico ~28x28x32 mm enchufado a un zócalo",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150625053608182_91DFJXM5.pdf (pág. 7-60)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (pág. 4-79)"
+          ],
+          "nota": "Que existe aparte del módulo de carrocería está confirmado (fusible HAZARD y tabla de fusibles). Ubicación típica, por confirmar en el auto. También podría ir enchufada en la caja de fusibles interior."
         }
       ]
     },
@@ -3892,7 +5834,7 @@
         {
           "id": "body.seat_front_left",
           "nombre_es": "Asiento delantero izquierdo (conductor)",
-          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz gris con inserto rojo.",
+          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz negro con centro rojo, refuerzos laterales gris claro y bolsillo en la espalda.",
           "ubicacion": "Lado izquierdo de la cabina, apernado al piso entre la puerta delantera y la consola central.",
           "posicion_aprox": {
             "x": 0.574,
@@ -3903,14 +5845,17 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023602368_XR5C956G.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo del tapiz es un supuesto, por confirmar en el auto."
+          "nota": "Forma, medidas y posición estimadas; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo (centro rojo, refuerzos gris claro, costados negros) sigue el paquete «Special package black» del catálogo del facelift y es una inferencia, por confirmar en el auto. El bolsillo del respaldo sale del manual y de la ficha chilena («bandejas tras asientos»)."
         },
         {
           "id": "body.seat_front_right",
           "nombre_es": "Asiento delantero derecho (copiloto)",
-          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz gris con inserto rojo.",
+          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz negro con centro rojo, refuerzos laterales gris claro y bolsillo en la espalda.",
           "ubicacion": "Lado derecho de la cabina, apernado al piso entre la puerta delantera y la consola central.",
           "posicion_aprox": {
             "x": 0.574,
@@ -3921,14 +5866,17 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023602368_XR5C956G.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo del tapiz es un supuesto, por confirmar en el auto."
+          "nota": "Forma, medidas y posición estimadas; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo (centro rojo, refuerzos gris claro, costados negros) sigue el paquete «Special package black» del catálogo del facelift y es una inferencia, por confirmar en el auto. El bolsillo del respaldo sale del manual y de la ficha chilena («bandejas tras asientos»)."
         },
         {
           "id": "body.seat_rear",
           "nombre_es": "Asiento trasero (respaldo 60/40)",
-          "descripcion": "Banco para tres personas con respaldo abatible en dos partes y dos apoyacabezas.",
+          "descripcion": "Banco para tres personas con respaldo abatible en dos partes (la angosta a la izquierda, la ancha a la derecha) y dos apoyacabezas.",
           "ubicacion": "Atrás de la cabina, sobre el estanque de bencina y delante del maletero.",
           "posicion_aprox": {
             "x": 0.76,
@@ -3939,14 +5887,17 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023602368_XR5C956G.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el respaldo 60/40 y los anclajes ISOFIX. Por confirmar en el auto: de qué lado queda la parte ancha del respaldo y cuántos apoyacabezas trae (se dibujaron dos)."
+          "nota": "Forma, medidas y posición estimadas; no son cotas de fábrica. La ficha de Kia Chile confirma el respaldo 60/40 y los anclajes ISOFIX. La parte ancha se dibujó a la derecha según la única foto del catálogo del facelift que lo muestra (confianza baja): por confirmar en el auto, igual que cuántos apoyacabezas trae (se dibujaron dos, como en el manual)."
         },
         {
           "id": "body.dashboard",
           "nombre_es": "Tablero (mueble plástico)",
-          "descripcion": "Mueble plástico que cruza la cabina bajo el parabrisas; aloja instrumentos, radio, mandos del aire, rejillas y guantera.",
+          "descripcion": "Mueble plástico que cruza la cabina bajo el parabrisas: visera de los tres relojes, rejillas laterales rectangulares y centrales trapezoidales, cápsula del botón de balizas arriba al centro, rejillas de parlante en las esquinas, franja plateada y guantera.",
           "ubicacion": "De lado a lado de la cabina, entre el parabrisas y los asientos delanteros.",
           "posicion_aprox": {
             "x": 0.344,
@@ -3957,25 +5908,34 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+            "https://goauto.com.au/car-reviews/kia/picanto/range/2016-04-18/34195.html"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Se dibujó alrededor de las piezas que ya existían (instrumentos, radio, mandos del aire, airbag del copiloto y caja de fusibles interior)."
+          "nota": "La forma general sale de las figuras del manual del TA, del catálogo del facelift y de fotos del tablero; Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Se dibujó alrededor de las piezas que ya existían (instrumentos, radio, mandos del aire, airbag del copiloto y caja de fusibles interior). Por confirmar en el auto: el color de la franja decorativa (plateada en el modelo; en el paquete rojo del catálogo es negra brillante)."
         },
         {
           "id": "body.center_console",
           "nombre_es": "Consola central",
-          "descripcion": "Cubierta plástica del túnel entre los asientos delanteros, con el marco de la palanca de cambios y la ranura del freno de mano.",
+          "descripcion": "Cubierta plástica del túnel entre los asientos delanteros: panel con encendedor, toma de 12 V y entrada AUX/USB; dos portavasos; fuelle de cuero de la palanca de cambios; ranura del freno de mano y portabotellas trasero. Sin apoyabrazos.",
           "ubicacion": "Entre los dos asientos delanteros, desde el tablero hasta el freno de mano.",
           "posicion_aprox": {
-            "x": 0.48,
+            "x": 0.498,
             "y": 0.5,
-            "z": 0.297
+            "z": 0.302
           },
-          "forma": "cubierta 715x170x315 mm",
+          "forma": "cubierta 745x170x485 mm",
           "mantencion": false,
           "confianza": "media",
-          "fuentes": [],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. No se dibujaron portavasos ni tomas de corriente: por confirmar en el auto qué trae."
+          "fuentes": [
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+            "https://www.km77.com/coches/kia/picanto/2015/5-puertas/informacion/kia-picanto-2015-impresiones-del-interior"
+          ],
+          "nota": "Lo que trae (portavasos dobles, encendedor, toma de 12 V, AUX/USB, sin apoyabrazos) sale de la ficha de Kia Chile, del manual del TA y del catálogo del facelift. Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Por confirmar en el auto: la posición exacta de la placa AUX/USB y el portabotellas trasero."
         },
         {
           "id": "body.glove_box",
@@ -3998,7 +5958,7 @@
         {
           "id": "body.door_trim_front_left",
           "nombre_es": "Tapiz de puerta delantera izquierda",
-          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y los botones de los cuatro alzavidrios.",
+          "descripcion": "Panel interior de la puerta: manilla interior y seguro arriba adelante, panel inclinado con el mando de los espejos y los botones de los cuatro alzavidrios, apoyabrazos con inserto rojo y bolsillo con portabotellas.",
           "ubicacion": "Cara interior de la puerta delantera izquierda.",
           "posicion_aprox": {
             "x": 0.495,
@@ -4009,14 +5969,18 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: la forma del bolsillo y del parlante."
+          "nota": "Orden y forma según el manual del TA y el catálogo del facelift; Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Por confirmar en el auto: el parlante de la puerta (se dibujó abajo adelante) y el inserto rojo del apoyabrazos (paquete del catálogo)."
         },
         {
           "id": "body.door_trim_front_right",
           "nombre_es": "Tapiz de puerta delantera derecha",
-          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "descripcion": "Panel interior de la puerta: manilla interior y seguro arriba adelante, panel inclinado con el botón del alzavidrios, apoyabrazos con inserto rojo y bolsillo con portabotellas.",
           "ubicacion": "Cara interior de la puerta delantera derecha.",
           "posicion_aprox": {
             "x": 0.495,
@@ -4027,14 +5991,18 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: la forma del bolsillo y del parlante."
+          "nota": "Orden y forma según el manual del TA y el catálogo del facelift; Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Por confirmar en el auto: el parlante de la puerta (se dibujó abajo adelante) y el inserto rojo del apoyabrazos (paquete del catálogo)."
         },
         {
           "id": "body.door_trim_rear_left",
           "nombre_es": "Tapiz de puerta trasera izquierda",
-          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "descripcion": "Panel interior de la puerta: manilla interior arriba adelante, seguro, apoyabrazos con inserto rojo y el botón del alzavidrios eléctrico; sin bolsillo.",
           "ubicacion": "Cara interior de la puerta trasera izquierda.",
           "posicion_aprox": {
             "x": 0.726,
@@ -4045,14 +6013,17 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://goauto.com.au/car-reviews/kia/picanto/range/2016-04-18/34195.html"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: si las puertas traseras traen parlante (no se dibujó)."
+          "nota": "La ficha de Kia Chile confirma alzavidrios eléctricos en las cuatro puertas y el manual del TA pone un botón en cada puerta trasera. Sin bolsillo según la reseña de GoAuto. Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Por confirmar en el auto: si trae parlante (no se dibujó) y el inserto rojo del apoyabrazos."
         },
         {
           "id": "body.door_trim_rear_right",
           "nombre_es": "Tapiz de puerta trasera derecha",
-          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "descripcion": "Panel interior de la puerta: manilla interior arriba adelante, seguro, apoyabrazos con inserto rojo y el botón del alzavidrios eléctrico; sin bolsillo.",
           "ubicacion": "Cara interior de la puerta trasera derecha.",
           "posicion_aprox": {
             "x": 0.726,
@@ -4063,9 +6034,12 @@
           "mantencion": false,
           "confianza": "media",
           "fuentes": [
-            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf",
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://goauto.com.au/car-reviews/kia/picanto/range/2016-04-18/34195.html"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: si las puertas traseras traen parlante (no se dibujó)."
+          "nota": "La ficha de Kia Chile confirma alzavidrios eléctricos en las cuatro puertas y el manual del TA pone un botón en cada puerta trasera. Sin bolsillo según la reseña de GoAuto. Medidas y posición estimadas sobre figuras y fotos (research/interior_ta.md); no son cotas de fábrica. Por confirmar en el auto: si trae parlante (no se dibujó) y el inserto rojo del apoyabrazos."
         },
         {
           "id": "body.window_regulator_front_left",
@@ -4119,7 +6093,7 @@
           "fuentes": [
             "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»; se dibujó eléctrico, igual que los delanteros. Por confirmar en el auto si los traseros son eléctricos o de manivela."
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Que es eléctrico está confirmado: la ficha de Kia Chile dice «Alzavidrios eléctricos totales: SI» para la EX 1.2 Sport, y la botonera del conductor del manual trae los cuatro botones."
         },
         {
           "id": "body.window_regulator_rear_right",
@@ -4137,7 +6111,7 @@
           "fuentes": [
             "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
           ],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»; se dibujó eléctrico, igual que los delanteros. Por confirmar en el auto si los traseros son eléctricos o de manivela."
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Que es eléctrico está confirmado: la ficha de Kia Chile dice «Alzavidrios eléctricos totales: SI» para la EX 1.2 Sport, y la botonera del conductor del manual trae los cuatro botones."
         },
         {
           "id": "body.door_latch_front_left",
@@ -4248,7 +6222,7 @@
         {
           "id": "body.headliner",
           "nombre_es": "Techo interior (cielo)",
-          "descripcion": "Lámina forrada en tela que cubre el techo por dentro, con la abertura del techo corredizo y dos viseras para el sol.",
+          "descripcion": "Lámina forrada en tela que cubre el techo por dentro, con la abertura del techo corredizo, el hueco de la consola de techo y dos viseras para el sol con espejo.",
           "ubicacion": "Bajo la lata del techo, desde el parabrisas hasta el portalón.",
           "posicion_aprox": {
             "x": 0.662,
@@ -4258,8 +6232,87 @@
           "forma": "lámina 1420x1090x165 mm",
           "mantencion": false,
           "confianza": "media",
-          "fuentes": [],
-          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. No se dibujaron las manillas de techo: por confirmar si el auto las trae."
+          "fuentes": [
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf",
+            "https://goauto.com.au/car-reviews/kia/picanto/range/2016-04-18/34195.html"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto; no son cotas de fábrica. La consola de techo con las luces de lectura es parte de «Luces de lectura y del maletero»; las manillas de techo son pieza aparte. El espejo en las dos viseras sale de la ficha de Kia Chile y de GoAuto; si traen luz, por confirmar."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "nombre_es": "Palanca del limpiaparabrisas",
+          "descripcion": "Palanca a la derecha del volante: mueve el limpiaparabrisas (intermitente, lento, rápido), tirándola lanza agua y la perilla de la punta maneja el limpiaparabrisas trasero.",
+          "ubicacion": "A la derecha de la columna de dirección, detrás del volante.",
+          "posicion_aprox": {
+            "x": 0.437,
+            "y": 0.333,
+            "z": 0.583
+          },
+          "forma": "palanca ~120 mm con anillo del intermitente y perilla del trasero en la punta",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023454368_32K3Q22L.pdf (pág. 2-3, ítem 5)",
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf (pág. 4-86)"
+          ],
+          "nota": "Ubicación confirmada por el manual TA."
+        },
+        {
+          "id": "body.grab_handles",
+          "nombre_es": "Manillas de techo",
+          "descripcion": "Tres agarraderas plásticas sobre las puertas de los pasajeros (copiloto y las dos traseras), con resorte que las devuelve al techo.",
+          "ubicacion": "Borde del techo interior, sobre la puerta del copiloto y sobre las dos puertas traseras.",
+          "posicion_aprox": {
+            "x": 0.659,
+            "y": 0.5,
+            "z": 0.872
+          },
+          "forma": "manilla 220x30x45 mm (tres)",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
+          ],
+          "nota": "El catálogo del facelift muestra una sobre la puerta trasera derecha; lo habitual en Kia es una sobre cada puerta de pasajero y ninguna sobre el conductor. Cantidad y posición por confirmar en el auto."
+        },
+        {
+          "id": "body.parcel_shelf",
+          "nombre_es": "Bandeja cubreequipaje",
+          "descripcion": "Bandeja rígida que tapa el maletero detrás del respaldo trasero, bajo el vidrio del portalón.",
+          "ubicacion": "Sobre el maletero, entre el respaldo trasero y el portalón.",
+          "posicion_aprox": {
+            "x": 0.918,
+            "y": 0.5,
+            "z": 0.638
+          },
+          "forma": "bandeja 1450x270x12 mm",
+          "mantencion": false,
+          "confianza": "alta",
+          "fuentes": [
+            "http://web.archive.org/web/20151231100634/http://www.kia.cl:80/modelo/download/0003500012/Morning-ficha-t%C3%A9cnica.pdf",
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf"
+          ],
+          "nota": "La ficha de Kia Chile confirma «Cubre equipaje». Forma, medidas y altura estimadas; los cordones que la levantan con el portalón no se dibujaron."
+        },
+        {
+          "id": "body.cargo_floor",
+          "nombre_es": "Piso del maletero (doble fondo)",
+          "descripcion": "Tapa rígida del piso del maletero; debajo queda el doble fondo con la rueda de repuesto o el kit de reparación y las herramientas.",
+          "ubicacion": "Piso del maletero, sobre la rueda de repuesto.",
+          "posicion_aprox": {
+            "x": 0.893,
+            "y": 0.5,
+            "z": 0.282
+          },
+          "forma": "tablero 790x490x12 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://www.kia.com/content/dam/kwcms/lb/en/pdf/TA-PE-GE-LHD-low.pdf",
+            "https://www.km77.com/coches/kia/picanto/2015/5-puertas/informacion/kia-picanto-2015-impresiones-del-interior"
+          ],
+          "nota": "El doble fondo sale del catálogo del facelift y de las reseñas de km77 (mercado español). Forma, medidas y altura estimadas; se dibujó solo la tapa, sobre la rueda de repuesto que ya tenía el modelo. Si el auto chileno trae rueda o kit, por confirmar."
         }
       ]
     },

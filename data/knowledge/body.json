@@ -37,20 +37,23 @@
     "pasos": [
       {
         "titulo": "Las puertas abren y traban",
-        "texto": "El módulo de carrocería recibe la orden de la llave y pone o saca el seguro de las chapas de las cuatro puertas y del portalón.",
+        "texto": "El módulo de carrocería recibe la orden del control remoto, de la llave en la puerta del conductor o del botón, y activa por un instante los relés del cierre. La corriente del fusible del cierre centralizado, de 20 A, llega a los motores de las chapas de las cuatro puertas y del portalón.",
         "part_ids": [
-          "electronics.immobilizer",
           "electronics.bcm",
+          "fuses.int_door_lock",
           "body.door_latch_front_left",
-          "body.doors_locks_hinges"
+          "body.doors_locks_hinges",
+          "exterior.tailgate"
         ],
         "flujo": "senal"
       },
       {
         "titulo": "Los vidrios suben y bajan",
-        "texto": "Al apretar un botón del tapiz de la puerta, la corriente pasa por un fusible al motor del alzavidrios, que mueve el vidrio con un cable.",
+        "texto": "Con la llave en ON, el relé de alzavidrios del panel interior pasa la corriente a los fusibles de los alzavidrios izquierdos y derechos, de 25 A. La botonera del conductor y cada botón de puerta mandan esa corriente al motor, que mueve el vidrio con un cable. Los cuatro son eléctricos (ficha de Kia Chile).",
         "part_ids": [
-          "electrical.interior_fuse_panel",
+          "fuses.eng_b2",
+          "fuses.int_relay_power_window",
+          "fuses.int_pwdw_lh",
           "body.door_trim_front_left",
           "body.window_regulator_front_left",
           "exterior.window_front_left"
@@ -69,9 +72,10 @@
       },
       {
         "titulo": "El motor mueve las plumillas",
-        "texto": "Desde la palanca del volante, la corriente pasa por un fusible al motor del limpiaparabrisas, cuyo varillaje mueve los dos brazos a la vez.",
+        "texto": "Con la llave en ON, la palanca derecha del volante manda la corriente del fusible del limpiaparabrisas delantero, de 25 A, al motor, cuyo varillaje mueve los dos brazos a la vez.",
         "part_ids": [
-          "electrical.interior_fuse_panel",
+          "fuses.int_front_wiper",
+          "body.wiper_switch_stalk",
           "body.wiper_motor_linkage",
           "body.wiper_front_left",
           "body.wiper_front_right"
@@ -90,9 +94,10 @@
       },
       {
         "titulo": "El limpialuneta trabaja atrás",
-        "texto": "Un motor propio en el portalón mueve la plumilla trasera, que usa el mismo depósito de líquido.",
+        "texto": "La perilla de la punta de la palanca derecha enciende un motor propio en el portalón, con el fusible del limpiaparabrisas trasero de 15 A, que mueve la plumilla trasera; usa el mismo depósito de líquido.",
         "part_ids": [
-          "electrical.interior_fuse_panel",
+          "fuses.int_rear_wiper",
+          "body.wiper_switch_stalk",
           "body.wiper_rear"
         ],
         "flujo": "electricidad"
@@ -110,9 +115,10 @@
       },
       {
         "titulo": "El techo corredizo se abre",
-        "texto": "Desde el mando del techo, un motor eléctrico tira de dos cables que corren el vidrio por sus rieles; el agua que entra por el borde se va por cuatro tubos de drenaje que bajan por los pilares.",
+        "texto": "El motor del techo tiene corriente siempre por el fusible del techo corredizo, de 15 A, y el permiso de la llave en ON por el fusible IG2 1. Desde el mando del techo, tira de dos cables que corren el vidrio por sus rieles; el agua que entra por el borde se va por cuatro tubos de drenaje que bajan por los pilares.",
         "part_ids": [
-          "electrical.interior_fuse_panel",
+          "fuses.int_sunroof",
+          "fuses.int_ig2_1",
           "body.sunroof"
         ],
         "flujo": "electricidad"
@@ -328,9 +334,9 @@
       "zona": "exterior_trasero",
       "relacionadas": [
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_rear_wiper",
           "relacion": "recibe_de",
-          "nota": "Su motor se alimenta a través de un fusible."
+          "nota": "Su fusible es el del limpiaparabrisas trasero, de 15 A, en el panel interior."
         },
         {
           "id": "body.washer_reservoir",
@@ -341,11 +347,21 @@
           "id": "exterior.tailgate",
           "relacion": "montada_en",
           "nota": "Va montada en el portalón."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "relacion": "controlada_por",
+          "nota": "Se maneja con la perilla de la punta de la palanca derecha."
+        },
+        {
+          "id": "electrical.ground_rear_left",
+          "relacion": "conecta_con",
+          "nota": "Su motor probablemente devuelve la corriente por la masa trasera izquierda."
         }
       ],
       "sintomas_falla": [
         "Deja franjas en la luneta",
-        "El brazo no se mueve (fusible o motor)",
+        "El brazo no se mueve (fusible de 15 A o motor)",
         "Goma endurecida o cortada"
       ],
       "mantenciones": [
@@ -402,8 +418,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su motor se alimenta desde los fusibles del interior."
+            "id": "fuses.int_rear_wiper",
+            "por_que": "Su motor se alimenta del fusible del limpiaparabrisas trasero, de 15 A."
+          },
+          {
+            "id": "body.wiper_switch_stalk",
+            "por_que": "La perilla de la palanca derecha le da la orden."
           }
         ],
         "si_falla": {
@@ -412,7 +432,7 @@
             "El brazo no se mueve"
           ],
           "puedo_seguir": "si",
-          "que_hacer": "Revisa el fusible y la goma; mientras tanto, usa los espejos laterales."
+          "que_hacer": "Revisa el fusible del limpiaparabrisas trasero (15 A) y la goma; mientras tanto, usa los espejos laterales."
         }
       }
     },
@@ -422,9 +442,9 @@
       "zona": "vano_motor",
       "relacionadas": [
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_front_wiper",
           "relacion": "recibe_de",
-          "nota": "Se alimenta a través de su fusible."
+          "nota": "Su fusible es el del limpiaparabrisas delantero, de 25 A, en el panel interior (con la llave en ON)."
         },
         {
           "id": "body.wiper_front_left",
@@ -440,10 +460,20 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "Según la versión, el módulo de carrocería maneja el modo intermitente."
+        },
+        {
+          "id": "fuses.eng_ams",
+          "relacion": "recibe_de",
+          "nota": "El manual también lista el motor en el fusible AMS, de 10 A, de la caja del vano."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "relacion": "controlada_por",
+          "nota": "La palanca derecha del volante elige pasada, intermitente, lenta o rápida."
         }
       ],
       "sintomas_falla": [
-        "Las plumillas no se mueven (revisar primero el fusible)",
+        "Las plumillas no se mueven (revisar primero el fusible del limpiaparabrisas, de 25 A)",
         "No vuelven a la posición de reposo",
         "Golpeteo o movimiento desparejo (varillaje suelto)",
         "Funcionan en una sola velocidad"
@@ -478,12 +508,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Le llega la corriente por un fusible del interior."
+            "id": "fuses.int_front_wiper",
+            "por_que": "Le llega la corriente por el fusible del limpiaparabrisas delantero, de 25 A."
+          },
+          {
+            "id": "body.wiper_switch_stalk",
+            "por_que": "La palanca del volante le da la orden."
           },
           {
             "id": "electronics.bcm",
-            "por_que": "El computador de la carrocería le da el ritmo intermitente."
+            "por_que": "Probablemente el módulo de carrocería le da el ritmo intermitente."
           }
         ],
         "si_falla": {
@@ -493,7 +527,7 @@
             "Golpeteo o movimiento disparejo"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Revisa el fusible; si llueve y no limpian, no sigas manejando."
+          "que_hacer": "Revisa el fusible del limpiaparabrisas delantero (25 A) bajo el volante; si llueve y no limpian, no sigas manejando."
         }
       }
     },
@@ -516,6 +550,16 @@
           "id": "electrical.interior_fuse_panel",
           "relacion": "recibe_de",
           "nota": "La bomba se alimenta a través de un fusible."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "relacion": "controlada_por",
+          "nota": "Al tirar la palanca derecha hacia ti, la bomba lanza el líquido."
+        },
+        {
+          "id": "electrical.ground_front_right",
+          "relacion": "conecta_con",
+          "nota": "La bomba probablemente devuelve la corriente por la masa del vano derecha."
         }
       ],
       "sintomas_falla": [
@@ -574,6 +618,10 @@
           {
             "id": "electrical.interior_fuse_panel",
             "por_que": "Su bombita se alimenta desde los fusibles del interior."
+          },
+          {
+            "id": "body.wiper_switch_stalk",
+            "por_que": "La bomba se enciende tirando la palanca del limpiaparabrisas."
           }
         ],
         "si_falla": {
@@ -762,9 +810,14 @@
       "zona": "techo",
       "relacionadas": [
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_sunroof",
           "relacion": "recibe_de",
-          "nota": "Su motor se alimenta a través de un fusible."
+          "nota": "Su motor se alimenta del fusible del techo corredizo, de 15 A, que tiene corriente siempre."
+        },
+        {
+          "id": "fuses.int_ig2_1",
+          "relacion": "recibe_de",
+          "nota": "Con la llave en ON, el fusible IG2 1, de 10 A, le da el permiso para moverse."
         },
         {
           "id": "lighting.interior_lamps",
@@ -822,8 +875,12 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su motor se alimenta desde los fusibles del interior."
+            "id": "fuses.int_sunroof",
+            "por_que": "Su motor se alimenta del fusible del techo corredizo, de 15 A."
+          },
+          {
+            "id": "fuses.int_ig2_1",
+            "por_que": "Solo se mueve con la llave en ON, que llega por el fusible IG2 1, de 10 A."
           }
         ],
         "si_falla": {
@@ -965,7 +1022,7 @@
     },
     "body.seat_front_left": {
       "funcion": "Sostiene al conductor en una posición cómoda y segura y, junto con el cinturón, lo sujeta en una frenada o un choque.",
-      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás.",
+      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás. En la espalda del respaldo lleva un bolsillo para guardar cosas.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1037,7 +1094,7 @@
         }
       ],
       "simple": {
-        "que_es": "El asiento del conductor: corre sobre rieles, inclina el respaldo y trae apoyacabezas.",
+        "que_es": "El asiento del conductor: corre sobre rieles, inclina el respaldo y trae apoyacabezas y un bolsillo atrás.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Te sostiene siempre; se regula a mano, con el auto detenido."
@@ -1060,7 +1117,7 @@
     },
     "body.seat_front_right": {
       "funcion": "Sostiene al copiloto en una posición cómoda y segura y, junto con el cinturón, lo sujeta en una frenada o un choque.",
-      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás.",
+      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás. En la espalda del respaldo lleva un bolsillo para guardar cosas.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1132,7 +1189,7 @@
         }
       ],
       "simple": {
-        "que_es": "El asiento del copiloto: corre sobre rieles, inclina el respaldo y trae apoyacabezas.",
+        "que_es": "El asiento del copiloto: corre sobre rieles, inclina el respaldo y trae apoyacabezas y un bolsillo atrás.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Te sostiene siempre; se regula a mano, con el auto detenido."
@@ -1155,7 +1212,7 @@
     },
     "body.seat_rear": {
       "funcion": "Lleva hasta tres pasajeros atrás y, al abatir su respaldo, agranda el maletero.",
-      "como_funciona": "El cojín es una sola pieza enganchada al piso; debajo queda la tapa por donde se llega a la bomba de bencina. El respaldo está partido en dos (60/40): cada parte se suelta con un seguro que tiene arriba y se abate hacia adelante por separado. Los anclajes ISOFIX para sillas de niño van escondidos entre el cojín y el respaldo.",
+      "como_funciona": "El cojín es una sola pieza enganchada al piso; debajo queda la tapa por donde se llega a la bomba de bencina. El respaldo está partido en dos (60/40): la parte angosta va a la izquierda y la ancha a la derecha (por confirmar en el auto). Cada parte se suelta con un seguro que tiene arriba y se abate hacia adelante por separado. Los anclajes ISOFIX para sillas de niño van escondidos entre el cojín y el respaldo.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1172,6 +1229,16 @@
           "id": "fuel.tank",
           "relacion": "conecta_con",
           "nota": "El estanque va debajo del piso, justo bajo este asiento."
+        },
+        {
+          "id": "body.parcel_shelf",
+          "relacion": "conecta_con",
+          "nota": "La bandeja cubreequipaje se apoya detrás del respaldo."
+        },
+        {
+          "id": "body.cargo_floor",
+          "relacion": "conecta_con",
+          "nota": "Al abatir el respaldo queda junto al piso del maletero."
         }
       ],
       "sintomas_falla": [
@@ -1246,8 +1313,8 @@
       }
     },
     "body.dashboard": {
-      "funcion": "Es el mueble plástico que cruza el auto bajo el parabrisas: sostiene los instrumentos, la radio, los mandos del aire y la guantera, y tapa cables y ductos.",
-      "como_funciona": "Es una gran pieza de plástico apernada a una barra de acero que cruza el auto de lado a lado detrás de ella. Arriba tiene la visera que da sombra a los instrumentos y, frente al copiloto, la tapa por donde sale el airbag. Al centro lleva la radio y los mandos de la calefacción; en las puntas y al centro, las rejillas por donde sale el aire. Abajo a la izquierda, una tapa da acceso a la caja de fusibles interior.",
+      "funcion": "Es el mueble plástico que cruza el auto bajo el parabrisas: sostiene los instrumentos, la radio, los mandos del aire, el botón de las luces de emergencia y la guantera, y tapa cables y ductos.",
+      "como_funciona": "Es una gran pieza de plástico apernada a una barra de acero que cruza el auto de lado a lado detrás de ella. Arriba tiene la visera de los tres relojes, una cápsula al centro con el botón de las luces de emergencia, las rejillas de los parlantes en las esquinas y, frente al copiloto, la tapa del airbag. Al centro van la radio y los mandos del aire, con una rejilla a cada lado; en las puntas, dos rejillas rectangulares. Una franja plateada separa la parte de arriba de la guantera, y abajo a la izquierda una tapa da acceso a la caja de fusibles interior.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1337,8 +1404,8 @@
       }
     },
     "body.center_console": {
-      "funcion": "Cubre el túnel entre los dos asientos delanteros: rodea la palanca de cambios y el freno de mano y deja espacios para guardar cosas.",
-      "como_funciona": "Es una cubierta de plástico apernada al piso. Adelante tiene el marco de la palanca de cambios, con su fuelle; atrás, la ranura por donde sube y baja el freno de mano. Debajo quedan los cables de cambio y el mecanismo del freno de mano.",
+      "funcion": "Cubre el túnel entre los dos asientos delanteros: rodea la palanca de cambios y el freno de mano, y trae los portavasos, las tomas de corriente y la entrada USB.",
+      "como_funciona": "Es una cubierta de plástico apernada al piso. Adelante, bajo los mandos del aire, tiene un panel con el encendedor, una toma de 12 V con tapa y la entrada AUX/USB de la radio. Detrás vienen dos portavasos lado a lado, la palanca de cambios con su fuelle de cuero y la ranura del freno de mano; al final, un portabotellas para los de atrás. No tiene apoyabrazos. Debajo quedan los cables de cambio y el mecanismo del freno de mano.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1360,16 +1427,22 @@
           "id": "body.carpets",
           "relacion": "conecta_con",
           "nota": "Se asienta sobre la alfombra, que tiene un corte bajo ella."
+        },
+        {
+          "id": "electrical.cigarette_lighter",
+          "relacion": "sostiene",
+          "nota": "El encendedor va en su panel delantero, junto a la toma de 12 V."
         }
       ],
       "sintomas_falla": [
         "Consola suelta o con ruidos",
         "Fuelle de la palanca roto",
+        "Un portavasos que no se despliega",
         "Líquidos derramados que caen al mecanismo de la palanca"
       ],
       "mantenciones": [],
       "simple": {
-        "que_es": "La consola central: la cubierta plástica entre los asientos, alrededor de la palanca de cambios y el freno de mano.",
+        "que_es": "La consola central: la cubierta entre los asientos con los portavasos, los enchufes, la palanca de cambios y el freno de mano.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Cubre siempre; no tiene partes que se muevan."
@@ -1440,8 +1513,8 @@
       }
     },
     "body.door_trim_front_left": {
-      "funcion": "Cubre por dentro la puerta delantera izquierda: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y los botones de los alzavidrios.",
-      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos van los botones de los alzavidrios; desde esta puerta se manejan los cuatro vidrios. Abajo lleva el bolsillo y el parlante.",
+      "funcion": "Cubre por dentro la puerta delantera izquierda: tapa el mecanismo del vidrio y de la chapa, y lleva la manilla interior, los botones de los alzavidrios y de los espejos, el apoyabrazos y el bolsillo.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. Arriba adelante va la manilla interior, que tira de un cable que suelta la chapa, con el seguro al lado. De ahí baja un panel inclinado con el mando de los espejos y los botones de los alzavidrios: desde esta puerta se manejan los cuatro vidrios y se bloquean los de los pasajeros. Abajo lleva el bolsillo, con un portabotellas adelante, y el parlante.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1508,7 +1581,7 @@
         }
       ],
       "simple": {
-        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y los botones de los vidrios.",
+        "que_es": "El tapiz de la puerta: el panel interior con la manilla, los botones de los vidrios y espejos, el apoyabrazos y el bolsillo.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
@@ -1530,8 +1603,8 @@
       }
     },
     "body.door_trim_front_right": {
-      "funcion": "Cubre por dentro la puerta delantera derecha: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
-      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta. Abajo lleva el bolsillo y el parlante.",
+      "funcion": "Cubre por dentro la puerta delantera derecha: tapa el mecanismo del vidrio y de la chapa, y lleva la manilla interior, el botón del alzavidrios, el apoyabrazos y el bolsillo.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. Arriba adelante va la manilla interior, que tira de un cable que suelta la chapa, con el seguro al lado. De ahí baja un panel inclinado con el botón del alzavidrios de esta puerta. Abajo lleva el bolsillo, con un portabotellas adelante, y el parlante.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1588,7 +1661,7 @@
         }
       ],
       "simple": {
-        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y el botón del vidrio.",
+        "que_es": "El tapiz de la puerta: el panel interior con la manilla, el botón del vidrio, el apoyabrazos y el bolsillo.",
         "cuando_funciona": {
           "estado": "siempre",
           "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
@@ -1611,7 +1684,7 @@
     },
     "body.door_trim_rear_left": {
       "funcion": "Cubre por dentro la puerta trasera izquierda: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
-      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. Arriba adelante va la manilla interior, que tira de un cable que suelta la chapa, con el seguro al lado. En el apoyabrazos va el botón del alzavidrios eléctrico de esta puerta. No tiene bolsillo.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1686,7 +1759,7 @@
     },
     "body.door_trim_rear_right": {
       "funcion": "Cubre por dentro la puerta trasera derecha: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
-      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. Arriba adelante va la manilla interior, que tira de un cable que suelta la chapa, con el seguro al lado. En el apoyabrazos va el botón del alzavidrios eléctrico de esta puerta. No tiene bolsillo.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -1780,9 +1853,19 @@
           "nota": "El botón del tapiz le da la orden."
         },
         {
-          "id": "electrical.interior_fuse_panel",
+          "id": "fuses.int_pwdw_lh",
           "relacion": "recibe_de",
-          "nota": "Su corriente pasa por un fusible de la caja interior."
+          "nota": "Su fusible es el de los alzavidrios izquierdos, de 25 A, en el panel interior."
+        },
+        {
+          "id": "fuses.int_relay_power_window",
+          "relacion": "controlada_por",
+          "nota": "El relé de alzavidrios del panel interior les da corriente solo con la llave en ON (y unos 30 segundos después)."
+        },
+        {
+          "id": "fuses.int_safety_pwdw",
+          "relacion": "recibe_de",
+          "nota": "Si trae subida automática con antiaprisionamiento (por confirmar), su módulo usa el fusible SAFETY, de 25 A."
         }
       ],
       "sintomas_falla": [
@@ -1836,12 +1919,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su corriente pasa por un fusible de la caja interior."
+            "id": "fuses.int_pwdw_lh",
+            "por_que": "Su corriente pasa por el de los alzavidrios izquierdos, de 25 A, en el panel interior."
           },
           {
             "id": "body.door_trim_front_left",
             "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          },
+          {
+            "id": "fuses.int_relay_power_window",
+            "por_que": "Sin el relé de alzavidrios, que se cierra con la llave en ON, no se mueve."
           }
         ],
         "si_falla": {
@@ -1876,14 +1963,19 @@
           "nota": "El botón del tapiz le da la orden."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Su corriente pasa por un fusible de la caja interior."
-        },
-        {
           "id": "body.door_trim_front_left",
           "relacion": "controlada_por",
           "nota": "También se maneja desde los botones de la puerta del conductor."
+        },
+        {
+          "id": "fuses.int_pwdw_rh",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de los alzavidrios derechos, de 25 A, en el panel interior."
+        },
+        {
+          "id": "fuses.int_relay_power_window",
+          "relacion": "controlada_por",
+          "nota": "El relé de alzavidrios del panel interior les da corriente solo con la llave en ON (y unos 30 segundos después)."
         }
       ],
       "sintomas_falla": [
@@ -1937,12 +2029,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su corriente pasa por un fusible de la caja interior."
+            "id": "fuses.int_pwdw_rh",
+            "por_que": "Su corriente pasa por el de los alzavidrios derechos, de 25 A, en el panel interior."
           },
           {
             "id": "body.door_trim_front_right",
             "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          },
+          {
+            "id": "fuses.int_relay_power_window",
+            "por_que": "Sin el relé de alzavidrios, que se cierra con la llave en ON, no se mueve."
           }
         ],
         "si_falla": {
@@ -1977,14 +2073,19 @@
           "nota": "El botón del tapiz le da la orden."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Su corriente pasa por un fusible de la caja interior."
-        },
-        {
           "id": "body.door_trim_front_left",
           "relacion": "controlada_por",
           "nota": "También se maneja desde los botones de la puerta del conductor."
+        },
+        {
+          "id": "fuses.int_pwdw_lh",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de los alzavidrios izquierdos, de 25 A, en el panel interior."
+        },
+        {
+          "id": "fuses.int_relay_power_window",
+          "relacion": "controlada_por",
+          "nota": "El relé de alzavidrios del panel interior les da corriente solo con la llave en ON (y unos 30 segundos después)."
         }
       ],
       "sintomas_falla": [
@@ -2038,12 +2139,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su corriente pasa por un fusible de la caja interior."
+            "id": "fuses.int_pwdw_lh",
+            "por_que": "Su corriente pasa por el de los alzavidrios izquierdos, de 25 A, en el panel interior."
           },
           {
             "id": "body.door_trim_rear_left",
             "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          },
+          {
+            "id": "fuses.int_relay_power_window",
+            "por_que": "Sin el relé de alzavidrios, que se cierra con la llave en ON, no se mueve."
           }
         ],
         "si_falla": {
@@ -2078,14 +2183,19 @@
           "nota": "El botón del tapiz le da la orden."
         },
         {
-          "id": "electrical.interior_fuse_panel",
-          "relacion": "recibe_de",
-          "nota": "Su corriente pasa por un fusible de la caja interior."
-        },
-        {
           "id": "body.door_trim_front_left",
           "relacion": "controlada_por",
           "nota": "También se maneja desde los botones de la puerta del conductor."
+        },
+        {
+          "id": "fuses.int_pwdw_rh",
+          "relacion": "recibe_de",
+          "nota": "Su fusible es el de los alzavidrios derechos, de 25 A, en el panel interior."
+        },
+        {
+          "id": "fuses.int_relay_power_window",
+          "relacion": "controlada_por",
+          "nota": "El relé de alzavidrios del panel interior les da corriente solo con la llave en ON (y unos 30 segundos después)."
         }
       ],
       "sintomas_falla": [
@@ -2139,12 +2249,16 @@
         },
         "necesita": [
           {
-            "id": "electrical.interior_fuse_panel",
-            "por_que": "Su corriente pasa por un fusible de la caja interior."
+            "id": "fuses.int_pwdw_rh",
+            "por_que": "Su corriente pasa por el de los alzavidrios derechos, de 25 A, en el panel interior."
           },
           {
             "id": "body.door_trim_rear_right",
             "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          },
+          {
+            "id": "fuses.int_relay_power_window",
+            "por_que": "Sin el relé de alzavidrios, que se cierra con la llave en ON, no se mueve."
           }
         ],
         "si_falla": {
@@ -2255,8 +2369,8 @@
             "por_que": "Ordena poner y sacar el seguro."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "El motor del seguro usa la batería."
+            "id": "fuses.int_door_lock",
+            "por_que": "Su motor del seguro usa el fusible del cierre centralizado, de 20 A, que tiene corriente siempre."
           },
           {
             "id": "body.doors_locks_hinges",
@@ -2369,8 +2483,8 @@
             "por_que": "Ordena poner y sacar el seguro."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "El motor del seguro usa la batería."
+            "id": "fuses.int_door_lock",
+            "por_que": "Su motor del seguro usa el fusible del cierre centralizado, de 20 A, que tiene corriente siempre."
           },
           {
             "id": "body.doors_locks_hinges",
@@ -2483,8 +2597,8 @@
             "por_que": "Ordena poner y sacar el seguro."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "El motor del seguro usa la batería."
+            "id": "fuses.int_door_lock",
+            "por_que": "Su motor del seguro usa el fusible del cierre centralizado, de 20 A, que tiene corriente siempre."
           },
           {
             "id": "body.doors_locks_hinges",
@@ -2597,8 +2711,8 @@
             "por_que": "Ordena poner y sacar el seguro."
           },
           {
-            "id": "electrical.battery",
-            "por_que": "El motor del seguro usa la batería."
+            "id": "fuses.int_door_lock",
+            "por_que": "Su motor del seguro usa el fusible del cierre centralizado, de 20 A, que tiene corriente siempre."
           },
           {
             "id": "body.doors_locks_hinges",
@@ -2796,7 +2910,7 @@
     },
     "body.headliner": {
       "funcion": "Forra el techo por dentro: aísla del calor y del ruido, y tapa la lata, los cables y los drenajes del techo corredizo.",
-      "como_funciona": "Es una lámina liviana y rígida forrada en tela, sujeta por las luces, las viseras y las molduras de los pilares. Tiene una abertura para el techo corredizo. Sobre ella pasan el cable de la antena y los tubos de drenaje del techo corredizo; adelante lleva las dos viseras para el sol.",
+      "como_funciona": "Es una lámina liviana y rígida forrada en tela, sujeta por las luces, las viseras, las manillas y las molduras de los pilares. Tiene una abertura para el techo corredizo y, adelante, el hueco de la consola de techo con las luces de lectura. Sobre ella pasan el cable de la antena y los tubos de drenaje del techo corredizo; adelante lleva las dos viseras para el sol, cada una con un espejo con tapa.",
       "zona": "techo",
       "relacionadas": [
         {
@@ -2823,6 +2937,11 @@
           "id": "electronics.roof_antenna",
           "relacion": "protege",
           "nota": "Tapa el cable de la antena, que pasa entre él y la lata."
+        },
+        {
+          "id": "body.grab_handles",
+          "relacion": "conecta_con",
+          "nota": "Las manillas de techo pasan por su borde y se atornillan a la lata."
         }
       ],
       "sintomas_falla": [
@@ -2878,6 +2997,221 @@
           ],
           "puedo_seguir": "si",
           "que_hacer": "No es urgente, pero una mancha de agua indica una filtración: revisa los drenajes del techo corredizo."
+        }
+      }
+    },
+    "body.grab_handles": {
+      "funcion": "Dan a los pasajeros de dónde sujetarse al subir, al bajar o en las curvas.",
+      "como_funciona": "Son tres manillas de plástico: sobre la puerta del copiloto y sobre las dos traseras; sobre el conductor no hay (por confirmar en el auto). Cada una se atornilla a la lata del techo por el borde del techo interior, con tapitas que esconden los tornillos, y un resorte la devuelve pegada al techo al soltarla.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "montada_en",
+          "nota": "Van atornilladas a la lata del techo."
+        },
+        {
+          "id": "body.headliner",
+          "relacion": "conecta_con",
+          "nota": "Pasan por el borde del techo interior y lo ayudan a sujetar."
+        }
+      ],
+      "sintomas_falla": [
+        "Manilla suelta o que se mueve",
+        "No vuelve sola a su lugar",
+        "Tapita del tornillo perdida"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Las manillas del techo: agarraderas sobre las puertas de los pasajeros para sujetarse.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Sirven cuando un pasajero se toma de ellas; un resorte las recoge al soltarlas."
+        },
+        "necesita": [
+          {
+            "id": "exterior.roof",
+            "por_que": "Se atornillan a la lata del techo."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Manilla suelta",
+            "No vuelve sola al techo"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente: levanta las tapitas y aprieta sus tornillos."
+        }
+      }
+    },
+    "body.parcel_shelf": {
+      "funcion": "Tapa el maletero para que no se vea lo que llevas y ordena la carga bajo el vidrio de atrás.",
+      "como_funciona": "Es una bandeja rígida que va apoyada en dos pivotes detrás del respaldo trasero. Dos cordones la unen al portalón, así que se levanta sola al abrirlo. Se saca tirándola desde sus pivotes, por ejemplo para cargar algo alto.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "body.seat_rear",
+          "relacion": "conecta_con",
+          "nota": "Se apoya detrás del respaldo trasero."
+        },
+        {
+          "id": "exterior.tailgate",
+          "relacion": "conecta_con",
+          "nota": "Sus cordones la levantan al abrir el portalón."
+        },
+        {
+          "id": "body.cargo_floor",
+          "relacion": "protege",
+          "nota": "Tapa desde arriba lo que va en el maletero."
+        }
+      ],
+      "sintomas_falla": [
+        "Ruido o golpeteo atrás al pasar por baches",
+        "No se levanta al abrir el portalón (cordón suelto)",
+        "Bandeja combada"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La bandeja que tapa el maletero, bajo el vidrio de atrás.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Tapa siempre; se levanta con el portalón."
+        },
+        "necesita": [
+          {
+            "id": "exterior.tailgate",
+            "por_que": "Sus cordones la levantan al abrir el portalón."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Golpeteo atrás en los baches",
+            "No sube con el portalón"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente: revisa que esté bien calzada en sus pivotes y que tenga sus dos cordones."
+        }
+      }
+    },
+    "body.cargo_floor": {
+      "funcion": "Es el piso plano del maletero: tapa el doble fondo donde van la rueda de repuesto y las herramientas.",
+      "como_funciona": "Es una tapa rígida forrada que se apoya en los bordes del maletero. Se levanta con su tirador para llegar a la rueda de repuesto (o al kit de reparación) y a la gata, que van guardadas debajo. Encima va la carga.",
+      "zona": "maletero",
+      "relacionadas": [
+        {
+          "id": "wheels.spare",
+          "relacion": "protege",
+          "nota": "Tapa la rueda de repuesto, guardada debajo."
+        },
+        {
+          "id": "wheels.jack_tools",
+          "relacion": "protege",
+          "nota": "Debajo van la gata y la llave de ruedas."
+        },
+        {
+          "id": "body.parcel_shelf",
+          "relacion": "conecta_con",
+          "nota": "Entre ella y la bandeja queda el espacio de carga."
+        },
+        {
+          "id": "body.seat_rear",
+          "relacion": "conecta_con",
+          "nota": "Empieza detrás del respaldo trasero."
+        }
+      ],
+      "sintomas_falla": [
+        "Tapa quebrada o hundida",
+        "Ruido de algo suelto debajo",
+        "Humedad bajo la tapa"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "El piso del maletero: una tapa que esconde la rueda de repuesto y las herramientas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sostiene la carga siempre; se levanta para sacar la rueda de repuesto."
+        },
+        "necesita": [
+          {
+            "id": "body.seat_rear",
+            "por_que": "Empieza detrás del respaldo trasero, que cierra el maletero por delante."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapa quebrada o hundida",
+            "Humedad bajo la tapa"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Si hay agua debajo, sécala y revisa el burlete del portalón."
+        }
+      }
+    },
+    "body.wiper_switch_stalk": {
+      "funcion": "Es la palanca a la derecha del volante que maneja el limpiaparabrisas delantero, el lavador y el limpiaparabrisas trasero.",
+      "como_funciona": "Moviéndola eliges pasada única, apagado, intermitente (con una perilla para el intervalo), lenta y rápida; en lenta y rápida manda la corriente directo a una de las dos escobillas del motor. Tirándola hacia ti, enciende la bomba del lavador y el limpiaparabrisas da unas pasadas. La perilla de la punta maneja el limpiaparabrisas trasero y su chorro. Funciona con la llave en ON: su corriente viene de los fusibles del limpiaparabrisas delantero (25 A) y trasero (15 A) del panel interior. Quién cuenta el intervalo, la propia palanca o el módulo de carrocería, no está confirmado. Va a la derecha de la columna (manual del TA).",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "Va a la derecha de la columna, detrás del volante."
+        },
+        {
+          "id": "fuses.int_front_wiper",
+          "relacion": "recibe_de",
+          "nota": "El limpiaparabrisas delantero toma corriente del fusible de 25 A del panel interior."
+        },
+        {
+          "id": "fuses.int_rear_wiper",
+          "relacion": "recibe_de",
+          "nota": "El trasero, del fusible de 15 A del panel interior."
+        },
+        {
+          "id": "body.wiper_motor_linkage",
+          "relacion": "controla",
+          "nota": "Le da la orden al motor del limpiaparabrisas delantero."
+        },
+        {
+          "id": "body.wiper_rear",
+          "relacion": "controla",
+          "nota": "Su perilla de la punta maneja el limpiaparabrisas trasero."
+        },
+        {
+          "id": "body.washer_reservoir",
+          "relacion": "controla",
+          "nota": "Tirándola, enciende la bomba del lavador."
+        }
+      ],
+      "sintomas_falla": [
+        "El limpiaparabrisas no funciona en una sola velocidad",
+        "El intermitente no funciona pero lento y rápido sí",
+        "La palanca queda suelta o no se queda en su posición"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "Es la palanca a la derecha del volante que prende el limpiaparabrisas y lanza agua al vidrio.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona con la llave en ON cuando la mueves."
+        },
+        "necesita": [
+          {
+            "id": "fuses.int_front_wiper",
+            "por_que": "El limpiaparabrisas delantero depende del fusible de 25 A del panel interior."
+          },
+          {
+            "id": "electrical.ignition_switch",
+            "por_que": "Solo funciona con la llave en ON."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Falla una velocidad del limpiaparabrisas",
+            "El intermitente no funciona"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si llueve y no limpia, no manejes; revisa el fusible del limpiaparabrisas (25 A) y lleva la palanca a revisar."
         }
       }
     }

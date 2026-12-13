@@ -426,6 +426,11 @@
           "id": "electronics.sensor_cmp_intake",
           "relacion": "conecta_con",
           "nota": "El sensor de levas confirma que el ajuste se hizo."
+        },
+        {
+          "id": "fuses.eng_s1",
+          "relacion": "recibe_de",
+          "nota": "Se alimentan del fusible S1, de 10 A, de sensores y válvulas del motor; el computador maneja su masa."
         }
       ],
       "sintomas_falla": [
@@ -448,6 +453,10 @@
           {
             "id": "electronics.ecm",
             "por_que": "La computadora del motor les dice cuándo abrir."
+          },
+          {
+            "id": "fuses.eng_s1",
+            "por_que": "Su corriente viene del fusible S1, de 10 A, de la caja del vano."
           }
         ],
         "si_falla": {

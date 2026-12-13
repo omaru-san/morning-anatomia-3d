@@ -20,6 +20,18 @@ Fotos bajadas de Wikimedia Commons, de las categorías [Kia Picanto (TA)](https:
 | detalle_llanta_14_prefacelift.jpg | Llanta de aleación de 14" (neumático 165/60R14). Morning de exhibición, 2013, **pre-facelift**; el lateral 2016 de Corea lleva el mismo diseño | [2013031708 Kia Morning](https://commons.wikimedia.org/wiki/File:2013031708_Kia_Morning.png) (original en PNG, convertido a JPG) | Dynamicwork | CC BY-SA 3.0 |
 | detalle_escape_doble_prefacelift.jpg | Tres cuartos trasero derecho, Morning 2011 (Corea), **pre-facelift**, versión deportiva con escape doble a la izquierda | [20110725 kia morning 0002](https://commons.wikimedia.org/wiki/File:20110725_kia_morning_0002.jpg) | Chu | CC BY-SA 3.0 |
 
+### Interior (agregadas el 2026-12-13)
+
+Miniaturas de hasta 1600 px de lado mayor, convertidas a JPG. En Commons casi no hay fotos del interior del TA; ninguna es de la EX Sport chilena. El análisis está en [research/interior_ta.md](../interior_ta.md).
+
+| Archivo | Qué muestra | Origen (Commons) | Autor | Licencia |
+|---|---|---|---|---|
+| interior_tablero_completo_prefacelift_2013.jpg | Tablero completo de frente, Morning de exhibición, 2013 (Corea), **pre-facelift**, caja manual: rejillas centrales verticales, radio, tres perillas del aire, franja plateada, botón de emergencia arriba al centro, rejillas laterales rectangulares, espejo interior pegado arriba del parabrisas | [2013031707 Kia Morning](https://commons.wikimedia.org/wiki/File:2013031707_Kia_Morning.png) (original en PNG, convertido a JPG) | Dynamicwork | CC BY-SA 3.0 |
+| interior_tablero_paquete_color.jpg | Puesto del conductor de un Morning TA con paquete de color (franja del tablero y tapiz anaranjado-rojo), caja automática: rejilla lateral izquierda, panel de botones bajo ella, manilla interior cromada, pedales deportivos | [Kia Morning interior](https://commons.wikimedia.org/wiki/File:Kia_Morning_interior.png) (cuadro de un video de YouTube) | Used Cars (@offusedcars) | CC BY 3.0 |
+| interior_radio_original.jpg | Radio original del TA con CD, MP3 y USB, pantalla roja, perillas a ambos lados | [Kia Picanto car in Israel, January 2024 01](https://commons.wikimedia.org/wiki/File:Kia_Picanto_car_in_Israel,_January_2024_01.jpg) | Chenspec | CC BY-SA 4.0 |
+| interior_consola_aire_manual.jpg | Botón de emergencia, radio y panel del aire acondicionado manual con tres perillas redondas, botón A/C, desempañador trasero y testigo del airbag del copiloto | [Kia Picanto car in Israel, January 2024 08](https://commons.wikimedia.org/wiki/File:Kia_Picanto_car_in_Israel,_January_2024_08.jpg) | Chenspec | CC BY-SA 4.0 |
+| interior_tablero_lado_copiloto.jpg | Mitad derecha del tablero: rejilla central trapezoidal, franja plateada que baja hacia la guantera, rejilla lateral derecha y marca del airbag del copiloto | [Kia Picanto car in Israel, January 2024 22](https://commons.wikimedia.org/wiki/File:Kia_Picanto_car_in_Israel,_January_2024_22.jpg) | Chenspec | CC BY-SA 4.0 |
+
 ## Qué tan perpendicular es cada lateral (para calcar)
 
 - **lateral_der_prefacelift.jpg**: la mejor para calcar. Casi perfectamente perpendicular: de la trompa y de la cola apenas se ve algo, las ruedas se ven casi como círculos y la toma es a la altura de la cintura. La perspectiva es leve, por la distancia focal.

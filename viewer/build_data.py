@@ -11,7 +11,7 @@ FAMILIAS = [
     ("motor", "Motor", ["engine", "lubrication", "ignition", "intake", "fuel", "exhaust", "cooling"]),
     ("transmision", "Transmisión", ["transmission", "axles"]),
     ("chasis", "Chasis y frenos", ["suspension_front", "suspension_rear", "steering", "brakes", "wheels"]),
-    ("electrico", "Eléctrico", ["electrical", "electronics", "lighting"]),
+    ("electrico", "Eléctrico", ["electrical", "fuses", "electronics", "lighting"]),
     ("confort", "Carrocería y clima", ["exterior", "body", "hvac"]),
 ]
 ZONAS = [

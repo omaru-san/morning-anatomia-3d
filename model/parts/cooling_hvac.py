@@ -484,8 +484,6 @@ def refrigerant_lines():
         p.append(cyl("port_cap", (x, y, z + 0.030), 0.0095, 0.012, capm, 16, axis="Z"))
     for x in (0.720, 0.800):
         p.append(box("clip", (x, 1.191, LINE_Z + 0.006), (0.014, 0.046, 0.034), "plastic_black", 0.003))
-    p.append(box("switch", (0.760, 1.204, LINE_Z + 0.022), (0.016, 0.016, 0.016), "aluminium", 0.002))
-    p.append(box("switch_plug", (0.760, 1.204, LINE_Z + 0.038), (0.014, 0.014, 0.014), "plastic_grey", 0.002))
     return part("hvac.refrigerant_lines", p, "Líneas y puertos de carga de refrigerante")
 
 
@@ -545,9 +543,7 @@ def blower_motor():
          cyl("can_end", (cx, cy, 0.390), 0.020, 0.010, "plastic_black", 24, axis="Z"),
          box("plug", (cx + 0.050, cy, 0.425), (0.020, 0.024, 0.022), "plastic_grey", 0.003),
          tube("cool_tube", curve([(cx - 0.040, cy + 0.020, 0.430), (cx - 0.070, cy + 0.040, 0.455),
-                                  (cx - 0.075, cy + 0.045, 0.480)], 6), 0.006, CASE, 10),
-         box("resistor", (1.120, 1.030, 0.475), (0.040, 0.020, 0.008), "plastic_black", 0.002),
-         box("res_plug", (1.120, 1.030, 0.468), (0.024, 0.014, 0.012), "plastic_grey", 0.002)]
+                                  (cx - 0.075, cy + 0.045, 0.480)], 6), 0.006, CASE, 10)]
     for k in range(32):
         a = 2 * math.pi * k / 32
         p.append(box("vane", (cx + 0.058 * math.cos(a), cy + 0.058 * math.sin(a), 0.598), (0.012, 0.0015, 0.006),

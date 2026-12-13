@@ -375,6 +375,32 @@
    }
   ]
  },
+ "body.cargo_floor": {
+  "subpiezas": [
+   {
+    "id": "floor_board",
+    "mallas": 1,
+    "centroide": [
+     3.215,
+     0.7975,
+     0.414
+    ],
+    "nombre_es": "Tapa del piso del maletero",
+    "que_es": "Piso plano que esconde la rueda de repuesto y las herramientas."
+   },
+   {
+    "id": "floor_handle",
+    "mallas": 1,
+    "centroide": [
+     3.43,
+     0.7975,
+     0.423
+    ],
+    "nombre_es": "Tirador del piso",
+    "que_es": "Correa para levantar la tapa del piso del maletero."
+   }
+  ]
+ },
  "body.carpets": {
   "subpiezas": [
    {
@@ -418,23 +444,86 @@
     "id": "shell",
     "mallas": 1,
     "centroide": [
-     1.7383,
+     1.8049,
      0.7975,
-     0.3982
+     0.3937
     ],
     "nombre_es": "Cuerpo de la consola",
     "que_es": "Cubierta plástica del túnel entre los asientos."
    },
    {
+    "id": "cup_tray",
+    "mallas": 1,
+    "centroide": [
+     1.455,
+     0.7975,
+     0.476
+    ],
+    "nombre_es": "Portavasos",
+    "que_es": "Dos huecos lado a lado delante de la palanca para vasos o latas.",
+    "grupo": "portavasos",
+    "cantidad": 2
+   },
+   {
+    "id": "cup_holder",
+    "mallas": 2,
+    "centroide": [
+     1.455,
+     0.7975,
+     0.4433
+    ],
+    "nombre_es": "Portavasos",
+    "que_es": "Dos huecos lado a lado delante de la palanca para vasos o latas.",
+    "grupo": "portavasos",
+    "cantidad": 2
+   },
+   {
+    "id": "bottle_tray",
+    "mallas": 1,
+    "centroide": [
+     2.115,
+     0.7975,
+     0.391
+    ],
+    "nombre_es": "Portabotellas trasero",
+    "que_es": "Hueco al final de la consola para una botella de los de atrás.",
+    "grupo": "portabotellas",
+    "cantidad": 1
+   },
+   {
+    "id": "bottle_holder",
+    "mallas": 1,
+    "centroide": [
+     2.115,
+     0.7975,
+     0.3583
+    ],
+    "nombre_es": "Portabotellas trasero",
+    "que_es": "Hueco al final de la consola para una botella de los de atrás.",
+    "grupo": "portabotellas",
+    "cantidad": 1
+   },
+   {
     "id": "shifter_bezel",
     "mallas": 1,
     "centroide": [
-     1.525,
+     1.535,
      0.7975,
-     0.424
+     0.479
     ],
     "nombre_es": "Marco de la palanca",
-    "que_es": "Rodea la palanca de cambios y sujeta su fuelle."
+    "que_es": "Marco plateado alrededor del fuelle de la palanca de cambios."
+   },
+   {
+    "id": "shift_boot",
+    "mallas": 1,
+    "centroide": [
+     1.541,
+     0.7975,
+     0.5065
+    ],
+    "nombre_es": "Fuelle de la palanca",
+    "que_es": "Funda de cuero que tapa la abertura de la palanca de cambios."
    },
    {
     "id": "brake_slot_trim",
@@ -446,6 +535,108 @@
     ],
     "nombre_es": "Ranura del freno de mano",
     "que_es": "Abertura por donde sube y baja la palanca del freno de mano."
+   },
+   {
+    "id": "rear_face",
+    "mallas": 1,
+    "centroide": [
+     2.158,
+     0.7975,
+     0.37
+    ],
+    "nombre_es": "Cara trasera de la consola",
+    "que_es": "Tapa del extremo de la consola, hacia el asiento de atrás."
+   },
+   {
+    "id": "socket_panel",
+    "mallas": 3,
+    "centroide": [
+     1.4127,
+     0.7975,
+     0.5992
+    ],
+    "nombre_es": "Panel de enchufes",
+    "que_es": "Cara delantera de la consola, bajo el aire, con encendedor y tomas.",
+    "grupo": "panel_enchufes",
+    "cantidad": 1
+   },
+   {
+    "id": "panel_side",
+    "mallas": 3,
+    "centroide": [
+     1.4369,
+     0.7975,
+     0.6723
+    ],
+    "nombre_es": "Panel de enchufes",
+    "que_es": "Cara delantera de la consola, bajo el aire, con encendedor y tomas.",
+    "grupo": "panel_enchufes",
+    "cantidad": 1
+   },
+   {
+    "id": "outlet_12v",
+    "mallas": 1,
+    "centroide": [
+     1.3823,
+     0.8425,
+     0.585
+    ],
+    "nombre_es": "Toma de 12 V",
+    "que_es": "Enchufe con tapa para cargar el teléfono u otros aparatos.",
+    "grupo": "toma_12v",
+    "cantidad": 1
+   },
+   {
+    "id": "outlet_cap",
+    "mallas": 2,
+    "centroide": [
+     1.4186,
+     0.8425,
+     0.5956
+    ],
+    "nombre_es": "Toma de 12 V",
+    "que_es": "Enchufe con tapa para cargar el teléfono u otros aparatos.",
+    "grupo": "toma_12v",
+    "cantidad": 1
+   },
+   {
+    "id": "aux_usb_plate",
+    "mallas": 1,
+    "centroide": [
+     1.417,
+     0.7975,
+     0.668
+    ],
+    "nombre_es": "Entrada AUX y USB",
+    "que_es": "Conecta un teléfono o pendrive a la radio original.",
+    "grupo": "aux_usb",
+    "cantidad": 1
+   },
+   {
+    "id": "usb_port",
+    "mallas": 1,
+    "centroide": [
+     1.4192,
+     0.8101,
+     0.668
+    ],
+    "nombre_es": "Entrada AUX y USB",
+    "que_es": "Conecta un teléfono o pendrive a la radio original.",
+    "grupo": "aux_usb",
+    "cantidad": 1
+   },
+   {
+    "id": "aux_port",
+    "mallas": 1,
+    "centroide": [
+     1.4192,
+     0.7821,
+     0.668
+    ],
+    "nombre_es": "Entrada AUX y USB",
+    "que_es": "Conecta un teléfono o pendrive a la radio original.",
+    "grupo": "aux_usb",
+    "cantidad": 1
    }
   ]
  },
@@ -455,9 +646,9 @@
     "id": "airbag_lid",
     "mallas": 1,
     "centroide": [
-     1.3203,
-     1.1734,
-     1.0107
+     1.3233,
+     1.1648,
+     1.0113
     ],
     "nombre_es": "Tapa del airbag",
     "que_es": "Se abre sola cuando el airbag del copiloto se infla."
@@ -477,9 +668,9 @@
     "id": "cluster_hood",
     "mallas": 1,
     "centroide": [
-     1.3988,
-     0.4333,
-     1.0659
+     1.4039,
+     0.4345,
+     1.0678
     ],
     "nombre_es": "Visera de los instrumentos",
     "que_es": "Da sombra a los relojes para que se lean con sol."
@@ -488,8 +679,8 @@
     "id": "top_pad",
     "mallas": 1,
     "centroide": [
-     1.2583,
-     0.8564,
+     1.2637,
+     0.8549,
      1.0091
     ],
     "nombre_es": "Cubierta superior",
@@ -499,23 +690,23 @@
     "id": "fascia",
     "mallas": 1,
     "centroide": [
-     1.4487,
-     0.8856,
-     0.7757
+     1.4485,
+     0.8949,
+     0.7877
     ],
     "nombre_es": "Frente del tablero",
     "que_es": "Cara que mira a los ocupantes, con los huecos de cada equipo."
    },
    {
     "id": "side_vent",
-    "mallas": 2,
+    "mallas": 8,
     "centroide": [
-     1.4518,
+     1.459,
      0.7975,
-     0.93
+     0.9302
     ],
     "nombre_es": "Rejilla de aire lateral",
-    "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+    "que_es": "Salida de aire rectangular de cada punta; se orienta a mano.",
     "grupo": "rejilla_lateral",
     "cantidad": 2
    },
@@ -523,25 +714,62 @@
     "id": "side_vent_knob",
     "mallas": 2,
     "centroide": [
-     1.4598,
+     1.4648,
      0.7975,
-     0.93
+     0.9304
     ],
     "nombre_es": "Rejilla de aire lateral",
-    "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+    "que_es": "Salida de aire rectangular de cada punta; se orienta a mano.",
     "grupo": "rejilla_lateral",
     "cantidad": 2
    },
    {
     "id": "center_vent",
-    "mallas": 2,
+    "mallas": 10,
     "centroide": [
-     1.4522,
-     0.795,
-     0.92
+     1.4606,
+     0.7975,
+     0.9303
     ],
     "nombre_es": "Rejilla de aire central",
-    "que_es": "Salida de aire a cada lado de la radio."
+    "que_es": "Salida de aire con lamas a cada lado de la radio.",
+    "grupo": "rejilla_central",
+    "cantidad": 2
+   },
+   {
+    "id": "hazard_pod",
+    "mallas": 1,
+    "centroide": [
+     1.3452,
+     0.7975,
+     1.039
+    ],
+    "nombre_es": "Cápsula del botón de emergencia",
+    "que_es": "Saliente arriba al centro donde va el botón de balizas."
+   },
+   {
+    "id": "speaker_grille",
+    "mallas": 4,
+    "centroide": [
+     1.2249,
+     0.7975,
+     0.9954
+    ],
+    "nombre_es": "Rejilla del parlante",
+    "que_es": "Tapa del parlante en cada esquina de arriba del tablero.",
+    "grupo": "rejilla_parlante",
+    "cantidad": 2
+   },
+   {
+    "id": "trim_stripe",
+    "mallas": 2,
+    "centroide": [
+     1.4569,
+     0.8657,
+     0.7933
+    ],
+    "nombre_es": "Franja decorativa",
+    "que_es": "Franja plateada que separa la parte alta del tablero de la guantera."
    }
   ]
  },
@@ -636,9 +864,9 @@
     "id": "release_cable",
     "mallas": 1,
     "centroide": [
-     1.8578,
+     1.8528,
      0.0935,
-     0.8172
+     0.8322
     ],
     "nombre_es": "Cable de la manilla interior",
     "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
@@ -786,9 +1014,9 @@
     "id": "release_cable",
     "mallas": 1,
     "centroide": [
-     1.8578,
+     1.8528,
      1.5015,
-     0.8172
+     0.8322
     ],
     "nombre_es": "Cable de la manilla interior",
     "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
@@ -886,9 +1114,9 @@
     "id": "release_cable",
     "mallas": 1,
     "centroide": [
-     2.673,
+     2.668,
      0.0935,
-     0.8657
+     0.8907
     ],
     "nombre_es": "Cable de la manilla interior",
     "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
@@ -986,9 +1214,9 @@
     "id": "release_cable",
     "mallas": 1,
     "centroide": [
-     2.673,
+     2.668,
      1.5015,
-     0.8657
+     0.8907
     ],
     "nombre_es": "Cable de la manilla interior",
     "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
@@ -1020,34 +1248,67 @@
     "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
    },
    {
-    "id": "switch_plate",
+    "id": "switch_panel",
     "mallas": 1,
     "centroide": [
-     1.6875,
-     0.142,
-     0.727
+     1.7537,
+     0.134,
+     0.7675
     ],
-    "nombre_es": "Placa de botones",
-    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+    "nombre_es": "Panel de botones",
+    "que_es": "Saliente inclinado entre la manilla y el apoyabrazos con los botones."
+   },
+   {
+    "id": "mirror_switch",
+    "mallas": 1,
+    "centroide": [
+     1.6974,
+     0.134,
+     0.8098
+    ],
+    "nombre_es": "Mando de los espejos",
+    "que_es": "Perilla que mueve los espejos exteriores desde el asiento."
+   },
+   {
+    "id": "mirror_fold_button",
+    "mallas": 1,
+    "centroide": [
+     1.7231,
+     0.134,
+     0.7985
+    ],
+    "nombre_es": "Botón para plegar espejos",
+    "que_es": "Pliega o abre los dos espejos exteriores."
    },
    {
     "id": "window_switch",
     "mallas": 4,
     "centroide": [
-     1.6875,
-     0.142,
-     0.732
+     1.7844,
+     0.134,
+     0.7715
     ],
     "nombre_es": "Botón del alzavidrios",
-    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+    "que_es": "Sube o baja el vidrio eléctrico; con la llave en ON."
+   },
+   {
+    "id": "window_lock_button",
+    "mallas": 1,
+    "centroide": [
+     1.8294,
+     0.134,
+     0.7517
+    ],
+    "nombre_es": "Bloqueo de alzavidrios",
+    "que_es": "Bloquea los botones de los vidrios de los pasajeros."
    },
    {
     "id": "handle_bezel",
     "mallas": 1,
     "centroide": [
-     1.62,
+     1.61,
      0.12,
-     0.8
+     0.83
     ],
     "nombre_es": "Marco de la manilla",
     "que_es": "Hueco donde va la manilla interior."
@@ -1056,9 +1317,9 @@
     "id": "handle",
     "mallas": 1,
     "centroide": [
-     1.628,
+     1.618,
      0.129,
-     0.8
+     0.83
     ],
     "nombre_es": "Manilla interior",
     "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
@@ -1067,9 +1328,9 @@
     "id": "lock_tab",
     "mallas": 1,
     "centroide": [
-     1.577,
+     1.567,
      0.129,
-     0.8
+     0.83
     ],
     "nombre_es": "Seguro de la puerta",
     "que_es": "Pestaña que pone o saca el seguro a mano."
@@ -1078,7 +1339,7 @@
     "id": "pocket",
     "mallas": 1,
     "centroide": [
-     1.8082,
+     1.8,
      0.1311,
      0.4475
     ],
@@ -1086,12 +1347,23 @@
     "que_es": "Espacio en la parte baja para guardar cosas."
    },
    {
-    "id": "speaker",
+    "id": "bottle_holder",
     "mallas": 1,
     "centroide": [
      1.555,
+     0.1587,
+     0.4289
+    ],
+    "nombre_es": "Portabotellas de la puerta",
+    "que_es": "Hueco al frente del bolsillo para una botella."
+   },
+   {
+    "id": "speaker",
+    "mallas": 1,
+    "centroide": [
+     1.57,
      0.119,
-     0.53
+     0.6
     ],
     "nombre_es": "Parlante",
     "que_es": "Reproduce el sonido de la radio.",
@@ -1102,9 +1374,9 @@
     "id": "speaker_ring",
     "mallas": 1,
     "centroide": [
-     1.555,
+     1.57,
      0.122,
-     0.53
+     0.6
     ],
     "nombre_es": "Parlante",
     "que_es": "Reproduce el sonido de la radio.",
@@ -1138,34 +1410,34 @@
     "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
    },
    {
-    "id": "switch_plate",
+    "id": "switch_panel",
     "mallas": 1,
     "centroide": [
-     1.6375,
-     1.453,
-     0.727
+     1.7537,
+     1.461,
+     0.7675
     ],
-    "nombre_es": "Placa de botones",
-    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+    "nombre_es": "Panel de botones",
+    "que_es": "Saliente inclinado entre la manilla y el apoyabrazos con los botones."
    },
    {
     "id": "window_switch",
     "mallas": 1,
     "centroide": [
-     1.6375,
-     1.453,
-     0.732
+     1.7694,
+     1.461,
+     0.7781
     ],
     "nombre_es": "Botón del alzavidrios",
-    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+    "que_es": "Sube o baja el vidrio eléctrico; con la llave en ON."
    },
    {
     "id": "handle_bezel",
     "mallas": 1,
     "centroide": [
-     1.62,
+     1.61,
      1.475,
-     0.8
+     0.83
     ],
     "nombre_es": "Marco de la manilla",
     "que_es": "Hueco donde va la manilla interior."
@@ -1174,9 +1446,9 @@
     "id": "handle",
     "mallas": 1,
     "centroide": [
-     1.628,
+     1.618,
      1.466,
-     0.8
+     0.83
     ],
     "nombre_es": "Manilla interior",
     "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
@@ -1185,9 +1457,9 @@
     "id": "lock_tab",
     "mallas": 1,
     "centroide": [
-     1.577,
+     1.567,
      1.466,
-     0.8
+     0.83
     ],
     "nombre_es": "Seguro de la puerta",
     "que_es": "Pestaña que pone o saca el seguro a mano."
@@ -1196,7 +1468,7 @@
     "id": "pocket",
     "mallas": 1,
     "centroide": [
-     1.8082,
+     1.8,
      1.4639,
      0.4475
     ],
@@ -1204,12 +1476,23 @@
     "que_es": "Espacio en la parte baja para guardar cosas."
    },
    {
-    "id": "speaker",
+    "id": "bottle_holder",
     "mallas": 1,
     "centroide": [
      1.555,
+     1.4363,
+     0.4289
+    ],
+    "nombre_es": "Portabotellas de la puerta",
+    "que_es": "Hueco al frente del bolsillo para una botella."
+   },
+   {
+    "id": "speaker",
+    "mallas": 1,
+    "centroide": [
+     1.57,
      1.476,
-     0.53
+     0.6
     ],
     "nombre_es": "Parlante",
     "que_es": "Reproduce el sonido de la radio.",
@@ -1220,9 +1503,9 @@
     "id": "speaker_ring",
     "mallas": 1,
     "centroide": [
-     1.555,
+     1.57,
      1.473,
-     0.53
+     0.6
     ],
     "nombre_es": "Parlante",
     "que_es": "Reproduce el sonido de la radio.",
@@ -1275,15 +1558,15 @@
      0.752
     ],
     "nombre_es": "Botón del alzavidrios",
-    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+    "que_es": "Sube o baja el vidrio eléctrico; con la llave en ON."
    },
    {
     "id": "handle_bezel",
     "mallas": 1,
     "centroide": [
-     2.38,
+     2.37,
      0.12,
-     0.84
+     0.89
     ],
     "nombre_es": "Marco de la manilla",
     "que_es": "Hueco donde va la manilla interior."
@@ -1292,9 +1575,9 @@
     "id": "handle",
     "mallas": 1,
     "centroide": [
-     2.388,
+     2.378,
      0.129,
-     0.84
+     0.89
     ],
     "nombre_es": "Manilla interior",
     "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
@@ -1303,9 +1586,9 @@
     "id": "lock_tab",
     "mallas": 1,
     "centroide": [
-     2.337,
+     2.327,
      0.129,
-     0.84
+     0.89
     ],
     "nombre_es": "Seguro de la puerta",
     "que_es": "Pestaña que pone o saca el seguro a mano."
@@ -1356,15 +1639,15 @@
      0.752
     ],
     "nombre_es": "Botón del alzavidrios",
-    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+    "que_es": "Sube o baja el vidrio eléctrico; con la llave en ON."
    },
    {
     "id": "handle_bezel",
     "mallas": 1,
     "centroide": [
-     2.38,
+     2.37,
      1.475,
-     0.84
+     0.89
     ],
     "nombre_es": "Marco de la manilla",
     "que_es": "Hueco donde va la manilla interior."
@@ -1373,9 +1656,9 @@
     "id": "handle",
     "mallas": 1,
     "centroide": [
-     2.388,
+     2.378,
      1.466,
-     0.84
+     0.89
     ],
     "nombre_es": "Manilla interior",
     "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
@@ -1384,9 +1667,9 @@
     "id": "lock_tab",
     "mallas": 1,
     "centroide": [
-     2.337,
+     2.327,
      1.466,
-     0.84
+     0.89
     ],
     "nombre_es": "Seguro de la puerta",
     "que_es": "Pestaña que pone o saca el seguro a mano."
@@ -1699,15 +1982,45 @@
    }
   ]
  },
+ "body.grab_handles": {
+  "subpiezas": [
+   {
+    "id": "grab_handle_base",
+    "mallas": 6,
+    "centroide": [
+     2.3672,
+     0.9596,
+     1.3527
+    ],
+    "nombre_es": "Manilla de techo",
+    "que_es": "Agarradera sobre una puerta de pasajero para sujetarse.",
+    "grupo": "manilla_techo",
+    "cantidad": 3
+   },
+   {
+    "id": "grab_handle",
+    "mallas": 3,
+    "centroide": [
+     2.3675,
+     0.9555,
+     1.3368
+    ],
+    "nombre_es": "Manilla de techo",
+    "que_es": "Agarradera sobre una puerta de pasajero para sujetarse.",
+    "grupo": "manilla_techo",
+    "cantidad": 3
+   }
+  ]
+ },
  "body.headliner": {
   "subpiezas": [
    {
     "id": "liner",
     "mallas": 1,
     "centroide": [
-     2.4627,
+     2.4699,
      0.7975,
-     1.3643
+     1.3644
     ],
     "nombre_es": "Lámina del techo",
     "que_es": "Forro rígido cubierto de tela que tapa la lata del techo."
@@ -1747,6 +2060,19 @@
     "nombre_es": "Visera para el sol",
     "que_es": "Se baja para tapar el sol de frente o de costado.",
     "grupo": "visera",
+    "cantidad": 2
+   },
+   {
+    "id": "vanity_mirror",
+    "mallas": 2,
+    "centroide": [
+     1.7706,
+     0.7975,
+     1.3388
+    ],
+    "nombre_es": "Espejo de la visera",
+    "que_es": "Espejo con tapa en cada visera, para mirarse con la visera baja.",
+    "grupo": "espejo_visera",
     "cantidad": 2
    }
   ]
@@ -1987,6 +2313,34 @@
     "que_es": "Sostiene el capó abierto encajada en su agujero.",
     "grupo": "varilla_capo",
     "cantidad": 1
+   }
+  ]
+ },
+ "body.parcel_shelf": {
+  "subpiezas": [
+   {
+    "id": "shelf",
+    "mallas": 1,
+    "centroide": [
+     3.2748,
+     0.7975,
+     0.944
+    ],
+    "nombre_es": "Bandeja cubreequipaje",
+    "que_es": "Tapa rígida del maletero, bajo el vidrio de atrás."
+   },
+   {
+    "id": "shelf_pivot",
+    "mallas": 2,
+    "centroide": [
+     3.19,
+     0.7975,
+     0.944
+    ],
+    "nombre_es": "Pivote de la bandeja",
+    "que_es": "Apoyo donde gira la bandeja detrás del respaldo.",
+    "grupo": "pivote_bandeja",
+    "cantidad": 2
    }
   ]
  },
@@ -2438,6 +2792,28 @@
     "cantidad": 1
    },
    {
+    "id": "bolster",
+    "mallas": 4,
+    "centroide": [
+     2.0658,
+     0.4307,
+     0.6119
+    ],
+    "nombre_es": "Refuerzo lateral",
+    "que_es": "Borde gris claro del cojín y del respaldo que sujeta en curvas."
+   },
+   {
+    "id": "seatback_pocket",
+    "mallas": 1,
+    "centroide": [
+     2.2798,
+     0.4306,
+     0.6134
+    ],
+    "nombre_es": "Bolsillo del respaldo",
+    "que_es": "Bolsillo en la espalda del asiento para guardar cosas."
+   },
+   {
     "id": "headrest",
     "mallas": 1,
     "centroide": [
@@ -2601,6 +2977,28 @@
     "cantidad": 1
    },
    {
+    "id": "bolster",
+    "mallas": 4,
+    "centroide": [
+     2.0658,
+     1.1644,
+     0.6119
+    ],
+    "nombre_es": "Refuerzo lateral",
+    "que_es": "Borde gris claro del cojín y del respaldo que sujeta en curvas."
+   },
+   {
+    "id": "seatback_pocket",
+    "mallas": 1,
+    "centroide": [
+     2.2798,
+     1.1644,
+     0.6134
+    ],
+    "nombre_es": "Bolsillo del respaldo",
+    "que_es": "Bolsillo en la espalda del asiento para guardar cosas."
+   },
+   {
     "id": "headrest",
     "mallas": 1,
     "centroide": [
@@ -2725,22 +3123,22 @@
     "cantidad": 1
    },
    {
-    "id": "backrest_wide",
+    "id": "backrest_narrow",
     "mallas": 1,
     "centroide": [
      3.0016,
-     0.624,
+     0.5315,
      0.7133
     ],
-    "nombre_es": "Respaldo, parte ancha",
-    "que_es": "Parte grande del respaldo (60); se abate por separado."
+    "nombre_es": "Respaldo, parte angosta",
+    "que_es": "Parte chica del respaldo (40); se abate por separado."
    },
    {
     "id": "backrest_insert",
     "mallas": 2,
     "centroide": [
      2.9862,
-     0.8437,
+     0.7512,
      0.7775
     ],
     "nombre_es": "Inserto del respaldo",
@@ -2758,15 +3156,15 @@
     "que_es": "Al tirarlo, suelta esa parte del respaldo para abatirla."
    },
    {
-    "id": "backrest_narrow",
+    "id": "backrest_wide",
     "mallas": 1,
     "centroide": [
      3.0016,
-     1.0635,
+     0.971,
      0.7133
     ],
-    "nombre_es": "Respaldo, parte angosta",
-    "que_es": "Parte chica del respaldo (40); se abate por separado."
+    "nombre_es": "Respaldo, parte ancha",
+    "que_es": "Parte grande del respaldo (60); se abate por separado."
    },
    {
     "id": "cushion_insert",
@@ -4567,6 +4965,65 @@
     ],
     "nombre_es": "Chorro trasero",
     "que_es": "Boquilla que lanza agua a la luneta trasera."
+   }
+  ]
+ },
+ "body.wiper_switch_stalk": {
+  "subpiezas": [
+   {
+    "id": "switch_body",
+    "mallas": 1,
+    "centroide": [
+     1.5686,
+     0.473,
+     0.8689
+    ],
+    "nombre_es": "Cuerpo del interruptor",
+    "que_es": "Base de la palanca, montada en la columna."
+   },
+   {
+    "id": "lever",
+    "mallas": 1,
+    "centroide": [
+     1.5728,
+     0.5136,
+     0.8671
+    ],
+    "nombre_es": "Palanca",
+    "que_es": "Sube o baja para elegir la velocidad del limpiaparabrisas."
+   },
+   {
+    "id": "intermittent_ring",
+    "mallas": 1,
+    "centroide": [
+     1.5791,
+     0.5608,
+     0.8644
+    ],
+    "nombre_es": "Perilla del intermitente",
+    "que_es": "Ajusta la pausa del limpiaparabrisas intermitente."
+   },
+   {
+    "id": "rear_wiper_knob",
+    "mallas": 1,
+    "centroide": [
+     1.5827,
+     0.5883,
+     0.8628
+    ],
+    "nombre_es": "Perilla del limpiaparabrisas trasero",
+    "que_es": "Punta giratoria que maneja el limpiaparabrisas trasero."
+   },
+   {
+    "id": "index_mark",
+    "mallas": 1,
+    "centroide": [
+     1.5739,
+     0.5608,
+     0.8723
+    ],
+    "nombre_es": "Marca de posición",
+    "que_es": "Indica la posición elegida en la perilla."
    }
   ]
  },
@@ -8275,11 +8732,11 @@
    },
    {
     "id": "hex",
-    "mallas": 4,
+    "mallas": 2,
     "centroide": [
-     0.5147,
-     0.347,
-     0.8438
+     0.5425,
+     0.372,
+     0.8375
     ],
     "nombre_es": "Tuerca del borne",
     "que_es": "Tuerca que se suelta para sacar el borne."
@@ -8296,52 +8753,74 @@
     "que_es": "Capuchón rojo que evita cortocircuitos."
    },
    {
-    "id": "busbar",
+    "id": "ams_holder",
     "mallas": 1,
     "centroide": [
-     0.487,
-     0.353,
-     0.84
+     0.481,
+     0.372,
+     0.856
     ],
-    "nombre_es": "Pletina de cobre",
-    "que_es": "Une el borne positivo con el fusible principal."
+    "nombre_es": "Portafusible del borne",
+    "que_es": "Base negra en la tapa roja donde va el fusible AMS."
    },
    {
-    "id": "multifuse",
-    "mallas": 1,
-    "centroide": [
-     0.487,
-     0.322,
-     0.836
-    ],
-    "nombre_es": "Fusible principal",
-    "que_es": "Bloque de fusibles grandes que protege los cables gruesos.",
-    "grupo": "fusible",
-    "cantidad": 1
-   },
-   {
-    "id": "multifuse_win",
-    "mallas": 1,
-    "centroide": [
-     0.4725,
-     0.322,
-     0.836
-    ],
-    "nombre_es": "Fusible principal",
-    "que_es": "Bloque de fusibles grandes que protege los cables gruesos.",
-    "grupo": "fusible",
-    "cantidad": 1
-   },
-   {
-    "id": "mf_stud",
+    "id": "cable_lug",
     "mallas": 2,
     "centroide": [
      0.487,
-     0.322,
-     0.852
+     0.3515,
+     0.836
     ],
-    "nombre_es": "Perno del fusible principal",
-    "que_es": "Borne donde se apernan los cables al fusible principal."
+    "nombre_es": "Terminal de cable",
+    "que_es": "Ojal donde se aprietan los cables gruesos al borne positivo."
+   }
+  ]
+ },
+ "electrical.cigarette_lighter": {
+  "subpiezas": [
+   {
+    "id": "socket",
+    "mallas": 1,
+    "centroide": [
+     1.3972,
+     0.7525,
+     0.585
+    ],
+    "nombre_es": "Enchufe del encendedor",
+    "que_es": "Tubo metálico donde entra el encendedor o un cargador."
+   },
+   {
+    "id": "knob",
+    "mallas": 1,
+    "centroide": [
+     1.4248,
+     0.7525,
+     0.585
+    ],
+    "nombre_es": "Perilla del encendedor",
+    "que_es": "Se aprieta para calentar; salta sola cuando está lista."
+   },
+   {
+    "id": "ring",
+    "mallas": 1,
+    "centroide": [
+     1.4192,
+     0.7525,
+     0.585
+    ],
+    "nombre_es": "Aro del encendedor",
+    "que_es": "Marco cromado alrededor del enchufe."
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.352,
+     0.7525,
+     0.585
+    ],
+    "nombre_es": "Conector del encendedor",
+    "que_es": "Enchufe de los cables, detrás de la consola."
    }
   ]
  },
@@ -8351,9 +8830,9 @@
     "id": "housing",
     "mallas": 1,
     "centroide": [
-     0.585,
-     0.14,
-     0.7175
+     0.582,
+     0.122,
+     0.7255
     ],
     "nombre_es": "Caja de fusibles y relés",
     "que_es": "Caja del motor que reparte y protege la corriente.",
@@ -8361,36 +8840,67 @@
     "cantidad": 1
    },
    {
-    "id": "seam",
+    "id": "deck",
     "mallas": 1,
     "centroide": [
-     0.585,
-     0.14,
-     0.78
+     0.582,
+     0.122,
+     0.797
     ],
-    "nombre_es": "Caja de fusibles y relés",
-    "que_es": "Caja del motor que reparte y protege la corriente.",
-    "grupo": "caja",
-    "cantidad": 1
+    "nombre_es": "Base de los puestos",
+    "que_es": "Superficie donde se enchufan fusibles y relés."
+   },
+   {
+    "id": "rim",
+    "mallas": 4,
+    "centroide": [
+     0.582,
+     0.122,
+     0.802
+    ],
+    "nombre_es": "Borde de la caja",
+    "que_es": "Pared alta que rodea los fusibles y sostiene la tapa."
+   },
+   {
+    "id": "empty_slot",
+    "mallas": 15,
+    "centroide": [
+     0.5898,
+     0.1022,
+     0.7984
+    ],
+    "nombre_es": "Puesto vacío",
+    "que_es": "Puesto sin fusible ni relé en esta versión del auto."
+   },
+   {
+    "id": "puller",
+    "mallas": 3,
+    "centroide": [
+     0.529,
+     0.0789,
+     0.8
+    ],
+    "nombre_es": "Pinza sacafusibles",
+    "que_es": "Herramienta de plástico para sacar los fusibles; va dentro de esta caja."
    },
    {
     "id": "cover",
     "mallas": 1,
     "centroide": [
-     0.585,
-     0.14,
-     0.8025
+     0.582,
+     0.055,
+     0.744
     ],
-    "nombre_es": "Tapa de la caja",
-    "que_es": "Cierra la caja y la protege del agua."
+    "nombre_es": "Tapa de la caja (abierta)",
+    "que_es": "Cierra la caja contra el agua; aquí se dibuja abierta, colgando."
    },
    {
     "id": "cover_label",
     "mallas": 1,
     "centroide": [
-     0.585,
-     0.14,
-     0.8254
+     0.582,
+     0.0526,
+     0.744
     ],
     "nombre_es": "Etiqueta de fusibles",
     "que_es": "Dibujo que dice qué circuito protege cada fusible.",
@@ -8401,9 +8911,9 @@
     "id": "label_line",
     "mallas": 4,
     "centroide": [
-     0.565,
-     0.137,
-     0.826
+     0.572,
+     0.0521,
+     0.754
     ],
     "nombre_es": "Etiqueta de fusibles",
     "que_es": "Dibujo que dice qué circuito protege cada fusible.",
@@ -8411,38 +8921,23 @@
     "cantidad": 1
    },
    {
-    "id": "arrow",
+    "id": "cover_hinge",
     "mallas": 1,
     "centroide": [
-     0.6167,
-     0.14,
-     0.8262
+     0.582,
+     0.056,
+     0.806
     ],
-    "nombre_es": "Etiqueta de fusibles",
-    "que_es": "Dibujo que dice qué circuito protege cada fusible.",
-    "grupo": "etiqueta",
-    "cantidad": 1
+    "nombre_es": "Bisagra de la tapa",
+    "que_es": "Borde por donde la tapa se abre hacia el costado."
    },
    {
     "id": "latch",
     "mallas": 2,
     "centroide": [
-     0.585,
-     0.14,
-     0.784
-    ],
-    "nombre_es": "Traba de la tapa",
-    "que_es": "Mantiene la tapa cerrada; se aprieta para abrir.",
-    "grupo": "traba",
-    "cantidad": 2
-   },
-   {
-    "id": "latch_tab",
-    "mallas": 2,
-    "centroide": [
-     0.585,
-     0.14,
-     0.798
+     0.582,
+     0.122,
+     0.788
     ],
     "nombre_es": "Traba de la tapa",
     "que_es": "Mantiene la tapa cerrada; se aprieta para abrir.",
@@ -8453,9 +8948,9 @@
     "id": "side_rib",
     "mallas": 3,
     "centroide": [
-     0.585,
-     0.186,
-     0.7175
+     0.582,
+     0.187,
+     0.7265
     ],
     "nombre_es": "Caja de fusibles y relés",
     "que_es": "Caja del motor que reparte y protege la corriente.",
@@ -8466,9 +8961,9 @@
     "id": "bplus_boss",
     "mallas": 1,
     "centroide": [
-     0.521,
-     0.152,
-     0.76
+     0.508,
+     0.134,
+     0.715
     ],
     "nombre_es": "Borne de entrada",
     "que_es": "Recibe el cable grueso que viene de la batería.",
@@ -8479,9 +8974,9 @@
     "id": "bplus_stud",
     "mallas": 1,
     "centroide": [
-     0.511,
-     0.152,
-     0.76
+     0.498,
+     0.134,
+     0.715
     ],
     "nombre_es": "Borne de entrada",
     "que_es": "Recibe el cable grueso que viene de la batería.",
@@ -8492,9 +8987,9 @@
     "id": "bplus_nut",
     "mallas": 1,
     "centroide": [
-     0.513,
-     0.152,
-     0.76
+     0.5,
+     0.134,
+     0.715
     ],
     "nombre_es": "Borne de entrada",
     "que_es": "Recibe el cable grueso que viene de la batería.",
@@ -8505,9 +9000,9 @@
     "id": "bplus_cap",
     "mallas": 1,
     "centroide": [
-     0.513,
-     0.152,
-     0.772
+     0.5,
+     0.134,
+     0.727
     ],
     "nombre_es": "Tapa del borne",
     "que_es": "Capuchón rojo que protege el borne de entrada."
@@ -8516,8 +9011,8 @@
     "id": "out_conn",
     "mallas": 2,
     "centroide": [
-     0.584,
-     0.14,
+     0.581,
+     0.122,
      0.644
     ],
     "nombre_es": "Conector de salida",
@@ -8529,8 +9024,8 @@
     "id": "out_latch",
     "mallas": 2,
     "centroide": [
-     0.602,
-     0.14,
+     0.599,
+     0.122,
      0.647
     ],
     "nombre_es": "Conector de salida",
@@ -8542,9 +9037,9 @@
     "id": "bracket",
     "mallas": 1,
     "centroide": [
-     0.585,
-     0.0925,
-     0.7175
+     0.6545,
+     0.112,
+     0.7265
     ],
     "nombre_es": "Soporte de la caja",
     "que_es": "Fija la caja de fusibles a la carrocería."
@@ -8553,12 +9048,604 @@
     "id": "bracket_bolt",
     "mallas": 2,
     "centroide": [
-     0.585,
-     0.089,
+     0.658,
+     0.112,
      0.685
     ],
     "nombre_es": "Perno del soporte",
     "que_es": "Fija el soporte a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_dash_left": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     1.0247,
+     0.0055,
+     0.4799
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     1.0247,
+     0.006,
+     0.4979
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     1.0246,
+     0.007,
+     0.4799
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     1.0245,
+     0.0082,
+     0.4798
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     1.0243,
+     0.0112,
+     0.5077
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     1.0238,
+     0.0165,
+     0.539
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_dash_right": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     1.0247,
+     1.5895,
+     0.4799
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     1.0247,
+     1.589,
+     0.4979
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     1.0246,
+     1.588,
+     0.4799
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     1.0245,
+     1.5868,
+     0.4798
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     1.0243,
+     1.5838,
+     0.5077
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     1.0238,
+     1.5785,
+     0.539
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_floor_left": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     0.0302,
+     0.2911
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     2.102,
+     0.0302,
+     0.2911
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     0.0317,
+     0.2916
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     0.0329,
+     0.292
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     2.092,
+     0.035,
+     0.2926
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     2.0606,
+     0.0392,
+     0.294
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_floor_right": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     1.5648,
+     0.2911
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     2.102,
+     1.5648,
+     0.2911
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     1.5633,
+     0.2916
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     2.12,
+     1.5621,
+     0.292
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     2.092,
+     1.56,
+     0.2926
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     2.0606,
+     1.5558,
+     0.294
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_front_left": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     0.5003,
+     0.0097,
+     0.6396
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     0.4823,
+     0.0111,
+     0.6395
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     0.5004,
+     0.0112,
+     0.6394
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     0.5005,
+     0.0124,
+     0.6393
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     0.4727,
+     0.0167,
+     0.6388
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     0.4418,
+     0.0234,
+     0.6381
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_front_right": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     0.5003,
+     1.5853,
+     0.6396
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     0.4823,
+     1.5839,
+     0.6395
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     0.5004,
+     1.5838,
+     0.6394
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     0.5005,
+     1.5826,
+     0.6393
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     0.4727,
+     1.5783,
+     0.6388
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     0.4418,
+     1.5716,
+     0.6381
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_rear_left": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     3.1496,
+     0.0289,
+     0.8997
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     3.1495,
+     0.0302,
+     0.9177
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     3.1495,
+     0.0304,
+     0.8996
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     3.1494,
+     0.0317,
+     0.8995
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     3.149,
+     0.0358,
+     0.9273
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     3.1484,
+     0.0424,
+     0.9583
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
+   }
+  ]
+ },
+ "electrical.ground_rear_right": {
+  "subpiezas": [
+   {
+    "id": "eye",
+    "mallas": 1,
+    "centroide": [
+     3.1496,
+     1.5661,
+     0.8997
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "tongue",
+    "mallas": 1,
+    "centroide": [
+     3.1495,
+     1.5648,
+     0.9177
+    ],
+    "nombre_es": "Terminal de ojo",
+    "que_es": "Argolla del cable que se aprieta contra la lata.",
+    "grupo": "terminal",
+    "cantidad": 1
+   },
+   {
+    "id": "washer",
+    "mallas": 1,
+    "centroide": [
+     3.1495,
+     1.5646,
+     0.8996
+    ],
+    "nombre_es": "Golilla",
+    "que_es": "Reparte el apriete del perno sobre el terminal."
+   },
+   {
+    "id": "bolt",
+    "mallas": 1,
+    "centroide": [
+     3.1494,
+     1.5633,
+     0.8995
+    ],
+    "nombre_es": "Perno de masa",
+    "que_es": "Aprieta el terminal contra la carrocería."
+   },
+   {
+    "id": "crimp",
+    "mallas": 1,
+    "centroide": [
+     3.149,
+     1.5592,
+     0.9273
+    ],
+    "nombre_es": "Prensado del terminal",
+    "que_es": "Unión apretada entre el cable y el terminal."
+   },
+   {
+    "id": "cable",
+    "mallas": 1,
+    "centroide": [
+     3.1484,
+     1.5526,
+     0.9583
+    ],
+    "nombre_es": "Cable de masa",
+    "que_es": "Lleva la corriente de vuelta a la carrocería."
    }
   ]
  },
@@ -8773,85 +9860,146 @@
    }
   ]
  },
+ "electrical.ignition_switch": {
+  "subpiezas": [
+   {
+    "id": "lock_housing",
+    "mallas": 1,
+    "centroide": [
+     1.5362,
+     0.478,
+     0.8049
+    ],
+    "nombre_es": "Caja de la chapa",
+    "que_es": "Cuerpo metálico que guarda el cilindro y la traba del volante."
+   },
+   {
+    "id": "column_clamp",
+    "mallas": 1,
+    "centroide": [
+     1.5208,
+     0.431,
+     0.8379
+    ],
+    "nombre_es": "Abrazadera a la columna",
+    "que_es": "Aro que sujeta la chapa al tubo de la columna.",
+    "grupo": "abrazadera",
+    "cantidad": 1
+   },
+   {
+    "id": "clamp_web",
+    "mallas": 1,
+    "centroide": [
+     1.533,
+     0.4601,
+     0.8191
+    ],
+    "nombre_es": "Abrazadera a la columna",
+    "que_es": "Aro que sujeta la chapa al tubo de la columna.",
+    "grupo": "abrazadera",
+    "cantidad": 1
+   },
+   {
+    "id": "key_cylinder",
+    "mallas": 1,
+    "centroide": [
+     1.5595,
+     0.4805,
+     0.8201
+    ],
+    "nombre_es": "Cilindro de la llave",
+    "que_es": "Donde entra la llave; solo gira con la llave correcta."
+   },
+   {
+    "id": "bezel",
+    "mallas": 1,
+    "centroide": [
+     1.5753,
+     0.4843,
+     0.8303
+    ],
+    "nombre_es": "Aro de la chapa",
+    "que_es": "Marco metálico alrededor de la ranura de la llave."
+   },
+   {
+    "id": "key_slot",
+    "mallas": 1,
+    "centroide": [
+     1.5768,
+     0.4847,
+     0.8313
+    ],
+    "nombre_es": "Ranura de la llave",
+    "que_es": "Abertura donde se mete la llave."
+   },
+   {
+    "id": "electric_switch",
+    "mallas": 1,
+    "centroide": [
+     1.5047,
+     0.478,
+     0.7845
+    ],
+    "nombre_es": "Interruptor de encendido",
+    "que_es": "Conecta los circuitos de ACC, ON y partida según la llave."
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.4914,
+     0.484,
+     0.7711
+    ],
+    "nombre_es": "Conector de la chapa",
+    "que_es": "Enchufe de los cables del interruptor de encendido."
+   }
+  ]
+ },
  "electrical.interior_fuse_panel": {
   "subpiezas": [
    {
     "id": "housing",
     "mallas": 1,
     "centroide": [
-     1.4,
-     0.16,
-     0.6
+     1.413,
+     0.167,
+     0.6055
     ],
     "nombre_es": "Caja de fusibles interior",
-    "que_es": "Caja bajo el volante con fusibles de la cabina.",
+    "que_es": "Panel bajo el tablero con los fusibles de la cabina.",
     "grupo": "caja",
     "cantidad": 1
    },
    {
-    "id": "face",
-    "mallas": 1,
+    "id": "empty_slot",
+    "mallas": 12,
     "centroide": [
-     1.4255,
-     0.16,
-     0.605
+     1.4304,
+     0.1806,
+     0.5895
     ],
-    "nombre_es": "Caja de fusibles interior",
-    "que_es": "Caja bajo el volante con fusibles de la cabina.",
-    "grupo": "caja",
-    "cantidad": 1
+    "nombre_es": "Puesto vacío",
+    "que_es": "Puesto sin fusible en esta versión del auto."
    },
    {
-    "id": "fuse",
-    "mallas": 30,
+    "id": "memory_frame",
+    "mallas": 4,
     "centroide": [
-     1.429,
-     0.1547,
-     0.607
+     1.432,
+     0.1837,
+     0.5973
     ],
-    "nombre_es": "Fusible",
-    "que_es": "Se corta si pasa demasiada corriente y así protege el circuito."
-   },
-   {
-    "id": "relay",
-    "mallas": 2,
-    "centroide": [
-     1.435,
-     0.1285,
-     0.562
-    ],
-    "nombre_es": "Relé",
-    "que_es": "Interruptor que maneja un circuito fuerte con una señal pequeña."
-   },
-   {
-    "id": "mem_switch",
-    "mallas": 1,
-    "centroide": [
-     1.43,
-     0.175,
-     0.562
-    ],
-    "nombre_es": "Interruptor de fusible de memoria",
-    "que_es": "Corta reloj y radio cuando el auto queda guardado mucho tiempo."
-   },
-   {
-    "id": "puller",
-    "mallas": 1,
-    "centroide": [
-     1.43,
-     0.205,
-     0.562
-    ],
-    "nombre_es": "Pinza sacafusibles",
-    "que_es": "Herramienta para sacar los fusibles."
+    "nombre_es": "Marco del fusible de memoria",
+    "que_es": "Marco que rodea el bloque de memoria al centro del panel."
    },
    {
     "id": "tab",
     "mallas": 2,
     "centroide": [
-     1.4,
-     0.16,
-     0.6
+     1.404,
+     0.167,
+     0.6055
     ],
     "nombre_es": "Oreja de fijación",
     "que_es": "Punto donde se aperna la caja."
@@ -8860,9 +10008,9 @@
     "id": "screw",
     "mallas": 2,
     "centroide": [
-     1.407,
-     0.16,
-     0.6
+     1.411,
+     0.167,
+     0.6055
     ],
     "nombre_es": "Tornillo de fijación",
     "que_es": "Fija la caja bajo el tablero."
@@ -8871,9 +10019,9 @@
     "id": "conn",
     "mallas": 3,
     "centroide": [
-     1.363,
-     0.16,
-     0.6
+     1.384,
+     0.167,
+     0.6055
     ],
     "nombre_es": "Conector del arnés",
     "que_es": "Enchufe por donde la caja se une al arnés."
@@ -10089,45 +11237,6 @@
  "electronics.immobilizer": {
   "subpiezas": [
    {
-    "id": "coil",
-    "mallas": 1,
-    "centroide": [
-     1.5086,
-     0.431,
-     0.8934
-    ],
-    "nombre_es": "Antena del inmovilizador",
-    "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-    "grupo": "antena",
-    "cantidad": 1
-   },
-   {
-    "id": "coil_wind",
-    "mallas": 1,
-    "centroide": [
-     1.5086,
-     0.431,
-     0.8934
-    ],
-    "nombre_es": "Antena del inmovilizador",
-    "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-    "grupo": "antena",
-    "cantidad": 1
-   },
-   {
-    "id": "coil_box",
-    "mallas": 1,
-    "centroide": [
-     1.5087,
-     0.455,
-     0.8932
-    ],
-    "nombre_es": "Antena del inmovilizador",
-    "que_es": "Anillo en la chapa de contacto que lee el chip de la llave.",
-    "grupo": "antena",
-    "cantidad": 1
-   },
-   {
     "id": "module",
     "mallas": 1,
     "centroide": [
@@ -10191,17 +11300,54 @@
     "que_es": "Enchufe que lo une al arnés.",
     "grupo": "conector",
     "cantidad": 1
-   },
+   }
+  ]
+ },
+ "electronics.immobilizer_antenna": {
+  "subpiezas": [
    {
-    "id": "coil_wire",
+    "id": "bobbin",
     "mallas": 1,
     "centroide": [
-     1.5147,
-     0.472,
-     0.8886
+     1.5644,
+     0.4817,
+     0.8233
+    ],
+    "nombre_es": "Anillo de la antena",
+    "que_es": "Soporte plástico de la bobina, alrededor del cilindro."
+   },
+   {
+    "id": "coil",
+    "mallas": 1,
+    "centroide": [
+     1.5644,
+     0.4817,
+     0.8233
+    ],
+    "nombre_es": "Bobina de la antena",
+    "que_es": "Enrollado de cobre que lee el chip de la llave."
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.5644,
+     0.5072,
+     0.8233
+    ],
+    "nombre_es": "Conector de la antena",
+    "que_es": "Enchufe que la une al inmovilizador."
+   },
+   {
+    "id": "lead",
+    "mallas": 1,
+    "centroide": [
+     1.5516,
+     0.5134,
+     0.8164
     ],
     "nombre_es": "Cable de la antena",
-    "que_es": "Une la antena con el módulo."
+    "que_es": "Cable corto hacia el inmovilizador."
    }
   ]
  },
@@ -10455,11 +11601,11 @@
    },
    {
     "id": "lead",
-    "mallas": 30,
+    "mallas": 31,
     "centroide": [
-     0.8889,
-     0.6163,
-     0.6884
+     0.92,
+     0.6054,
+     0.6921
     ],
     "nombre_es": "Ramal a componente",
     "que_es": "Cable corto que llega a un sensor, bobina o actuador."
@@ -10501,8 +11647,8 @@
     "id": "fusebox_out",
     "mallas": 1,
     "centroide": [
-     0.7112,
-     0.1336,
+     0.7108,
+     0.1268,
      0.6419
     ],
     "nombre_es": "Salida de la caja de fusibles",
@@ -10534,9 +11680,9 @@
     "id": "bplus_fusebox",
     "mallas": 1,
     "centroide": [
-     0.4903,
-     0.2275,
-     0.8296
+     0.4905,
+     0.2224,
+     0.8076
     ],
     "nombre_es": "Cable de batería a fusibles",
     "que_es": "Cable rojo que alimenta la caja de fusibles del motor."
@@ -10545,9 +11691,9 @@
     "id": "bplus_alt",
     "mallas": 1,
     "centroide": [
-     0.4515,
-     0.7029,
-     0.7233
+     0.4541,
+     0.6675,
+     0.7313
     ],
     "nombre_es": "Cable de carga del alternador",
     "que_es": "Lleva la carga del alternador a la batería."
@@ -12031,7 +13177,7 @@
     "mallas": 1,
     "centroide": [
      1.375,
-     0.797,
+     0.7975,
      0.379
     ],
     "nombre_es": "Base del módulo",
@@ -12042,7 +13188,7 @@
     "mallas": 1,
     "centroide": [
      1.375,
-     0.797,
+     0.7975,
      0.397
     ],
     "nombre_es": "Caja del módulo de airbags",
@@ -12053,7 +13199,7 @@
     "mallas": 1,
     "centroide": [
      1.3543,
-     0.797,
+     0.7975,
      0.4135
     ],
     "nombre_es": "Flecha de montaje",
@@ -12064,7 +13210,7 @@
     "mallas": 1,
     "centroide": [
      1.395,
-     0.797,
+     0.7975,
      0.4135
     ],
     "nombre_es": "Etiqueta de advertencia",
@@ -12075,7 +13221,7 @@
     "mallas": 3,
     "centroide": [
      1.351,
-     0.797,
+     0.7975,
      0.379
     ],
     "nombre_es": "Oreja de fijación",
@@ -12086,7 +13232,7 @@
     "mallas": 3,
     "centroide": [
      1.351,
-     0.797,
+     0.7975,
      0.385
     ],
     "nombre_es": "Tuerca de fijación",
@@ -12097,7 +13243,7 @@
     "mallas": 1,
     "centroide": [
      1.305,
-     0.797,
+     0.7975,
      0.395
     ],
     "nombre_es": "Conector del módulo",
@@ -12110,7 +13256,7 @@
     "mallas": 1,
     "centroide": [
      1.305,
-     0.797,
+     0.7975,
      0.408
     ],
     "nombre_es": "Conector del módulo",
@@ -16758,6 +17904,2999 @@
    }
   ]
  },
+ "fuses.bat_ams": {
+  "subpiezas": [
+   {
+    "id": "tab",
+    "mallas": 2,
+    "centroide": [
+     0.481,
+     0.372,
+     0.8589
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos que unen el fusible al borne positivo."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.481,
+     0.372,
+     0.862
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.481,
+     0.372,
+     0.8661
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_abs1": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1705,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1705,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1705,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_abs2": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1705,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1705,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1705,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_ac": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.61,
+     0.098,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.098,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.098,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_alt": {
+  "subpiezas": [
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.543,
+     0.162,
+     0.8023
+    ],
+    "nombre_es": "Cuerpo del multifusible",
+    "que_es": "Bloque plástico con láminas gruesas que se funden ante un cortocircuito."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.543,
+     0.1649,
+     0.8066
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   },
+   {
+    "id": "amp_band",
+    "mallas": 1,
+    "centroide": [
+     0.543,
+     0.1649,
+     0.807
+    ],
+    "nombre_es": "Marca de amperaje",
+    "que_es": "Franja de color que distingue el amperaje de esta mitad."
+   },
+   {
+    "id": "stud",
+    "mallas": 1,
+    "centroide": [
+     0.543,
+     0.1495,
+     0.8093
+    ],
+    "nombre_es": "Espárrago del multifusible",
+    "que_es": "Perno fijo de la caja donde se aprieta el multifusible."
+   },
+   {
+    "id": "nut",
+    "mallas": 1,
+    "centroide": [
+     0.543,
+     0.1495,
+     0.8078
+    ],
+    "nombre_es": "Tuerca del multifusible",
+    "que_es": "Aprieta el multifusible y su cable contra la caja."
+   }
+  ]
+ },
+ "fuses.eng_ams": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.61,
+     0.0895,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.0895,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.0895,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_b1": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.152,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.152,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.152,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_b2": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.152,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.152,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.152,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_backup_lamp": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.5955,
+     0.0895,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.0895,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.0895,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_blower": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1295,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1295,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.58,
+     0.1295,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_cooling_fan": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.1295,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.1295,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.1295,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_e1": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1295,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1295,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.565,
+     0.1295,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_fuel_pump": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.552,
+     0.098,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.552,
+     0.098,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.552,
+     0.098,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_head_hi": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.5665,
+     0.098,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.5665,
+     0.098,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.5665,
+     0.098,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_head_lh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.61,
+     0.081,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.081,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.081,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_head_lo": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.581,
+     0.098,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.098,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.098,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_head_rh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.61,
+     0.0725,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.0725,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.0725,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_hi_ind": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.5955,
+     0.1075,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.1075,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.1075,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_horn": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.5955,
+     0.098,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.098,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.098,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_ig1": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.152,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.152,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.61,
+     0.152,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_ig2": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.55,
+     0.1295,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.55,
+     0.1295,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.55,
+     0.1295,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_ign_coil": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.581,
+     0.081,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.081,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.081,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_injector": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.5955,
+     0.081,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.081,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.5955,
+     0.081,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.eng_mdps": {
+  "subpiezas": [
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.525,
+     0.162,
+     0.8023
+    ],
+    "nombre_es": "Cuerpo del multifusible",
+    "que_es": "Bloque plástico con láminas gruesas que se funden ante un cortocircuito."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.525,
+     0.1649,
+     0.8066
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   },
+   {
+    "id": "amp_band",
+    "mallas": 1,
+    "centroide": [
+     0.525,
+     0.1649,
+     0.807
+    ],
+    "nombre_es": "Marca de amperaje",
+    "que_es": "Franja de color que distingue el amperaje de esta mitad."
+   },
+   {
+    "id": "stud",
+    "mallas": 1,
+    "centroide": [
+     0.525,
+     0.1495,
+     0.8093
+    ],
+    "nombre_es": "Espárrago del multifusible",
+    "que_es": "Perno fijo de la caja donde se aprieta el multifusible."
+   },
+   {
+    "id": "nut",
+    "mallas": 1,
+    "centroide": [
+     0.525,
+     0.1495,
+     0.8078
+    ],
+    "nombre_es": "Tuerca del multifusible",
+    "que_es": "Aprieta el multifusible y su cable contra la caja."
+   }
+  ]
+ },
+ "fuses.eng_rear_defrost": {
+  "subpiezas": [
+   {
+    "id": "base",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.1705,
+     0.7993
+    ],
+    "nombre_es": "Base del cartucho",
+    "que_es": "Parte baja que calza en el puesto de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.1705,
+     0.8053
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "window",
+    "mallas": 1,
+    "centroide": [
+     0.595,
+     0.1705,
+     0.8106
+    ],
+    "nombre_es": "Ventana del fusible",
+    "que_es": "Plástico transparente para ver si la lámina interior está cortada."
+   }
+  ]
+ },
+ "fuses.eng_s1": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     0.581,
+     0.0725,
+     0.7995
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.0725,
+     0.8039
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     0.581,
+     0.0725,
+     0.8078
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_abs": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1695,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1695,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1695,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ac": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1505,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1505,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1505,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ac_2": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.141,
+     0.574
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.141,
+     0.574
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.141,
+     0.574
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_acc": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.198,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.198,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.198,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_airbag": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.179,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.179,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.179,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_airbag_ind": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1885,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1885,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1885,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_audio": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4379,
+     0.179,
+     0.5957
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4422,
+     0.179,
+     0.5957
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4461,
+     0.179,
+     0.5957
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_backup_lamp": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.16,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.16,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.16,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_blower": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1315,
+     0.574
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1315,
+     0.574
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1315,
+     0.574
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_brake_switch": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.198,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.198,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.198,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_cigar": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2075,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2075,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2075,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_cluster": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1885,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1885,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1885,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_door_lock": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2265,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2265,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2265,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_drl": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2075,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2075,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2075,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_front_fog": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.217,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.217,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.217,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_front_wiper": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1315,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1315,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1315,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_hazard": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2265,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2265,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2265,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_head_lh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.141,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.141,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.141,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_head_rh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1315,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1315,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1315,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_heated_mirror": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.198,
+     0.574
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.198,
+     0.574
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.198,
+     0.574
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ig1_1": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.179,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.179,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.179,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ig1_2": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.16,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.16,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.16,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ig2_1": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.141,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.141,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.141,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_ig2_2": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1315,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1315,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1315,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_mdps": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.16,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.16,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.16,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_memory": {
+  "subpiezas": [
+   {
+    "id": "carrier",
+    "mallas": 1,
+    "centroide": [
+     1.4333,
+     0.1837,
+     0.5973
+    ],
+    "nombre_es": "Bloque de memoria",
+    "que_es": "Pieza blanca que se tira hacia arriba; lleva dos fusibles."
+   },
+   {
+    "id": "pull_tab",
+    "mallas": 1,
+    "centroide": [
+     1.4383,
+     0.1837,
+     0.6073
+    ],
+    "nombre_es": "Lengüeta para tirar",
+    "que_es": "De aquí se toma el bloque para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_pcu": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1505,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1505,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1505,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_power_outlet": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.217,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.217,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.217,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_pwdw_lh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.217,
+     0.574
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.217,
+     0.574
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.217,
+     0.574
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_pwdw_rh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2075,
+     0.574
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2075,
+     0.574
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2075,
+     0.574
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_rear_fog": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2265,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2265,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2265,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_rear_wiper": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.141,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.141,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.141,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_relay_power_window": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     1.4316,
+     0.114,
+     0.589
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4413,
+     0.114,
+     0.589
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     1.45,
+     0.1117,
+     0.589
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.int_relay_tail": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     1.4316,
+     0.114,
+     0.621
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4413,
+     0.114,
+     0.621
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     1.45,
+     0.1117,
+     0.621
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.int_room1": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4379,
+     0.1885,
+     0.5957
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4422,
+     0.1885,
+     0.5957
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4461,
+     0.1885,
+     0.5957
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_room2": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2265,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2265,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2265,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_safety_pwdw": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.217,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.217,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.217,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_start": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.141,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.141,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.141,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_stop_lamp": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.198,
+     0.6205
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.198,
+     0.6205
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.198,
+     0.6205
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_sunroof": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.2075,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.2075,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.2075,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_tail_lh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.16,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.16,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.16,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_tail_rh": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1505,
+     0.5895
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1505,
+     0.5895
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1505,
+     0.5895
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_tcu": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1505,
+     0.605
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1505,
+     0.605
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1505,
+     0.605
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.int_turn_signal": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 2,
+    "centroide": [
+     1.4316,
+     0.1695,
+     0.636
+    ],
+    "nombre_es": "Patas del fusible",
+    "que_es": "Contactos metálicos que entran al puesto y llevan la corriente."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.4359,
+     0.1695,
+     0.636
+    ],
+    "nombre_es": "Cuerpo del fusible",
+    "que_es": "Plástico de color que indica el amperaje; adentro va la lámina."
+   },
+   {
+    "id": "grip",
+    "mallas": 1,
+    "centroide": [
+     1.4398,
+     0.1695,
+     0.636
+    ],
+    "nombre_es": "Cabeza del fusible",
+    "que_es": "Parte de arriba, de donde se toma con la pinza para sacarlo."
+   }
+  ]
+ },
+ "fuses.relay_ac": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.0925,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.0925,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.0948,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_alarm_horn": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.64,
+     0.1411,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1411,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1434,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_blower": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.1087,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1087,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.111,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_cooling_fan": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.1249,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1249,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1272,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_engine": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.1573,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1573,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1596,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_fuel_pump": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.1411,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1411,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1434,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_head_hi": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.0763,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.0763,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.0786,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_head_lo": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.64,
+     0.1735,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1735,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1758,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_horn": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.64,
+     0.1573,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1573,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.64,
+     0.1596,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
+ "fuses.relay_start": {
+  "subpiezas": [
+   {
+    "id": "leg",
+    "mallas": 4,
+    "centroide": [
+     0.6255,
+     0.1735,
+     0.7995
+    ],
+    "nombre_es": "Patas del relé",
+    "que_es": "Contactos que entran al zócalo de la caja."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1735,
+     0.8093
+    ],
+    "nombre_es": "Cuerpo del relé",
+    "que_es": "Caja negra con un electroimán que cierra un circuito fuerte."
+   },
+   {
+    "id": "top_mark",
+    "mallas": 1,
+    "centroide": [
+     0.6255,
+     0.1758,
+     0.818
+    ],
+    "nombre_es": "Marca del relé",
+    "que_es": "Indica la posición correcta para enchufarlo."
+   }
+  ]
+ },
  "hvac.blower_motor": {
   "subpiezas": [
    {
@@ -16874,28 +21013,6 @@
     "que_es": "Lleva aire al motor para enfriarlo."
    },
    {
-    "id": "resistor",
-    "mallas": 1,
-    "centroide": [
-     1.144,
-     1.03,
-     0.475
-    ],
-    "nombre_es": "Resistencia del ventilador",
-    "que_es": "Baja la corriente para dar las velocidades bajas."
-   },
-   {
-    "id": "res_plug",
-    "mallas": 1,
-    "centroide": [
-     1.144,
-     1.03,
-     0.468
-    ],
-    "nombre_es": "Conector de la resistencia",
-    "que_es": "Enchufe de la resistencia."
-   },
-   {
     "id": "vane",
     "mallas": 32,
     "centroide": [
@@ -16990,6 +21107,56 @@
     "que_es": "Ranura donde se desliza el filtro de polen.",
     "grupo": "guia_filtro",
     "cantidad": 1
+   }
+  ]
+ },
+ "hvac.blower_resistor": {
+  "subpiezas": [
+   {
+    "id": "flange",
+    "mallas": 1,
+    "centroide": [
+     1.144,
+     1.04,
+     0.468
+    ],
+    "nombre_es": "Placa de montaje",
+    "que_es": "Se aperna a la caja del ventilador."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     1.144,
+     1.04,
+     0.46
+    ],
+    "nombre_es": "Cuerpo de la resistencia",
+    "que_es": "Parte que baja la corriente para las velocidades bajas."
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.14,
+     1.04,
+     0.448
+    ],
+    "nombre_es": "Conector de la resistencia",
+    "que_es": "Enchufe de los cables del ventilador y el mando."
+   },
+   {
+    "id": "screw",
+    "mallas": 2,
+    "centroide": [
+     1.144,
+     1.04,
+     0.4645
+    ],
+    "nombre_es": "Tornillo",
+    "que_es": "Fija la resistencia a la caja del ventilador.",
+    "grupo": "tornillo",
+    "cantidad": 2
    }
   ]
  },
@@ -17688,6 +21855,54 @@
    }
   ]
  },
+ "hvac.pressure_switch": {
+  "subpiezas": [
+   {
+    "id": "saddle",
+    "mallas": 1,
+    "centroide": [
+     0.2966,
+     1.1739,
+     0.4063
+    ],
+    "nombre_es": "Base en la cañería",
+    "que_es": "Unión soldada a la cañería donde se rosca el sensor."
+   },
+   {
+    "id": "hex",
+    "mallas": 1,
+    "centroide": [
+     0.2932,
+     1.1698,
+     0.4126
+    ],
+    "nombre_es": "Hexágono",
+    "que_es": "Donde se pone la llave para sacar o apretar el sensor."
+   },
+   {
+    "id": "body",
+    "mallas": 1,
+    "centroide": [
+     0.2875,
+     1.1629,
+     0.4234
+    ],
+    "nombre_es": "Cuerpo del sensor",
+    "que_es": "Mide la presión del gas del aire acondicionado."
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     0.2805,
+     1.1545,
+     0.4364
+    ],
+    "nombre_es": "Conector del sensor",
+    "que_es": "Enchufe de los cables del sensor."
+   }
+  ]
+ },
  "hvac.refrigerant_lines": {
   "subpiezas": [
    {
@@ -17788,28 +22003,6 @@
     ],
     "nombre_es": "Clip de cañería",
     "que_es": "Sujeta las cañerías juntas."
-   },
-   {
-    "id": "switch",
-    "mallas": 1,
-    "centroide": [
-     0.76,
-     1.204,
-     0.77
-    ],
-    "nombre_es": "Sensor de presión",
-    "que_es": "Mide la presión del gas para proteger el sistema."
-   },
-   {
-    "id": "switch_plug",
-    "mallas": 1,
-    "centroide": [
-     0.76,
-     1.204,
-     0.786
-    ],
-    "nombre_es": "Conector del sensor",
-    "que_es": "Enchufe del sensor de presión."
    }
   ]
  },
@@ -18832,9 +23025,9 @@
     "id": "dome_base",
     "mallas": 1,
     "centroide": [
-     2.38,
+     2.3807,
      0.7975,
-     1.3875
+     1.3878
     ],
     "nombre_es": "Cuerpo de la luz de techo",
     "que_es": "Caja con la mica por donde sale la luz.",
@@ -18845,9 +23038,9 @@
     "id": "dome_lens",
     "mallas": 1,
     "centroide": [
-     2.38,
+     2.3807,
      0.7975,
-     1.3755
+     1.3798
     ],
     "nombre_es": "Cuerpo de la luz de techo",
     "que_es": "Caja con la mica por donde sale la luz.",
@@ -18858,9 +23051,9 @@
     "id": "glass",
     "mallas": 1,
     "centroide": [
-     2.38,
+     2.3807,
      0.7975,
-     1.385
+     1.3878
     ],
     "nombre_es": "Ampolleta tubular",
     "que_es": "Ampolleta de 8 W con un contacto en cada punta."
@@ -18869,9 +23062,9 @@
     "id": "capf",
     "mallas": 2,
     "centroide": [
-     2.38,
+     2.3807,
      0.7975,
-     1.385
+     1.3878
     ],
     "nombre_es": "Punta de la ampolleta",
     "que_es": "Contacto metálico de cada lado de la ampolleta."
@@ -18880,12 +23073,60 @@
     "id": "dome_switch",
     "mallas": 1,
     "centroide": [
-     2.446,
-     0.7975,
-     1.38
+     2.3807,
+     0.8655,
+     1.3808
     ],
     "nombre_es": "Interruptor de la luz",
     "que_es": "Elige entre encendida, apagada o encender con la puerta."
+   }
+  ]
+ },
+ "lighting.flasher_unit": {
+  "subpiezas": [
+   {
+    "id": "case",
+    "mallas": 1,
+    "centroide": [
+     1.21,
+     0.7975,
+     0.95
+    ],
+    "nombre_es": "Caja de la unidad",
+    "que_es": "Cubo plástico con la electrónica que hace parpadear."
+   },
+   {
+    "id": "label",
+    "mallas": 1,
+    "centroide": [
+     1.2244,
+     0.7975,
+     0.954
+    ],
+    "nombre_es": "Etiqueta",
+    "que_es": "Rótulo con el número de la pieza."
+   },
+   {
+    "id": "socket",
+    "mallas": 1,
+    "centroide": [
+     1.21,
+     0.7975,
+     0.928
+    ],
+    "nombre_es": "Zócalo",
+    "que_es": "Base donde se enchufa la unidad de destellos."
+   },
+   {
+    "id": "wire",
+    "mallas": 1,
+    "centroide": [
+     1.1932,
+     0.7975,
+     0.9154
+    ],
+    "nombre_es": "Cables",
+    "que_es": "Unen la unidad con el botón de balizas."
    }
   ]
  },
@@ -19204,6 +23445,43 @@
     "que_es": "Rejilla negra del parachoques alrededor del neblinero.",
     "grupo": "marco",
     "cantidad": 1
+   }
+  ]
+ },
+ "lighting.hazard_switch": {
+  "subpiezas": [
+   {
+    "id": "button",
+    "mallas": 1,
+    "centroide": [
+     1.3482,
+     0.7975,
+     1.0476
+    ],
+    "nombre_es": "Botón de balizas",
+    "que_es": "Se aprieta para encender o apagar las balizas."
+   },
+   {
+    "id": "housing",
+    "mallas": 1,
+    "centroide": [
+     1.3422,
+     0.7975,
+     1.0396
+    ],
+    "nombre_es": "Cuerpo del interruptor",
+    "que_es": "Parte de atrás del botón, dentro del tablero."
+   },
+   {
+    "id": "symbol",
+    "mallas": 1,
+    "centroide": [
+     1.35,
+     0.7975,
+     1.05
+    ],
+    "nombre_es": "Triángulo de balizas",
+    "que_es": "Símbolo blanco que identifica el botón."
    }
   ]
  },
@@ -19582,36 +23860,38 @@
  "lighting.interior_lamps": {
   "subpiezas": [
    {
-    "id": "map_housing",
+    "id": "overhead_console",
     "mallas": 1,
     "centroide": [
-     1.68,
+     1.7364,
      0.7975,
-     1.3277
+     1.3273
     ],
-    "nombre_es": "Luz de lectura",
-    "que_es": "Luz del techo sobre los asientos delanteros.",
-    "grupo": "luz_lectura",
+    "nombre_es": "Consola de techo",
+    "que_es": "Caja sobre el parabrisas con las luces de lectura y botones.",
+    "grupo": "consola_techo",
     "cantidad": 1
    },
    {
     "id": "map_lens",
     "mallas": 2,
     "centroide": [
-     1.675,
+     1.7326,
      0.7975,
-     1.3137
+     1.3089
     ],
-    "nombre_es": "Mica de la luz de lectura",
-    "que_es": "Cubierta transparente de cada luz de lectura."
+    "nombre_es": "Luz de lectura",
+    "que_es": "Mica de cada luz de lectura; se aprieta para prenderla.",
+    "grupo": "luz_lectura",
+    "cantidad": 2
    },
    {
     "id": "glass",
     "mallas": 3,
     "centroide": [
-     1.8337,
+     1.8765,
      0.7283,
-     1.2711
+     1.2822
     ],
     "nombre_es": "Ampolleta",
     "que_es": "Ampolleta de cada luz interior."
@@ -19620,9 +23900,9 @@
     "id": "wedge",
     "mallas": 2,
     "centroide": [
-     1.68,
+     1.731,
      0.7975,
-     1.3317
+     1.3157
     ],
     "nombre_es": "Base de la ampolleta",
     "que_es": "Base plana que encaja en el portalámpara."
@@ -19631,23 +23911,34 @@
     "id": "socket",
     "mallas": 2,
     "centroide": [
-     1.68,
+     1.7329,
      0.7975,
-     1.3397
+     1.3079
     ],
     "nombre_es": "Portalámpara",
     "que_es": "Pieza donde encaja la ampolleta."
    },
    {
-    "id": "map_switch",
-    "mallas": 2,
+    "id": "door_switch",
+    "mallas": 1,
     "centroide": [
-     1.705,
+     1.7057,
      0.7975,
-     1.3137
+     1.3013
     ],
-    "nombre_es": "Botón de la luz de lectura",
-    "que_es": "Prende o apaga cada luz de lectura."
+    "nombre_es": "Interruptor de puerta",
+    "que_es": "Elige si las luces se prenden al abrir una puerta."
+   },
+   {
+    "id": "sunroof_switch",
+    "mallas": 1,
+    "centroide": [
+     1.7589,
+     0.7975,
+     1.3111
+    ],
+    "nombre_es": "Mando del techo corredizo",
+    "que_es": "Palanca que abre, cierra o inclina el techo corredizo."
    },
    {
     "id": "cargo_housing",
@@ -19744,6 +24035,65 @@
     ],
     "nombre_es": "Portalámpara",
     "que_es": "Pieza que se gira para sacar la ampolleta."
+   }
+  ]
+ },
+ "lighting.light_switch_stalk": {
+  "subpiezas": [
+   {
+    "id": "switch_body",
+    "mallas": 1,
+    "centroide": [
+     1.5686,
+     0.389,
+     0.8689
+    ],
+    "nombre_es": "Cuerpo del interruptor",
+    "que_es": "Base de la palanca, montada en la columna."
+   },
+   {
+    "id": "lever",
+    "mallas": 1,
+    "centroide": [
+     1.5728,
+     0.3484,
+     0.8671
+    ],
+    "nombre_es": "Palanca",
+    "que_es": "Hacia arriba o abajo enciende los intermitentes."
+   },
+   {
+    "id": "headlamp_ring",
+    "mallas": 1,
+    "centroide": [
+     1.5791,
+     0.3012,
+     0.8644
+    ],
+    "nombre_es": "Perilla de luces",
+    "que_es": "Se gira para prender luces de posición y focos."
+   },
+   {
+    "id": "fog_ring",
+    "mallas": 1,
+    "centroide": [
+     1.5827,
+     0.2737,
+     0.8628
+    ],
+    "nombre_es": "Perilla de neblineros",
+    "que_es": "Punta giratoria que prende los neblineros."
+   },
+   {
+    "id": "index_mark",
+    "mallas": 1,
+    "centroide": [
+     1.5739,
+     0.3012,
+     0.8723
+    ],
+    "nombre_es": "Marca de posición",
+    "que_es": "Indica la posición elegida en la perilla."
    }
   ]
  },
@@ -20955,28 +25305,6 @@
     "que_es": "Tubo fijo que guarda el eje de la dirección."
    },
    {
-    "id": "lock_housing",
-    "mallas": 1,
-    "centroide": [
-     1.5112,
-     0.431,
-     0.871
-    ],
-    "nombre_es": "Caja de la chapa de contacto",
-    "que_es": "Guarda la chapa y la traba del volante."
-   },
-   {
-    "id": "key_cyl",
-    "mallas": 1,
-    "centroide": [
-     1.5093,
-     0.431,
-     0.8924
-    ],
-    "nombre_es": "Chapa de contacto",
-    "que_es": "Donde se mete la llave para dar contacto y partir."
-   },
-   {
     "id": "tilt_plate",
     "mallas": 1,
     "centroide": [
@@ -21211,6 +25539,45 @@
    }
   ]
  },
+ "steering.mdps_ecu": {
+  "subpiezas": [
+   {
+    "id": "ecu_case",
+    "mallas": 1,
+    "centroide": [
+     1.364,
+     0.356,
+     0.7122
+    ],
+    "nombre_es": "Caja del computador",
+    "que_es": "Carcasa de aluminio que protege la electrónica de la dirección."
+   },
+   {
+    "id": "ecu_cover",
+    "mallas": 1,
+    "centroide": [
+     1.364,
+     0.338,
+     0.7122
+    ],
+    "nombre_es": "Tapa del computador",
+    "que_es": "Tapa plástica de la caja del computador."
+   },
+   {
+    "id": "ecu_plug",
+    "mallas": 2,
+    "centroide": [
+     1.3721,
+     0.323,
+     0.6996
+    ],
+    "nombre_es": "Conector del computador",
+    "que_es": "Enchufe de corriente y señales del computador.",
+    "grupo": "conector",
+    "cantidad": 2
+   }
+  ]
+ },
  "steering.mdps_motor": {
   "subpiezas": [
    {
@@ -21299,58 +25666,6 @@
     ],
     "nombre_es": "Conector del motor",
     "que_es": "Enchufe de potencia del motor."
-   },
-   {
-    "id": "ecu",
-    "mallas": 1,
-    "centroide": [
-     1.364,
-     0.356,
-     0.7122
-    ],
-    "nombre_es": "Computador de la dirección",
-    "que_es": "Decide cuánta ayuda dar según la velocidad y la fuerza.",
-    "grupo": "computador",
-    "cantidad": 1
-   },
-   {
-    "id": "ecu_cover",
-    "mallas": 1,
-    "centroide": [
-     1.364,
-     0.338,
-     0.7122
-    ],
-    "nombre_es": "Computador de la dirección",
-    "que_es": "Decide cuánta ayuda dar según la velocidad y la fuerza.",
-    "grupo": "computador",
-    "cantidad": 1
-   },
-   {
-    "id": "ecu_plug_a",
-    "mallas": 1,
-    "centroide": [
-     1.3931,
-     0.323,
-     0.7132
-    ],
-    "nombre_es": "Conector del computador",
-    "que_es": "Enchufe de corriente y señales del computador.",
-    "grupo": "conector",
-    "cantidad": 2
-   },
-   {
-    "id": "ecu_plug_b",
-    "mallas": 1,
-    "centroide": [
-     1.3512,
-     0.323,
-     0.686
-    ],
-    "nombre_es": "Conector del computador",
-    "que_es": "Enchufe de corriente y señales del computador.",
-    "grupo": "conector",
-    "cantidad": 2
    }
   ]
  },

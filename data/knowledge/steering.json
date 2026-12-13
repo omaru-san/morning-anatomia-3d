@@ -14,19 +14,22 @@
       },
       {
         "titulo": "La columna mide el esfuerzo",
-        "texto": "Dentro de la columna, un sensor de torque mide cuánta fuerza hace el conductor y un sensor de ángulo mide cuánto giró el volante. Ambos le avisan al computador de la dirección, que va pegado al motor eléctrico.",
+        "texto": "Dentro de la columna, un sensor de torque mide cuánta fuerza hace el conductor y un sensor de ángulo mide cuánto giró el volante. Ambos le avisan al computador de la dirección, que va pegado al motor eléctrico (ubicación típica, por confirmar).",
         "part_ids": [
           "steering.column",
+          "steering.mdps_ecu",
           "steering.mdps_motor"
         ],
         "flujo": "senal"
       },
       {
         "titulo": "El motor recibe corriente",
-        "texto": "El motor de la dirección se alimenta de la batería por un fusible propio de alto amperaje en la caja de fusibles del vano. No depende del motor del auto sino de la electricidad: con la batería baja, la ayuda disminuye.",
+        "texto": "El motor de la dirección se alimenta de la batería por el fusible de 80 A del multifusible, en la caja del vano; la señal de contacto llega por el fusible MDPS de 10 A del panel interior. No depende del motor del auto sino de la electricidad: con la batería baja, la ayuda disminuye.",
         "part_ids": [
           "electrical.battery",
-          "electrical.engine_fuse_box",
+          "fuses.eng_mdps",
+          "fuses.int_mdps",
+          "steering.mdps_ecu",
           "steering.mdps_motor"
         ],
         "flujo": "electricidad"
@@ -74,9 +77,11 @@
       },
       {
         "titulo": "Más ayuda al estacionar, menos en carretera",
-        "texto": "El computador de la dirección recibe la velocidad del auto por la red de datos y ajusta la ayuda: mucha al estacionar, poca en carretera para que el volante se sienta firme.",
+        "texto": "El computador de la dirección recibe la velocidad del auto (lo más probable, por la red de datos que comparte con el computador del motor) y ajusta la ayuda: mucha al estacionar, poca en carretera para que el volante se sienta firme.",
         "part_ids": [
+          "electronics.sensor_vehicle_speed",
           "electronics.ecm",
+          "steering.mdps_ecu",
           "steering.mdps_motor"
         ],
         "flujo": "senal"
@@ -178,8 +183,8 @@
       }
     },
     "steering.column": {
-      "funcion": "Une el volante con la cremallera y sostiene el motor de la asistencia eléctrica; se acorta en un choque para proteger al conductor.",
-      "como_funciona": "Es un eje dentro de un tubo que se puede regular en altura. Lleva por dentro los sensores de torque y de ángulo, y abajo un eje intermedio con cardán que llega a la cremallera. Es colapsable: en un choque se acorta para no empujar el volante hacia el conductor. Según el manual de taller del JA, la columna, el motor y el computador no se desarman: si fallan, se cambian.",
+      "funcion": "Une el volante con la cremallera y sostiene el motor de la asistencia eléctrica, la chapa de contacto y las dos palancas; se acorta en un choque para proteger al conductor.",
+      "como_funciona": "Es un eje dentro de un tubo que se puede regular en altura. Lleva por dentro los sensores de torque y de ángulo, y abajo un eje intermedio con cardán que llega a la cremallera. Arriba sostiene la chapa de contacto (a la derecha) y las palancas de luces y del limpiaparabrisas; la chapa y su cilindro son una pieza aparte. Es colapsable: en un choque se acorta para no empujar el volante hacia el conductor. Lo habitual en Kia es que la columna, el motor y el computador de la dirección no se desarmen: si fallan, se cambian.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -198,9 +203,19 @@
           "nota": "Su piñón mueve la cremallera."
         },
         {
-          "id": "electronics.clock_spring",
+          "id": "electrical.ignition_switch",
           "relacion": "sostiene",
-          "nota": "El resorte de reloj va en su parte superior."
+          "nota": "La chapa de contacto va abrazada a su lado derecho."
+        },
+        {
+          "id": "lighting.light_switch_stalk",
+          "relacion": "sostiene",
+          "nota": "La palanca de luces e intermitentes va a su izquierda, detrás del volante."
+        },
+        {
+          "id": "body.wiper_switch_stalk",
+          "relacion": "sostiene",
+          "nota": "La palanca del limpiaparabrisas va a su derecha."
         }
       ],
       "sintomas_falla": [
@@ -235,8 +250,8 @@
       }
     },
     "steering.mdps_motor": {
-      "funcion": "Es la dirección asistida: un motor eléctrico con su propio computador que suma fuerza al giro del volante.",
-      "como_funciona": "Va en la columna, bajo el tablero del lado del conductor (C-MDPS según el manual de taller JA). Su computador lee los sensores de torque y ángulo de la columna y la velocidad del auto, y decide cuánta corriente dar al motor. Si detecta una falla, enciende el testigo de la dirección en el tablero y deja de ayudar: el auto se sigue pudiendo manejar, pero el volante se pone mucho más pesado. Según el manual de taller del JA, la columna, el motor y el computador no se desarman: si fallan, se cambian.",
+      "funcion": "Es el motor eléctrico de la dirección asistida: suma fuerza al giro del volante.",
+      "como_funciona": "Va en la columna, bajo el tablero del lado del conductor, y empuja la columna con un engranaje reductor. La dirección eléctrica está confirmada para el auto chileno (ficha de Kia Chile y catálogo del TA); que sea de columna es lo más probable. Su computador es una pieza aparte pegada a él: lee los sensores de torque y ángulo y la velocidad, y decide cuánta corriente darle. La potencia llega directo de la batería por el fusible de 80 A del multifusible, en la caja del vano. Si hay una falla, se enciende el testigo de la dirección y deja de ayudar: el auto se sigue manejando, pero el volante se pone mucho más pesado.",
       "zona": "habitaculo",
       "relacionadas": [
         {
@@ -245,24 +260,24 @@
           "nota": "Empuja la columna por un engranaje reductor."
         },
         {
-          "id": "electrical.engine_fuse_box",
-          "relacion": "recibe_de",
-          "nota": "Se alimenta por un fusible propio de alto amperaje."
-        },
-        {
           "id": "electrical.battery",
           "relacion": "recibe_de",
           "nota": "Su energía viene de la batería y el alternador."
         },
         {
-          "id": "electronics.ecm",
-          "relacion": "conecta_con",
-          "nota": "Comparte la red de datos con los demás computadores."
+          "id": "steering.mdps_ecu",
+          "relacion": "controlada_por",
+          "nota": "Su computador, pegado a él, decide cuánta corriente darle."
         },
         {
-          "id": "electronics.instrument_cluster",
-          "relacion": "controla",
-          "nota": "Enciende el testigo de la dirección si hay una falla."
+          "id": "fuses.eng_mdps",
+          "relacion": "recibe_de",
+          "nota": "Su potencia llega por la parte de 80 A del multifusible, en la caja del vano."
+        },
+        {
+          "id": "fuses.int_mdps",
+          "relacion": "recibe_de",
+          "nota": "La señal de contacto del sistema viene del fusible MDPS, de 10 A, del panel interior."
         }
       ],
       "sintomas_falla": [
@@ -295,27 +310,27 @@
         }
       ],
       "simple": {
-        "que_es": "La dirección asistida: un motor eléctrico en la columna que te ayuda a girar el volante sin esfuerzo.",
+        "que_es": "Es el motor eléctrico en la columna que te ayuda a girar el volante sin esfuerzo.",
         "cuando_funciona": {
           "estado": "al_girar",
           "texto": "Ayuda al mover el volante, solo con el motor en marcha; con la llave en contacto no ayuda."
         },
         "necesita": [
           {
+            "id": "fuses.eng_mdps",
+            "por_que": "Toda su fuerza pasa por el fusible de 80 A de la caja del vano; si se corta, no ayuda."
+          },
+          {
+            "id": "steering.mdps_ecu",
+            "por_que": "Su computador le dice cuánto ayudar."
+          },
+          {
             "id": "electrical.battery",
-            "por_que": "Toda su energía viene de la batería."
+            "por_que": "Su energía viene de la batería."
           },
           {
             "id": "electrical.alternator",
             "por_que": "Con el motor andando, el alternador le da la corriente que gasta."
-          },
-          {
-            "id": "electrical.engine_fuse_box",
-            "por_que": "Tiene un fusible grande propio; si se quema, no ayuda."
-          },
-          {
-            "id": "electronics.ecm",
-            "por_que": "Necesita saber que el motor anda y a qué velocidad vas."
           }
         ],
         "si_falla": {
@@ -324,7 +339,7 @@
             "Testigo de la dirección encendido"
           ],
           "puedo_seguir": "con_cuidado",
-          "que_hacer": "Se puede seguir doblando con más fuerza: ir despacio al taller y revisar la batería."
+          "que_hacer": "Se puede seguir doblando con más fuerza: ve despacio al taller y que revisen la batería y el fusible de 80 A de la dirección."
         }
       }
     },
@@ -657,6 +672,96 @@
           ],
           "puedo_seguir": "no",
           "que_hacer": "No usar el auto hasta revisar la dirección: si el terminal se suelta, la rueda queda sin control."
+        }
+      }
+    },
+    "steering.mdps_ecu": {
+      "funcion": "Es el computador de la dirección eléctrica: decide cuánta ayuda da el motor según la fuerza en el volante y la velocidad.",
+      "como_funciona": "Lee el sensor de torque de la columna (cuánta fuerza haces) y el de ángulo, y la velocidad del auto; con eso manda más corriente al motor al estacionar y menos en carretera. Tiene dos alimentaciones según el manual del TA: la potencia, por el fusible de 80 A del multifusible de la caja del vano, y la señal de contacto, por el fusible MDPS de 10 A del panel interior. Lo habitual en Hyundai y Kia es que comparta datos con el computador del motor, el ABS y el tablero por una red. Si detecta una falla, enciende el testigo de la dirección y deja de ayudar. Ubicación típica, por confirmar en el auto: pegado al motor de asistencia, en la columna.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "steering.mdps_motor",
+          "relacion": "controla",
+          "nota": "Le dice al motor de asistencia cuánta fuerza sumar."
+        },
+        {
+          "id": "fuses.eng_mdps",
+          "relacion": "recibe_de",
+          "nota": "La potencia llega por el fusible de 80 A del multifusible, en la caja del vano."
+        },
+        {
+          "id": "fuses.int_mdps",
+          "relacion": "recibe_de",
+          "nota": "Su señal de contacto viene del fusible MDPS, de 10 A, del panel interior."
+        },
+        {
+          "id": "electronics.sensor_vehicle_speed",
+          "relacion": "recibe_de",
+          "nota": "Con la velocidad ajusta la ayuda: mucha al estacionar, poca en carretera."
+        },
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "controla",
+          "nota": "Enciende el testigo de la dirección si hay una falla."
+        },
+        {
+          "id": "steering.column",
+          "relacion": "montada_en",
+          "nota": "Va en la columna, bajo el tablero."
+        }
+      ],
+      "sintomas_falla": [
+        "Dirección pesada de golpe con el testigo de la dirección encendido",
+        "La ayuda va y viene con la batería baja",
+        "Testigo de la dirección que se enciende y se apaga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Diagnóstico y calibración de la dirección eléctrica",
+          "dificultad": "taller",
+          "tiempo_min": 60,
+          "herramientas": [
+            "Escáner de diagnóstico de la marca o multimarca avanzado"
+          ],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Leer sus fallas y calibrar el sensor de ángulo tras un cambio pide un escáner que lea la dirección, no uno genérico.",
+          "precauciones": [
+            "Antes, revisar la batería y los fusibles de la dirección (80 A en la caja del vano y 10 A en el panel interior)."
+          ],
+          "pasos_resumen": [
+            "Revisar batería y fusibles.",
+            "Leer los códigos del módulo de la dirección con escáner.",
+            "Si se cambia la columna o el módulo, calibrar el sensor de ángulo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "Es el computador de la dirección: decide cuánto te ayuda el motor a girar el volante.",
+        "cuando_funciona": {
+          "estado": "al_girar",
+          "texto": "Trabaja cada vez que mueves el volante con el motor andando."
+        },
+        "necesita": [
+          {
+            "id": "fuses.eng_mdps",
+            "por_que": "La potencia llega por el fusible de 80 A de la caja del vano."
+          },
+          {
+            "id": "fuses.int_mdps",
+            "por_que": "Se despierta con el fusible MDPS, de 10 A, del panel interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Volante muy pesado de repente",
+            "Testigo de la dirección encendido"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Se puede seguir doblando con más fuerza: ve despacio al taller con escáner."
         }
       }
     }
