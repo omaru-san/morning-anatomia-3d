@@ -765,6 +765,11 @@
           "id": "electronics.obd2_port",
           "relacion": "conecta_con",
           "nota": "El conector de diagnóstico queda cerca, bajo el tablero."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va bajo el tablero, tras una tapa a la izquierda del volante."
         }
       ],
       "sintomas_falla": [

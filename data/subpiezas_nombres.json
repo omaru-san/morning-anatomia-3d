@@ -19,7 +19,10 @@
     "steering.rack :: leg, foot, ear, web, saddle — soporte de montaje agrupado (cantidad 2).",
     "wheels.*.wheel_tire :: seat — asiento cónico agrupado con la tuerca de rueda.",
     "engine.timing_chain :: fixed_guide_back, tensioner_arm_back — respaldo metálico agrupado con su patín.",
-    "electrical.battery :: cell_cap — \"Tapón de celda\" aunque la batería podría ser sellada."
+    "electrical.battery :: cell_cap — \"Tapón de celda\" aunque la batería podría ser sellada.",
+    "body.seat_rear :: backrest_wide, backrest_narrow — el lado de la parte ancha (60) es un supuesto; confirmar en el auto.",
+    "body.door_trim_* :: speaker — parlante solo en las puertas delanteras; confirmar si las traseras traen.",
+    "body.window_regulator_rear_* :: motor — se supuso eléctrico por la ficha («alzavidrios en las 4 puertas»); confirmar en el auto."
   ],
   "piezas": {
     "axles.front_*.wheel_hub_bearing": {
@@ -149,24 +152,6 @@
         "grupo": "limitador_puerta",
         "cantidad": 4
       },
-      "latch": {
-        "nombre_es": "Chapa de puerta",
-        "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-        "grupo": "chapa_puerta",
-        "cantidad": 4
-      },
-      "latch_face": {
-        "nombre_es": "Chapa de puerta",
-        "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-        "grupo": "chapa_puerta",
-        "cantidad": 4
-      },
-      "rotor": {
-        "nombre_es": "Chapa de puerta",
-        "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-        "grupo": "chapa_puerta",
-        "cantidad": 4
-      },
       "striker": {
         "nombre_es": "Gancho de cierre",
         "que_es": "Gancho fijo en la carrocería que la chapa atrapa al cerrar.",
@@ -182,24 +167,6 @@
       "seal": {
         "nombre_es": "Goma de puerta",
         "que_es": "Sella el contorno de la puerta contra agua, polvo y ruido."
-      },
-      "lock_cyl": {
-        "nombre_es": "Cilindro de la chapa",
-        "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-        "grupo": "cilindro_chapa",
-        "cantidad": 1
-      },
-      "lock_bezel": {
-        "nombre_es": "Cilindro de la chapa",
-        "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-        "grupo": "cilindro_chapa",
-        "cantidad": 1
-      },
-      "key_slot": {
-        "nombre_es": "Cilindro de la chapa",
-        "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-        "grupo": "cilindro_chapa",
-        "cantidad": 1
       },
       "tg_body_leaf": {
         "nombre_es": "Bisagra del portalón",
@@ -6189,18 +6156,6 @@
         "nombre_es": "Botón de la luz de lectura",
         "que_es": "Prende o apaga cada luz de lectura."
       },
-      "dome_base": {
-        "nombre_es": "Luz del techo",
-        "que_es": "Luz central del techo de la cabina.",
-        "grupo": "luz_techo",
-        "cantidad": 1
-      },
-      "dome_lens": {
-        "nombre_es": "Luz del techo",
-        "que_es": "Luz central del techo de la cabina.",
-        "grupo": "luz_techo",
-        "cantidad": 1
-      },
       "capf": {
         "nombre_es": "Punta de la ampolleta tubular",
         "que_es": "Contacto metálico de cada lado de la ampolleta."
@@ -8252,6 +8207,444 @@
         "que_es": "Se gira con la mano para soltar la rueda.",
         "grupo": "mariposa",
         "cantidad": 1
+      }
+    },
+    "body.seat_front_*": {
+      "cushion": {
+        "nombre_es": "Cojín",
+        "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+        "grupo": "cojin",
+        "cantidad": 1
+      },
+      "cushion_insert": {
+        "nombre_es": "Cojín",
+        "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+        "grupo": "cojin",
+        "cantidad": 1
+      },
+      "backrest": {
+        "nombre_es": "Respaldo",
+        "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+        "grupo": "respaldo",
+        "cantidad": 1
+      },
+      "backrest_insert": {
+        "nombre_es": "Respaldo",
+        "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+        "grupo": "respaldo",
+        "cantidad": 1
+      },
+      "headrest": {
+        "nombre_es": "Apoyacabezas",
+        "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+        "grupo": "apoyacabezas",
+        "cantidad": 1
+      },
+      "headrest_post": {
+        "nombre_es": "Apoyacabezas",
+        "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+        "grupo": "apoyacabezas",
+        "cantidad": 1
+      },
+      "rail": {
+        "nombre_es": "Riel del asiento",
+        "que_es": "Guía apernada al piso por la que el asiento corre.",
+        "grupo": "riel_asiento",
+        "cantidad": 2
+      },
+      "rail_foot": {
+        "nombre_es": "Riel del asiento",
+        "que_es": "Guía apernada al piso por la que el asiento corre.",
+        "grupo": "riel_asiento",
+        "cantidad": 2
+      },
+      "frame": {
+        "nombre_es": "Armazón del asiento",
+        "que_es": "Estructura de acero que une el cojín a los rieles."
+      },
+      "side_shield": {
+        "nombre_es": "Tapa lateral",
+        "que_es": "Cubierta plástica del costado, donde va la palanca del respaldo."
+      },
+      "recliner": {
+        "nombre_es": "Mecanismo del respaldo",
+        "que_es": "Bisagra con seguro que deja inclinar el respaldo."
+      },
+      "recliner_lever": {
+        "nombre_es": "Palanca del respaldo",
+        "que_es": "Al levantarla, el respaldo queda libre para inclinarlo."
+      },
+      "slide_handle": {
+        "nombre_es": "Barra de los rieles",
+        "que_es": "Al levantarla, el asiento corre hacia adelante o atrás."
+      }
+    },
+    "body.seat_rear": {
+      "cushion": {
+        "nombre_es": "Cojín trasero",
+        "que_es": "Banco donde se sientan los pasajeros; bajo él está la bomba de bencina.",
+        "grupo": "cojin_trasero",
+        "cantidad": 1
+      },
+      "cushion_insert": {
+        "nombre_es": "Cojín trasero",
+        "que_es": "Banco donde se sientan los pasajeros; bajo él está la bomba de bencina.",
+        "grupo": "cojin_trasero",
+        "cantidad": 1
+      },
+      "backrest_wide": {
+        "nombre_es": "Respaldo, parte ancha",
+        "que_es": "Parte grande del respaldo (60); se abate por separado."
+      },
+      "backrest_narrow": {
+        "nombre_es": "Respaldo, parte angosta",
+        "que_es": "Parte chica del respaldo (40); se abate por separado."
+      },
+      "backrest_insert": {
+        "nombre_es": "Inserto del respaldo",
+        "que_es": "Paño de tela de color al centro de cada parte del respaldo."
+      },
+      "fold_latch": {
+        "nombre_es": "Seguro del respaldo",
+        "que_es": "Al tirarlo, suelta esa parte del respaldo para abatirla."
+      },
+      "headrest": {
+        "nombre_es": "Apoyacabezas trasero",
+        "que_es": "Protege el cuello del pasajero en un choque por atrás.",
+        "grupo": "apoyacabezas_trasero",
+        "cantidad": 2
+      },
+      "headrest_post": {
+        "nombre_es": "Apoyacabezas trasero",
+        "que_es": "Protege el cuello del pasajero en un choque por atrás.",
+        "grupo": "apoyacabezas_trasero",
+        "cantidad": 2
+      }
+    },
+    "body.dashboard": {
+      "top_pad": {
+        "nombre_es": "Cubierta superior",
+        "que_es": "Parte de arriba del tablero, bajo el parabrisas."
+      },
+      "cluster_hood": {
+        "nombre_es": "Visera de los instrumentos",
+        "que_es": "Da sombra a los relojes para que se lean con sol."
+      },
+      "airbag_lid": {
+        "nombre_es": "Tapa del airbag",
+        "que_es": "Se abre sola cuando el airbag del copiloto se infla."
+      },
+      "fascia": {
+        "nombre_es": "Frente del tablero",
+        "que_es": "Cara que mira a los ocupantes, con los huecos de cada equipo."
+      },
+      "knee_panel": {
+        "nombre_es": "Panel inferior",
+        "que_es": "Parte baja del tablero, sobre las rodillas."
+      },
+      "side_vent": {
+        "nombre_es": "Rejilla de aire lateral",
+        "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+        "grupo": "rejilla_lateral",
+        "cantidad": 2
+      },
+      "side_vent_knob": {
+        "nombre_es": "Rejilla de aire lateral",
+        "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+        "grupo": "rejilla_lateral",
+        "cantidad": 2
+      },
+      "center_vent": {
+        "nombre_es": "Rejilla de aire central",
+        "que_es": "Salida de aire a cada lado de la radio."
+      }
+    },
+    "body.center_console": {
+      "shell": {
+        "nombre_es": "Cuerpo de la consola",
+        "que_es": "Cubierta plástica del túnel entre los asientos."
+      },
+      "shifter_bezel": {
+        "nombre_es": "Marco de la palanca",
+        "que_es": "Rodea la palanca de cambios y sujeta su fuelle."
+      },
+      "brake_slot_trim": {
+        "nombre_es": "Ranura del freno de mano",
+        "que_es": "Abertura por donde sube y baja la palanca del freno de mano."
+      }
+    },
+    "body.glove_box": {
+      "lid": {
+        "nombre_es": "Tapa de la guantera",
+        "que_es": "Se abre hacia abajo girando en su bisagra."
+      },
+      "handle": {
+        "nombre_es": "Manilla de la guantera",
+        "que_es": "Al tirarla, suelta el pestillo de la tapa."
+      },
+      "bin": {
+        "nombre_es": "Cajón de la guantera",
+        "que_es": "Espacio para guardar los papeles del auto."
+      },
+      "hinge": {
+        "nombre_es": "Bisagra de la guantera",
+        "que_es": "Eje del borde inferior sobre el que gira la tapa."
+      }
+    },
+    "body.door_trim_*": {
+      "panel": {
+        "nombre_es": "Panel del tapiz",
+        "que_es": "Cubierta interior de la puerta, enganchada con grapas."
+      },
+      "armrest": {
+        "nombre_es": "Apoyabrazos",
+        "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
+      },
+      "switch_plate": {
+        "nombre_es": "Placa de botones",
+        "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+      },
+      "window_switch": {
+        "nombre_es": "Botón del alzavidrios",
+        "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+      },
+      "handle_bezel": {
+        "nombre_es": "Marco de la manilla",
+        "que_es": "Hueco donde va la manilla interior."
+      },
+      "handle": {
+        "nombre_es": "Manilla interior",
+        "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
+      },
+      "lock_tab": {
+        "nombre_es": "Seguro de la puerta",
+        "que_es": "Pestaña que pone o saca el seguro a mano."
+      },
+      "pocket": {
+        "nombre_es": "Bolsillo de la puerta",
+        "que_es": "Espacio en la parte baja para guardar cosas."
+      },
+      "speaker": {
+        "nombre_es": "Parlante",
+        "que_es": "Reproduce el sonido de la radio.",
+        "grupo": "parlante",
+        "cantidad": 1
+      },
+      "speaker_ring": {
+        "nombre_es": "Parlante",
+        "que_es": "Reproduce el sonido de la radio.",
+        "grupo": "parlante",
+        "cantidad": 1
+      }
+    },
+    "body.window_regulator_*": {
+      "rail": {
+        "nombre_es": "Riel del alzavidrios",
+        "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+        "grupo": "riel_alzavidrios",
+        "cantidad": 1
+      },
+      "rail_bracket": {
+        "nombre_es": "Riel del alzavidrios",
+        "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+        "grupo": "riel_alzavidrios",
+        "cantidad": 1
+      },
+      "pulley": {
+        "nombre_es": "Polea",
+        "que_es": "Rueda en cada punta del riel por donde da la vuelta el cable."
+      },
+      "carrier": {
+        "nombre_es": "Carro del vidrio",
+        "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+        "grupo": "carro_vidrio",
+        "cantidad": 1
+      },
+      "glass_clamp": {
+        "nombre_es": "Carro del vidrio",
+        "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+        "grupo": "carro_vidrio",
+        "cantidad": 1
+      },
+      "drum": {
+        "nombre_es": "Tambor del cable",
+        "que_es": "Carrete donde el motor enrolla y suelta el cable."
+      },
+      "motor": {
+        "nombre_es": "Motor del alzavidrios",
+        "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+        "grupo": "motor_alzavidrios",
+        "cantidad": 1
+      },
+      "motor_cap": {
+        "nombre_es": "Motor del alzavidrios",
+        "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+        "grupo": "motor_alzavidrios",
+        "cantidad": 1
+      },
+      "connector": {
+        "nombre_es": "Enchufe del motor",
+        "que_es": "Por aquí le llega la corriente desde el botón."
+      },
+      "cable": {
+        "nombre_es": "Cable de acero",
+        "que_es": "Tira del carro hacia arriba o hacia abajo."
+      }
+    },
+    "body.door_latch_*": {
+      "latch": {
+        "nombre_es": "Cuerpo de la chapa",
+        "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+        "grupo": "cuerpo_chapa",
+        "cantidad": 1
+      },
+      "latch_face": {
+        "nombre_es": "Cuerpo de la chapa",
+        "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+        "grupo": "cuerpo_chapa",
+        "cantidad": 1
+      },
+      "rotor": {
+        "nombre_es": "Uña giratoria",
+        "que_es": "Atrapa el gancho del marco al cerrar la puerta."
+      },
+      "actuator": {
+        "nombre_es": "Motor del cierre centralizado",
+        "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+        "grupo": "motor_cierre",
+        "cantidad": 1
+      },
+      "actuator_plug": {
+        "nombre_es": "Motor del cierre centralizado",
+        "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+        "grupo": "motor_cierre",
+        "cantidad": 1
+      },
+      "lock_link": {
+        "nombre_es": "Varilla del seguro",
+        "que_es": "Une el motor del seguro con la chapa."
+      },
+      "handle_rod": {
+        "nombre_es": "Varilla de la manilla exterior",
+        "que_es": "Transmite el tirón de la manilla de afuera a la chapa."
+      },
+      "release_cable": {
+        "nombre_es": "Cable de la manilla interior",
+        "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
+      },
+      "lock_cyl": {
+        "nombre_es": "Cilindro de la llave",
+        "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+        "grupo": "cilindro_llave",
+        "cantidad": 1
+      },
+      "lock_bezel": {
+        "nombre_es": "Cilindro de la llave",
+        "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+        "grupo": "cilindro_llave",
+        "cantidad": 1
+      },
+      "key_slot": {
+        "nombre_es": "Cilindro de la llave",
+        "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+        "grupo": "cilindro_llave",
+        "cantidad": 1
+      },
+      "key_rod": {
+        "nombre_es": "Varilla de la llave",
+        "que_es": "Une el cilindro de la llave con la chapa."
+      }
+    },
+    "body.rearview_mirror": {
+      "mount": {
+        "nombre_es": "Base del espejo",
+        "que_es": "Pieza pegada al parabrisas de la que cuelga el espejo.",
+        "grupo": "base_espejo",
+        "cantidad": 1
+      },
+      "stem": {
+        "nombre_es": "Base del espejo",
+        "que_es": "Pieza pegada al parabrisas de la que cuelga el espejo.",
+        "grupo": "base_espejo",
+        "cantidad": 1
+      },
+      "ball_joint": {
+        "nombre_es": "Rótula",
+        "que_es": "Bolita que deja girar el espejo para ajustarlo."
+      },
+      "housing": {
+        "nombre_es": "Carcasa del espejo",
+        "que_es": "Marco plástico que sostiene el vidrio."
+      },
+      "glass": {
+        "nombre_es": "Vidrio del espejo",
+        "que_es": "Superficie donde se ve lo que viene atrás."
+      },
+      "day_night_tab": {
+        "nombre_es": "Palanca día y noche",
+        "que_es": "Inclina el espejo para que no encandilen los focos de atrás."
+      }
+    },
+    "body.carpets": {
+      "carpet": {
+        "nombre_es": "Alfombra",
+        "que_es": "Pieza moldeada que cubre todo el piso de la cabina."
+      },
+      "mat_front": {
+        "nombre_es": "Cubrepiso delantero",
+        "que_es": "Goma que se saca para lavar; protege la alfombra."
+      },
+      "mat_rear": {
+        "nombre_es": "Cubrepiso trasero",
+        "que_es": "Goma que se saca para lavar; protege la alfombra."
+      }
+    },
+    "body.headliner": {
+      "liner": {
+        "nombre_es": "Lámina del techo",
+        "que_es": "Forro rígido cubierto de tela que tapa la lata del techo."
+      },
+      "sunroof_trim": {
+        "nombre_es": "Marco del techo corredizo",
+        "que_es": "Remate que rodea la abertura del techo corredizo."
+      },
+      "sun_visor": {
+        "nombre_es": "Visera para el sol",
+        "que_es": "Se baja para tapar el sol de frente o de costado.",
+        "grupo": "visera",
+        "cantidad": 2
+      },
+      "visor_rod": {
+        "nombre_es": "Visera para el sol",
+        "que_es": "Se baja para tapar el sol de frente o de costado.",
+        "grupo": "visera",
+        "cantidad": 2
+      }
+    },
+    "lighting.dome_lamp": {
+      "dome_base": {
+        "nombre_es": "Cuerpo de la luz de techo",
+        "que_es": "Caja con la mica por donde sale la luz.",
+        "grupo": "luz_techo",
+        "cantidad": 1
+      },
+      "dome_lens": {
+        "nombre_es": "Cuerpo de la luz de techo",
+        "que_es": "Caja con la mica por donde sale la luz.",
+        "grupo": "luz_techo",
+        "cantidad": 1
+      },
+      "glass": {
+        "nombre_es": "Ampolleta tubular",
+        "que_es": "Ampolleta de 8 W con un contacto en cada punta."
+      },
+      "capf": {
+        "nombre_es": "Punta de la ampolleta",
+        "que_es": "Contacto metálico de cada lado de la ampolleta."
+      },
+      "dome_switch": {
+        "nombre_es": "Interruptor de la luz",
+        "que_es": "Elige entre encendida, apagada o encender con la puerta."
       }
     }
   }

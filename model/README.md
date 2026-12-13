@@ -69,3 +69,9 @@ El motor trae la mecánica interior como objetos separados, posados en un ángul
 `open_deg` y `close_deg` son ángulos de ciclo: admisión 350–580 y escape 140–370 (supuestos, sin fuente). Las levas están dibujadas con ese mismo perfil, así que el taqué toca la leva en todo el giro.
 
 Carcasa: bloque, culata, tapa de válvulas, cárter y tapa de distribución son cascarones (paredes de 4–5 mm, abiertos donde se unen), con tabiques de bancada, apoyos de levas y asientos de válvula, así que no tapan ni cortan las piezas interiores; por fuera se ven igual que antes.
+
+## Interior del habitáculo
+
+`parts/interior.py` arma asientos, tablero, consola, guantera, tapices de puerta, alzavidrios, espejo retrovisor, alfombras y techo interior; las chapas de puerta salen de `parts/body_misc.py` y la luz de techo de `parts/lighting.py`. Todas sus medidas están en `layout.INTERIOR`. Las cubiertas (tablero, tapices, alfombra, techo interior y cuerpo de la consola) usan un material translúcido para no tapar la mecánica: `layout.INTERIOR["cover_alpha"]` fija su opacidad (1.0 las deja opacas) y `layout.INTERIOR["headliner"]["alpha"]` la del techo interior.
+
+Las láminas se apoyan en la superficie de la carrocería (`body_v2.side_points`, `body_v2.top_points`), así que siguen su forma. `check_overlaps.py` no compara contra la carrocería: al mover una pieza del interior hay que revisar también que no atraviese los paneles exteriores.

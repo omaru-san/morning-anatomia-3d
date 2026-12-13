@@ -1,7 +1,7 @@
 {
   "sistema": "body",
   "simple": {
-    "que_es": "La carrocería es el cuerpo del auto, más lo que usas a diario: puertas, capó, limpiaparabrisas, cinturones y techo corredizo.",
+    "que_es": "La carrocería es el cuerpo del auto, más lo que usas a diario: puertas, asientos, tablero, limpiaparabrisas, cinturones y techo corredizo.",
     "como_funciona": "La estructura de acero sostiene todo y protege a los que van adentro. Varios de sus elementos funcionan con pequeños motores eléctricos: limpiaparabrisas, cierre centralizado y techo corredizo.",
     "cuando_funciona": {
       "estado": "siempre",
@@ -33,17 +33,29 @@
     ]
   },
   "como_funciona": {
-    "resumen": "La carrocería es la estructura de acero que forma el auto y protege a los ocupantes; sobre ella van las puertas, el capó y el portalón. Este sistema agrupa además lo que el dueño usa y revisa a diario: limpiaparabrisas, lavaparabrisas, cerraduras, cinturones y el techo corredizo (sunroof), que este auto trae de serie.",
+    "resumen": "La carrocería es la estructura de acero que forma el auto y protege a los ocupantes; sobre ella van las puertas, el capó y el portalón. Este sistema agrupa además lo que el dueño usa y revisa a diario: limpiaparabrisas, lavaparabrisas, cerraduras, cinturones y el techo corredizo (sunroof), que este auto trae de serie. También incluye el interior de la cabina: asientos, tablero, consola central, tapices de puerta, alzavidrios, alfombras y techo interior.",
     "pasos": [
       {
         "titulo": "Las puertas abren y traban",
-        "texto": "El módulo de carrocería recibe la orden de la llave y traba o destraba las chapas de las puertas y el portalón.",
+        "texto": "El módulo de carrocería recibe la orden de la llave y pone o saca el seguro de las chapas de las cuatro puertas y del portalón.",
         "part_ids": [
           "electronics.immobilizer",
           "electronics.bcm",
+          "body.door_latch_front_left",
           "body.doors_locks_hinges"
         ],
         "flujo": "senal"
+      },
+      {
+        "titulo": "Los vidrios suben y bajan",
+        "texto": "Al apretar un botón del tapiz de la puerta, la corriente pasa por un fusible al motor del alzavidrios, que mueve el vidrio con un cable.",
+        "part_ids": [
+          "electrical.interior_fuse_panel",
+          "body.door_trim_front_left",
+          "body.window_regulator_front_left",
+          "exterior.window_front_left"
+        ],
+        "flujo": "electricidad"
       },
       {
         "titulo": "El capó da acceso al vano",
@@ -104,6 +116,18 @@
           "body.sunroof"
         ],
         "flujo": "electricidad"
+      },
+      {
+        "titulo": "La cabina te acomoda",
+        "texto": "Los asientos corren sobre rieles y, junto con el cinturón, te sujetan; el tablero y la consola sostienen instrumentos y mandos; los tapices, la alfombra y el techo interior aíslan del ruido y tapan cables y mecanismos.",
+        "part_ids": [
+          "body.seat_front_left",
+          "body.dashboard",
+          "body.center_console",
+          "body.carpets",
+          "body.headliner"
+        ],
+        "flujo": null
       }
     ]
   },
@@ -314,7 +338,7 @@
           "nota": "El chorro trasero sale del mismo depósito."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "exterior.tailgate",
           "relacion": "montada_en",
           "nota": "Va montada en el portalón."
         }
@@ -637,35 +661,45 @@
       }
     },
     "body.doors_locks_hinges": {
-      "funcion": "Las puertas y el portalón dan acceso y cierran el habitáculo; bisagras, chapas y burletes las hacen funcionar y sellar.",
-      "como_funciona": "Cada puerta gira sobre dos bisagras y tiene un retén que la mantiene abierta. La chapa engancha un perno del marco al cerrar; el cierre centralizado la traba con un pequeño motor dentro de la puerta. Los burletes son gomas alrededor del marco que dejan fuera el agua, el polvo y el ruido.",
+      "funcion": "Las bisagras, los ganchos de cierre y los burletes hacen que las puertas y el portalón abran, cierren y sellen.",
+      "como_funciona": "Cada puerta gira sobre dos bisagras y tiene un retén que la mantiene abierta. Al cerrar, la chapa de la puerta, que es una pieza aparte, engancha el gancho fijo del marco. El portalón tiene su propia chapa, abajo al centro, que el cierre centralizado traba con un pequeño motor. Los burletes son gomas alrededor del marco que dejan fuera el agua, el polvo y el ruido.",
       "zona": "habitaculo",
       "relacionadas": [
         {
           "id": "electronics.bcm",
           "relacion": "controlada_por",
-          "nota": "El módulo de carrocería maneja el cierre centralizado."
-        },
-        {
-          "id": "electronics.immobilizer",
-          "relacion": "conecta_con",
-          "nota": "El control remoto de la llave abre y cierra las puertas."
-        },
-        {
-          "id": "body.wiper_rear",
-          "relacion": "sostiene",
-          "nota": "El portalón lleva el limpialuneta."
+          "nota": "El módulo de carrocería maneja el cierre centralizado del portalón."
         },
         {
           "id": "lighting.interior_lamps",
           "relacion": "controla",
-          "nota": "Los interruptores de las puertas encienden la luz interior."
+          "nota": "El interruptor del portalón enciende la luz del maletero."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "conecta_con",
+          "nota": "La chapa de la puerta delantera izquierda engancha en su gancho del marco."
+        },
+        {
+          "id": "body.door_latch_front_right",
+          "relacion": "conecta_con",
+          "nota": "La chapa de la puerta delantera derecha engancha en su gancho del marco."
+        },
+        {
+          "id": "body.door_latch_rear_left",
+          "relacion": "conecta_con",
+          "nota": "La chapa de la puerta trasera izquierda engancha en su gancho del marco."
+        },
+        {
+          "id": "body.door_latch_rear_right",
+          "relacion": "conecta_con",
+          "nota": "La chapa de la puerta trasera derecha engancha en su gancho del marco."
         }
       ],
       "sintomas_falla": [
         "Puerta que chirría o cae al abrir (bisagra seca o gastada)",
-        "Cuesta cerrar o la chapa se traba",
-        "Una puerta no responde al cierre centralizado",
+        "Cuesta cerrar una puerta o hay que dar un portazo",
+        "El portalón no responde al cierre centralizado",
         "Filtración de agua o silbido de viento por un burlete"
       ],
       "mantenciones": [
@@ -696,25 +730,25 @@
         }
       ],
       "simple": {
-        "que_es": "Las puertas y el portalón, con sus bisagras, chapas y gomas que sellan.",
+        "que_es": "Las bisagras, los ganchos de cierre y las gomas de las puertas y el portalón, más la chapa del portalón.",
         "cuando_funciona": {
           "estado": "siempre",
-          "texto": "Las chapas traban siempre; el cierre centralizado responde a la llave o al control."
+          "texto": "Sostienen y sellan siempre; la chapa del portalón responde a la llave o al control."
         },
         "necesita": [
           {
             "id": "electronics.bcm",
-            "por_que": "El computador de la carrocería ordena el cierre centralizado."
+            "por_que": "El computador de la carrocería ordena el cierre centralizado del portalón."
           },
           {
             "id": "electrical.battery",
-            "por_que": "Los motorcitos de las chapas usan la batería."
+            "por_que": "El motorcito de la chapa del portalón usa la batería."
           }
         ],
         "si_falla": {
           "notaras": [
             "Puerta que chirría o cuesta cerrar",
-            "Una puerta no traba con el control",
+            "El portalón no traba con el control",
             "Entra agua o silba el viento"
           ],
           "puedo_seguir": "con_cuidado",
@@ -741,6 +775,11 @@
           "id": "body.doors_locks_hinges",
           "relacion": "conecta_con",
           "nota": "Igual que los burletes de las puertas, depende de gomas en buen estado para sellar."
+        },
+        {
+          "id": "body.headliner",
+          "relacion": "conecta_con",
+          "nota": "El techo interior rodea su abertura y tapa sus tubos de drenaje."
         }
       ],
       "sintomas_falla": [
@@ -817,6 +856,21 @@
           "id": "electronics.instrument_cluster",
           "relacion": "conecta_con",
           "nota": "El tablero avisa si el cinturón del conductor no está abrochado."
+        },
+        {
+          "id": "body.seat_front_left",
+          "relacion": "conecta_con",
+          "nota": "Te sujeta contra el asiento del conductor; su hebilla queda al lado."
+        },
+        {
+          "id": "body.seat_front_right",
+          "relacion": "conecta_con",
+          "nota": "Te sujeta contra el asiento del copiloto; su hebilla queda al lado."
+        },
+        {
+          "id": "body.seat_rear",
+          "relacion": "montada_en",
+          "nota": "Las hebillas traseras salen entre el cojín y el respaldo del asiento trasero."
         }
       ],
       "sintomas_falla": [
@@ -884,6 +938,18 @@
           {
             "id": "electronics.srs_control_unit",
             "por_que": "La unidad de airbags ordena tensar los cinturones delanteros en un choque."
+          },
+          {
+            "id": "body.seat_front_left",
+            "por_que": "El cinturón te sujeta contra el asiento: debe estar bien trabado en sus rieles."
+          },
+          {
+            "id": "body.seat_front_right",
+            "por_que": "El cinturón te sujeta contra el asiento: debe estar bien trabado en sus rieles."
+          },
+          {
+            "id": "body.seat_rear",
+            "por_que": "Las hebillas traseras van en este asiento, y su respaldo debe estar trabado."
           }
         ],
         "si_falla": {
@@ -894,6 +960,1924 @@
           ],
           "puedo_seguir": "no",
           "que_hacer": "No uses ese asiento hasta cambiar el cinturón en un taller."
+        }
+      }
+    },
+    "body.seat_front_left": {
+      "funcion": "Sostiene al conductor en una posición cómoda y segura y, junto con el cinturón, lo sujeta en una frenada o un choque.",
+      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.seat_belts",
+          "relacion": "conecta_con",
+          "nota": "La hebilla del cinturón queda junto al asiento; los dos trabajan juntos para sujetarte."
+        },
+        {
+          "id": "electronics.airbag_driver",
+          "relacion": "conecta_con",
+          "nota": "La distancia entre el asiento y el volante define qué tan bien protege el airbag."
+        },
+        {
+          "id": "body.carpets",
+          "relacion": "conecta_con",
+          "nota": "Sus rieles se apernan al piso a través de la alfombra."
+        }
+      ],
+      "sintomas_falla": [
+        "El asiento se corre al frenar o acelerar (el riel no traba)",
+        "El respaldo no queda fijo o no se inclina",
+        "El apoyacabezas no sube, no baja o no traba",
+        "Ruidos o juego al sentarse",
+        "Espuma hundida o tapiz roto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que el asiento y el apoyacabezas traben",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Regular el asiento siempre con el auto detenido."
+          ],
+          "pasos_resumen": [
+            "Mover el asiento con la barra y soltarla: debe trabar con un clic y no correrse al empujarlo.",
+            "Inclinar el respaldo y comprobar que queda firme.",
+            "Subir el apoyacabezas hasta que su centro quede a la altura de las orejas y comprobar que traba."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar el tapiz de los asientos",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Aspiradora",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Limpiador de tapiz"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No empapar la espuma: demora en secar y deja olor."
+          ],
+          "pasos_resumen": [
+            "Aspirar el asiento, sobre todo las costuras y la unión entre cojín y respaldo.",
+            "Aplicar el limpiador en el paño y frotar suave, sin empapar.",
+            "Dejar secar con las puertas o ventanas abiertas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El asiento del conductor: corre sobre rieles, inclina el respaldo y trae apoyacabezas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Te sostiene siempre; se regula a mano, con el auto detenido."
+        },
+        "necesita": [
+          {
+            "id": "body.seat_belts",
+            "por_que": "Solo te sujeta en un choque si llevas el cinturón puesto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El asiento se corre al frenar",
+            "El respaldo no queda fijo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si el asiento no traba en sus rieles, no manejes: puedes quedar sin alcanzar los pedales. Llévalo a revisar."
+        }
+      }
+    },
+    "body.seat_front_right": {
+      "funcion": "Sostiene al copiloto en una posición cómoda y segura y, junto con el cinturón, lo sujeta en una frenada o un choque.",
+      "como_funciona": "Tiene un armazón de acero cubierto de espuma y tapiz. Corre hacia adelante y atrás sobre dos rieles apernados al piso, que se sueltan con la barra que hay bajo el cojín; la palanca del costado inclina el respaldo. El apoyacabezas sube y baja en dos varillas y protege el cuello en un choque por atrás.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.seat_belts",
+          "relacion": "conecta_con",
+          "nota": "La hebilla del cinturón queda junto al asiento; los dos trabajan juntos para sujetarte."
+        },
+        {
+          "id": "electronics.airbag_passenger",
+          "relacion": "conecta_con",
+          "nota": "La distancia entre el asiento y el tablero define qué tan bien protege el airbag."
+        },
+        {
+          "id": "body.carpets",
+          "relacion": "conecta_con",
+          "nota": "Sus rieles se apernan al piso a través de la alfombra."
+        }
+      ],
+      "sintomas_falla": [
+        "El asiento se corre al frenar o acelerar (el riel no traba)",
+        "El respaldo no queda fijo o no se inclina",
+        "El apoyacabezas no sube, no baja o no traba",
+        "Ruidos o juego al sentarse",
+        "Espuma hundida o tapiz roto"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que el asiento y el apoyacabezas traben",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Regular el asiento siempre con el auto detenido."
+          ],
+          "pasos_resumen": [
+            "Mover el asiento con la barra y soltarla: debe trabar con un clic y no correrse al empujarlo.",
+            "Inclinar el respaldo y comprobar que queda firme.",
+            "Subir el apoyacabezas hasta que su centro quede a la altura de las orejas y comprobar que traba."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar el tapiz de los asientos",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Aspiradora",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Limpiador de tapiz"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No empapar la espuma: demora en secar y deja olor."
+          ],
+          "pasos_resumen": [
+            "Aspirar el asiento, sobre todo las costuras y la unión entre cojín y respaldo.",
+            "Aplicar el limpiador en el paño y frotar suave, sin empapar.",
+            "Dejar secar con las puertas o ventanas abiertas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El asiento del copiloto: corre sobre rieles, inclina el respaldo y trae apoyacabezas.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Te sostiene siempre; se regula a mano, con el auto detenido."
+        },
+        "necesita": [
+          {
+            "id": "body.seat_belts",
+            "por_que": "Solo te sujeta en un choque si llevas el cinturón puesto."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El asiento se corre al frenar",
+            "El respaldo no queda fijo"
+          ],
+          "puedo_seguir": "no",
+          "que_hacer": "Si el asiento no traba en sus rieles, no manejes: puedes quedar sin alcanzar los pedales. Llévalo a revisar."
+        }
+      }
+    },
+    "body.seat_rear": {
+      "funcion": "Lleva hasta tres pasajeros atrás y, al abatir su respaldo, agranda el maletero.",
+      "como_funciona": "El cojín es una sola pieza enganchada al piso; debajo queda la tapa por donde se llega a la bomba de bencina. El respaldo está partido en dos (60/40): cada parte se suelta con un seguro que tiene arriba y se abate hacia adelante por separado. Los anclajes ISOFIX para sillas de niño van escondidos entre el cojín y el respaldo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.seat_belts",
+          "relacion": "sostiene",
+          "nota": "Las hebillas de los cinturones traseros salen entre el cojín y el respaldo."
+        },
+        {
+          "id": "fuel.pump_module",
+          "relacion": "protege",
+          "nota": "Bajo el cojín está la tapa por donde se llega a la bomba de bencina."
+        },
+        {
+          "id": "fuel.tank",
+          "relacion": "conecta_con",
+          "nota": "El estanque va debajo del piso, justo bajo este asiento."
+        }
+      ],
+      "sintomas_falla": [
+        "El respaldo no queda trabado al levantarlo",
+        "El seguro del respaldo está duro o no suelta",
+        "El cojín está suelto y se levanta",
+        "Olor a bencina dentro del auto (revisar la tapa bajo el cojín)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar que el respaldo trasero quede trabado",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Levantar cada parte del respaldo hasta oír el clic del seguro.",
+            "Tirar del respaldo hacia adelante: no debe soltarse.",
+            "Comprobar que los cinturones no quedaron atrapados detrás."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Limpiar el tapiz de los asientos",
+          "dificultad": "basica",
+          "tiempo_min": 20,
+          "herramientas": [
+            "Aspiradora",
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Limpiador de tapiz"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No empapar la espuma: demora en secar y deja olor."
+          ],
+          "pasos_resumen": [
+            "Aspirar el asiento, sobre todo las costuras y la unión entre cojín y respaldo.",
+            "Aplicar el limpiador en el paño y frotar suave, sin empapar.",
+            "Dejar secar con las puertas o ventanas abiertas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El asiento de atrás, para tres personas; su respaldo se abate en dos partes para cargar más.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sirve siempre; el respaldo se abate a mano con el seguro de arriba."
+        },
+        "necesita": [
+          {
+            "id": "body.seat_belts",
+            "por_que": "Solo protege a los pasajeros si usan su cinturón."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El respaldo no queda trabado",
+            "El cojín se levanta"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "No lleves pasajeros ni carga pesada atrás hasta que el respaldo trabe: en una frenada se viene hacia adelante."
+        }
+      }
+    },
+    "body.dashboard": {
+      "funcion": "Es el mueble plástico que cruza el auto bajo el parabrisas: sostiene los instrumentos, la radio, los mandos del aire y la guantera, y tapa cables y ductos.",
+      "como_funciona": "Es una gran pieza de plástico apernada a una barra de acero que cruza el auto de lado a lado detrás de ella. Arriba tiene la visera que da sombra a los instrumentos y, frente al copiloto, la tapa por donde sale el airbag. Al centro lleva la radio y los mandos de la calefacción; en las puntas y al centro, las rejillas por donde sale el aire. Abajo a la izquierda, una tapa da acceso a la caja de fusibles interior.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.instrument_cluster",
+          "relacion": "sostiene",
+          "nota": "Los instrumentos van encajados frente al volante, bajo la visera."
+        },
+        {
+          "id": "electronics.head_unit",
+          "relacion": "sostiene",
+          "nota": "La radio va al centro, arriba."
+        },
+        {
+          "id": "hvac.control_panel",
+          "relacion": "sostiene",
+          "nota": "Los mandos del aire van al centro, bajo la radio."
+        },
+        {
+          "id": "electronics.airbag_passenger",
+          "relacion": "protege",
+          "nota": "El airbag del copiloto va escondido bajo una tapa que se abre al inflarse."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "protege",
+          "nota": "La caja de fusibles interior queda tras una tapa, abajo a la izquierda del volante."
+        },
+        {
+          "id": "body.glove_box",
+          "relacion": "sostiene",
+          "nota": "La guantera va abajo, frente al copiloto."
+        }
+      ],
+      "sintomas_falla": [
+        "Ruidos o grillos al pasar por calles en mal estado",
+        "Una rejilla de aire suelta o que no se mueve",
+        "Plástico pegajoso, decolorado o agrietado por el sol",
+        "La tapa de los fusibles no cierra"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar el tablero",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño de microfibra",
+            "Brocha suave"
+          ],
+          "insumos": [
+            "Limpiador de plásticos sin brillo"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No pegar ni apoyar nada sobre la tapa del airbag del copiloto: sale disparado si el airbag se infla.",
+            "Evitar productos brillantes: se reflejan en el parabrisas."
+          ],
+          "pasos_resumen": [
+            "Pasar un paño de microfibra apenas húmedo por toda la superficie.",
+            "Limpiar las rejillas de aire con una brocha suave.",
+            "Secar con un paño limpio."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El tablero: el mueble plástico de adelante donde van los relojes, la radio, el aire y la guantera.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "No hace nada por sí solo: sostiene y protege lo que va en él."
+        },
+        "necesita": [
+          {
+            "id": "hvac.heater_evaporator_unit",
+            "por_que": "Sus rejillas solo sirven si la caja de climatización les manda aire."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Ruidos al pasar por baches",
+            "Una rejilla de aire suelta"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si el ruido molesta, un taller puede reapretar sus fijaciones."
+        }
+      }
+    },
+    "body.center_console": {
+      "funcion": "Cubre el túnel entre los dos asientos delanteros: rodea la palanca de cambios y el freno de mano y deja espacios para guardar cosas.",
+      "como_funciona": "Es una cubierta de plástico apernada al piso. Adelante tiene el marco de la palanca de cambios, con su fuelle; atrás, la ranura por donde sube y baja el freno de mano. Debajo quedan los cables de cambio y el mecanismo del freno de mano.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "transmission.shift_lever_cables",
+          "relacion": "protege",
+          "nota": "Rodea la palanca y tapa los cables de cambio."
+        },
+        {
+          "id": "brakes.parking_brake",
+          "relacion": "protege",
+          "nota": "La palanca del freno de mano sale por su ranura."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "conecta_con",
+          "nota": "Su extremo delantero llega hasta el tablero."
+        },
+        {
+          "id": "body.carpets",
+          "relacion": "conecta_con",
+          "nota": "Se asienta sobre la alfombra, que tiene un corte bajo ella."
+        }
+      ],
+      "sintomas_falla": [
+        "Consola suelta o con ruidos",
+        "Fuelle de la palanca roto",
+        "Líquidos derramados que caen al mecanismo de la palanca"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La consola central: la cubierta plástica entre los asientos, alrededor de la palanca de cambios y el freno de mano.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; no tiene partes que se muevan."
+        },
+        "necesita": [
+          {
+            "id": "transmission.shift_lever_cables",
+            "por_que": "Está hecha para rodear la palanca de cambios."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Consola suelta o con ruidos",
+            "Fuelle de la palanca roto"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Evita derramar líquidos: caen sobre el mecanismo de la palanca."
+        }
+      }
+    },
+    "body.glove_box": {
+      "funcion": "Cajón con tapa frente al copiloto para guardar los papeles del auto; además es la entrada al filtro de polen.",
+      "como_funciona": "La tapa gira sobre una bisagra en su borde inferior y se abre tirando de la manilla. Dos topes en los costados evitan que caiga de más; apretando los costados hacia adentro, los topes se sueltan y la guantera cuelga, dejando a la vista la tapa del filtro de polen.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va en la parte baja del tablero, frente al copiloto."
+        },
+        {
+          "id": "hvac.cabin_filter",
+          "relacion": "protege",
+          "nota": "Detrás de ella está el filtro de polen; se baja la guantera para cambiarlo."
+        },
+        {
+          "id": "hvac.blower_motor",
+          "relacion": "conecta_con",
+          "nota": "El ventilador de la calefacción queda justo detrás."
+        }
+      ],
+      "sintomas_falla": [
+        "La tapa no cierra o se abre sola",
+        "La tapa cae de golpe (topes sueltos)",
+        "Manilla quebrada"
+      ],
+      "mantenciones": [],
+      "simple": {
+        "que_es": "La guantera: el cajón con tapa frente al copiloto. Detrás de ella está el filtro de polen.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Se abre a mano con su manilla."
+        },
+        "necesita": [
+          {
+            "id": "body.dashboard",
+            "por_que": "Va montada en el tablero."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La tapa no cierra",
+            "La tapa cae de golpe"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si quedó colgando, revisa que sus dos topes laterales estén enganchados."
+        }
+      }
+    },
+    "body.door_trim_front_left": {
+      "funcion": "Cubre por dentro la puerta delantera izquierda: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y los botones de los alzavidrios.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos van los botones de los alzavidrios; desde esta puerta se manejan los cuatro vidrios. Abajo lleva el bolsillo y el parlante.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va enganchado por dentro a la puerta."
+        },
+        {
+          "id": "body.window_regulator_front_left",
+          "relacion": "controla",
+          "nota": "Su botón sube y baja el vidrio de esta puerta."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "acciona",
+          "nota": "La manilla interior tira del cable que suelta la chapa."
+        },
+        {
+          "id": "body.window_regulator_front_right",
+          "relacion": "controla",
+          "nota": "Desde la puerta del conductor también se maneja este vidrio."
+        },
+        {
+          "id": "body.window_regulator_rear_left",
+          "relacion": "controla",
+          "nota": "Desde la puerta del conductor también se maneja este vidrio."
+        },
+        {
+          "id": "body.window_regulator_rear_right",
+          "relacion": "controla",
+          "nota": "Desde la puerta del conductor también se maneja este vidrio."
+        }
+      ],
+      "sintomas_falla": [
+        "Tapiz suelto o con ruido al cerrar la puerta",
+        "Un botón del alzavidrios no responde",
+        "La manilla interior no abre la puerta",
+        "Tapiz húmedo o manchado abajo (entra agua a la puerta)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Sacar el tapiz de la puerta",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador de cruz",
+            "Palanca plástica para tapices"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las grapas se quiebran si se tira de golpe: soltarlas de a una.",
+            "Desconectar los enchufes antes de retirar el panel."
+          ],
+          "pasos_resumen": [
+            "Sacar los tornillos escondidos tras la manilla interior y en el apoyabrazos.",
+            "Soltar las grapas del contorno con la palanca plástica, partiendo por abajo.",
+            "Levantar el panel para desengancharlo del borde del vidrio.",
+            "Desconectar el enchufe de los botones y el cable de la manilla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y los botones de los vidrios.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_left",
+            "por_que": "Va enganchado a la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapiz suelto o con ruido",
+            "Un botón del vidrio no responde"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si la manilla interior no abre, baja el vidrio, abre por fuera y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_trim_front_right": {
+      "funcion": "Cubre por dentro la puerta delantera derecha: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta. Abajo lleva el bolsillo y el parlante.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va enganchado por dentro a la puerta."
+        },
+        {
+          "id": "body.window_regulator_front_right",
+          "relacion": "controla",
+          "nota": "Su botón sube y baja el vidrio de esta puerta."
+        },
+        {
+          "id": "body.door_latch_front_right",
+          "relacion": "acciona",
+          "nota": "La manilla interior tira del cable que suelta la chapa."
+        },
+        {
+          "id": "electronics.head_unit",
+          "relacion": "recibe_de",
+          "nota": "Su parlante recibe el sonido de la radio."
+        }
+      ],
+      "sintomas_falla": [
+        "Tapiz suelto o con ruido al cerrar la puerta",
+        "Un botón del alzavidrios no responde",
+        "La manilla interior no abre la puerta",
+        "Tapiz húmedo o manchado abajo (entra agua a la puerta)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Sacar el tapiz de la puerta",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador de cruz",
+            "Palanca plástica para tapices"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las grapas se quiebran si se tira de golpe: soltarlas de a una.",
+            "Desconectar los enchufes antes de retirar el panel."
+          ],
+          "pasos_resumen": [
+            "Sacar los tornillos escondidos tras la manilla interior y en el apoyabrazos.",
+            "Soltar las grapas del contorno con la palanca plástica, partiendo por abajo.",
+            "Levantar el panel para desengancharlo del borde del vidrio.",
+            "Desconectar el enchufe de los botones y el cable de la manilla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y el botón del vidrio.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_front_right",
+            "por_que": "Va enganchado a la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapiz suelto o con ruido",
+            "Un botón del vidrio no responde"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si la manilla interior no abre, baja el vidrio, abre por fuera y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_trim_rear_left": {
+      "funcion": "Cubre por dentro la puerta trasera izquierda: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va enganchado por dentro a la puerta."
+        },
+        {
+          "id": "body.window_regulator_rear_left",
+          "relacion": "controla",
+          "nota": "Su botón sube y baja el vidrio de esta puerta."
+        },
+        {
+          "id": "body.door_latch_rear_left",
+          "relacion": "acciona",
+          "nota": "La manilla interior tira del cable que suelta la chapa."
+        }
+      ],
+      "sintomas_falla": [
+        "Tapiz suelto o con ruido al cerrar la puerta",
+        "Un botón del alzavidrios no responde",
+        "La manilla interior no abre la puerta",
+        "Tapiz húmedo o manchado abajo (entra agua a la puerta)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Sacar el tapiz de la puerta",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador de cruz",
+            "Palanca plástica para tapices"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las grapas se quiebran si se tira de golpe: soltarlas de a una.",
+            "Desconectar los enchufes antes de retirar el panel."
+          ],
+          "pasos_resumen": [
+            "Sacar los tornillos escondidos tras la manilla interior y en el apoyabrazos.",
+            "Soltar las grapas del contorno con la palanca plástica, partiendo por abajo.",
+            "Levantar el panel para desengancharlo del borde del vidrio.",
+            "Desconectar el enchufe de los botones y el cable de la manilla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y el botón del vidrio.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_left",
+            "por_que": "Va enganchado a la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapiz suelto o con ruido",
+            "Un botón del vidrio no responde"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si la manilla interior no abre, baja el vidrio, abre por fuera y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_trim_rear_right": {
+      "funcion": "Cubre por dentro la puerta trasera derecha: tapa el mecanismo del vidrio y de la chapa, y lleva el apoyabrazos, la manilla interior y el botón del alzavidrios.",
+      "como_funciona": "Es un panel de plástico y tela enganchado a la puerta con grapas a presión y un par de tornillos escondidos. La manilla interior tira de un cable que suelta la chapa; a su lado, el seguro traba la puerta. En el apoyabrazos va el botón del alzavidrios de esta puerta.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va enganchado por dentro a la puerta."
+        },
+        {
+          "id": "body.window_regulator_rear_right",
+          "relacion": "controla",
+          "nota": "Su botón sube y baja el vidrio de esta puerta."
+        },
+        {
+          "id": "body.door_latch_rear_right",
+          "relacion": "acciona",
+          "nota": "La manilla interior tira del cable que suelta la chapa."
+        }
+      ],
+      "sintomas_falla": [
+        "Tapiz suelto o con ruido al cerrar la puerta",
+        "Un botón del alzavidrios no responde",
+        "La manilla interior no abre la puerta",
+        "Tapiz húmedo o manchado abajo (entra agua a la puerta)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Sacar el tapiz de la puerta",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Destornillador de cruz",
+            "Palanca plástica para tapices"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Las grapas se quiebran si se tira de golpe: soltarlas de a una.",
+            "Desconectar los enchufes antes de retirar el panel."
+          ],
+          "pasos_resumen": [
+            "Sacar los tornillos escondidos tras la manilla interior y en el apoyabrazos.",
+            "Soltar las grapas del contorno con la palanca plástica, partiendo por abajo.",
+            "Levantar el panel para desengancharlo del borde del vidrio.",
+            "Desconectar el enchufe de los botones y el cable de la manilla."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El tapiz de la puerta: el panel interior con el apoyabrazos, la manilla y el botón del vidrio.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; sus botones funcionan con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "exterior.door_rear_right",
+            "por_que": "Va enganchado a la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Tapiz suelto o con ruido",
+            "Un botón del vidrio no responde"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente. Si la manilla interior no abre, baja el vidrio, abre por fuera y llévalo a revisar."
+        }
+      }
+    },
+    "body.window_regulator_front_left": {
+      "funcion": "Sube y baja el vidrio de la puerta delantera izquierda con un motor eléctrico.",
+      "como_funciona": "Va escondido dentro de la puerta, detrás del tapiz. Un motor eléctrico enrolla un cable de acero que pasa por dos poleas, arriba y abajo de un riel; el cable arrastra un carro que corre por el riel y lleva agarrado el borde inferior del vidrio. Al apretar el botón en un sentido el carro sube; en el otro, baja.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.window_front_left",
+          "relacion": "acciona",
+          "nota": "Lleva agarrado el vidrio y lo sube o lo baja."
+        },
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va apernado dentro de la puerta."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "relacion": "controlada_por",
+          "nota": "El botón del tapiz le da la orden."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su corriente pasa por un fusible de la caja interior."
+        }
+      ],
+      "sintomas_falla": [
+        "El vidrio no sube ni baja y no se oye el motor",
+        "Se oye el motor pero el vidrio no se mueve (cable cortado)",
+        "El vidrio sube lento, torcido o a tirones",
+        "El vidrio se cae dentro de la puerta",
+        "Crujidos al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar un vidrio que no se mueve",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Probar el vidrio desde su puerta y desde la del conductor: si funciona desde una, el problema es el botón.",
+            "Si no funciona ningún vidrio, revisar el fusible de los alzavidrios en la caja interior.",
+            "Si se oye el motor pero el vidrio no se mueve, el mecanismo está roto: llevar al taller."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del alzavidrios",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sacar el tapiz, soltar el vidrio y alinear el mecanismo nuevo; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz y sueltan el vidrio del carro.",
+            "Cambian el mecanismo con su motor y lo alinean.",
+            "Prueban que el vidrio suba parejo y cierre bien arriba."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El alzavidrios: el mecanismo con motor, escondido en la puerta, que sube y baja el vidrio.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona al apretar su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su corriente pasa por un fusible de la caja interior."
+          },
+          {
+            "id": "body.door_trim_front_left",
+            "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El vidrio no sube ni baja",
+            "Sube lento o torcido",
+            "El vidrio se cae en la puerta"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo con plástico y no dejes el auto solo; llévalo a un taller."
+        }
+      }
+    },
+    "body.window_regulator_front_right": {
+      "funcion": "Sube y baja el vidrio de la puerta delantera derecha con un motor eléctrico.",
+      "como_funciona": "Va escondido dentro de la puerta, detrás del tapiz. Un motor eléctrico enrolla un cable de acero que pasa por dos poleas, arriba y abajo de un riel; el cable arrastra un carro que corre por el riel y lleva agarrado el borde inferior del vidrio. Al apretar el botón en un sentido el carro sube; en el otro, baja.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.window_front_right",
+          "relacion": "acciona",
+          "nota": "Lleva agarrado el vidrio y lo sube o lo baja."
+        },
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va apernado dentro de la puerta."
+        },
+        {
+          "id": "body.door_trim_front_right",
+          "relacion": "controlada_por",
+          "nota": "El botón del tapiz le da la orden."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su corriente pasa por un fusible de la caja interior."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "relacion": "controlada_por",
+          "nota": "También se maneja desde los botones de la puerta del conductor."
+        }
+      ],
+      "sintomas_falla": [
+        "El vidrio no sube ni baja y no se oye el motor",
+        "Se oye el motor pero el vidrio no se mueve (cable cortado)",
+        "El vidrio sube lento, torcido o a tirones",
+        "El vidrio se cae dentro de la puerta",
+        "Crujidos al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar un vidrio que no se mueve",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Probar el vidrio desde su puerta y desde la del conductor: si funciona desde una, el problema es el botón.",
+            "Si no funciona ningún vidrio, revisar el fusible de los alzavidrios en la caja interior.",
+            "Si se oye el motor pero el vidrio no se mueve, el mecanismo está roto: llevar al taller."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del alzavidrios",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sacar el tapiz, soltar el vidrio y alinear el mecanismo nuevo; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz y sueltan el vidrio del carro.",
+            "Cambian el mecanismo con su motor y lo alinean.",
+            "Prueban que el vidrio suba parejo y cierre bien arriba."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El alzavidrios: el mecanismo con motor, escondido en la puerta, que sube y baja el vidrio.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona al apretar su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su corriente pasa por un fusible de la caja interior."
+          },
+          {
+            "id": "body.door_trim_front_right",
+            "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El vidrio no sube ni baja",
+            "Sube lento o torcido",
+            "El vidrio se cae en la puerta"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo con plástico y no dejes el auto solo; llévalo a un taller."
+        }
+      }
+    },
+    "body.window_regulator_rear_left": {
+      "funcion": "Sube y baja el vidrio de la puerta trasera izquierda con un motor eléctrico.",
+      "como_funciona": "Va escondido dentro de la puerta, detrás del tapiz. Un motor eléctrico enrolla un cable de acero que pasa por dos poleas, arriba y abajo de un riel; el cable arrastra un carro que corre por el riel y lleva agarrado el borde inferior del vidrio. Al apretar el botón en un sentido el carro sube; en el otro, baja.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.window_rear_left",
+          "relacion": "acciona",
+          "nota": "Lleva agarrado el vidrio y lo sube o lo baja."
+        },
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va apernado dentro de la puerta."
+        },
+        {
+          "id": "body.door_trim_rear_left",
+          "relacion": "controlada_por",
+          "nota": "El botón del tapiz le da la orden."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su corriente pasa por un fusible de la caja interior."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "relacion": "controlada_por",
+          "nota": "También se maneja desde los botones de la puerta del conductor."
+        }
+      ],
+      "sintomas_falla": [
+        "El vidrio no sube ni baja y no se oye el motor",
+        "Se oye el motor pero el vidrio no se mueve (cable cortado)",
+        "El vidrio sube lento, torcido o a tirones",
+        "El vidrio se cae dentro de la puerta",
+        "Crujidos al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar un vidrio que no se mueve",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Probar el vidrio desde su puerta y desde la del conductor: si funciona desde una, el problema es el botón.",
+            "Si no funciona ningún vidrio, revisar el fusible de los alzavidrios en la caja interior.",
+            "Si se oye el motor pero el vidrio no se mueve, el mecanismo está roto: llevar al taller."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del alzavidrios",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sacar el tapiz, soltar el vidrio y alinear el mecanismo nuevo; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz y sueltan el vidrio del carro.",
+            "Cambian el mecanismo con su motor y lo alinean.",
+            "Prueban que el vidrio suba parejo y cierre bien arriba."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El alzavidrios: el mecanismo con motor, escondido en la puerta, que sube y baja el vidrio.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona al apretar su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su corriente pasa por un fusible de la caja interior."
+          },
+          {
+            "id": "body.door_trim_rear_left",
+            "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El vidrio no sube ni baja",
+            "Sube lento o torcido",
+            "El vidrio se cae en la puerta"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo con plástico y no dejes el auto solo; llévalo a un taller."
+        }
+      }
+    },
+    "body.window_regulator_rear_right": {
+      "funcion": "Sube y baja el vidrio de la puerta trasera derecha con un motor eléctrico.",
+      "como_funciona": "Va escondido dentro de la puerta, detrás del tapiz. Un motor eléctrico enrolla un cable de acero que pasa por dos poleas, arriba y abajo de un riel; el cable arrastra un carro que corre por el riel y lleva agarrado el borde inferior del vidrio. Al apretar el botón en un sentido el carro sube; en el otro, baja.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.window_rear_right",
+          "relacion": "acciona",
+          "nota": "Lleva agarrado el vidrio y lo sube o lo baja."
+        },
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va apernado dentro de la puerta."
+        },
+        {
+          "id": "body.door_trim_rear_right",
+          "relacion": "controlada_por",
+          "nota": "El botón del tapiz le da la orden."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su corriente pasa por un fusible de la caja interior."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "relacion": "controlada_por",
+          "nota": "También se maneja desde los botones de la puerta del conductor."
+        }
+      ],
+      "sintomas_falla": [
+        "El vidrio no sube ni baja y no se oye el motor",
+        "Se oye el motor pero el vidrio no se mueve (cable cortado)",
+        "El vidrio sube lento, torcido o a tirones",
+        "El vidrio se cae dentro de la puerta",
+        "Crujidos al subir o bajar"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Revisar un vidrio que no se mueve",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Probar el vidrio desde su puerta y desde la del conductor: si funciona desde una, el problema es el botón.",
+            "Si no funciona ningún vidrio, revisar el fusible de los alzavidrios en la caja interior.",
+            "Si se oye el motor pero el vidrio no se mueve, el mecanismo está roto: llevar al taller."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio del alzavidrios",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Hay que sacar el tapiz, soltar el vidrio y alinear el mecanismo nuevo; un vidrio mal montado se traba o filtra agua.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz y sueltan el vidrio del carro.",
+            "Cambian el mecanismo con su motor y lo alinean.",
+            "Prueban que el vidrio suba parejo y cierre bien arriba."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El alzavidrios: el mecanismo con motor, escondido en la puerta, que sube y baja el vidrio.",
+        "cuando_funciona": {
+          "estado": "a_demanda",
+          "texto": "Funciona al apretar su botón, con la llave en ON."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Su corriente pasa por un fusible de la caja interior."
+          },
+          {
+            "id": "body.door_trim_rear_right",
+            "por_que": "El botón que lo maneja va en el tapiz de la puerta."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El vidrio no sube ni baja",
+            "Sube lento o torcido",
+            "El vidrio se cae en la puerta"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si quedó abajo, cúbrelo con plástico y no dejes el auto solo; llévalo a un taller."
+        }
+      }
+    },
+    "body.door_latch_front_left": {
+      "funcion": "Mantiene cerrada la puerta delantera izquierda, la suelta al tirar una manilla y le pone seguro con el cierre centralizado.",
+      "como_funciona": "Va en el canto trasero de la puerta. Al cerrar, una uña giratoria atrapa el gancho fijo del marco y queda enganchada. La manilla de afuera la suelta con una varilla y la de adentro con un cable. Un motor pequeño pegado a la chapa, el del cierre centralizado, pone y saca el seguro cuando lo ordena el control o el botón. La chapa también avisa si la puerta quedó abierta, y con eso se enciende la luz de techo. Esta es la única puerta con cilindro para la llave, por si falla el control.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_left",
+          "relacion": "montada_en",
+          "nota": "Va apernada al canto trasero de la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "conecta_con",
+          "nota": "Engancha en el gancho fijo del marco, que es de ese grupo."
+        },
+        {
+          "id": "exterior.handle_front_left",
+          "relacion": "accionada_por",
+          "nota": "La manilla exterior la suelta con una varilla."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "relacion": "accionada_por",
+          "nota": "La manilla interior la suelta con un cable."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Ordena al motor de la chapa poner o sacar el seguro."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "controla",
+          "nota": "Avisa que la puerta está abierta y se enciende la luz de techo."
+        }
+      ],
+      "sintomas_falla": [
+        "La puerta no cierra o rebota al cerrar",
+        "No abre desde afuera o desde adentro",
+        "No responde al cierre centralizado y las otras sí",
+        "La luz de techo queda encendida con la puerta cerrada",
+        "Aviso de puerta abierta que no se apaga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la chapa de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante en spray para chapas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "En el cilindro de la llave usar grafito, no aceite: junta polvo."
+          ],
+          "pasos_resumen": [
+            "Abrir la puerta y limpiar la chapa del canto con un paño.",
+            "Aplicar un poco de lubricante en la uña giratoria y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la chapa o de su motor",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se trabaja dentro de la puerta, con varillas y cables que deben quedar bien regulados para que la puerta abra y trabe.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz de la puerta.",
+            "Sueltan varillas, cable y enchufe y cambian la chapa.",
+            "Regulan las manillas y prueban el seguro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La chapa de la puerta: la engancha cerrada, la suelta con la manilla y le pone seguro.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Engancha siempre; el seguro eléctrico responde al control y al botón."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Ordena poner y sacar el seguro."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "El motor del seguro usa la batería."
+          },
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Se engancha en el gancho fijo del marco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no cierra bien",
+            "No abre con la manilla",
+            "No responde al control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la puerta no queda cerrada, no manejes. Si solo falla el seguro, trábala a mano y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_latch_front_right": {
+      "funcion": "Mantiene cerrada la puerta delantera derecha, la suelta al tirar una manilla y le pone seguro con el cierre centralizado.",
+      "como_funciona": "Va en el canto trasero de la puerta. Al cerrar, una uña giratoria atrapa el gancho fijo del marco y queda enganchada. La manilla de afuera la suelta con una varilla y la de adentro con un cable. Un motor pequeño pegado a la chapa, el del cierre centralizado, pone y saca el seguro cuando lo ordena el control o el botón. La chapa también avisa si la puerta quedó abierta, y con eso se enciende la luz de techo.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_front_right",
+          "relacion": "montada_en",
+          "nota": "Va apernada al canto trasero de la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "conecta_con",
+          "nota": "Engancha en el gancho fijo del marco, que es de ese grupo."
+        },
+        {
+          "id": "exterior.handle_front_right",
+          "relacion": "accionada_por",
+          "nota": "La manilla exterior la suelta con una varilla."
+        },
+        {
+          "id": "body.door_trim_front_right",
+          "relacion": "accionada_por",
+          "nota": "La manilla interior la suelta con un cable."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Ordena al motor de la chapa poner o sacar el seguro."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "controla",
+          "nota": "Avisa que la puerta está abierta y se enciende la luz de techo."
+        }
+      ],
+      "sintomas_falla": [
+        "La puerta no cierra o rebota al cerrar",
+        "No abre desde afuera o desde adentro",
+        "No responde al cierre centralizado y las otras sí",
+        "La luz de techo queda encendida con la puerta cerrada",
+        "Aviso de puerta abierta que no se apaga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la chapa de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante en spray para chapas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta y limpiar la chapa del canto con un paño.",
+            "Aplicar un poco de lubricante en la uña giratoria y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la chapa o de su motor",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se trabaja dentro de la puerta, con varillas y cables que deben quedar bien regulados para que la puerta abra y trabe.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz de la puerta.",
+            "Sueltan varillas, cable y enchufe y cambian la chapa.",
+            "Regulan las manillas y prueban el seguro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La chapa de la puerta: la engancha cerrada, la suelta con la manilla y le pone seguro.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Engancha siempre; el seguro eléctrico responde al control y al botón."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Ordena poner y sacar el seguro."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "El motor del seguro usa la batería."
+          },
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Se engancha en el gancho fijo del marco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no cierra bien",
+            "No abre con la manilla",
+            "No responde al control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la puerta no queda cerrada, no manejes. Si solo falla el seguro, trábala a mano y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_latch_rear_left": {
+      "funcion": "Mantiene cerrada la puerta trasera izquierda, la suelta al tirar una manilla y le pone seguro con el cierre centralizado.",
+      "como_funciona": "Va en el canto trasero de la puerta. Al cerrar, una uña giratoria atrapa el gancho fijo del marco y queda enganchada. La manilla de afuera la suelta con una varilla y la de adentro con un cable. Un motor pequeño pegado a la chapa, el del cierre centralizado, pone y saca el seguro cuando lo ordena el control o el botón. La chapa también avisa si la puerta quedó abierta, y con eso se enciende la luz de techo. Las chapas traseras traen además el seguro para niños: una palanquita en el canto que impide abrir desde adentro.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_left",
+          "relacion": "montada_en",
+          "nota": "Va apernada al canto trasero de la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "conecta_con",
+          "nota": "Engancha en el gancho fijo del marco, que es de ese grupo."
+        },
+        {
+          "id": "exterior.handle_rear_left",
+          "relacion": "accionada_por",
+          "nota": "La manilla exterior la suelta con una varilla."
+        },
+        {
+          "id": "body.door_trim_rear_left",
+          "relacion": "accionada_por",
+          "nota": "La manilla interior la suelta con un cable."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Ordena al motor de la chapa poner o sacar el seguro."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "controla",
+          "nota": "Avisa que la puerta está abierta y se enciende la luz de techo."
+        }
+      ],
+      "sintomas_falla": [
+        "La puerta no cierra o rebota al cerrar",
+        "No abre desde afuera o desde adentro",
+        "No responde al cierre centralizado y las otras sí",
+        "La luz de techo queda encendida con la puerta cerrada",
+        "Aviso de puerta abierta que no se apaga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la chapa de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante en spray para chapas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta y limpiar la chapa del canto con un paño.",
+            "Aplicar un poco de lubricante en la uña giratoria y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la chapa o de su motor",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se trabaja dentro de la puerta, con varillas y cables que deben quedar bien regulados para que la puerta abra y trabe.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz de la puerta.",
+            "Sueltan varillas, cable y enchufe y cambian la chapa.",
+            "Regulan las manillas y prueban el seguro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La chapa de la puerta: la engancha cerrada, la suelta con la manilla y le pone seguro.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Engancha siempre; el seguro eléctrico responde al control y al botón."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Ordena poner y sacar el seguro."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "El motor del seguro usa la batería."
+          },
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Se engancha en el gancho fijo del marco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no cierra bien",
+            "No abre con la manilla",
+            "No responde al control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la puerta no queda cerrada, no manejes. Si solo falla el seguro, trábala a mano y llévalo a revisar."
+        }
+      }
+    },
+    "body.door_latch_rear_right": {
+      "funcion": "Mantiene cerrada la puerta trasera derecha, la suelta al tirar una manilla y le pone seguro con el cierre centralizado.",
+      "como_funciona": "Va en el canto trasero de la puerta. Al cerrar, una uña giratoria atrapa el gancho fijo del marco y queda enganchada. La manilla de afuera la suelta con una varilla y la de adentro con un cable. Un motor pequeño pegado a la chapa, el del cierre centralizado, pone y saca el seguro cuando lo ordena el control o el botón. La chapa también avisa si la puerta quedó abierta, y con eso se enciende la luz de techo. Las chapas traseras traen además el seguro para niños: una palanquita en el canto que impide abrir desde adentro.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.door_rear_right",
+          "relacion": "montada_en",
+          "nota": "Va apernada al canto trasero de la puerta."
+        },
+        {
+          "id": "body.doors_locks_hinges",
+          "relacion": "conecta_con",
+          "nota": "Engancha en el gancho fijo del marco, que es de ese grupo."
+        },
+        {
+          "id": "exterior.handle_rear_right",
+          "relacion": "accionada_por",
+          "nota": "La manilla exterior la suelta con una varilla."
+        },
+        {
+          "id": "body.door_trim_rear_right",
+          "relacion": "accionada_por",
+          "nota": "La manilla interior la suelta con un cable."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "Ordena al motor de la chapa poner o sacar el seguro."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "controla",
+          "nota": "Avisa que la puerta está abierta y se enciende la luz de techo."
+        }
+      ],
+      "sintomas_falla": [
+        "La puerta no cierra o rebota al cerrar",
+        "No abre desde afuera o desde adentro",
+        "No responde al cierre centralizado y las otras sí",
+        "La luz de techo queda encendida con la puerta cerrada",
+        "Aviso de puerta abierta que no se apaga"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Lubricar la chapa de la puerta",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [
+            "Paño"
+          ],
+          "insumos": [
+            "Lubricante en spray para chapas"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Abrir la puerta y limpiar la chapa del canto con un paño.",
+            "Aplicar un poco de lubricante en la uña giratoria y abrir y cerrar varias veces.",
+            "Limpiar el exceso para que no manche la ropa."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de la chapa o de su motor",
+          "dificultad": "taller",
+          "tiempo_min": 90,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": true,
+          "motivo_taller": "Se trabaja dentro de la puerta, con varillas y cables que deben quedar bien regulados para que la puerta abra y trabe.",
+          "precauciones": [],
+          "pasos_resumen": [
+            "En el taller sacan el tapiz de la puerta.",
+            "Sueltan varillas, cable y enchufe y cambian la chapa.",
+            "Regulan las manillas y prueban el seguro."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La chapa de la puerta: la engancha cerrada, la suelta con la manilla y le pone seguro.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Engancha siempre; el seguro eléctrico responde al control y al botón."
+        },
+        "necesita": [
+          {
+            "id": "electronics.bcm",
+            "por_que": "Ordena poner y sacar el seguro."
+          },
+          {
+            "id": "electrical.battery",
+            "por_que": "El motor del seguro usa la batería."
+          },
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Se engancha en el gancho fijo del marco."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "La puerta no cierra bien",
+            "No abre con la manilla",
+            "No responde al control"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si la puerta no queda cerrada, no manejes. Si solo falla el seguro, trábala a mano y llévalo a revisar."
+        }
+      }
+    },
+    "body.rearview_mirror": {
+      "funcion": "Deja ver hacia atrás a través de la luneta sin girar la cabeza.",
+      "como_funciona": "Va pegado al parabrisas con una base metálica y gira sobre una rótula para ajustarlo a tu altura. La palanquita de abajo cambia entre posición de día y de noche: de noche inclina el vidrio para que los focos del auto de atrás no encandilen.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "exterior.windshield",
+          "relacion": "montada_en",
+          "nota": "Su base va pegada al vidrio, arriba al centro."
+        },
+        {
+          "id": "exterior.rear_window",
+          "relacion": "conecta_con",
+          "nota": "Lo que muestra se ve a través de la luneta."
+        },
+        {
+          "id": "exterior.mirror_left",
+          "relacion": "conecta_con",
+          "nota": "Se complementa con los espejos exteriores, que cubren los costados."
+        }
+      ],
+      "sintomas_falla": [
+        "El espejo se despega del parabrisas",
+        "Vibra y la imagen se mueve",
+        "No se queda en la posición ajustada (rótula suelta)"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Volver a pegar el espejo retrovisor",
+          "dificultad": "intermedia",
+          "tiempo_min": 30,
+          "herramientas": [
+            "Hoja de afeitar o raspador",
+            "Paño"
+          ],
+          "insumos": [
+            "Pegamento para espejo retrovisor",
+            "Alcohol isopropílico"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No usar pegamento instantáneo común: se suelta con el calor y mancha el vidrio."
+          ],
+          "pasos_resumen": [
+            "Marcar por fuera del parabrisas dónde iba la base.",
+            "Limpiar el vidrio y la base con alcohol y quitar el pegamento viejo.",
+            "Aplicar el pegamento para retrovisor según su envase y apretar la base contra el vidrio.",
+            "Esperar el tiempo de secado antes de colgar el espejo."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El espejo de adentro, pegado al parabrisas, para mirar hacia atrás por la luneta.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Sirve siempre; ajústalo antes de partir."
+        },
+        "necesita": [
+          {
+            "id": "exterior.windshield",
+            "por_que": "Va pegado al parabrisas."
+          },
+          {
+            "id": "exterior.rear_window",
+            "por_que": "Lo que ves pasa por la luneta: debe estar limpia y despejada."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "El espejo se despega",
+            "Vibra o se cae de posición"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Puedes seguir con los espejos exteriores, pero pégalo pronto con pegamento para retrovisor."
+        }
+      }
+    },
+    "body.carpets": {
+      "funcion": "Cubren el piso de la cabina: aíslan del ruido y del calor, tapan los cables y protegen la lata del agua y la tierra.",
+      "como_funciona": "La alfombra es una sola pieza moldeada que sigue la forma del piso y sube por los costados; debajo lleva una capa aislante y por sus bordes pasan cables. Encima van los cubrepisos de goma, que se sacan para lavarlos. El del conductor debe quedar enganchado en sus fijaciones para que no se corra hacia los pedales.",
+      "zona": "habitaculo",
+      "relacionadas": [
+        {
+          "id": "electronics.main_wiring_harness",
+          "relacion": "protege",
+          "nota": "Tapa los cables que corren por el piso y los zócalos."
+        },
+        {
+          "id": "intake.accelerator_pedal",
+          "relacion": "conecta_con",
+          "nota": "Un cubrepiso suelto puede trabar el acelerador."
+        },
+        {
+          "id": "body.center_console",
+          "relacion": "conecta_con",
+          "nota": "La consola central se asienta sobre ella."
+        },
+        {
+          "id": "body.seat_front_left",
+          "relacion": "conecta_con",
+          "nota": "Los rieles de los asientos se apernan al piso a través de ella."
+        }
+      ],
+      "sintomas_falla": [
+        "Alfombra húmeda o con olor a humedad (entra agua)",
+        "Cubrepiso que se corre hacia los pedales",
+        "Vidrios que se empañan mucho (humedad guardada bajo la alfombra)",
+        "Óxido en el piso bajo la alfombra"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Aspirar la alfombra y lavar los cubrepisos",
+          "dificultad": "basica",
+          "tiempo_min": 15,
+          "herramientas": [
+            "Aspiradora"
+          ],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Usar un solo cubrepiso por puesto: dos encimados pueden trabar los pedales."
+          ],
+          "pasos_resumen": [
+            "Sacar los cubrepisos, sacudirlos y lavarlos con agua.",
+            "Aspirar la alfombra, sobre todo bajo los pedales y los asientos.",
+            "Secar bien los cubrepisos antes de ponerlos.",
+            "Enganchar el del conductor en sus fijaciones."
+          ],
+          "fuente": "conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Revisar si hay humedad bajo la alfombra",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Después de una lluvia o un lavado, apretar la alfombra con la mano en los cuatro puestos.",
+            "Si está mojada, secarla pronto y buscar por dónde entra el agua: burletes, drenajes del techo corredizo o desagüe del aire acondicionado."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La alfombra del piso y los cubrepisos de goma que van encima.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Protegen siempre; solo necesitan limpieza."
+        },
+        "necesita": [
+          {
+            "id": "body.doors_locks_hinges",
+            "por_que": "Los burletes de las puertas la mantienen seca."
+          },
+          {
+            "id": "body.sunroof",
+            "por_que": "Si sus drenajes se tapan, el agua termina en la alfombra."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Alfombra húmeda o con olor",
+            "Cubrepiso que se corre"
+          ],
+          "puedo_seguir": "con_cuidado",
+          "que_hacer": "Si el cubrepiso del conductor se suelta, detente y acomódalo: puede trabar un pedal. La humedad hay que secarla pronto."
+        }
+      }
+    },
+    "body.headliner": {
+      "funcion": "Forra el techo por dentro: aísla del calor y del ruido, y tapa la lata, los cables y los drenajes del techo corredizo.",
+      "como_funciona": "Es una lámina liviana y rígida forrada en tela, sujeta por las luces, las viseras y las molduras de los pilares. Tiene una abertura para el techo corredizo. Sobre ella pasan el cable de la antena y los tubos de drenaje del techo corredizo; adelante lleva las dos viseras para el sol.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "exterior.roof",
+          "relacion": "montada_en",
+          "nota": "Va sujeto por dentro a la lata del techo."
+        },
+        {
+          "id": "body.sunroof",
+          "relacion": "conecta_con",
+          "nota": "Rodea la abertura del techo corredizo; si sus drenajes se tapan, se mancha."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "sostiene",
+          "nota": "La luz de techo va encajada en él."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "sostiene",
+          "nota": "Las luces de lectura van en su parte delantera."
+        },
+        {
+          "id": "electronics.roof_antenna",
+          "relacion": "protege",
+          "nota": "Tapa el cable de la antena, que pasa entre él y la lata."
+        }
+      ],
+      "sintomas_falla": [
+        "Manchas de agua (drenaje del techo corredizo tapado o filtración)",
+        "Tela que se descuelga o hace bolsas",
+        "Visera que no se sostiene arriba"
+      ],
+      "mantenciones": [
+        {
+          "task_id": null,
+          "nombre": "Limpiar una mancha del techo interior",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Paño de microfibra"
+          ],
+          "insumos": [
+            "Espuma limpiadora de tapiz"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "No mojar ni restregar fuerte: la tela se despega de su base."
+          ],
+          "pasos_resumen": [
+            "Aplicar la espuma en el paño, no directo en el techo.",
+            "Dar toques suaves desde afuera de la mancha hacia el centro.",
+            "Dejar secar con las ventanas abiertas."
+          ],
+          "fuente": "conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "El techo por dentro: la lámina forrada en tela que tapa la lata, con las viseras para el sol.",
+        "cuando_funciona": {
+          "estado": "siempre",
+          "texto": "Cubre siempre; no tiene partes eléctricas propias."
+        },
+        "necesita": [
+          {
+            "id": "exterior.roof",
+            "por_que": "Va sujeto a la lata del techo."
+          },
+          {
+            "id": "body.sunroof",
+            "por_que": "Los drenajes del techo corredizo deben estar limpios para que no se moje."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "Manchas de agua en la tela",
+            "La tela se descuelga"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "No es urgente, pero una mancha de agua indica una filtración: revisa los drenajes del techo corredizo."
         }
       }
     }

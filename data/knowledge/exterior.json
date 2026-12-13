@@ -759,7 +759,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "montada_en",
-          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+          "nota": "Las bisagras, el gancho de cierre y los burletes son de este grupo."
         },
         {
           "id": "exterior.window_front_left",
@@ -780,6 +780,11 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado la traba y destraba."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "sostiene",
+          "nota": "Su chapa va en el canto trasero y la mantiene cerrada."
         }
       ],
       "sintomas_falla": [
@@ -864,11 +869,19 @@
         "necesita": [
           {
             "id": "body.doors_locks_hinges",
-            "por_que": "Sin bisagras y chapa no abre ni cierra."
+            "por_que": "Sin bisagras no abre ni cierra."
           },
           {
             "id": "electronics.bcm",
             "por_que": "El computador de carrocería maneja el cierre centralizado."
+          },
+          {
+            "id": "body.door_latch_front_left",
+            "por_que": "La chapa la mantiene cerrada y le pone seguro."
+          },
+          {
+            "id": "body.door_trim_front_left",
+            "por_que": "El tapiz lleva la manilla para abrirla desde adentro."
           }
         ],
         "si_falla": {
@@ -901,6 +914,11 @@
           "id": "exterior.mirror_left",
           "relacion": "conecta_con",
           "nota": "Por este vidrio miras el espejo."
+        },
+        {
+          "id": "body.window_regulator_front_left",
+          "relacion": "accionada_por",
+          "nota": "El alzavidrios lo lleva agarrado y lo sube o lo baja."
         }
       ],
       "sintomas_falla": [
@@ -959,6 +977,10 @@
           {
             "id": "electrical.interior_fuse_panel",
             "por_que": "El alzavidrios necesita su fusible."
+          },
+          {
+            "id": "body.window_regulator_front_left",
+            "por_que": "Es el mecanismo que lo sube y lo baja."
           }
         ],
         "si_falla": {
@@ -979,7 +1001,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "montada_en",
-          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+          "nota": "Las bisagras, el gancho de cierre y los burletes son de este grupo."
         },
         {
           "id": "exterior.window_rear_left",
@@ -1000,6 +1022,11 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado la traba y destraba."
+        },
+        {
+          "id": "body.door_latch_rear_left",
+          "relacion": "sostiene",
+          "nota": "Su chapa va en el canto trasero y la mantiene cerrada."
         }
       ],
       "sintomas_falla": [
@@ -1080,11 +1107,19 @@
         "necesita": [
           {
             "id": "body.doors_locks_hinges",
-            "por_que": "Sin bisagras y chapa no abre ni cierra."
+            "por_que": "Sin bisagras no abre ni cierra."
           },
           {
             "id": "electronics.bcm",
             "por_que": "El computador de carrocería maneja el cierre centralizado."
+          },
+          {
+            "id": "body.door_latch_rear_left",
+            "por_que": "La chapa la mantiene cerrada y le pone seguro."
+          },
+          {
+            "id": "body.door_trim_rear_left",
+            "por_que": "El tapiz lleva la manilla para abrirla desde adentro."
           }
         ],
         "si_falla": {
@@ -1116,6 +1151,11 @@
           "id": "electrical.interior_fuse_panel",
           "relacion": "recibe_de",
           "nota": "El alzavidrios toma corriente de un fusible."
+        },
+        {
+          "id": "body.window_regulator_rear_left",
+          "relacion": "accionada_por",
+          "nota": "El alzavidrios lo lleva agarrado y lo sube o lo baja."
         }
       ],
       "sintomas_falla": [
@@ -1173,6 +1213,10 @@
           {
             "id": "electrical.interior_fuse_panel",
             "por_que": "El alzavidrios necesita su fusible."
+          },
+          {
+            "id": "body.window_regulator_rear_left",
+            "por_que": "Es el mecanismo que lo sube y lo baja."
           }
         ],
         "si_falla": {
@@ -1514,6 +1558,11 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado puede plegarlo."
+        },
+        {
+          "id": "body.rearview_mirror",
+          "relacion": "conecta_con",
+          "nota": "Se complementa con el espejo retrovisor interior."
         }
       ],
       "sintomas_falla": [
@@ -1584,7 +1633,7 @@
           "nota": "Va en la puerta."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "body.door_latch_front_left",
           "relacion": "acciona",
           "nota": "Mueve la chapa de la puerta."
         }
@@ -1623,7 +1672,7 @@
         },
         "necesita": [
           {
-            "id": "body.doors_locks_hinges",
+            "id": "body.door_latch_front_left",
             "por_que": "Mueve la chapa de la puerta."
           },
           {
@@ -1651,7 +1700,7 @@
           "nota": "Va en la puerta."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "body.door_latch_rear_left",
           "relacion": "acciona",
           "nota": "Mueve la chapa de la puerta."
         }
@@ -1690,7 +1739,7 @@
         },
         "necesita": [
           {
-            "id": "body.doors_locks_hinges",
+            "id": "body.door_latch_rear_left",
             "por_que": "Mueve la chapa de la puerta."
           },
           {
@@ -1887,7 +1936,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "montada_en",
-          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+          "nota": "Las bisagras, el gancho de cierre y los burletes son de este grupo."
         },
         {
           "id": "exterior.window_front_right",
@@ -1908,6 +1957,11 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado la traba y destraba."
+        },
+        {
+          "id": "body.door_latch_front_right",
+          "relacion": "sostiene",
+          "nota": "Su chapa va en el canto trasero y la mantiene cerrada."
         }
       ],
       "sintomas_falla": [
@@ -1992,11 +2046,19 @@
         "necesita": [
           {
             "id": "body.doors_locks_hinges",
-            "por_que": "Sin bisagras y chapa no abre ni cierra."
+            "por_que": "Sin bisagras no abre ni cierra."
           },
           {
             "id": "electronics.bcm",
             "por_que": "El computador de carrocería maneja el cierre centralizado."
+          },
+          {
+            "id": "body.door_latch_front_right",
+            "por_que": "La chapa la mantiene cerrada y le pone seguro."
+          },
+          {
+            "id": "body.door_trim_front_right",
+            "por_que": "El tapiz lleva la manilla para abrirla desde adentro."
           }
         ],
         "si_falla": {
@@ -2029,6 +2091,11 @@
           "id": "exterior.mirror_right",
           "relacion": "conecta_con",
           "nota": "Por este vidrio miras el espejo."
+        },
+        {
+          "id": "body.window_regulator_front_right",
+          "relacion": "accionada_por",
+          "nota": "El alzavidrios lo lleva agarrado y lo sube o lo baja."
         }
       ],
       "sintomas_falla": [
@@ -2087,6 +2154,10 @@
           {
             "id": "electrical.interior_fuse_panel",
             "por_que": "El alzavidrios necesita su fusible."
+          },
+          {
+            "id": "body.window_regulator_front_right",
+            "por_que": "Es el mecanismo que lo sube y lo baja."
           }
         ],
         "si_falla": {
@@ -2107,7 +2178,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "montada_en",
-          "nota": "Las bisagras, la chapa y los burletes son de este grupo."
+          "nota": "Las bisagras, el gancho de cierre y los burletes son de este grupo."
         },
         {
           "id": "exterior.window_rear_right",
@@ -2128,6 +2199,11 @@
           "id": "electronics.bcm",
           "relacion": "controlada_por",
           "nota": "El cierre centralizado la traba y destraba."
+        },
+        {
+          "id": "body.door_latch_rear_right",
+          "relacion": "sostiene",
+          "nota": "Su chapa va en el canto trasero y la mantiene cerrada."
         }
       ],
       "sintomas_falla": [
@@ -2208,11 +2284,19 @@
         "necesita": [
           {
             "id": "body.doors_locks_hinges",
-            "por_que": "Sin bisagras y chapa no abre ni cierra."
+            "por_que": "Sin bisagras no abre ni cierra."
           },
           {
             "id": "electronics.bcm",
             "por_que": "El computador de carrocería maneja el cierre centralizado."
+          },
+          {
+            "id": "body.door_latch_rear_right",
+            "por_que": "La chapa la mantiene cerrada y le pone seguro."
+          },
+          {
+            "id": "body.door_trim_rear_right",
+            "por_que": "El tapiz lleva la manilla para abrirla desde adentro."
           }
         ],
         "si_falla": {
@@ -2244,6 +2328,11 @@
           "id": "electrical.interior_fuse_panel",
           "relacion": "recibe_de",
           "nota": "El alzavidrios toma corriente de un fusible."
+        },
+        {
+          "id": "body.window_regulator_rear_right",
+          "relacion": "accionada_por",
+          "nota": "El alzavidrios lo lleva agarrado y lo sube o lo baja."
         }
       ],
       "sintomas_falla": [
@@ -2301,6 +2390,10 @@
           {
             "id": "electrical.interior_fuse_panel",
             "por_que": "El alzavidrios necesita su fusible."
+          },
+          {
+            "id": "body.window_regulator_rear_right",
+            "por_que": "Es el mecanismo que lo sube y lo baja."
           }
         ],
         "si_falla": {
@@ -2707,7 +2800,7 @@
           "nota": "Va en la puerta."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "body.door_latch_front_right",
           "relacion": "acciona",
           "nota": "Mueve la chapa de la puerta."
         }
@@ -2746,7 +2839,7 @@
         },
         "necesita": [
           {
-            "id": "body.doors_locks_hinges",
+            "id": "body.door_latch_front_right",
             "por_que": "Mueve la chapa de la puerta."
           },
           {
@@ -2774,7 +2867,7 @@
           "nota": "Va en la puerta."
         },
         {
-          "id": "body.doors_locks_hinges",
+          "id": "body.door_latch_rear_right",
           "relacion": "acciona",
           "nota": "Mueve la chapa de la puerta."
         }
@@ -2813,7 +2906,7 @@
         },
         "necesita": [
           {
-            "id": "body.doors_locks_hinges",
+            "id": "body.door_latch_rear_right",
             "por_que": "Mueve la chapa de la puerta."
           },
           {
@@ -2854,6 +2947,11 @@
           "id": "exterior.spoiler",
           "relacion": "conecta_con",
           "nota": "Atrás termina en el alerón."
+        },
+        {
+          "id": "body.headliner",
+          "relacion": "sostiene",
+          "nota": "El techo interior va sujeto por debajo."
         }
       ],
       "sintomas_falla": [
@@ -2931,6 +3029,11 @@
           "id": "hvac.heater_evaporator_unit",
           "relacion": "recibe_de",
           "nota": "La ventilación lo desempaña por dentro."
+        },
+        {
+          "id": "body.rearview_mirror",
+          "relacion": "sostiene",
+          "nota": "El espejo retrovisor interior va pegado a él, arriba al centro."
         }
       ],
       "sintomas_falla": [
@@ -3022,6 +3125,11 @@
           "id": "electrical.interior_fuse_panel",
           "relacion": "recibe_de",
           "nota": "El desempañador toma corriente de un fusible."
+        },
+        {
+          "id": "body.rearview_mirror",
+          "relacion": "conecta_con",
+          "nota": "Por ella se mira hacia atrás con el espejo retrovisor interior."
         }
       ],
       "sintomas_falla": [

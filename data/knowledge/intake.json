@@ -454,6 +454,11 @@
           "id": "brakes.pedal_stop_switch",
           "relacion": "conecta_con",
           "nota": "Va a la derecha del pedal de freno, a unos 10 cm."
+        },
+        {
+          "id": "body.carpets",
+          "relacion": "conecta_con",
+          "nota": "Un cubrepiso suelto puede trabarlo."
         }
       ],
       "sintomas_falla": [

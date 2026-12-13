@@ -13,7 +13,8 @@ GEO = {
     "front_hinge_x": BV.FRONT_DOOR[0][0] - 0.016,
     "rear_hinge_x": BV.REAR_DOOR[0][0] + 0.002,
     "front_latch": (BV.FRONT_DOOR[17][0] - 0.025, BV.HANDLES[0][1] + 0.015),
-    "rear_latch": (BV.REAR_DOOR[12][0] - 0.035, BV.HANDLES[1][1] - 0.02),
+    "rear_latch": (float(np.interp(BV.HANDLES[1][1] - 0.02, [BV.REAR_DOOR[13][1], BV.REAR_DOOR[12][1]],
+                                   [BV.REAR_DOOR[13][0], BV.REAR_DOOR[12][0]])) - 0.035, BV.HANDLES[1][1] - 0.02),
     "key": (BV.HANDLES[0][0] - 0.10, BV.HANDLES[0][1]),
     "b_pillar": (BV.B_PILLAR[0][0] + BV.B_PILLAR[1][0]) / 2,
     "rear_dx": BV.REAR_AXLE_X - 2.925,
@@ -546,17 +547,46 @@ def _check_strap(x, z, right):
     ]
 
 
-def _latch(x, z, right):
+def _striker(x, z, right):
+    y = side_y(x, z, 0.03, right)
+    return [tube("striker", curve([(x + 0.010, y - 0.010, z - 0.004), (x - 0.006, y - 0.010, z + 0.001),
+                                   (x - 0.012, y, z + 0.005), (x - 0.006, y + 0.010, z + 0.001),
+                                   (x + 0.010, y + 0.010, z - 0.004)], 3), 0.0045, "steel", segs=8),
+            box("striker_base", (x + 0.013, y, z), (0.004, 0.04, 0.05), "zinc", 0)]
+
+
+def door_latch(front, right):
+    g = GEO
+    x, z = g["front_latch"] if front else g["rear_latch"]
     y = side_y(x, z, 0.03, right)
     p = [
         box("latch", (x - 0.022, y, z), (0.030, 0.040, 0.085), "plastic_black", 0.005),
         box("latch_face", (x - 0.006, y, z), (0.004, 0.035, 0.11), "zinc", 0),
         box("rotor", (x - 0.002, y, z + 0.005), (0.006, 0.012, 0.020), "steel", 0),
     ]
-    p.append(tube("striker", curve([(x + 0.010, y - 0.010, z - 0.004), (x - 0.006, y - 0.010, z + 0.001),
-                                     (x - 0.012, y, z + 0.005), (x - 0.006, y + 0.010, z + 0.001),
-                                     (x + 0.010, y + 0.010, z - 0.004)], 3), 0.0045, "steel", segs=8))
-    p.append(box("striker_base", (x + 0.013, y, z), (0.004, 0.04, 0.05), "zinc", 0))
+    xa, za = x - 0.05, z - 0.085
+    ya = side_y(xa, za, 0.048, right)
+    p.append(box("actuator", (xa, ya, za), (0.05, 0.03, 0.065), "plastic_black", 0.005))
+    p.append(box("actuator_plug", (xa - 0.033, ya, za - 0.01), (0.016, 0.02, 0.022), "plastic_grey", 0.003))
+    p.append(tube("lock_link", [(x - 0.03, y, z - 0.044), (xa + 0.01, ya, za + 0.034)], 0.003, "steel", segs=6))
+    hx, hz = BV.HANDLES[0 if front else 1]
+    ex = min(hx + 0.07, x - 0.06)
+    a = V((x - 0.025, y, z + 0.044))
+    b = V((ex, side_y(ex, hz, 0.022, right), hz - 0.005))
+    p.append(tube("handle_rod", curve([a, (a + b) / 2 + Vector((0, 0, 0.012)), b], 3), 0.0025, "steel", segs=6))
+    ix, iz = layout.INTERIOR["door_handle_inner"]["front" if front else "rear"]
+    ins = layout.INTERIOR["door_handle_inner"]["inset"]
+    path = [(x - 0.037, side_y(x - 0.037, z - 0.02, 0.05, right), z - 0.02)]
+    for k in (0.15, 0.5, 0.85, 1.0):
+        cx, cz = x - 0.06 + (ix + 0.05 - (x - 0.06)) * k, z - 0.03 + (iz - (z - 0.03)) * k
+        path.append((cx, side_y(cx, cz, ins, right), cz))
+    p.append(tube("release_cable", curve(path, 3), 0.002, "wire_black", segs=6))
+    if front and not right:
+        kx, kz = g["key"]
+        p += _key(kx, kz, right)
+        k0 = V((kx, side_y(kx, kz, 0.014, right), kz))
+        k1 = V((x - 0.03, y, z + 0.02))
+        p.append(tube("key_rod", curve([k0, (k0 + k1) / 2 + Vector((0, 0, -0.01)), k1], 3), 0.0025, "steel", segs=6))
     return p
 
 
@@ -586,10 +616,8 @@ def doors():
             for z in zs:
                 p += _door_hinge(x, z, right)
             p += _check_strap(x, (zs[0] + zs[1]) / 2, right)
-            p += _latch(lz[0], lz[1], right)
+            p += _striker(lz[0], lz[1], right)
             p.append(_seal(open_, right))
-        if not right:
-            p += _key(g["key"][0], g["key"][1], right)
     hx = g["gate_hinge_x"]
     for y in (CY - 0.36, CY + 0.36):
         z = top_z(hx, y) - 0.016
@@ -662,7 +690,7 @@ def seat_belts():
         p.append(box("r_retractor", rret, (0.10, 0.05, 0.06), "plastic_black", 0.008))
         p.append(cyl("r_spool", rret, 0.024, 0.06, "steel", verts=16, axis="X"))
         p.append(box("r_guide", guide, (0.04, 0.05, 0.016), "plastic_black", 0.005))
-        ylow = CY - sgn * (CY - 0.30)
+        ylow = CY + sgn * (CY - 0.30)
         r_anchor = (2.46 + dx, ylow, 0.50)
         r_tongue = (2.80 + dx, (guide[1] + ylow) / 2, 0.80)
         rear = [(rret[0] - 0.04, rret[1], rret[2] + 0.02), guide, (2.835 + dx, guide[1], 0.95), r_tongue,
@@ -699,4 +727,5 @@ def build():
         part("body.hood", hood(), name("body.hood")),
         part("body.doors_locks_hinges", doors(), name("body.doors_locks_hinges")),
         part("body.seat_belts", seat_belts(), name("body.seat_belts")),
-    ]
+    ] + [part(f"body.door_latch_{fk}_{sk}", door_latch(front, right), info.get(f"body.door_latch_{fk}_{sk}", {}).get("nombre_es"))
+         for fk, front in (("front", True), ("rear", False)) for sk, right in (("left", False), ("right", True))]

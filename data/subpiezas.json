@@ -375,6 +375,1024 @@
    }
   ]
  },
+ "body.carpets": {
+  "subpiezas": [
+   {
+    "id": "carpet",
+    "mallas": 1,
+    "centroide": [
+     1.7062,
+     0.798,
+     0.2399
+    ],
+    "nombre_es": "Alfombra",
+    "que_es": "Pieza moldeada que cubre todo el piso de la cabina."
+   },
+   {
+    "id": "mat_front",
+    "mallas": 2,
+    "centroide": [
+     1.415,
+     0.7975,
+     0.2195
+    ],
+    "nombre_es": "Cubrepiso delantero",
+    "que_es": "Goma que se saca para lavar; protege la alfombra."
+   },
+   {
+    "id": "mat_rear",
+    "mallas": 2,
+    "centroide": [
+     2.07,
+     0.7975,
+     0.2195
+    ],
+    "nombre_es": "Cubrepiso trasero",
+    "que_es": "Goma que se saca para lavar; protege la alfombra."
+   }
+  ]
+ },
+ "body.center_console": {
+  "subpiezas": [
+   {
+    "id": "shell",
+    "mallas": 1,
+    "centroide": [
+     1.7383,
+     0.7975,
+     0.3982
+    ],
+    "nombre_es": "Cuerpo de la consola",
+    "que_es": "Cubierta plástica del túnel entre los asientos."
+   },
+   {
+    "id": "shifter_bezel",
+    "mallas": 1,
+    "centroide": [
+     1.525,
+     0.7975,
+     0.424
+    ],
+    "nombre_es": "Marco de la palanca",
+    "que_es": "Rodea la palanca de cambios y sujeta su fuelle."
+   },
+   {
+    "id": "brake_slot_trim",
+    "mallas": 1,
+    "centroide": [
+     1.8425,
+     0.7975,
+     0.403
+    ],
+    "nombre_es": "Ranura del freno de mano",
+    "que_es": "Abertura por donde sube y baja la palanca del freno de mano."
+   }
+  ]
+ },
+ "body.dashboard": {
+  "subpiezas": [
+   {
+    "id": "airbag_lid",
+    "mallas": 1,
+    "centroide": [
+     1.3203,
+     1.1734,
+     1.0107
+    ],
+    "nombre_es": "Tapa del airbag",
+    "que_es": "Se abre sola cuando el airbag del copiloto se infla."
+   },
+   {
+    "id": "knee_panel",
+    "mallas": 1,
+    "centroide": [
+     1.4493,
+     0.4585,
+     0.615
+    ],
+    "nombre_es": "Panel inferior",
+    "que_es": "Parte baja del tablero, sobre las rodillas."
+   },
+   {
+    "id": "cluster_hood",
+    "mallas": 1,
+    "centroide": [
+     1.3988,
+     0.4333,
+     1.0659
+    ],
+    "nombre_es": "Visera de los instrumentos",
+    "que_es": "Da sombra a los relojes para que se lean con sol."
+   },
+   {
+    "id": "top_pad",
+    "mallas": 1,
+    "centroide": [
+     1.2583,
+     0.8564,
+     1.0091
+    ],
+    "nombre_es": "Cubierta superior",
+    "que_es": "Parte de arriba del tablero, bajo el parabrisas."
+   },
+   {
+    "id": "fascia",
+    "mallas": 1,
+    "centroide": [
+     1.4487,
+     0.8856,
+     0.7757
+    ],
+    "nombre_es": "Frente del tablero",
+    "que_es": "Cara que mira a los ocupantes, con los huecos de cada equipo."
+   },
+   {
+    "id": "side_vent",
+    "mallas": 2,
+    "centroide": [
+     1.4518,
+     0.7975,
+     0.93
+    ],
+    "nombre_es": "Rejilla de aire lateral",
+    "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+    "grupo": "rejilla_lateral",
+    "cantidad": 2
+   },
+   {
+    "id": "side_vent_knob",
+    "mallas": 2,
+    "centroide": [
+     1.4598,
+     0.7975,
+     0.93
+    ],
+    "nombre_es": "Rejilla de aire lateral",
+    "que_es": "Salida de aire de cada punta del tablero; se orienta a mano.",
+    "grupo": "rejilla_lateral",
+    "cantidad": 2
+   },
+   {
+    "id": "center_vent",
+    "mallas": 2,
+    "centroide": [
+     1.4522,
+     0.795,
+     0.92
+    ],
+    "nombre_es": "Rejilla de aire central",
+    "que_es": "Salida de aire a cada lado de la radio."
+   }
+  ]
+ },
+ "body.door_latch_front_left": {
+  "subpiezas": [
+   {
+    "id": "latch",
+    "mallas": 1,
+    "centroide": [
+     2.078,
+     0.041,
+     0.862
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "latch_face",
+    "mallas": 1,
+    "centroide": [
+     2.094,
+     0.041,
+     0.862
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "rotor",
+    "mallas": 1,
+    "centroide": [
+     2.098,
+     0.041,
+     0.867
+    ],
+    "nombre_es": "Uña giratoria",
+    "que_es": "Atrapa el gancho del marco al cerrar la puerta."
+   },
+   {
+    "id": "actuator",
+    "mallas": 1,
+    "centroide": [
+     2.05,
+     0.059,
+     0.777
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "actuator_plug",
+    "mallas": 1,
+    "centroide": [
+     2.017,
+     0.059,
+     0.767
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "lock_link",
+    "mallas": 1,
+    "centroide": [
+     2.065,
+     0.05,
+     0.8145
+    ],
+    "nombre_es": "Varilla del seguro",
+    "que_es": "Une el motor del seguro con la chapa."
+   },
+   {
+    "id": "handle_rod",
+    "mallas": 1,
+    "centroide": [
+     2.0515,
+     0.037,
+     0.8804
+    ],
+    "nombre_es": "Varilla de la manilla exterior",
+    "que_es": "Transmite el tirón de la manilla de afuera a la chapa."
+   },
+   {
+    "id": "release_cable",
+    "mallas": 1,
+    "centroide": [
+     1.8578,
+     0.0935,
+     0.8172
+    ],
+    "nombre_es": "Cable de la manilla interior",
+    "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
+   },
+   {
+    "id": "lock_cyl",
+    "mallas": 1,
+    "centroide": [
+     1.858,
+     0.007,
+     0.847
+    ],
+    "nombre_es": "Cilindro de la llave",
+    "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+    "grupo": "cilindro_llave",
+    "cantidad": 1
+   },
+   {
+    "id": "lock_bezel",
+    "mallas": 1,
+    "centroide": [
+     1.858,
+     0.001,
+     0.847
+    ],
+    "nombre_es": "Cilindro de la llave",
+    "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+    "grupo": "cilindro_llave",
+    "cantidad": 1
+   },
+   {
+    "id": "key_slot",
+    "mallas": 1,
+    "centroide": [
+     1.858,
+     -0.002,
+     0.847
+    ],
+    "nombre_es": "Cilindro de la llave",
+    "que_es": "Cerradura de la puerta del conductor donde entra la llave.",
+    "grupo": "cilindro_llave",
+    "cantidad": 1
+   },
+   {
+    "id": "key_rod",
+    "mallas": 1,
+    "centroide": [
+     1.964,
+     0.033,
+     0.8592
+    ],
+    "nombre_es": "Varilla de la llave",
+    "que_es": "Une el cilindro de la llave con la chapa."
+   }
+  ]
+ },
+ "body.door_latch_front_right": {
+  "subpiezas": [
+   {
+    "id": "latch",
+    "mallas": 1,
+    "centroide": [
+     2.078,
+     1.554,
+     0.862
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "latch_face",
+    "mallas": 1,
+    "centroide": [
+     2.094,
+     1.554,
+     0.862
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "rotor",
+    "mallas": 1,
+    "centroide": [
+     2.098,
+     1.554,
+     0.867
+    ],
+    "nombre_es": "Uña giratoria",
+    "que_es": "Atrapa el gancho del marco al cerrar la puerta."
+   },
+   {
+    "id": "actuator",
+    "mallas": 1,
+    "centroide": [
+     2.05,
+     1.536,
+     0.777
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "actuator_plug",
+    "mallas": 1,
+    "centroide": [
+     2.017,
+     1.536,
+     0.767
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "lock_link",
+    "mallas": 1,
+    "centroide": [
+     2.065,
+     1.545,
+     0.8145
+    ],
+    "nombre_es": "Varilla del seguro",
+    "que_es": "Une el motor del seguro con la chapa."
+   },
+   {
+    "id": "handle_rod",
+    "mallas": 1,
+    "centroide": [
+     2.0515,
+     1.558,
+     0.8804
+    ],
+    "nombre_es": "Varilla de la manilla exterior",
+    "que_es": "Transmite el tirón de la manilla de afuera a la chapa."
+   },
+   {
+    "id": "release_cable",
+    "mallas": 1,
+    "centroide": [
+     1.8578,
+     1.5015,
+     0.8172
+    ],
+    "nombre_es": "Cable de la manilla interior",
+    "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
+   }
+  ]
+ },
+ "body.door_latch_rear_left": {
+  "subpiezas": [
+   {
+    "id": "latch",
+    "mallas": 1,
+    "centroide": [
+     2.9483,
+     0.041,
+     0.919
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "latch_face",
+    "mallas": 1,
+    "centroide": [
+     2.9643,
+     0.041,
+     0.919
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "rotor",
+    "mallas": 1,
+    "centroide": [
+     2.9683,
+     0.041,
+     0.924
+    ],
+    "nombre_es": "Uña giratoria",
+    "que_es": "Atrapa el gancho del marco al cerrar la puerta."
+   },
+   {
+    "id": "actuator",
+    "mallas": 1,
+    "centroide": [
+     2.9203,
+     0.059,
+     0.834
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "actuator_plug",
+    "mallas": 1,
+    "centroide": [
+     2.8873,
+     0.059,
+     0.824
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "lock_link",
+    "mallas": 1,
+    "centroide": [
+     2.9353,
+     0.05,
+     0.8715
+    ],
+    "nombre_es": "Varilla del seguro",
+    "que_es": "Une el motor del seguro con la chapa."
+   },
+   {
+    "id": "handle_rod",
+    "mallas": 1,
+    "centroide": [
+     2.9278,
+     0.037,
+     0.9549
+    ],
+    "nombre_es": "Varilla de la manilla exterior",
+    "que_es": "Transmite el tirón de la manilla de afuera a la chapa."
+   },
+   {
+    "id": "release_cable",
+    "mallas": 1,
+    "centroide": [
+     2.673,
+     0.0935,
+     0.8657
+    ],
+    "nombre_es": "Cable de la manilla interior",
+    "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
+   }
+  ]
+ },
+ "body.door_latch_rear_right": {
+  "subpiezas": [
+   {
+    "id": "latch",
+    "mallas": 1,
+    "centroide": [
+     2.9483,
+     1.554,
+     0.919
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "latch_face",
+    "mallas": 1,
+    "centroide": [
+     2.9643,
+     1.554,
+     0.919
+    ],
+    "nombre_es": "Cuerpo de la chapa",
+    "que_es": "Caja del canto de la puerta con el mecanismo que la engancha.",
+    "grupo": "cuerpo_chapa",
+    "cantidad": 1
+   },
+   {
+    "id": "rotor",
+    "mallas": 1,
+    "centroide": [
+     2.9683,
+     1.554,
+     0.924
+    ],
+    "nombre_es": "Uña giratoria",
+    "que_es": "Atrapa el gancho del marco al cerrar la puerta."
+   },
+   {
+    "id": "actuator",
+    "mallas": 1,
+    "centroide": [
+     2.9203,
+     1.536,
+     0.834
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "actuator_plug",
+    "mallas": 1,
+    "centroide": [
+     2.8873,
+     1.536,
+     0.824
+    ],
+    "nombre_es": "Motor del cierre centralizado",
+    "que_es": "Pone y saca el seguro cuando lo ordena el control.",
+    "grupo": "motor_cierre",
+    "cantidad": 1
+   },
+   {
+    "id": "lock_link",
+    "mallas": 1,
+    "centroide": [
+     2.9353,
+     1.545,
+     0.8715
+    ],
+    "nombre_es": "Varilla del seguro",
+    "que_es": "Une el motor del seguro con la chapa."
+   },
+   {
+    "id": "handle_rod",
+    "mallas": 1,
+    "centroide": [
+     2.9278,
+     1.558,
+     0.9549
+    ],
+    "nombre_es": "Varilla de la manilla exterior",
+    "que_es": "Transmite el tirón de la manilla de afuera a la chapa."
+   },
+   {
+    "id": "release_cable",
+    "mallas": 1,
+    "centroide": [
+     2.673,
+     1.5015,
+     0.8657
+    ],
+    "nombre_es": "Cable de la manilla interior",
+    "que_es": "Transmite el tirón de la manilla de adentro a la chapa."
+   }
+  ]
+ },
+ "body.door_trim_front_left": {
+  "subpiezas": [
+   {
+    "id": "panel",
+    "mallas": 1,
+    "centroide": [
+     1.7779,
+     0.1097,
+     0.6693
+    ],
+    "nombre_es": "Panel del tapiz",
+    "que_es": "Cubierta interior de la puerta, enganchada con grapas."
+   },
+   {
+    "id": "armrest",
+    "mallas": 1,
+    "centroide": [
+     1.7775,
+     0.138,
+     0.7
+    ],
+    "nombre_es": "Apoyabrazos",
+    "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
+   },
+   {
+    "id": "switch_plate",
+    "mallas": 1,
+    "centroide": [
+     1.6875,
+     0.142,
+     0.727
+    ],
+    "nombre_es": "Placa de botones",
+    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+   },
+   {
+    "id": "window_switch",
+    "mallas": 4,
+    "centroide": [
+     1.6875,
+     0.142,
+     0.732
+    ],
+    "nombre_es": "Botón del alzavidrios",
+    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+   },
+   {
+    "id": "handle_bezel",
+    "mallas": 1,
+    "centroide": [
+     1.62,
+     0.12,
+     0.8
+    ],
+    "nombre_es": "Marco de la manilla",
+    "que_es": "Hueco donde va la manilla interior."
+   },
+   {
+    "id": "handle",
+    "mallas": 1,
+    "centroide": [
+     1.628,
+     0.129,
+     0.8
+    ],
+    "nombre_es": "Manilla interior",
+    "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
+   },
+   {
+    "id": "lock_tab",
+    "mallas": 1,
+    "centroide": [
+     1.577,
+     0.129,
+     0.8
+    ],
+    "nombre_es": "Seguro de la puerta",
+    "que_es": "Pestaña que pone o saca el seguro a mano."
+   },
+   {
+    "id": "pocket",
+    "mallas": 1,
+    "centroide": [
+     1.8082,
+     0.1311,
+     0.4475
+    ],
+    "nombre_es": "Bolsillo de la puerta",
+    "que_es": "Espacio en la parte baja para guardar cosas."
+   },
+   {
+    "id": "speaker",
+    "mallas": 1,
+    "centroide": [
+     1.555,
+     0.119,
+     0.53
+    ],
+    "nombre_es": "Parlante",
+    "que_es": "Reproduce el sonido de la radio.",
+    "grupo": "parlante",
+    "cantidad": 1
+   },
+   {
+    "id": "speaker_ring",
+    "mallas": 1,
+    "centroide": [
+     1.555,
+     0.122,
+     0.53
+    ],
+    "nombre_es": "Parlante",
+    "que_es": "Reproduce el sonido de la radio.",
+    "grupo": "parlante",
+    "cantidad": 1
+   }
+  ]
+ },
+ "body.door_trim_front_right": {
+  "subpiezas": [
+   {
+    "id": "panel",
+    "mallas": 1,
+    "centroide": [
+     1.7779,
+     1.4853,
+     0.6693
+    ],
+    "nombre_es": "Panel del tapiz",
+    "que_es": "Cubierta interior de la puerta, enganchada con grapas."
+   },
+   {
+    "id": "armrest",
+    "mallas": 1,
+    "centroide": [
+     1.7775,
+     1.457,
+     0.7
+    ],
+    "nombre_es": "Apoyabrazos",
+    "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
+   },
+   {
+    "id": "switch_plate",
+    "mallas": 1,
+    "centroide": [
+     1.6375,
+     1.453,
+     0.727
+    ],
+    "nombre_es": "Placa de botones",
+    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+   },
+   {
+    "id": "window_switch",
+    "mallas": 1,
+    "centroide": [
+     1.6375,
+     1.453,
+     0.732
+    ],
+    "nombre_es": "Botón del alzavidrios",
+    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+   },
+   {
+    "id": "handle_bezel",
+    "mallas": 1,
+    "centroide": [
+     1.62,
+     1.475,
+     0.8
+    ],
+    "nombre_es": "Marco de la manilla",
+    "que_es": "Hueco donde va la manilla interior."
+   },
+   {
+    "id": "handle",
+    "mallas": 1,
+    "centroide": [
+     1.628,
+     1.466,
+     0.8
+    ],
+    "nombre_es": "Manilla interior",
+    "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
+   },
+   {
+    "id": "lock_tab",
+    "mallas": 1,
+    "centroide": [
+     1.577,
+     1.466,
+     0.8
+    ],
+    "nombre_es": "Seguro de la puerta",
+    "que_es": "Pestaña que pone o saca el seguro a mano."
+   },
+   {
+    "id": "pocket",
+    "mallas": 1,
+    "centroide": [
+     1.8082,
+     1.4639,
+     0.4475
+    ],
+    "nombre_es": "Bolsillo de la puerta",
+    "que_es": "Espacio en la parte baja para guardar cosas."
+   },
+   {
+    "id": "speaker",
+    "mallas": 1,
+    "centroide": [
+     1.555,
+     1.476,
+     0.53
+    ],
+    "nombre_es": "Parlante",
+    "que_es": "Reproduce el sonido de la radio.",
+    "grupo": "parlante",
+    "cantidad": 1
+   },
+   {
+    "id": "speaker_ring",
+    "mallas": 1,
+    "centroide": [
+     1.555,
+     1.473,
+     0.53
+    ],
+    "nombre_es": "Parlante",
+    "que_es": "Reproduce el sonido de la radio.",
+    "grupo": "parlante",
+    "cantidad": 1
+   }
+  ]
+ },
+ "body.door_trim_rear_left": {
+  "subpiezas": [
+   {
+    "id": "panel",
+    "mallas": 1,
+    "centroide": [
+     2.5394,
+     0.1094,
+     0.6974
+    ],
+    "nombre_es": "Panel del tapiz",
+    "que_es": "Cubierta interior de la puerta, enganchada con grapas."
+   },
+   {
+    "id": "armrest",
+    "mallas": 1,
+    "centroide": [
+     2.5032,
+     0.138,
+     0.72
+    ],
+    "nombre_es": "Apoyabrazos",
+    "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
+   },
+   {
+    "id": "switch_plate",
+    "mallas": 1,
+    "centroide": [
+     2.4232,
+     0.142,
+     0.747
+    ],
+    "nombre_es": "Placa de botones",
+    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+   },
+   {
+    "id": "window_switch",
+    "mallas": 1,
+    "centroide": [
+     2.4232,
+     0.142,
+     0.752
+    ],
+    "nombre_es": "Botón del alzavidrios",
+    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+   },
+   {
+    "id": "handle_bezel",
+    "mallas": 1,
+    "centroide": [
+     2.38,
+     0.12,
+     0.84
+    ],
+    "nombre_es": "Marco de la manilla",
+    "que_es": "Hueco donde va la manilla interior."
+   },
+   {
+    "id": "handle",
+    "mallas": 1,
+    "centroide": [
+     2.388,
+     0.129,
+     0.84
+    ],
+    "nombre_es": "Manilla interior",
+    "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
+   },
+   {
+    "id": "lock_tab",
+    "mallas": 1,
+    "centroide": [
+     2.337,
+     0.129,
+     0.84
+    ],
+    "nombre_es": "Seguro de la puerta",
+    "que_es": "Pestaña que pone o saca el seguro a mano."
+   }
+  ]
+ },
+ "body.door_trim_rear_right": {
+  "subpiezas": [
+   {
+    "id": "panel",
+    "mallas": 1,
+    "centroide": [
+     2.5394,
+     1.4856,
+     0.6974
+    ],
+    "nombre_es": "Panel del tapiz",
+    "que_es": "Cubierta interior de la puerta, enganchada con grapas."
+   },
+   {
+    "id": "armrest",
+    "mallas": 1,
+    "centroide": [
+     2.5032,
+     1.457,
+     0.72
+    ],
+    "nombre_es": "Apoyabrazos",
+    "que_es": "Saliente para apoyar el brazo y tirar la puerta al cerrar."
+   },
+   {
+    "id": "switch_plate",
+    "mallas": 1,
+    "centroide": [
+     2.4232,
+     1.453,
+     0.747
+    ],
+    "nombre_es": "Placa de botones",
+    "que_es": "Base del apoyabrazos donde van los botones del vidrio."
+   },
+   {
+    "id": "window_switch",
+    "mallas": 1,
+    "centroide": [
+     2.4232,
+     1.453,
+     0.752
+    ],
+    "nombre_es": "Botón del alzavidrios",
+    "que_es": "Al levantarlo sube el vidrio; al apretarlo, baja."
+   },
+   {
+    "id": "handle_bezel",
+    "mallas": 1,
+    "centroide": [
+     2.38,
+     1.475,
+     0.84
+    ],
+    "nombre_es": "Marco de la manilla",
+    "que_es": "Hueco donde va la manilla interior."
+   },
+   {
+    "id": "handle",
+    "mallas": 1,
+    "centroide": [
+     2.388,
+     1.466,
+     0.84
+    ],
+    "nombre_es": "Manilla interior",
+    "que_es": "Al tirarla, un cable suelta la chapa y la puerta abre."
+   },
+   {
+    "id": "lock_tab",
+    "mallas": 1,
+    "centroide": [
+     2.337,
+     1.466,
+     0.84
+    ],
+    "nombre_es": "Seguro de la puerta",
+    "que_es": "Pestaña que pone o saca el seguro a mano."
+   }
+  ]
+ },
  "body.doors_locks_hinges": {
   "subpiezas": [
    {
@@ -504,49 +1522,10 @@
     "cantidad": 4
    },
    {
-    "id": "latch",
-    "mallas": 4,
-    "centroide": [
-     2.533,
-     0.7975,
-     0.8905
-    ],
-    "nombre_es": "Chapa de puerta",
-    "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-    "grupo": "chapa_puerta",
-    "cantidad": 4
-   },
-   {
-    "id": "latch_face",
-    "mallas": 4,
-    "centroide": [
-     2.549,
-     0.7975,
-     0.8905
-    ],
-    "nombre_es": "Chapa de puerta",
-    "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-    "grupo": "chapa_puerta",
-    "cantidad": 4
-   },
-   {
-    "id": "rotor",
-    "mallas": 4,
-    "centroide": [
-     2.553,
-     0.7975,
-     0.8955
-    ],
-    "nombre_es": "Chapa de puerta",
-    "que_es": "Mecanismo del canto de la puerta que la engancha cerrada.",
-    "grupo": "chapa_puerta",
-    "cantidad": 4
-   },
-   {
     "id": "striker",
     "mallas": 4,
     "centroide": [
-     2.5515,
+     2.5316,
      0.7975,
      0.8912
     ],
@@ -559,7 +1538,7 @@
     "id": "striker_base",
     "mallas": 4,
     "centroide": [
-     2.568,
+     2.5482,
      0.7975,
      0.8905
     ],
@@ -578,45 +1557,6 @@
     ],
     "nombre_es": "Goma de puerta",
     "que_es": "Sella el contorno de la puerta contra agua, polvo y ruido."
-   },
-   {
-    "id": "lock_cyl",
-    "mallas": 1,
-    "centroide": [
-     1.858,
-     0.007,
-     0.847
-    ],
-    "nombre_es": "Cilindro de la chapa",
-    "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-    "grupo": "cilindro_chapa",
-    "cantidad": 1
-   },
-   {
-    "id": "lock_bezel",
-    "mallas": 1,
-    "centroide": [
-     1.858,
-     0.001,
-     0.847
-    ],
-    "nombre_es": "Cilindro de la chapa",
-    "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-    "grupo": "cilindro_chapa",
-    "cantidad": 1
-   },
-   {
-    "id": "key_slot",
-    "mallas": 1,
-    "centroide": [
-     1.858,
-     -0.002,
-     0.847
-    ],
-    "nombre_es": "Cilindro de la chapa",
-    "que_es": "Cerradura de la puerta del conductor donde se mete la llave.",
-    "grupo": "cilindro_chapa",
-    "cantidad": 1
    },
    {
     "id": "tg_body_leaf",
@@ -708,6 +1648,106 @@
     "que_es": "Gancho en la carrocería que la chapa del portalón atrapa al cerrar.",
     "grupo": "gancho_portalon",
     "cantidad": 1
+   }
+  ]
+ },
+ "body.glove_box": {
+  "subpiezas": [
+   {
+    "id": "lid",
+    "mallas": 1,
+    "centroide": [
+     1.4607,
+     1.2,
+     0.7075
+    ],
+    "nombre_es": "Tapa de la guantera",
+    "que_es": "Se abre hacia abajo girando en su bisagra."
+   },
+   {
+    "id": "handle",
+    "mallas": 1,
+    "centroide": [
+     1.4672,
+     1.2,
+     0.77
+    ],
+    "nombre_es": "Manilla de la guantera",
+    "que_es": "Al tirarla, suelta el pestillo de la tapa."
+   },
+   {
+    "id": "bin",
+    "mallas": 5,
+    "centroide": [
+     1.3669,
+     1.2125,
+     0.711
+    ],
+    "nombre_es": "Cajón de la guantera",
+    "que_es": "Espacio para guardar los papeles del auto."
+   },
+   {
+    "id": "hinge",
+    "mallas": 1,
+    "centroide": [
+     1.4487,
+     1.2125,
+     0.627
+    ],
+    "nombre_es": "Bisagra de la guantera",
+    "que_es": "Eje del borde inferior sobre el que gira la tapa."
+   }
+  ]
+ },
+ "body.headliner": {
+  "subpiezas": [
+   {
+    "id": "liner",
+    "mallas": 1,
+    "centroide": [
+     2.4627,
+     0.7975,
+     1.3643
+    ],
+    "nombre_es": "Lámina del techo",
+    "que_es": "Forro rígido cubierto de tela que tapa la lata del techo."
+   },
+   {
+    "id": "sunroof_trim",
+    "mallas": 1,
+    "centroide": [
+     2.0333,
+     0.7975,
+     1.3714
+    ],
+    "nombre_es": "Marco del techo corredizo",
+    "que_es": "Remate que rodea la abertura del techo corredizo."
+   },
+   {
+    "id": "sun_visor",
+    "mallas": 2,
+    "centroide": [
+     1.7629,
+     0.7975,
+     1.3274
+    ],
+    "nombre_es": "Visera para el sol",
+    "que_es": "Se baja para tapar el sol de frente o de costado.",
+    "grupo": "visera",
+    "cantidad": 2
+   },
+   {
+    "id": "visor_rod",
+    "mallas": 2,
+    "centroide": [
+     1.7061,
+     0.7975,
+     1.3153
+    ],
+    "nombre_es": "Visera para el sol",
+    "que_es": "Se baja para tapar el sol de frente o de costado.",
+    "grupo": "visera",
+    "cantidad": 2
    }
   ]
  },
@@ -947,6 +1987,80 @@
     "que_es": "Sostiene el capó abierto encajada en su agujero.",
     "grupo": "varilla_capo",
     "cantidad": 1
+   }
+  ]
+ },
+ "body.rearview_mirror": {
+  "subpiezas": [
+   {
+    "id": "mount",
+    "mallas": 1,
+    "centroide": [
+     1.5597,
+     0.7975,
+     1.3739
+    ],
+    "nombre_es": "Base del espejo",
+    "que_es": "Pieza pegada al parabrisas de la que cuelga el espejo.",
+    "grupo": "base_espejo",
+    "cantidad": 1
+   },
+   {
+    "id": "stem",
+    "mallas": 1,
+    "centroide": [
+     1.572,
+     0.7975,
+     1.3267
+    ],
+    "nombre_es": "Base del espejo",
+    "que_es": "Pieza pegada al parabrisas de la que cuelga el espejo.",
+    "grupo": "base_espejo",
+    "cantidad": 1
+   },
+   {
+    "id": "ball_joint",
+    "mallas": 1,
+    "centroide": [
+     1.5773,
+     0.7975,
+     1.2962
+    ],
+    "nombre_es": "Rótula",
+    "que_es": "Bolita que deja girar el espejo para ajustarlo."
+   },
+   {
+    "id": "housing",
+    "mallas": 1,
+    "centroide": [
+     1.607,
+     0.7975,
+     1.292
+    ],
+    "nombre_es": "Carcasa del espejo",
+    "que_es": "Marco plástico que sostiene el vidrio."
+   },
+   {
+    "id": "glass",
+    "mallas": 1,
+    "centroide": [
+     1.6223,
+     0.7975,
+     1.2898
+    ],
+    "nombre_es": "Vidrio del espejo",
+    "que_es": "Superficie donde se ve lo que viene atrás."
+   },
+   {
+    "id": "day_night_tab",
+    "mallas": 1,
+    "centroide": [
+     1.6055,
+     0.7975,
+     1.2528
+    ],
+    "nombre_es": "Palanca día y noche",
+    "que_es": "Inclina el espejo para que no encandilen los focos de atrás."
    }
   ]
  },
@@ -1266,6 +2380,432 @@
     ],
     "nombre_es": "Correa central trasera",
     "que_es": "Cinta del pasajero del medio atrás."
+   }
+  ]
+ },
+ "body.seat_front_left": {
+  "subpiezas": [
+   {
+    "id": "cushion",
+    "mallas": 1,
+    "centroide": [
+     1.9205,
+     0.4306,
+     0.435
+    ],
+    "nombre_es": "Cojín",
+    "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+    "grupo": "cojin",
+    "cantidad": 1
+   },
+   {
+    "id": "cushion_insert",
+    "mallas": 1,
+    "centroide": [
+     1.9248,
+     0.4307,
+     0.49
+    ],
+    "nombre_es": "Cojín",
+    "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+    "grupo": "cojin",
+    "cantidad": 1
+   },
+   {
+    "id": "backrest",
+    "mallas": 1,
+    "centroide": [
+     2.2585,
+     0.4306,
+     0.7498
+    ],
+    "nombre_es": "Respaldo",
+    "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+    "grupo": "respaldo",
+    "cantidad": 1
+   },
+   {
+    "id": "backrest_insert",
+    "mallas": 1,
+    "centroide": [
+     2.2118,
+     0.4307,
+     0.7406
+    ],
+    "nombre_es": "Respaldo",
+    "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+    "grupo": "respaldo",
+    "cantidad": 1
+   },
+   {
+    "id": "headrest",
+    "mallas": 1,
+    "centroide": [
+     2.39,
+     0.4306,
+     1.1243
+    ],
+    "nombre_es": "Apoyacabezas",
+    "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+    "grupo": "apoyacabezas",
+    "cantidad": 1
+   },
+   {
+    "id": "headrest_post",
+    "mallas": 2,
+    "centroide": [
+     2.352,
+     0.4306,
+     1.0394
+    ],
+    "nombre_es": "Apoyacabezas",
+    "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+    "grupo": "apoyacabezas",
+    "cantidad": 1
+   },
+   {
+    "id": "rail",
+    "mallas": 2,
+    "centroide": [
+     1.915,
+     0.4306,
+     0.305
+    ],
+    "nombre_es": "Riel del asiento",
+    "que_es": "Guía apernada al piso por la que el asiento corre.",
+    "grupo": "riel_asiento",
+    "cantidad": 2
+   },
+   {
+    "id": "rail_foot",
+    "mallas": 4,
+    "centroide": [
+     1.915,
+     0.4307,
+     0.262
+    ],
+    "nombre_es": "Riel del asiento",
+    "que_es": "Guía apernada al piso por la que el asiento corre.",
+    "grupo": "riel_asiento",
+    "cantidad": 2
+   },
+   {
+    "id": "frame",
+    "mallas": 1,
+    "centroide": [
+     1.915,
+     0.4306,
+     0.345
+    ],
+    "nombre_es": "Armazón del asiento",
+    "que_es": "Estructura de acero que une el cojín a los rieles."
+   },
+   {
+    "id": "side_shield",
+    "mallas": 1,
+    "centroide": [
+     1.955,
+     0.1917,
+     0.4
+    ],
+    "nombre_es": "Tapa lateral",
+    "que_es": "Cubierta plástica del costado, donde va la palanca del respaldo."
+   },
+   {
+    "id": "recliner",
+    "mallas": 1,
+    "centroide": [
+     2.105,
+     0.1816,
+     0.43
+    ],
+    "nombre_es": "Mecanismo del respaldo",
+    "que_es": "Bisagra con seguro que deja inclinar el respaldo."
+   },
+   {
+    "id": "recliner_lever",
+    "mallas": 1,
+    "centroide": [
+     2.05,
+     0.1797,
+     0.415
+    ],
+    "nombre_es": "Palanca del respaldo",
+    "que_es": "Al levantarla, el respaldo queda libre para inclinarlo."
+   },
+   {
+    "id": "slide_handle",
+    "mallas": 1,
+    "centroide": [
+     1.6967,
+     0.4306,
+     0.3433
+    ],
+    "nombre_es": "Barra de los rieles",
+    "que_es": "Al levantarla, el asiento corre hacia adelante o atrás."
+   }
+  ]
+ },
+ "body.seat_front_right": {
+  "subpiezas": [
+   {
+    "id": "cushion",
+    "mallas": 1,
+    "centroide": [
+     1.9205,
+     1.1644,
+     0.435
+    ],
+    "nombre_es": "Cojín",
+    "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+    "grupo": "cojin",
+    "cantidad": 1
+   },
+   {
+    "id": "cushion_insert",
+    "mallas": 1,
+    "centroide": [
+     1.9248,
+     1.1644,
+     0.49
+    ],
+    "nombre_es": "Cojín",
+    "que_es": "Parte donde te sientas: espuma sobre el armazón, forrada en tela.",
+    "grupo": "cojin",
+    "cantidad": 1
+   },
+   {
+    "id": "backrest",
+    "mallas": 1,
+    "centroide": [
+     2.2585,
+     1.1644,
+     0.7498
+    ],
+    "nombre_es": "Respaldo",
+    "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+    "grupo": "respaldo",
+    "cantidad": 1
+   },
+   {
+    "id": "backrest_insert",
+    "mallas": 1,
+    "centroide": [
+     2.2118,
+     1.1644,
+     0.7406
+    ],
+    "nombre_es": "Respaldo",
+    "que_es": "Sostiene la espalda; se inclina con la palanca del costado.",
+    "grupo": "respaldo",
+    "cantidad": 1
+   },
+   {
+    "id": "headrest",
+    "mallas": 1,
+    "centroide": [
+     2.39,
+     1.1644,
+     1.1243
+    ],
+    "nombre_es": "Apoyacabezas",
+    "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+    "grupo": "apoyacabezas",
+    "cantidad": 1
+   },
+   {
+    "id": "headrest_post",
+    "mallas": 2,
+    "centroide": [
+     2.352,
+     1.1644,
+     1.0394
+    ],
+    "nombre_es": "Apoyacabezas",
+    "que_es": "Protege el cuello en un choque por atrás; sube y baja.",
+    "grupo": "apoyacabezas",
+    "cantidad": 1
+   },
+   {
+    "id": "rail",
+    "mallas": 2,
+    "centroide": [
+     1.915,
+     1.1643,
+     0.305
+    ],
+    "nombre_es": "Riel del asiento",
+    "que_es": "Guía apernada al piso por la que el asiento corre.",
+    "grupo": "riel_asiento",
+    "cantidad": 2
+   },
+   {
+    "id": "rail_foot",
+    "mallas": 4,
+    "centroide": [
+     1.915,
+     1.1644,
+     0.262
+    ],
+    "nombre_es": "Riel del asiento",
+    "que_es": "Guía apernada al piso por la que el asiento corre.",
+    "grupo": "riel_asiento",
+    "cantidad": 2
+   },
+   {
+    "id": "frame",
+    "mallas": 1,
+    "centroide": [
+     1.915,
+     1.1643,
+     0.345
+    ],
+    "nombre_es": "Armazón del asiento",
+    "que_es": "Estructura de acero que une el cojín a los rieles."
+   },
+   {
+    "id": "side_shield",
+    "mallas": 1,
+    "centroide": [
+     1.955,
+     1.4033,
+     0.4
+    ],
+    "nombre_es": "Tapa lateral",
+    "que_es": "Cubierta plástica del costado, donde va la palanca del respaldo."
+   },
+   {
+    "id": "recliner",
+    "mallas": 1,
+    "centroide": [
+     2.105,
+     1.4133,
+     0.43
+    ],
+    "nombre_es": "Mecanismo del respaldo",
+    "que_es": "Bisagra con seguro que deja inclinar el respaldo."
+   },
+   {
+    "id": "recliner_lever",
+    "mallas": 1,
+    "centroide": [
+     2.05,
+     1.4154,
+     0.415
+    ],
+    "nombre_es": "Palanca del respaldo",
+    "que_es": "Al levantarla, el respaldo queda libre para inclinarlo."
+   },
+   {
+    "id": "slide_handle",
+    "mallas": 1,
+    "centroide": [
+     1.6967,
+     1.1644,
+     0.3433
+    ],
+    "nombre_es": "Barra de los rieles",
+    "que_es": "Al levantarla, el asiento corre hacia adelante o atrás."
+   }
+  ]
+ },
+ "body.seat_rear": {
+  "subpiezas": [
+   {
+    "id": "cushion",
+    "mallas": 1,
+    "centroide": [
+     2.5808,
+     0.7975,
+     0.4684
+    ],
+    "nombre_es": "Cojín trasero",
+    "que_es": "Banco donde se sientan los pasajeros; bajo él está la bomba de bencina.",
+    "grupo": "cojin_trasero",
+    "cantidad": 1
+   },
+   {
+    "id": "backrest_wide",
+    "mallas": 1,
+    "centroide": [
+     3.0016,
+     0.624,
+     0.7133
+    ],
+    "nombre_es": "Respaldo, parte ancha",
+    "que_es": "Parte grande del respaldo (60); se abate por separado."
+   },
+   {
+    "id": "backrest_insert",
+    "mallas": 2,
+    "centroide": [
+     2.9862,
+     0.8437,
+     0.7775
+    ],
+    "nombre_es": "Inserto del respaldo",
+    "que_es": "Paño de tela de color al centro de cada parte del respaldo."
+   },
+   {
+    "id": "fold_latch",
+    "mallas": 2,
+    "centroide": [
+     3.0795,
+     0.7975,
+     0.989
+    ],
+    "nombre_es": "Seguro del respaldo",
+    "que_es": "Al tirarlo, suelta esa parte del respaldo para abatirla."
+   },
+   {
+    "id": "backrest_narrow",
+    "mallas": 1,
+    "centroide": [
+     3.0016,
+     1.0635,
+     0.7133
+    ],
+    "nombre_es": "Respaldo, parte angosta",
+    "que_es": "Parte chica del respaldo (40); se abate por separado."
+   },
+   {
+    "id": "cushion_insert",
+    "mallas": 2,
+    "centroide": [
+     2.569,
+     0.7975,
+     0.514
+    ],
+    "nombre_es": "Cojín trasero",
+    "que_es": "Banco donde se sientan los pasajeros; bajo él está la bomba de bencina.",
+    "grupo": "cojin_trasero",
+    "cantidad": 1
+   },
+   {
+    "id": "headrest",
+    "mallas": 2,
+    "centroide": [
+     3.0945,
+     0.7975,
+     1.075
+    ],
+    "nombre_es": "Apoyacabezas trasero",
+    "que_es": "Protege el cuello del pasajero en un choque por atrás.",
+    "grupo": "apoyacabezas_trasero",
+    "cantidad": 2
+   },
+   {
+    "id": "headrest_post",
+    "mallas": 4,
+    "centroide": [
+     3.0845,
+     0.7975,
+     1.0
+    ],
+    "nombre_es": "Apoyacabezas trasero",
+    "que_es": "Protege el cuello del pasajero en un choque por atrás.",
+    "grupo": "apoyacabezas_trasero",
+    "cantidad": 2
    }
   ]
  },
@@ -1722,6 +3262,510 @@
     ],
     "nombre_es": "Perno de fijación",
     "que_es": "Fija el depósito a la carrocería."
+   }
+  ]
+ },
+ "body.window_regulator_front_left": {
+  "subpiezas": [
+   {
+    "id": "rail",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     0.073,
+     0.68
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "rail_bracket",
+    "mallas": 2,
+    "centroide": [
+     1.8,
+     0.067,
+     0.68
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "pulley",
+    "mallas": 2,
+    "centroide": [
+     1.8,
+     0.082,
+     0.68
+    ],
+    "nombre_es": "Polea",
+    "que_es": "Rueda en cada punta del riel por donde da la vuelta el cable."
+   },
+   {
+    "id": "carrier",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     0.083,
+     0.85
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "glass_clamp",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     0.067,
+     0.875
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "drum",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     0.077,
+     0.66
+    ],
+    "nombre_es": "Tambor del cable",
+    "que_es": "Carrete donde el motor enrolla y suelta el cable."
+   },
+   {
+    "id": "motor",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     0.077,
+     0.585
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "motor_cap",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     0.077,
+     0.54
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.738,
+     0.077,
+     0.565
+    ],
+    "nombre_es": "Enchufe del motor",
+    "que_es": "Por aquí le llega la corriente desde el botón."
+   },
+   {
+    "id": "cable",
+    "mallas": 3,
+    "centroide": [
+     1.7696,
+     0.082,
+     0.6544
+    ],
+    "nombre_es": "Cable de acero",
+    "que_es": "Tira del carro hacia arriba o hacia abajo."
+   }
+  ]
+ },
+ "body.window_regulator_front_right": {
+  "subpiezas": [
+   {
+    "id": "rail",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     1.522,
+     0.68
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "rail_bracket",
+    "mallas": 2,
+    "centroide": [
+     1.8,
+     1.528,
+     0.68
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "pulley",
+    "mallas": 2,
+    "centroide": [
+     1.8,
+     1.513,
+     0.68
+    ],
+    "nombre_es": "Polea",
+    "que_es": "Rueda en cada punta del riel por donde da la vuelta el cable."
+   },
+   {
+    "id": "carrier",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     1.512,
+     0.85
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "glass_clamp",
+    "mallas": 1,
+    "centroide": [
+     1.8,
+     1.528,
+     0.875
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "drum",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     1.518,
+     0.66
+    ],
+    "nombre_es": "Tambor del cable",
+    "que_es": "Carrete donde el motor enrolla y suelta el cable."
+   },
+   {
+    "id": "motor",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     1.518,
+     0.585
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "motor_cap",
+    "mallas": 1,
+    "centroide": [
+     1.715,
+     1.518,
+     0.54
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     1.738,
+     1.518,
+     0.565
+    ],
+    "nombre_es": "Enchufe del motor",
+    "que_es": "Por aquí le llega la corriente desde el botón."
+   },
+   {
+    "id": "cable",
+    "mallas": 3,
+    "centroide": [
+     1.7696,
+     1.513,
+     0.6544
+    ],
+    "nombre_es": "Cable de acero",
+    "que_es": "Tira del carro hacia arriba o hacia abajo."
+   }
+  ]
+ },
+ "body.window_regulator_rear_left": {
+  "subpiezas": [
+   {
+    "id": "rail",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     0.073,
+     0.72
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "rail_bracket",
+    "mallas": 2,
+    "centroide": [
+     2.47,
+     0.067,
+     0.72
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "pulley",
+    "mallas": 2,
+    "centroide": [
+     2.47,
+     0.082,
+     0.72
+    ],
+    "nombre_es": "Polea",
+    "que_es": "Rueda en cada punta del riel por donde da la vuelta el cable."
+   },
+   {
+    "id": "carrier",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     0.083,
+     0.85
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "glass_clamp",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     0.067,
+     0.875
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "drum",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     0.077,
+     0.7
+    ],
+    "nombre_es": "Tambor del cable",
+    "que_es": "Carrete donde el motor enrolla y suelta el cable."
+   },
+   {
+    "id": "motor",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     0.077,
+     0.625
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "motor_cap",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     0.077,
+     0.58
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     2.408,
+     0.077,
+     0.605
+    ],
+    "nombre_es": "Enchufe del motor",
+    "que_es": "Por aquí le llega la corriente desde el botón."
+   },
+   {
+    "id": "cable",
+    "mallas": 3,
+    "centroide": [
+     2.4396,
+     0.082,
+     0.7009
+    ],
+    "nombre_es": "Cable de acero",
+    "que_es": "Tira del carro hacia arriba o hacia abajo."
+   }
+  ]
+ },
+ "body.window_regulator_rear_right": {
+  "subpiezas": [
+   {
+    "id": "rail",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     1.522,
+     0.72
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "rail_bracket",
+    "mallas": 2,
+    "centroide": [
+     2.47,
+     1.528,
+     0.72
+    ],
+    "nombre_es": "Riel del alzavidrios",
+    "que_es": "Guía vertical por la que sube y baja el carro del vidrio.",
+    "grupo": "riel_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "pulley",
+    "mallas": 2,
+    "centroide": [
+     2.47,
+     1.513,
+     0.72
+    ],
+    "nombre_es": "Polea",
+    "que_es": "Rueda en cada punta del riel por donde da la vuelta el cable."
+   },
+   {
+    "id": "carrier",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     1.512,
+     0.85
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "glass_clamp",
+    "mallas": 1,
+    "centroide": [
+     2.47,
+     1.528,
+     0.875
+    ],
+    "nombre_es": "Carro del vidrio",
+    "que_es": "Corre por el riel y lleva agarrado el borde del vidrio.",
+    "grupo": "carro_vidrio",
+    "cantidad": 1
+   },
+   {
+    "id": "drum",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     1.518,
+     0.7
+    ],
+    "nombre_es": "Tambor del cable",
+    "que_es": "Carrete donde el motor enrolla y suelta el cable."
+   },
+   {
+    "id": "motor",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     1.518,
+     0.625
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "motor_cap",
+    "mallas": 1,
+    "centroide": [
+     2.385,
+     1.518,
+     0.58
+    ],
+    "nombre_es": "Motor del alzavidrios",
+    "que_es": "Motor eléctrico que enrolla el cable para mover el vidrio.",
+    "grupo": "motor_alzavidrios",
+    "cantidad": 1
+   },
+   {
+    "id": "connector",
+    "mallas": 1,
+    "centroide": [
+     2.408,
+     1.518,
+     0.605
+    ],
+    "nombre_es": "Enchufe del motor",
+    "que_es": "Por aquí le llega la corriente desde el botón."
+   },
+   {
+    "id": "cable",
+    "mallas": 3,
+    "centroide": [
+     2.4396,
+     1.513,
+     0.7009
+    ],
+    "nombre_es": "Cable de acero",
+    "que_es": "Tira del carro hacia arriba o hacia abajo."
    }
   ]
  },
@@ -8813,9 +10857,9 @@
     "id": "coax",
     "mallas": 1,
     "centroide": [
-     1.8989,
-     0.4643,
-     1.2185
+     1.6675,
+     0.3631,
+     1.1837
     ],
     "nombre_es": "Cable de antena",
     "que_es": "Lleva la señal de la antena hasta la radio."
@@ -16782,6 +18826,69 @@
    }
   ]
  },
+ "lighting.dome_lamp": {
+  "subpiezas": [
+   {
+    "id": "dome_base",
+    "mallas": 1,
+    "centroide": [
+     2.38,
+     0.7975,
+     1.3875
+    ],
+    "nombre_es": "Cuerpo de la luz de techo",
+    "que_es": "Caja con la mica por donde sale la luz.",
+    "grupo": "luz_techo",
+    "cantidad": 1
+   },
+   {
+    "id": "dome_lens",
+    "mallas": 1,
+    "centroide": [
+     2.38,
+     0.7975,
+     1.3755
+    ],
+    "nombre_es": "Cuerpo de la luz de techo",
+    "que_es": "Caja con la mica por donde sale la luz.",
+    "grupo": "luz_techo",
+    "cantidad": 1
+   },
+   {
+    "id": "glass",
+    "mallas": 1,
+    "centroide": [
+     2.38,
+     0.7975,
+     1.385
+    ],
+    "nombre_es": "Ampolleta tubular",
+    "que_es": "Ampolleta de 8 W con un contacto en cada punta."
+   },
+   {
+    "id": "capf",
+    "mallas": 2,
+    "centroide": [
+     2.38,
+     0.7975,
+     1.385
+    ],
+    "nombre_es": "Punta de la ampolleta",
+    "que_es": "Contacto metálico de cada lado de la ampolleta."
+   },
+   {
+    "id": "dome_switch",
+    "mallas": 1,
+    "centroide": [
+     2.446,
+     0.7975,
+     1.38
+    ],
+    "nombre_es": "Interruptor de la luz",
+    "que_es": "Elige entre encendida, apagada o encender con la puerta."
+   }
+  ]
+ },
  "lighting.fog_lamp_front_left": {
   "subpiezas": [
    {
@@ -17480,7 +19587,7 @@
     "centroide": [
      1.68,
      0.7975,
-     1.3727
+     1.3277
     ],
     "nombre_es": "Luz de lectura",
     "que_es": "Luz del techo sobre los asientos delanteros.",
@@ -17493,18 +19600,18 @@
     "centroide": [
      1.675,
      0.7975,
-     1.3587
+     1.3137
     ],
     "nombre_es": "Mica de la luz de lectura",
     "que_es": "Cubierta transparente de cada luz de lectura."
    },
    {
     "id": "glass",
-    "mallas": 4,
+    "mallas": 3,
     "centroide": [
-     1.8839,
-     0.7347,
-     1.3229
+     1.8337,
+     0.7283,
+     1.2711
     ],
     "nombre_es": "Ampolleta",
     "que_es": "Ampolleta de cada luz interior."
@@ -17515,7 +19622,7 @@
     "centroide": [
      1.68,
      0.7975,
-     1.3767
+     1.3317
     ],
     "nombre_es": "Base de la ampolleta",
     "que_es": "Base plana que encaja en el portalámpara."
@@ -17526,7 +19633,7 @@
     "centroide": [
      1.68,
      0.7975,
-     1.3847
+     1.3397
     ],
     "nombre_es": "Portalámpara",
     "que_es": "Pieza donde encaja la ampolleta."
@@ -17537,47 +19644,10 @@
     "centroide": [
      1.705,
      0.7975,
-     1.3587
+     1.3137
     ],
     "nombre_es": "Botón de la luz de lectura",
     "que_es": "Prende o apaga cada luz de lectura."
-   },
-   {
-    "id": "dome_base",
-    "mallas": 1,
-    "centroide": [
-     2.38,
-     0.7975,
-     1.4385
-    ],
-    "nombre_es": "Luz del techo",
-    "que_es": "Luz central del techo de la cabina.",
-    "grupo": "luz_techo",
-    "cantidad": 1
-   },
-   {
-    "id": "dome_lens",
-    "mallas": 1,
-    "centroide": [
-     2.38,
-     0.7975,
-     1.4265
-    ],
-    "nombre_es": "Luz del techo",
-    "que_es": "Luz central del techo de la cabina.",
-    "grupo": "luz_techo",
-    "cantidad": 1
-   },
-   {
-    "id": "capf",
-    "mallas": 4,
-    "centroide": [
-     2.79,
-     0.4553,
-     1.148
-    ],
-    "nombre_es": "Punta de la ampolleta tubular",
-    "que_es": "Contacto metálico de cada lado de la ampolleta."
    },
    {
     "id": "cargo_housing",
@@ -17604,6 +19674,17 @@
     "que_es": "Ilumina el maletero al abrir el portalón.",
     "grupo": "luz_maletero",
     "cantidad": 1
+   },
+   {
+    "id": "capf",
+    "mallas": 2,
+    "centroide": [
+     3.2,
+     0.1132,
+     0.86
+    ],
+    "nombre_es": "Punta de la ampolleta tubular",
+    "que_es": "Contacto metálico de cada lado de la ampolleta."
    }
   ]
  },

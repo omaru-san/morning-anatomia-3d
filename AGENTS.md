@@ -4,7 +4,7 @@ Instrucciones para agentes de código que trabajen en este repositorio. El conte
 
 ## Qué es
 
-Anatomía 3D interactiva de un Kia Morning (Picanto) TA facelift, año 2017: motor Kappa 1.25 MPI (G4LA), caja manual de 5, embrague de cable, acelerador electrónico, volante a la izquierda, frenos de disco adelante y tambor atrás, techo corredizo. No es la generación JA. El interior del habitáculo no se modela.
+Anatomía 3D interactiva de un Kia Morning (Picanto) TA facelift, año 2017: motor Kappa 1.25 MPI (G4LA), caja manual de 5, embrague de cable, acelerador electrónico, volante a la izquierda, frenos de disco adelante y tambor atrás, techo corredizo. No es la generación JA. El interior del habitáculo se modela con formas simples (`model/parts/interior.py`): asientos, tablero, consola, guantera, tapices de puerta, alzavidrios, chapas, espejo retrovisor, alfombras y techo interior. Las cubiertas (tablero, tapices, alfombra, techo interior y consola) salen translúcidas para no tapar la mecánica; su opacidad es `layout.INTERIOR["cover_alpha"]`.
 
 El usuario final no es mecánico. Todo texto que vea debe ser directo y sin tecnicismos innecesarios, en español de Chile (bencina, ampolleta, parachoques, maleta, tapabarros, capó, palier, maza, pastillas, balatas).
 

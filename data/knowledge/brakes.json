@@ -1924,6 +1924,11 @@
           "id": "electronics.instrument_cluster",
           "relacion": "conecta_con",
           "nota": "Un interruptor enciende el testigo de freno mientras está puesto."
+        },
+        {
+          "id": "body.center_console",
+          "relacion": "conecta_con",
+          "nota": "Su palanca sale por la ranura de la consola central."
         }
       ],
       "sintomas_falla": [

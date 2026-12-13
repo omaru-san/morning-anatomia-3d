@@ -473,22 +473,13 @@ def _plate_lamps():
 def _interior():
     parts = []
     sx = [x for x, _, _ in body.SUNROOF]
-    mx, dx = min(sx) - 0.10, max(sx) + 0.11
-    zr = float(body.top_points([(mx, CY)])[0][2]) - 0.045
+    mx = min(sx) - 0.10
+    zr = float(body.top_points([(mx, CY)])[0][2]) - layout.INTERIOR["headliner"]["lamp_drop"]
     parts.append(box("map_housing", (mx, CY, zr - 0.010), (0.075, 0.17, 0.026), "plastic_grey", 0.008))
     for s in (-1, 1):
         parts.append(box("map_lens", (mx - 0.005, CY + s * 0.045, zr - 0.024), (0.045, 0.05, 0.004), _lens_clear(), 0.0015))
         parts += _place_all(_bulb("W10W"), (mx, CY + s * 0.045, zr - 0.004), (0, 0, -1))
         parts.append(box("map_switch", (mx + 0.025, CY + s * 0.012, zr - 0.024), (0.014, 0.010, 0.006), "plastic_black", 0.001))
-    zd = float(body.top_points([(dx, CY)])[0][2]) - 0.045
-    for name, prof, m in (("dome_base", [(0.0001, 0.0), (0.075, 0.0), (0.072, -0.012), (0.0001, -0.014)], "plastic_grey"),
-                          ("dome_lens", [(0.0001, -0.014), (0.060, -0.012), (0.058, -0.022), (0.0001, -0.026)], _lens_clear())):
-        o = lathe(name, prof, m, 32)
-        for v in o.data.vertices:
-            x, y, z = v.co
-            v.co = (dx + x, CY + z * 0.6, zd + y)
-        parts.append(o)
-    parts += _place_all(_bulb("festoon"), (dx, CY, zd - 0.009), (0, 0, -1), (1, 0, 0))
     cx, cz = layout.REAR_AXLE_X + 0.115, 0.86
     cyy = float(body.side_points([(cx, cz)], True)[0][1]) + 0.085
     parts.append(box("cargo_housing", (cx, cyy, cz), (0.07, 0.018, 0.03), "plastic_grey", 0.004))
@@ -497,12 +488,30 @@ def _interior():
     return part("lighting.interior_lamps", parts, layout.info("lighting.interior_lamps")["nombre_es"])
 
 
+def _dome():
+    parts = []
+    H = layout.INTERIOR["headliner"]
+    dx = max(x for x, _, _ in body.SUNROOF) + 0.11
+    zd = float(body.top_points([(dx, CY)])[0][2]) - (H["drop"] + H["thickness"] + 0.002)
+    for name, prof, m in (("dome_base", [(0.0001, 0.0), (0.075, 0.0), (0.072, -0.012), (0.0001, -0.014)], "plastic_grey"),
+                          ("dome_lens", [(0.0001, -0.014), (0.060, -0.012), (0.058, -0.022), (0.0001, -0.026)], _lens_clear())):
+        o = lathe(name, prof, m, 32)
+        for v in o.data.vertices:
+            x, y, z = v.co
+            v.co = (dx + x, CY + z * 0.6, zd + y)
+        parts.append(o)
+    parts += _place_all(_bulb("festoon"), (dx, CY, zd - 0.009), (0, 0, -1), (1, 0, 0))
+    parts.append(box("dome_switch", (dx + 0.066, CY, zd - 0.014), (0.012, 0.018, 0.006), "plastic_black", 0.002))
+    info = layout.parts("lighting").get("lighting.dome_lamp", {})
+    return part("lighting.dome_lamp", parts, info.get("nombre_es"))
+
+
 def build():
     objs = []
     for left in (True, False):
         objs += [_headlamp(left), _turn_front(left), _fog(left), _side_repeater(left), _tail(left),
                  _rear_bumper_lamp(left)]
-    objs += [_hmsl(), _plate_lamps(), _interior()]
+    objs += [_hmsl(), _plate_lamps(), _interior(), _dome()]
     ids = set(layout.parts("lighting"))
     names = {o.name for o in objs}
     missing = ids - names

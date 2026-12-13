@@ -1834,7 +1834,8 @@
         "lighting.rear_bumper_lamp_right",
         "lighting.high_mount_stop_lamp",
         "lighting.license_plate_lamps",
-        "lighting.interior_lamps"
+        "lighting.interior_lamps",
+        "lighting.dome_lamp"
       ],
       "sistema": "lighting",
       "intervalo_km": null,

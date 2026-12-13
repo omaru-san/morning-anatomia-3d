@@ -216,4 +216,5 @@ Diferencias con `data/maintenance.json` (hecha con la libreta chilena del JA y e
 - **Por dónde toma aire** el ducto nervado sobre el motor.
 - **Carga de gas del A/C** (gramos), **Ah de la batería**, **bujía OE**, **plumilla trasera**.
 - **Pauta chilena del TA**: no está en línea; se usó el manual TA (Europa) y la libreta chilena del JA.
+- **Interior del habitáculo**: la ficha chilena solo confirma «interior deportivo rojo», alzavidrios en las 4 puertas, cierre centralizado, asientos traseros 60/40 e ISOFIX. Son supuestos, por confirmar en el auto: si los alzavidrios traseros son eléctricos o de manivela (se dibujaron eléctricos), de qué lado queda la parte ancha del respaldo trasero, cuántos apoyacabezas traseros trae (se dibujaron dos), si las puertas traseras traen parlante (no se dibujó), el dibujo del tapiz rojo, los cubrepisos, los portavasos de la consola y las manillas de techo (no se dibujaron). Las formas y medidas del tablero, la consola, los tapices y los asientos son estimadas.
 - Manual de taller del TA: no encontré uno en línea abierto (kpicanto.com solo cubre el JA).

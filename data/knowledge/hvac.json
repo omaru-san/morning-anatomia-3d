@@ -301,7 +301,8 @@
         {"id": "hvac.cabin_filter", "relacion": "recibe_de", "nota": "Recibe el aire ya filtrado."},
         {"id": "hvac.heater_evaporator_unit", "relacion": "alimenta", "nota": "Empuja el aire a través del evaporador y del núcleo calefactor."},
         {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "La perilla del panel elige su velocidad."},
-        {"id": "electrical.interior_fuse_panel", "relacion": "recibe_de", "nota": "Se alimenta a través de un fusible."}
+        {"id": "electrical.interior_fuse_panel", "relacion": "recibe_de", "nota": "Se alimenta a través de un fusible."},
+        {"id": "body.glove_box", "relacion": "conecta_con", "nota": "Queda justo detrás de la guantera."}
       ],
       "sintomas_falla": [
         "No sale aire por ninguna velocidad",
@@ -343,7 +344,8 @@
       "zona": "habitaculo",
       "relacionadas": [
         {"id": "hvac.blower_motor", "relacion": "alimenta", "nota": "El blower aspira el aire a través de él."},
-        {"id": "hvac.heater_evaporator_unit", "relacion": "protege", "nota": "Evita que el polvo y las hojas ensucien el evaporador."}
+        {"id": "hvac.heater_evaporator_unit", "relacion": "protege", "nota": "Evita que el polvo y las hojas ensucien el evaporador."},
+        {"id": "body.glove_box", "relacion": "conecta_con", "nota": "Se llega a él bajando la guantera."}
       ],
       "sintomas_falla": [
         "Sale poco aire por las salidas aunque el ventilador esté al máximo",
@@ -405,7 +407,8 @@
         {"id": "hvac.blower_motor", "relacion": "recibe_de", "nota": "Recibe el aire que empuja el blower."},
         {"id": "hvac.refrigerant_lines", "relacion": "recibe_de", "nota": "El evaporador recibe el refrigerante del A/C."},
         {"id": "cooling.hoses", "relacion": "recibe_de", "nota": "El núcleo calefactor recibe refrigerante caliente del motor."},
-        {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "Sus compuertas se mueven desde el panel."}
+        {"id": "hvac.control_panel", "relacion": "controlada_por", "nota": "Sus compuertas se mueven desde el panel."},
+        {"id": "body.dashboard", "relacion": "alimenta", "nota": "Manda el aire a las rejillas del tablero."}
       ],
       "sintomas_falla": [
         "Charco de agua en el piso del copiloto (drenaje tapado o núcleo con fuga)",
@@ -452,7 +455,8 @@
       "relacionadas": [
         {"id": "hvac.blower_motor", "relacion": "controla", "nota": "Elige la velocidad del ventilador."},
         {"id": "hvac.heater_evaporator_unit", "relacion": "controla", "nota": "Mueve las compuertas de temperatura y salidas."},
-        {"id": "electronics.ecm", "relacion": "conecta_con", "nota": "Le pide al computador del motor que conecte el compresor."}
+        {"id": "electronics.ecm", "relacion": "conecta_con", "nota": "Le pide al computador del motor que conecte el compresor."},
+        {"id": "body.dashboard", "relacion": "montada_en", "nota": "Va al centro del tablero, bajo la radio."}
       ],
       "sintomas_falla": [
         "La luz del botón A/C no enciende o el A/C no se activa",

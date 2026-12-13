@@ -137,6 +137,11 @@
           "id": "suspension_rear.torsion_beam",
           "relacion": "conecta_con",
           "nota": "El estanque queda justo delante del eje trasero."
+        },
+        {
+          "id": "body.seat_rear",
+          "relacion": "conecta_con",
+          "nota": "Va bajo el piso, justo debajo del asiento trasero."
         }
       ],
       "sintomas_falla": [
@@ -196,6 +201,11 @@
           "id": "electronics.instrument_cluster",
           "relacion": "alimenta",
           "nota": "Su flotador entrega la señal del indicador de bencina."
+        },
+        {
+          "id": "body.seat_rear",
+          "relacion": "conecta_con",
+          "nota": "Su tapa de servicio está bajo el cojín del asiento trasero."
         }
       ],
       "sintomas_falla": [

@@ -257,7 +257,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "controla",
-          "nota": "Maneja el cierre centralizado."
+          "nota": "Maneja el cierre centralizado del portalón."
         },
         {
           "id": "body.wiper_motor_linkage",
@@ -273,6 +273,11 @@
           "id": "lighting.headlamp_left",
           "relacion": "controla",
           "nota": "Recibe la orden de la palanca de luces y activa los focos."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "controla",
+          "nota": "Ordena a los motores de las chapas poner y sacar el seguro de las puertas."
         }
       ],
       "sintomas_falla": [
@@ -1774,6 +1779,11 @@
           "id": "body.seat_belts",
           "relacion": "conecta_con",
           "nota": "Protege junto con el cinturón de seguridad."
+        },
+        {
+          "id": "body.seat_front_left",
+          "relacion": "conecta_con",
+          "nota": "Protege a quien va en el asiento del conductor."
         }
       ],
       "sintomas_falla": [
@@ -1866,6 +1876,16 @@
           "id": "body.seat_belts",
           "relacion": "conecta_con",
           "nota": "Protege junto con el cinturón de seguridad."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va escondido en el tablero, bajo una tapa que se abre al inflarse."
+        },
+        {
+          "id": "body.seat_front_right",
+          "relacion": "conecta_con",
+          "nota": "Protege a quien va en el asiento del copiloto."
         }
       ],
       "sintomas_falla": [
@@ -1927,6 +1947,10 @@
           {
             "id": "electronics.main_wiring_harness",
             "por_que": "Por esos cables le llega la señal."
+          },
+          {
+            "id": "body.dashboard",
+            "por_que": "La tapa del tablero debe abrirse limpia para que el airbag salga."
           }
         ],
         "si_falla": {
@@ -2050,6 +2074,11 @@
           "id": "electronics.sensor_ect",
           "relacion": "recibe_de",
           "nota": "Muestra la temperatura del motor."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va encajado en el tablero, bajo la visera."
         }
       ],
       "sintomas_falla": [
@@ -2092,6 +2121,10 @@
           {
             "id": "electronics.main_wiring_harness",
             "por_que": "Por esos cables le llegan los datos de sensores y computadores."
+          },
+          {
+            "id": "body.dashboard",
+            "por_que": "El tablero lo sostiene frente al conductor y le da sombra con su visera."
           }
         ],
         "si_falla": {
@@ -2316,6 +2349,16 @@
           "id": "electronics.roof_antenna",
           "relacion": "recibe_de",
           "nota": "La señal de radio llega desde la antena del techo por el cable coaxial."
+        },
+        {
+          "id": "body.dashboard",
+          "relacion": "montada_en",
+          "nota": "Va encajada al centro del tablero."
+        },
+        {
+          "id": "body.door_trim_front_right",
+          "relacion": "alimenta",
+          "nota": "Manda el sonido a los parlantes de las puertas delanteras, que van en sus tapices."
         }
       ],
       "sintomas_falla": [
@@ -2338,6 +2381,10 @@
           {
             "id": "electronics.main_wiring_harness",
             "por_que": "La conecta con los parlantes y la corriente del auto."
+          },
+          {
+            "id": "body.dashboard",
+            "por_que": "Va encajada en el tablero."
           }
         ],
         "si_falla": {
@@ -2380,6 +2427,11 @@
           "id": "electronics.obd2_port",
           "relacion": "conecta_con",
           "nota": "El conector de diagnóstico está en el arnés."
+        },
+        {
+          "id": "body.carpets",
+          "relacion": "conecta_con",
+          "nota": "Parte de los cables corre por el piso, bajo la alfombra."
         }
       ],
       "sintomas_falla": [
@@ -2452,6 +2504,11 @@
           "id": "electronics.main_wiring_harness",
           "relacion": "recibe_de",
           "nota": "El amplificador de la base recibe 12 V por el arnés cuando la radio está encendida."
+        },
+        {
+          "id": "body.headliner",
+          "relacion": "conecta_con",
+          "nota": "Su cable pasa escondido sobre el techo interior."
         }
       ],
       "sintomas_falla": [

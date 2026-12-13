@@ -554,6 +554,11 @@
           "id": "electronics.backup_lamp_switch",
           "relacion": "conecta_con",
           "nota": "Al poner retroceso, el mecanismo de la caja activa el interruptor de la luz de reversa."
+        },
+        {
+          "id": "body.center_console",
+          "relacion": "conecta_con",
+          "nota": "La palanca sale por la consola central, que tapa los cables."
         }
       ],
       "sintomas_falla": [

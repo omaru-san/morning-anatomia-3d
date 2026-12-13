@@ -90,10 +90,11 @@
       },
       {
         "titulo": "Luces interiores",
-        "texto": "Al abrir una puerta, su interruptor avisa al módulo de carrocería, que enciende el plafón y lo apaga solo después de un rato.",
+        "texto": "Al abrir una puerta, su chapa avisa al módulo de carrocería, que enciende la luz de techo y la apaga sola después de un rato.",
         "part_ids": [
-          "body.doors_locks_hinges",
+          "body.door_latch_front_left",
           "electronics.bcm",
+          "lighting.dome_lamp",
           "lighting.interior_lamps"
         ],
         "flujo": "senal"
@@ -1638,8 +1639,8 @@
       }
     },
     "lighting.interior_lamps": {
-      "funcion": "Iluminan la cabina y el maletero: luces de mapa, plafón central y luz del maletero.",
-      "como_funciona": "Según el manual del TA, la luz de mapa (delante del sunroof) usa W10W, el plafón una ampolleta tubular (festoon) de 8 W y la del maletero una festoon de 5 W. Se encienden con su botón o al abrir una puerta o el portalón, y el módulo de carrocería las apaga solas después de un rato para no descargar la batería.",
+      "funcion": "Iluminan la cabina y el maletero: las luces de lectura de adelante y la luz del maletero.",
+      "como_funciona": "Según el manual del TA, la luz de mapa (delante del sunroof) usa W10W y la del maletero una ampolleta tubular (festoon) de 5 W. Las de lectura se encienden con su botón o al abrir una puerta; la del maletero, al abrir el portalón. El módulo de carrocería las apaga solas después de un rato para no descargar la batería.",
       "zona": "techo",
       "relacionadas": [
         {
@@ -1650,7 +1651,7 @@
         {
           "id": "body.doors_locks_hinges",
           "relacion": "controlada_por",
-          "nota": "Los interruptores de las puertas avisan cuando se abren."
+          "nota": "El interruptor del portalón enciende la luz del maletero."
         },
         {
           "id": "electrical.interior_fuse_panel",
@@ -1661,6 +1662,16 @@
           "id": "electrical.battery",
           "relacion": "recibe_de",
           "nota": "Funcionan con el auto apagado, así que una luz que queda encendida descarga la batería."
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "relacion": "conecta_con",
+          "nota": "La luz de techo es una pieza aparte, detrás del techo corredizo."
+        },
+        {
+          "id": "body.headliner",
+          "relacion": "montada_en",
+          "nota": "Las luces de lectura van en el techo interior, delante del techo corredizo."
         }
       ],
       "sintomas_falla": [
@@ -1696,7 +1707,7 @@
             "Herramienta plástica para palanquear o destornillador plano envuelto en cinta"
           ],
           "insumos": [
-            "Ampolleta W10W (mapa), festoon 8 W (plafón) o festoon 5 W (maletero)"
+            "Ampolleta W10W (mapa) o festoon 5 W (maletero)"
           ],
           "requiere_taller": false,
           "motivo_taller": null,
@@ -1715,7 +1726,7 @@
         }
       ],
       "simple": {
-        "que_es": "Son las luces de adentro: las de lectura adelante, la del techo y la del maletero.",
+        "que_es": "Son las luces de lectura de adelante y la luz del maletero.",
         "cuando_funciona": {
           "estado": "segun_condicion",
           "texto": "Se encienden al abrir una puerta o el portalón, o con su botón, y se apagan solas después de un rato."
@@ -1731,7 +1742,7 @@
           },
           {
             "id": "body.doors_locks_hinges",
-            "por_que": "El interruptor de cada puerta avisa que se abrió."
+            "por_que": "El interruptor del portalón avisa que se abrió."
           }
         ],
         "si_falla": {
@@ -1741,6 +1752,122 @@
           ],
           "puedo_seguir": "si",
           "que_hacer": "Si queda prendida, ponla en OFF con su botón para no descargar la batería y revisa los interruptores de puerta."
+        }
+      }
+    },
+    "lighting.dome_lamp": {
+      "funcion": "Ilumina la cabina desde el centro del techo.",
+      "como_funciona": "Según el manual del TA, usa una ampolleta tubular (festoon) de 8 W detrás de una mica. Su interruptor tiene tres posiciones: encendida, apagada y puerta. En la posición de puerta se enciende sola al abrir cualquier puerta, y el módulo de carrocería la apaga después de un rato para no descargar la batería.",
+      "zona": "techo",
+      "relacionadas": [
+        {
+          "id": "body.headliner",
+          "relacion": "montada_en",
+          "nota": "Va encajada en el techo interior, detrás del techo corredizo."
+        },
+        {
+          "id": "electronics.bcm",
+          "relacion": "controlada_por",
+          "nota": "La enciende al abrir una puerta y la apaga sola."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "relacion": "controlada_por",
+          "nota": "La chapa de cada puerta avisa cuando su puerta se abre."
+        },
+        {
+          "id": "electrical.interior_fuse_panel",
+          "relacion": "recibe_de",
+          "nota": "Su fusible está en la caja interior."
+        },
+        {
+          "id": "lighting.interior_lamps",
+          "relacion": "conecta_con",
+          "nota": "Trabaja junto con las luces de lectura y la del maletero."
+        },
+        {
+          "id": "electrical.battery",
+          "relacion": "recibe_de",
+          "nota": "Funciona con el auto apagado: si queda encendida, descarga la batería."
+        }
+      ],
+      "sintomas_falla": [
+        "No enciende al abrir la puerta",
+        "Queda encendida siempre y descarga la batería",
+        "Parpadea o enciende débil"
+      ],
+      "mantenciones": [
+        {
+          "task_id": "ampolletas",
+          "nombre": "Revisión de la luz de techo",
+          "dificultad": "basica",
+          "tiempo_min": 5,
+          "herramientas": [],
+          "insumos": [],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [],
+          "pasos_resumen": [
+            "Con el interruptor en la posición de puerta, abrir cada puerta y revisar que la luz encienda y luego se apague.",
+            "Si no enciende, revisar primero la ampolleta y después su fusible."
+          ],
+          "fuente": "manual del propietario (revisión periódica del propietario); conocimiento general"
+        },
+        {
+          "task_id": null,
+          "nombre": "Cambio de ampolleta de la luz de techo",
+          "dificultad": "basica",
+          "tiempo_min": 10,
+          "herramientas": [
+            "Destornillador plano pequeño o palanca plástica"
+          ],
+          "insumos": [
+            "Ampolleta tubular (festoon) de 8 W"
+          ],
+          "requiere_taller": false,
+          "motivo_taller": null,
+          "precauciones": [
+            "Dejar el interruptor en apagado y esperar que la ampolleta se enfríe."
+          ],
+          "pasos_resumen": [
+            "Hacer palanca con cuidado en la ranura de la mica para soltarla.",
+            "Sacar la ampolleta de entre sus dos contactos y poner la nueva.",
+            "Probar y volver a encajar la mica."
+          ],
+          "fuente": "manual del propietario; conocimiento general"
+        }
+      ],
+      "simple": {
+        "que_es": "La luz del centro del techo, que se enciende al abrir una puerta o con su interruptor.",
+        "cuando_funciona": {
+          "estado": "segun_condicion",
+          "texto": "Se enciende al abrir una puerta o con su interruptor, y se apaga sola después de un rato."
+        },
+        "necesita": [
+          {
+            "id": "electrical.interior_fuse_panel",
+            "por_que": "Recibe su corriente por la caja de fusibles interior."
+          },
+          {
+            "id": "electronics.bcm",
+            "por_que": "La enciende al abrir puertas y la apaga sola."
+          },
+          {
+            "id": "body.door_latch_front_left",
+            "por_que": "La chapa de cada puerta avisa que se abrió."
+          },
+          {
+            "id": "body.headliner",
+            "por_que": "Va encajada en el techo interior."
+          }
+        ],
+        "si_falla": {
+          "notaras": [
+            "No prende al abrir la puerta",
+            "Queda prendida y descarga la batería"
+          ],
+          "puedo_seguir": "si",
+          "que_hacer": "Si queda prendida, ponla en apagado para no descargar la batería y revisa qué puerta no cierra bien."
         }
       }
     }

@@ -3687,13 +3687,13 @@
         },
         {
           "id": "lighting.interior_lamps",
-          "nombre_es": "Luces interiores",
-          "descripcion": "Luz de mapa W10W (delante del sunroof), plafón festoon 8 W y luz de maletero festoon 5 W.",
-          "ubicacion": "Techo, delante y detrás del sunroof; costado izquierdo del maletero.",
+          "nombre_es": "Luces de lectura y del maletero",
+          "descripcion": "Luz de mapa W10W (delante del sunroof) y luz de maletero festoon 5 W.",
+          "ubicacion": "Techo, delante del sunroof; costado izquierdo del maletero.",
           "posicion_aprox": {
-            "x": 0.5,
-            "y": 0.5,
-            "z": 0.97
+            "x": 0.678,
+            "y": 0.309,
+            "z": 0.735
           },
           "forma": "caja 150x60x20 mm",
           "mantencion": true,
@@ -3701,6 +3701,24 @@
           "fuentes": [
             "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)"
           ]
+        },
+        {
+          "id": "lighting.dome_lamp",
+          "nombre_es": "Luz de techo",
+          "descripcion": "Plafón central con ampolleta tubular (festoon) de 8 W e interruptor de tres posiciones.",
+          "ubicacion": "Centro del techo interior, detrás del techo corredizo.",
+          "posicion_aprox": {
+            "x": 0.662,
+            "y": 0.5,
+            "z": 0.927
+          },
+          "forma": "caja 150x90x25 mm",
+          "mantencion": true,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204024202590_KCV65VQ1.pdf (pág. 8-2)"
+          ],
+          "nota": "La ampolleta sale del manual del TA; la posición exacta es estimada. Antes estaba dentro de «Luces interiores»."
         }
       ]
     },
@@ -3819,13 +3837,13 @@
         },
         {
           "id": "body.doors_locks_hinges",
-          "nombre_es": "Puertas: bisagras, chapas y burletes",
-          "descripcion": "Puntos de lubricación periódica.",
-          "ubicacion": "4 puertas laterales (bisagras en los pilares A y B, chapas en el borde trasero) y portalón (bisagras en el borde trasero del techo, chapa abajo al centro).",
+          "nombre_es": "Puertas: bisagras, ganchos de cierre y burletes",
+          "descripcion": "Puntos de lubricación periódica; incluye la chapa del portalón.",
+          "ubicacion": "4 puertas laterales (bisagras en los pilares A y B, ganchos de cierre en los pilares B y C) y portalón (bisagras en el borde trasero del techo, chapa abajo al centro).",
           "posicion_aprox": {
-            "x": 0.293,
-            "y": 0.038,
-            "z": 0.436
+            "x": 0.627,
+            "y": 0.5,
+            "z": 0.581
           },
           "forma": "placas",
           "mantencion": true,
@@ -3870,6 +3888,378 @@
             "https://www.kia.com/content/dam/kwcms/my/en/files/Specification/JA.pdf"
           ],
           "nota": "Ubicación inferida de la arquitectura habitual Hyundai/Kia (motor Kappa transversal, plataforma de citycar); sin fuente específica del JA. Verificar en el auto o en un despiece EPC."
+        },
+        {
+          "id": "body.seat_front_left",
+          "nombre_es": "Asiento delantero izquierdo (conductor)",
+          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz gris con inserto rojo.",
+          "ubicacion": "Lado izquierdo de la cabina, apernado al piso entre la puerta delantera y la consola central.",
+          "posicion_aprox": {
+            "x": 0.574,
+            "y": 0.263,
+            "z": 0.481
+          },
+          "forma": "butaca 470x770x970 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo del tapiz es un supuesto, por confirmar en el auto."
+        },
+        {
+          "id": "body.seat_front_right",
+          "nombre_es": "Asiento delantero derecho (copiloto)",
+          "descripcion": "Butaca con rieles, respaldo reclinable y apoyacabezas regulable; tapiz gris con inserto rojo.",
+          "ubicacion": "Lado derecho de la cabina, apernado al piso entre la puerta delantera y la consola central.",
+          "posicion_aprox": {
+            "x": 0.574,
+            "y": 0.737,
+            "z": 0.481
+          },
+          "forma": "butaca 470x770x970 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile solo dice «interior deportivo rojo»: el dibujo del tapiz es un supuesto, por confirmar en el auto."
+        },
+        {
+          "id": "body.seat_rear",
+          "nombre_es": "Asiento trasero (respaldo 60/40)",
+          "descripcion": "Banco para tres personas con respaldo abatible en dos partes y dos apoyacabezas.",
+          "ubicacion": "Atrás de la cabina, sobre el estanque de bencina y delante del maletero.",
+          "posicion_aprox": {
+            "x": 0.76,
+            "y": 0.5,
+            "z": 0.527
+          },
+          "forma": "banco 925x800x710 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el respaldo 60/40 y los anclajes ISOFIX. Por confirmar en el auto: de qué lado queda la parte ancha del respaldo y cuántos apoyacabezas trae (se dibujaron dos)."
+        },
+        {
+          "id": "body.dashboard",
+          "nombre_es": "Tablero (mueble plástico)",
+          "descripcion": "Mueble plástico que cruza la cabina bajo el parabrisas; aloja instrumentos, radio, mandos del aire, rejillas y guantera.",
+          "ubicacion": "De lado a lado de la cabina, entre el parabrisas y los asientos delanteros.",
+          "posicion_aprox": {
+            "x": 0.344,
+            "y": 0.5,
+            "z": 0.565
+          },
+          "forma": "mueble 1295x485x515 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Se dibujó alrededor de las piezas que ya existían (instrumentos, radio, mandos del aire, airbag del copiloto y caja de fusibles interior)."
+        },
+        {
+          "id": "body.center_console",
+          "nombre_es": "Consola central",
+          "descripcion": "Cubierta plástica del túnel entre los asientos delanteros, con el marco de la palanca de cambios y la ranura del freno de mano.",
+          "ubicacion": "Entre los dos asientos delanteros, desde el tablero hasta el freno de mano.",
+          "posicion_aprox": {
+            "x": 0.48,
+            "y": 0.5,
+            "z": 0.297
+          },
+          "forma": "cubierta 715x170x315 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. No se dibujaron portavasos ni tomas de corriente: por confirmar en el auto qué trae."
+        },
+        {
+          "id": "body.glove_box",
+          "nombre_es": "Guantera",
+          "descripcion": "Cajón con tapa abatible frente al copiloto; detrás queda el filtro de polen.",
+          "ubicacion": "Parte baja del tablero, frente al asiento del copiloto.",
+          "posicion_aprox": {
+            "x": 0.387,
+            "y": 0.752,
+            "z": 0.475
+          },
+          "forma": "cajón 390x160x175 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica."
+        },
+        {
+          "id": "body.door_trim_front_left",
+          "nombre_es": "Tapiz de puerta delantera izquierda",
+          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y los botones de los cuatro alzavidrios.",
+          "ubicacion": "Cara interior de la puerta delantera izquierda.",
+          "posicion_aprox": {
+            "x": 0.495,
+            "y": 0.08,
+            "z": 0.454
+          },
+          "forma": "panel 620x70x580 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: la forma del bolsillo y del parlante."
+        },
+        {
+          "id": "body.door_trim_front_right",
+          "nombre_es": "Tapiz de puerta delantera derecha",
+          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "ubicacion": "Cara interior de la puerta delantera derecha.",
+          "posicion_aprox": {
+            "x": 0.495,
+            "y": 0.92,
+            "z": 0.454
+          },
+          "forma": "panel 620x70x580 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: la forma del bolsillo y del parlante."
+        },
+        {
+          "id": "body.door_trim_rear_left",
+          "nombre_es": "Tapiz de puerta trasera izquierda",
+          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "ubicacion": "Cara interior de la puerta trasera izquierda.",
+          "posicion_aprox": {
+            "x": 0.726,
+            "y": 0.079,
+            "z": 0.473
+          },
+          "forma": "panel 745x70x635 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: si las puertas traseras traen parlante (no se dibujó)."
+        },
+        {
+          "id": "body.door_trim_rear_right",
+          "nombre_es": "Tapiz de puerta trasera derecha",
+          "descripcion": "Panel interior de la puerta con apoyabrazos, manilla interior, seguro y el botón del alzavidrios.",
+          "ubicacion": "Cara interior de la puerta trasera derecha.",
+          "posicion_aprox": {
+            "x": 0.726,
+            "y": 0.921,
+            "z": 0.473
+          },
+          "forma": "panel 745x70x635 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Por confirmar en el auto: si las puertas traseras traen parlante (no se dibujó)."
+        },
+        {
+          "id": "body.window_regulator_front_left",
+          "nombre_es": "Alzavidrios delantero izquierdo",
+          "descripcion": "Mecanismo de cable con motor eléctrico que sube y baja el vidrio de la puerta.",
+          "ubicacion": "Dentro de la puerta delantera izquierda, detrás del tapiz.",
+          "posicion_aprox": {
+            "x": 0.49,
+            "y": 0.048,
+            "z": 0.456
+          },
+          "forma": "riel 165x35x500 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»."
+        },
+        {
+          "id": "body.window_regulator_front_right",
+          "nombre_es": "Alzavidrios delantero derecho",
+          "descripcion": "Mecanismo de cable con motor eléctrico que sube y baja el vidrio de la puerta.",
+          "ubicacion": "Dentro de la puerta delantera derecha, detrás del tapiz.",
+          "posicion_aprox": {
+            "x": 0.49,
+            "y": 0.952,
+            "z": 0.456
+          },
+          "forma": "riel 165x35x500 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»."
+        },
+        {
+          "id": "body.window_regulator_rear_left",
+          "nombre_es": "Alzavidrios trasero izquierdo",
+          "descripcion": "Mecanismo de cable con motor eléctrico que sube y baja el vidrio de la puerta.",
+          "ubicacion": "Dentro de la puerta trasera izquierda, detrás del tapiz.",
+          "posicion_aprox": {
+            "x": 0.677,
+            "y": 0.048,
+            "z": 0.483
+          },
+          "forma": "riel 165x35x420 mm",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»; se dibujó eléctrico, igual que los delanteros. Por confirmar en el auto si los traseros son eléctricos o de manivela."
+        },
+        {
+          "id": "body.window_regulator_rear_right",
+          "nombre_es": "Alzavidrios trasero derecho",
+          "descripcion": "Mecanismo de cable con motor eléctrico que sube y baja el vidrio de la puerta.",
+          "ubicacion": "Dentro de la puerta trasera derecha, detrás del tapiz.",
+          "posicion_aprox": {
+            "x": 0.677,
+            "y": 0.952,
+            "z": 0.483
+          },
+          "forma": "riel 165x35x420 mm",
+          "mantencion": false,
+          "confianza": "baja",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile dice «alzavidrios en las 4 puertas»; se dibujó eléctrico, igual que los delanteros. Por confirmar en el auto si los traseros son eléctricos o de manivela."
+        },
+        {
+          "id": "body.door_latch_front_left",
+          "nombre_es": "Chapa de puerta delantera izquierda",
+          "descripcion": "Chapa con motor de cierre centralizado, varilla de la manilla exterior y cable de la manilla interior; incluye el cilindro de la llave.",
+          "ubicacion": "Canto trasero de la puerta delantera izquierda, frente al pilar B.",
+          "posicion_aprox": {
+            "x": 0.524,
+            "y": 0.031,
+            "z": 0.558
+          },
+          "forma": "caja 60x45x110 mm con varillas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el cierre centralizado. Antes estaba dentro de «Puertas: bisagras, chapas y burletes»."
+        },
+        {
+          "id": "body.door_latch_front_right",
+          "nombre_es": "Chapa de puerta delantera derecha",
+          "descripcion": "Chapa con motor de cierre centralizado, varilla de la manilla exterior y cable de la manilla interior.",
+          "ubicacion": "Canto trasero de la puerta delantera derecha, frente al pilar B.",
+          "posicion_aprox": {
+            "x": 0.524,
+            "y": 0.961,
+            "z": 0.558
+          },
+          "forma": "caja 60x45x110 mm con varillas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el cierre centralizado. Antes estaba dentro de «Puertas: bisagras, chapas y burletes»."
+        },
+        {
+          "id": "body.door_latch_rear_left",
+          "nombre_es": "Chapa de puerta trasera izquierda",
+          "descripcion": "Chapa con motor de cierre centralizado, varilla de la manilla exterior y cable de la manilla interior.",
+          "ubicacion": "Canto trasero de la puerta trasera izquierda, frente al pilar C.",
+          "posicion_aprox": {
+            "x": 0.751,
+            "y": 0.039,
+            "z": 0.596
+          },
+          "forma": "caja 60x45x110 mm con varillas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el cierre centralizado. Antes estaba dentro de «Puertas: bisagras, chapas y burletes»."
+        },
+        {
+          "id": "body.door_latch_rear_right",
+          "nombre_es": "Chapa de puerta trasera derecha",
+          "descripcion": "Chapa con motor de cierre centralizado, varilla de la manilla exterior y cable de la manilla interior.",
+          "ubicacion": "Canto trasero de la puerta trasera derecha, frente al pilar C.",
+          "posicion_aprox": {
+            "x": 0.751,
+            "y": 0.961,
+            "z": 0.596
+          },
+          "forma": "caja 60x45x110 mm con varillas",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "http://web.archive.org/web/20161119180547/http://www.kia.cl:80/modelo/download/0003500012/Morning-Ficha-T%C3%A9cnica.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. La ficha de Kia Chile confirma el cierre centralizado. Antes estaba dentro de «Puertas: bisagras, chapas y burletes»."
+        },
+        {
+          "id": "body.rearview_mirror",
+          "nombre_es": "Espejo retrovisor interior",
+          "descripcion": "Espejo con rótula y palanca de día y noche, pegado al parabrisas.",
+          "ubicacion": "Arriba al centro del parabrisas, por dentro.",
+          "posicion_aprox": {
+            "x": 0.44,
+            "y": 0.5,
+            "z": 0.884
+          },
+          "forma": "espejo 245x90x140 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [
+            "https://ownersmanual.kia.com/full_webhelp/TA/2016/en_GB/manual/20150204023756558_B6XBRSGE.pdf"
+          ],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica."
+        },
+        {
+          "id": "body.carpets",
+          "nombre_es": "Alfombras y cubrepisos",
+          "descripcion": "Alfombra moldeada que cubre el piso de la cabina y cuatro cubrepisos de goma.",
+          "ubicacion": "Piso de la cabina, desde los pedales hasta el asiento trasero.",
+          "posicion_aprox": {
+            "x": 0.471,
+            "y": 0.5,
+            "z": 0.208
+          },
+          "forma": "lámina 1215x1365x200 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. Los cubrepisos de goma son un supuesto: por confirmar cuáles usa el auto."
+        },
+        {
+          "id": "body.headliner",
+          "nombre_es": "Techo interior (cielo)",
+          "descripcion": "Lámina forrada en tela que cubre el techo por dentro, con la abertura del techo corredizo y dos viseras para el sol.",
+          "ubicacion": "Bajo la lata del techo, desde el parabrisas hasta el portalón.",
+          "posicion_aprox": {
+            "x": 0.662,
+            "y": 0.5,
+            "z": 0.885
+          },
+          "forma": "lámina 1420x1090x165 mm",
+          "mantencion": false,
+          "confianza": "media",
+          "fuentes": [],
+          "nota": "Forma, medidas y posición estimadas a partir de las proporciones del auto y de lo habitual en un citycar Hyundai/Kia; no son cotas de fábrica. No se dibujaron las manillas de techo: por confirmar si el auto las trae."
         }
       ]
     },

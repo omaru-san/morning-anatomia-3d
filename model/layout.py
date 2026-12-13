@@ -87,7 +87,34 @@ ENVELOPES = {
 }
 
 PRIORITY = ["wheel_brake", "engine", "drivetrain_steering", "chassis", "intake_fuel_exhaust",
-            "cooling_hvac", "electrical", "body_misc", "lighting"]
+            "cooling_hvac", "electrical", "body_misc", "lighting", "interior"]
+
+INTERIOR = {
+    "cover_alpha": 0.5,
+    "headliner": {"drop": 0.088, "thickness": 0.006, "alpha": 0.3, "x": (1.66, 3.10), "lamp_drop": 0.090},
+    "seat_front": {"y": DRIVER_Y, "x": (1.68, 2.15), "width": 0.47, "recline_deg": 18},
+    "seat_rear": {"x": (2.33, 2.808), "y": (0.335, W - 0.335), "back_x": 2.895, "back_slope": 0.30,
+                  "back_z": (0.49, 0.985), "split": 0.6},
+    "dash": {"y": (0.15, W - 0.15), "top_z": 1.03, "crown": 0.05, "brow_x": 1.415, "fascia_x": 1.445,
+             "fascia_lean": 0.04, "lower_z": 0.60,
+             "cluster": {"y": (0.25, 0.61), "z": 0.885},
+             "column": {"y": (0.35, 0.57), "z": (0.66, 0.885)},
+             "fuse": {"y": 0.25, "z": 0.672},
+             "stack": {"y": (0.665, 0.93), "z": 0.77},
+             "glove": {"y": (1.00, 1.40), "z": (0.615, 0.80)},
+             "airbag_lid": {"x": (1.235, 1.40), "y": (1.00, 1.33)}},
+    "console": {"half_width": 0.085, "x": (1.37, 2.085), "floor_z": 0.285,
+                "shifter": {"x": (1.44, 1.61), "half_width": 0.065},
+                "brake_slot": {"x": (1.64, 2.045), "half_width": 0.03}},
+    "door_trim": {"inset": 0.105, "thickness": 0.012, "bottom_z": 0.375, "front_x": (1.47, 2.085),
+                  "rear_x": (2.235, 2.98), "rear_margin": 0.05},
+    "door_handle_inner": {"front": (1.62, 0.80), "rear": (2.38, 0.84), "inset": 0.087},
+    "regulator": {"inset": 0.062, "front": (1.80, 0.68), "rear": (2.47, 0.72)},
+    "floor": {"z": 0.215, "thickness": 0.006, "x": (1.085, 2.30), "edge_y": 0.115, "toe_x": 1.16, "toe_slope": 1.6,
+              "heel_x": 2.17, "console_hole_x": (1.37, 2.18),
+              "front_hole_y": (0.69, 0.92), "cable_hole": {"x": 2.10, "half_width": 0.18}},
+    "mirror": {"glass_x": 1.555, "head": (1.607, 1.292)},
+}
 
 INTERFACES = {
     "crank_axis": {"x": 0.707, "z": 0.37},

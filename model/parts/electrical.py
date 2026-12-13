@@ -832,7 +832,15 @@ def _antenna():
     for x, y, dz in ((ax - 0.18, ay - 0.26, 0.07), (2.40, 0.32, 0.075), (2.00, 0.32, 0.075), (1.62, 0.31, 0.08)):
         pts.append(V((x, y, _interp(roof, x) - dz)))
     h = EXITS["head_ant"]
-    pts += [V((1.42, 0.26, 1.18)), V((1.30, 0.26, 1.03)), V((1.265, 0.40, 0.965)), V((h.x - 0.01, h.y - 0.10, h.z + 0.01)), h]
+    bv = _body_ref()
+    if bv:
+        edge = sorted(bv.FRONT_DOOR[5:12])
+        pillar = [(x, _interp(edge, x) + 0.014) for x in (1.56, 1.46, 1.36, 1.27, 1.19, 1.12)]
+        pts += [V(q) for q in bv.side_points(pillar, True, -0.05)]
+        pts += [V((1.16, 0.125, 0.985)), V((1.20, 0.17, 0.945))]
+    else:
+        pts += [V((1.42, 0.26, 1.18)), V((1.30, 0.26, 1.03))]
+    pts += [V((1.265, 0.40, 0.965)), V((h.x - 0.01, h.y - 0.10, h.z + 0.01)), h]
     p.append(_run("coax", pts, 0.0025, "wire_black", 6, 8))
     return part("electronics.roof_antenna", p, "Antena de techo (varilla desmontable)")
 
