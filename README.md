@@ -31,7 +31,7 @@ python3 -m http.server 8765
 
 Luego abre `http://localhost:8765`. Para verlo desde el teléfono en la misma red, agrega `--bind 0.0.0.0` y entra con la IP del computador. La consola muestra un 404 de `api/v1/salud`: es la detección del servidor.
 
-Con servidor: el backend de mantención sirve esta misma carpeta (variable `AUTO_WEB` apuntando a `viewer/`) junto a la API en `/api/v1`. La app lo detecta sola y muestra la navegación completa.
+Con servidor: el backend de mantención puede servir esta carpeta (variable `AUTO_WEB` apuntando a `viewer/`) junto a la API en `/api/v1`, y la app lo detecta sola. La app del dueño no sale de aquí: corre en [omaru-san/jaiserver](https://github.com/omaru-san/jaiserver) (`apps/auto`), que trae de este repo solo `viewer/assets/app.json` y `morning_ta.glb`. Ver «Llevarlo a la app del servidor» en [AGENTS.md](AGENTS.md).
 
 ## Estructura
 

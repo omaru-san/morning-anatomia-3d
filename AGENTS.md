@@ -37,7 +37,9 @@ python3 data/validate_knowledge.py --v2
 cd viewer && python3 -m http.server 8765
 ```
 
-Eso es el modo «solo anatomía». Con el servidor de mantención, este sirve `viewer/` (variable `AUTO_WEB`) y la API en `/api/v1`; la app lo detecta con `api/v1/salud`. Para forzar el modo sin servidor: `?sinservidor`.
+Eso es el modo «solo anatomía». Con el servidor de mantención (`AUTO_WEB` apuntando a `viewer/`), la app lo detecta con `api/v1/salud`. Para forzar el modo sin servidor: `?sinservidor`.
+
+La app que el dueño usa en el teléfono **no sale de este repo**: corre en su servidor de casa (jaiserver) desde el repo [omaru-san/jaiserver](https://github.com/omaru-san/jaiserver), carpeta `apps/auto`, que tiene su propio visor (más adelantado que `viewer/`) y solo trae de aquí `viewer/assets/app.json` y `viewer/assets/morning_ta.glb`. Un push a este repo no cambia nada de lo que el dueño ve.
 
 ## Reglas de trabajo
 
@@ -60,9 +62,19 @@ Eso es el modo «solo anatomía». Con el servidor de mantención, este sirve `v
 
 Tampoco envíes esos datos personales a servicios externos al investigar; el nombre de la versión y el código de modelo bastan para buscar.
 
+## Llevarlo a la app del servidor
+
+Un cambio a `viewer/assets/` (modelo, datos de piezas o pauta) no está terminado con el push: el dueño espera verlo en su app. Después del push, en la misma tarea:
+
+1. Si tienes un clon de [omaru-san/jaiserver](https://github.com/omaru-san/jaiserver): sigue su `AGENTS.md` y, en `apps/auto/README.md`, «Catálogo e interfaz». Es `python3 catalogo/importar.py <este repo>`, revisar lo que cita piezas por id, pruebas, versión nueva, commit y `bin/deploy auto`.
+2. Si no lo tienes o no puedes desplegar: no lo des por terminado. Termina tu respuesta diciendo, con estas palabras o parecidas, «Esto todavía no está en tu app: falta importarlo en jaiserver y desplegar `auto`», y deja el commit listo para eso.
+
+Un cambio a otros archivos de `viewer/` (código del visor) no llega solo: se pasa a mano a `apps/auto/web/`, que ya no es una copia. Dilo igual.
+
 ## Verificación antes de entregar
 
 1. `python3 data/validate.py` y `python3 data/validate_knowledge.py --v2` sin errores.
 2. Si cambió el modelo: armado completo sin errores, revisión de choques y exportación del GLB.
 3. Si cambió el visor: cargarlo en tamaño de teléfono y de escritorio, sin errores de consola.
 4. Decir con claridad qué quedó sin probar, por ejemplo los gestos en un teléfono real.
+5. Decir si el cambio ya está en la app del dueño (ver «Llevarlo a la app del servidor»).
